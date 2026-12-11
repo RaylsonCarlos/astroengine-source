@@ -1,0 +1,38 @@
+AstroEngine
+Copyright (C) 2026 AstroEngine contributors
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option) any
+later version. See LICENSE.
+
+Users interacting with this program over a network are entitled to receive its
+Corresponding Source (AGPL-3.0 section 13). The running service advertises the
+source location at GET /source and in its OpenAPI document.
+
+Third-party components
+----------------------
+
+Swiss Ephemeris
+  Copyright (C) 1997-2021 Astrodienst AG, Switzerland.
+  Used under the GNU Affero General Public License v3 (dual-licensed by
+  Astrodienst; the alternative Swiss Ephemeris Professional License is NOT used).
+  https://www.astro.com/swisseph/
+  Accessed through the pyswisseph binding (AGPL-3.0).
+  Ephemeris data files (*.se1) are downloaded at build time from
+  https://github.com/aloistr/swisseph/tree/master/ephe
+
+GeoNames
+  Geographical data from GeoNames (https://www.geonames.org/),
+  licensed under Creative Commons Attribution 4.0 (CC BY 4.0).
+  The place database is built at image build time from the files cities1000.zip,
+  admin1CodesASCII.txt and countryInfo.txt; names are normalized and indexed
+  (scripts/build_geodb.py).
+
+timezonefinder / timezonefinder-data
+  Offline time zone lookup by coordinates (MIT license), with boundary data
+  derived from timezone-boundary-builder (ODbL).
+  https://github.com/jannikmi/timezonefinder
+
+tzdata
+  IANA Time Zone Database, public domain, via the tzdata Python package.

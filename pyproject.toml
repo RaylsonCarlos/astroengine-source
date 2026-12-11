@@ -1,0 +1,54 @@
+[project]
+name = "astroengine"
+version = "0.1.0"
+description = "HTTP API wrapping the Swiss Ephemeris for astrological calculations"
+readme = "README.md"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.166.0",
+    "pydantic-settings>=2.16.4",
+    "pyswisseph>=2.10.3.2",
+    "timezonefinder>=9.2.0",
+    "tzdata>=2026.6",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[project.urls]
+Source = "https://github.com/RaylsonCarlos/astroengine-source"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/astroengine"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["swisseph", "tzdata"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]

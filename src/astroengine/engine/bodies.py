@@ -1,0 +1,156 @@
+"""Positions of the chart bodies (ADR-0005)."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from enum import StrEnum
+
+import swisseph as swe
+
+from astroengine.engine.core import (
+    EngineError,
+    EngineWarning,
+    EphemerisMode,
+    engine_lock,
+    ephemeris_used,
+)
+from astroengine.engine.options import CalcOptions, apply
+
+
+class Body(StrEnum):
+    SUN = "sun"
+    MOON = "moon"
+    MERCURY = "mercury"
+    VENUS = "venus"
+    MARS = "mars"
+    JUPITER = "jupiter"
+    SATURN = "saturn"
+    URANUS = "uranus"
+    NEPTUNE = "neptune"
+    PLUTO = "pluto"
+    MEAN_NODE = "mean_node"
+    TRUE_NODE = "true_node"
+    CHIRON = "chiron"
+    MEAN_LILITH = "mean_lilith"  # Mean Black Moon, SE_MEAN_APOG
+    OSCULATING_LILITH = "osculating_lilith"  # SE_OSCU_APOG
+
+    @property
+    def se_id(self) -> int:
+        return _SE_IDS[self]
+
+
+_SE_IDS: dict[Body, int] = {
+    Body.SUN: swe.SUN,
+    Body.MOON: swe.MOON,
+    Body.MERCURY: swe.MERCURY,
+    Body.VENUS: swe.VENUS,
+    Body.MARS: swe.MARS,
+    Body.JUPITER: swe.JUPITER,
+    Body.SATURN: swe.SATURN,
+    Body.URANUS: swe.URANUS,
+    Body.NEPTUNE: swe.NEPTUNE,
+    Body.PLUTO: swe.PLUTO,
+    Body.MEAN_NODE: swe.MEAN_NODE,
+    Body.TRUE_NODE: swe.TRUE_NODE,
+    Body.CHIRON: swe.CHIRON,
+    Body.MEAN_LILITH: swe.MEAN_APOG,
+    Body.OSCULATING_LILITH: swe.OSCU_APOG,
+}
+
+
+class BodyUnavailableError(EngineError):
+    """The body cannot be computed, e.g. Chiron without ``seas_*.se1`` or outside its range."""
+
+    def __init__(self, body: Body, reason: str) -> None:
+        super().__init__(f"{body.value}: {reason}")
+        self.body = body
+        self.reason = reason
+
+
+@dataclass(frozen=True, slots=True)
+class BodyPosition:
+    """Ecliptic position of a body. Angles in degrees, distance in AU, speeds per day."""
+
+    body: Body
+    longitude: float  # [0, 360)
+    latitude: float
+    distance_au: float
+    speed_longitude: float
+    speed_latitude: float
+    speed_distance_au: float
+    ephemeris: EphemerisMode  # source actually used, from the returned flags
+
+    @property
+    def retrograde(self) -> bool:
+        return self.speed_longitude < 0.0
+
+
+@dataclass(frozen=True, slots=True)
+class Positions:
+    bodies: tuple[BodyPosition, ...]
+    warnings: tuple[EngineWarning, ...]
+
+
+def calc_positions(
+    jd_ut: float,
+    bodies: tuple[Body, ...],
+    options: CalcOptions | None = None,
+    *,
+    optional: frozenset[Body] = frozenset(),
+) -> Positions:
+    """Compute ``bodies`` at Julian Day ``jd_ut`` (UT), in the order given.
+
+    A body in ``optional`` that cannot be computed (Chiron without ``seas_*.se1`` or outside its
+    date range) is left out with a ``body_unavailable`` warning (ADR-0017); any other body that
+    cannot be computed raises ``BodyUnavailableError``.
+    """
+    options = options or CalcOptions()
+    results: list[BodyPosition] = []
+    unavailable: list[EngineWarning] = []
+    with engine_lock():
+        flags = swe.FLG_SWIEPH | swe.FLG_SPEED | apply(options)
+        for body in bodies:
+            try:
+                values, ret_flags = swe.calc_ut(jd_ut, body.se_id, flags)
+            except swe.Error as exc:
+                if body not in optional:
+                    raise BodyUnavailableError(body, str(exc)) from exc
+                unavailable.append(
+                    EngineWarning(
+                        code="body_unavailable",
+                        message=(
+                            f"{body.value} could not be computed and was left out: "
+                            + str(exc).removeprefix("swisseph.calc_ut: ")
+                        ),
+                    )
+                )
+                continue
+            lon, lat, dist, slon, slat, sdist = values
+            results.append(
+                BodyPosition(
+                    body=body,
+                    longitude=lon % 360.0,
+                    latitude=lat,
+                    distance_au=dist,
+                    speed_longitude=slon,
+                    speed_latitude=slat,
+                    speed_distance_au=sdist,
+                    ephemeris=ephemeris_used(ret_flags),
+                )
+            )
+    return Positions(bodies=tuple(results), warnings=_warnings(results) + tuple(unavailable))
+
+
+def _warnings(results: list[BodyPosition]) -> tuple[EngineWarning, ...]:
+    degraded = [r.body.value for r in results if r.ephemeris is EphemerisMode.MOSHIER]
+    if not degraded:
+        return ()
+    return (
+        EngineWarning(
+            code="moshier_fallback",
+            message=(
+                "Swiss Ephemeris data files unavailable for this date; used the lower-precision "
+                f"Moshier ephemeris for: {', '.join(degraded)}."
+            ),
+        ),
+    )

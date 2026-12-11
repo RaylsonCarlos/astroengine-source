@@ -1,0 +1,169 @@
+"""Aspects between chart points (ADR-0005, ADR-0006, ADR-0018)."""
+
+from __future__ import annotations
+
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
+from enum import StrEnum
+from itertools import combinations
+from types import MappingProxyType
+
+
+class AspectClass(StrEnum):
+    MAJOR = "major"
+    MINOR = "minor"
+
+
+class AspectType(StrEnum):
+    CONJUNCTION = "conjunction"
+    OPPOSITION = "opposition"
+    TRINE = "trine"
+    SQUARE = "square"
+    SEXTILE = "sextile"
+    QUINCUNX = "quincunx"
+    SEMISEXTILE = "semisextile"
+    SEMISQUARE = "semisquare"
+    SESQUIQUADRATE = "sesquiquadrate"
+    QUINTILE = "quintile"
+    BIQUINTILE = "biquintile"
+
+    @property
+    def angle(self) -> float:
+        return _ANGLES[self]
+
+    @property
+    def aspect_class(self) -> AspectClass:
+        return AspectClass.MAJOR if self in _MAJOR else AspectClass.MINOR
+
+    @property
+    def default_orb(self) -> float:
+        return DEFAULT_ORBS[self]
+
+
+_ANGLES: dict[AspectType, float] = {
+    AspectType.CONJUNCTION: 0.0,
+    AspectType.OPPOSITION: 180.0,
+    AspectType.TRINE: 120.0,
+    AspectType.SQUARE: 90.0,
+    AspectType.SEXTILE: 60.0,
+    AspectType.QUINCUNX: 150.0,
+    AspectType.SEMISEXTILE: 30.0,
+    AspectType.SEMISQUARE: 45.0,
+    AspectType.SESQUIQUADRATE: 135.0,
+    AspectType.QUINTILE: 72.0,
+    AspectType.BIQUINTILE: 144.0,
+}
+_MAJOR = frozenset(
+    {
+        AspectType.CONJUNCTION,
+        AspectType.OPPOSITION,
+        AspectType.TRINE,
+        AspectType.SQUARE,
+        AspectType.SEXTILE,
+    }
+)
+
+# ADR-0006. Changing any of these is a breaking change for /v1.
+DEFAULT_ORBS: Mapping[AspectType, float] = MappingProxyType(
+    {
+        AspectType.CONJUNCTION: 8.0,
+        AspectType.OPPOSITION: 8.0,
+        AspectType.TRINE: 8.0,
+        AspectType.SQUARE: 7.0,
+        AspectType.SEXTILE: 6.0,
+        AspectType.QUINCUNX: 3.0,
+        AspectType.SEMISEXTILE: 2.0,
+        AspectType.SEMISQUARE: 2.0,
+        AspectType.SESQUIQUADRATE: 2.0,
+        AspectType.QUINTILE: 2.0,
+        AspectType.BIQUINTILE: 2.0,
+    }
+)
+
+
+class AspectMotion(StrEnum):
+    APPLYING = "applying"  # the deviation from the exact angle is shrinking
+    SEPARATING = "separating"  # it is growing (or the aspect is exact right now)
+    STATIONARY = "stationary"  # both points move at the same speed: the deviation is constant
+
+
+@dataclass(frozen=True, slots=True)
+class AspectConfig:
+    """Which aspects to look for and how wide.
+
+    ``orbs`` holds the orb of every aspect in ``types``. ``luminary_orb_bonus`` widens the orb of
+    any aspect involving a luminary point (ADR-0018; 0 by default).
+    """
+
+    types: tuple[AspectType, ...] = tuple(AspectType)
+    orbs: Mapping[AspectType, float] = DEFAULT_ORBS
+    luminary_orb_bonus: float = 0.0
+
+    def __post_init__(self) -> None:
+        missing = [t.value for t in self.types if t not in self.orbs]
+        if missing:
+            raise ValueError(f"no orb for: {', '.join(missing)}")
+        if any(self.orbs[t] < 0 for t in self.types) or self.luminary_orb_bonus < 0:
+            raise ValueError("orbs must not be negative")
+
+
+@dataclass(frozen=True, slots=True)
+class AspectPoint:
+    name: str
+    longitude: float
+    speed: float  # degrees/day in longitude
+    luminary: bool = False
+
+
+@dataclass(frozen=True, slots=True)
+class Aspect:
+    first: str
+    second: str
+    type: AspectType
+    separation: float  # actual angular distance, [0, 180]
+    orb: float  # |separation - type.angle|
+    motion: AspectMotion
+
+
+def find_aspects(points: Sequence[AspectPoint], config: AspectConfig) -> tuple[Aspect, ...]:
+    """Every pair of ``points`` within orb of some configured aspect, in input pair order.
+
+    When orbs overlap so that a pair qualifies for several aspects, only the tightest one counts.
+    """
+    found: list[Aspect] = []
+    for a, b in combinations(points, 2):
+        delta = _signed_delta(a.longitude, b.longitude)
+        separation = abs(delta)
+        bonus = config.luminary_orb_bonus if a.luminary or b.luminary else 0.0
+        best: tuple[float, AspectType] | None = None
+        for kind in config.types:
+            orb = abs(separation - kind.angle)
+            if orb <= config.orbs[kind] + bonus and (best is None or orb < best[0]):
+                best = (orb, kind)
+        if best is None:
+            continue
+        orb, kind = best
+        found.append(
+            Aspect(a.name, b.name, kind, separation, orb, _motion(delta, kind.angle, a, b))
+        )
+    return tuple(found)
+
+
+def _signed_delta(lon_a: float, lon_b: float) -> float:
+    """``lon_a - lon_b`` wrapped to (-180, 180]."""
+    d = (lon_a - lon_b) % 360.0
+    return d - 360.0 if d > 180.0 else d
+
+
+def _motion(delta: float, angle: float, a: AspectPoint, b: AspectPoint) -> AspectMotion:
+    """Applying iff the deviation ``|separation - angle|`` is decreasing.
+
+    ``separation = |delta|``, so its rate is ``sign(delta) * (speed_a - speed_b)``. At
+    ``delta == 0`` (exact conjunction) the separation can only grow.
+    """
+    relative = a.speed - b.speed
+    if relative == 0.0:
+        return AspectMotion.STATIONARY
+    rate = relative if delta > 0 else -relative if delta < 0 else abs(relative)
+    deviation = abs(delta) - angle
+    return AspectMotion.APPLYING if deviation * rate < 0 else AspectMotion.SEPARATING
