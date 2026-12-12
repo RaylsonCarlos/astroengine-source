@@ -14,7 +14,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
-from astroengine import engine, geo
+from astroengine import domain, engine, geo
 from astroengine.api.auth import RateLimitedError, UnauthorizedError
 from astroengine.api.v1.geo import Candidate
 from astroengine.observability import current_request_id
@@ -123,6 +123,10 @@ async def _calculation_failed(_: Request, exc: Exception) -> JSONResponse:
     return problem(500, "calculation-failed", "Calculation failed", str(exc))
 
 
+async def _range_too_large(_: Request, exc: Exception) -> JSONResponse:
+    return problem(422, "range-too-large", "Range too large", str(exc))
+
+
 async def _unauthorized(_: Request, exc: Exception) -> JSONResponse:
     response = problem(401, "unauthorized", "API key required", str(exc))
     response.headers["WWW-Authenticate"] = "Bearer"
@@ -151,4 +155,5 @@ def install(app: FastAPI) -> None:
     app.add_exception_handler(geo.AmbiguousLocationError, _ambiguous_location)
     app.add_exception_handler(geo.LocationNotFoundError, _location_not_found)
     app.add_exception_handler(engine.InvalidDateError, _invalid_date)
+    app.add_exception_handler(domain.RangeTooLargeError, _range_too_large)
     app.add_exception_handler(engine.EngineError, _calculation_failed)

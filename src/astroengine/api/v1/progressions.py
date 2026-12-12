@@ -1,0 +1,175 @@
+"""Progressions and solar arc directions (ADR-0034, ADR-0036)."""
+
+from __future__ import annotations
+
+import datetime as dt
+from typing import Annotated, Any, Self
+
+from fastapi import APIRouter, Body, Request, Response
+from pydantic import BaseModel, Field, field_validator, model_validator
+
+from astroengine import domain, engine, geo
+from astroengine.api.v1.common import (
+    Angles,
+    AspectSettingsOut,
+    BodyInNatalOut,
+    ChartOptions,
+    HousesOut,
+    Location,
+    NatalOut,
+    OptionsOut,
+    Subject,
+    TightAspectOptions,
+    WarningOut,
+    aspect_settings_fields,
+    check_year,
+    locate,
+    natal,
+    options_fields,
+    warnings_out,
+)
+from astroengine.domain import AspectType
+from astroengine.domain import progressions as prog
+
+router = APIRouter(tags=["progressions"])
+
+
+class ProgressionsRequest(TightAspectOptions, ChartOptions):
+    natal: Subject
+    date: dt.datetime = Field(
+        description="The moment in life to progress to; naive = wall-clock time at `location`",
+        examples=["2026-12-12T12:00:00"],
+    )
+    location: Location | None = Field(
+        default=None, description="Time zone of a naive date; default the birth place"
+    )
+    method: prog.ProgressionMethod = prog.ProgressionMethod.SECONDARY
+    progressed_angles: prog.ProgressedAngles | None = Field(
+        default=None, description="Not for solar_arc; default solar_arc (MC by the solar arc)"
+    )
+
+    @field_validator("date")
+    @classmethod
+    def _supported_year(cls, value: dt.datetime) -> dt.datetime:
+        return check_year(value)
+
+    @model_validator(mode="after")
+    def _angles_need_progression(self) -> Self:
+        if self.method is prog.ProgressionMethod.SOLAR_ARC and self.progressed_angles is not None:
+            raise ValueError("progressed_angles does not apply to method 'solar_arc'")
+        return self
+
+
+class ProgressionSettings(AspectSettingsOut, OptionsOut):
+    method: prog.ProgressionMethod
+    progressed_angles: prog.ProgressedAngles | None
+
+
+class ProgressedAspectOut(BaseModel):
+    progressed: domain.ChartPoint
+    natal: domain.ChartPoint
+    type: AspectType
+    aspect_class: domain.AspectClass
+    angle: float
+    separation: float
+    orb: float
+    motion: domain.AspectMotion
+
+
+class ProgressedOut(BaseModel):
+    julian_day_ut: float | None = Field(description="Progressed moment; null for solar arc")
+    years: float = Field(description="Years of life (tropical years) at the date")
+    arc: float = Field(description="Solar arc in degrees")
+    bodies: list[BodyInNatalOut]
+    angles: Angles
+    houses: HousesOut
+
+
+class ProgressionsResponse(BaseModel):
+    settings: ProgressionSettings
+    natal: NatalOut
+    progressed: ProgressedOut
+    aspects: list[ProgressedAspectOut]
+    warnings: list[WarningOut]
+
+
+EXAMPLES: dict[str, Any] = {
+    "secondary": {
+        "summary": "Secondary progressions",
+        "value": {
+            "natal": {
+                "datetime": "1991-02-27T08:00:00",
+                "location": {"city": "Recife", "country": "BR"},
+            },
+            "date": "2026-12-12T12:00:00",
+        },
+    },
+}
+
+
+@router.post("/progressions", response_model=ProgressionsResponse, summary="Progressions")
+def progressions(
+    request: Request,
+    response: Response,
+    body: Annotated[ProgressionsRequest, Body(openapi_examples=EXAMPLES)],
+) -> ProgressionsResponse:
+    """Progressed (or solar-arc directed) chart for a date and its aspects to the natal chart."""
+    response.headers["Cache-Control"] = "no-store"
+    config = body.aspect_config()
+    settings = body.chart_settings()
+    n = natal(request, body.natal, settings)
+    located = n.located if body.location is None else locate(request, body.location)
+    resolved = geo.resolve_local_time(body.date, located.zone)
+    angles = body.progressed_angles or prog.ProgressedAngles.SOLAR_ARC
+    p = prog.calc_progressions(
+        n.chart,
+        n.located.point,
+        engine.julian_day_ut(resolved.utc),
+        body.method,
+        angles,
+        config,
+    )
+    return ProgressionsResponse(
+        settings=ProgressionSettings(
+            **options_fields(settings),
+            **aspect_settings_fields(config),
+            method=body.method,
+            progressed_angles=p.angles_method,
+        ),
+        natal=n.out(),
+        progressed=ProgressedOut(
+            julian_day_ut=p.progressed_jd,
+            years=p.years,
+            arc=p.arc,
+            bodies=[
+                BodyInNatalOut(
+                    name=b.point,
+                    longitude=b.position.longitude,
+                    sign=b.position.sign,
+                    degree_in_sign=b.position.degree_in_sign,
+                    latitude=b.latitude,
+                    distance_au=b.distance_au,
+                    speed_longitude=b.speed_longitude,
+                    retrograde=b.retrograde,
+                    natal_house=b.house,
+                )
+                for b in p.bodies
+            ],
+            angles=Angles.of(p.angles),
+            houses=HousesOut.of(p.houses),
+        ),
+        aspects=[
+            ProgressedAspectOut(
+                progressed=domain.ChartPoint(a.first),
+                natal=domain.ChartPoint(a.second),
+                type=a.type,
+                aspect_class=a.type.aspect_class,
+                angle=a.type.angle,
+                separation=a.separation,
+                orb=a.orb,
+                motion=a.motion,
+            )
+            for a in p.aspects
+        ],
+        warnings=warnings_out((n.resolved, resolved), (*n.chart.warnings, *p.warnings)),
+    )

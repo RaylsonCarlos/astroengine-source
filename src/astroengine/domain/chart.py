@@ -6,7 +6,7 @@ caller's job (``astroengine.geo``), so this module stays independent of the plac
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime
 from enum import StrEnum
 
@@ -103,6 +103,7 @@ class BodyResult:
 class AngleResult:
     point: ChartPoint
     position: ZodiacPosition
+    speed: float = 0.0  # degrees/day (aspect motion, ADR-0018)
 
 
 @dataclass(frozen=True, slots=True)
@@ -110,6 +111,7 @@ class HousesResult:
     requested_system: HouseSystem
     system: HouseSystem  # differs after the polar fallback (ADR-0006)
     cusps: tuple[ZodiacPosition, ...]  # 12, cusps[0] is house 1
+    armc: float = 0.0  # right ascension of the MC (progressed angles, ADR-0036)
 
 
 @dataclass(frozen=True, slots=True)
@@ -135,54 +137,78 @@ def calc_chart(moment: datetime, place: GeoPoint, settings: ChartSettings | None
     Raises ``engine.InvalidDateError`` for dates the engine cannot convert, and other
     ``engine.EngineError`` subclasses for calculation failures.
     """
-    settings = settings or ChartSettings()
-    jd_ut = engine.julian_day_ut(moment)
-    options = engine.CalcOptions(
+    return calc_chart_jd(engine.julian_day_ut(moment), place, settings)
+
+
+def calc_options(settings: ChartSettings, place: GeoPoint) -> engine.CalcOptions:
+    return engine.CalcOptions(
         zodiac=settings.zodiac,
         ayanamsa=settings.ayanamsa,
         topocentric=place if settings.observer is Observer.TOPOCENTRIC else None,
     )
 
-    wanted = (
-        *_PLANETS,
-        (ChartPoint.NORTH_NODE, _NODE_BODY[settings.node]),
-        (ChartPoint.CHIRON, Body.CHIRON),
-        (ChartPoint.LILITH, _LILITH_BODY[settings.lilith]),
+
+def body_of(point: ChartPoint, settings: ChartSettings) -> Body:
+    """Engine body behind a chart point (node and Lilith variants per ``settings``)."""
+    if point is ChartPoint.NORTH_NODE:
+        return _NODE_BODY[settings.node]
+    if point is ChartPoint.LILITH:
+        return _LILITH_BODY[settings.lilith]
+    for p, body in (*_PLANETS, (ChartPoint.CHIRON, Body.CHIRON)):
+        if p is point:
+            return body
+    raise ValueError(f"{point.value} is not a body")
+
+
+# Chart bodies in response order, without the south node (derived from the north node).
+BODY_POINTS: tuple[ChartPoint, ...] = (
+    *(p for p, _ in _PLANETS),
+    ChartPoint.NORTH_NODE,
+    ChartPoint.CHIRON,
+    ChartPoint.LILITH,
+)
+
+
+def calc_points(
+    jd_ut: float,
+    points: tuple[ChartPoint, ...],
+    options: engine.CalcOptions,
+    settings: ChartSettings,
+) -> tuple[tuple[tuple[ChartPoint, engine.BodyPosition], ...], tuple[ChartWarning, ...]]:
+    """Positions of chart ``points`` (bodies only), in the order given; Chiron optional."""
+    bodies = tuple(body_of(p, settings) for p in points)
+    point_of = dict(zip(bodies, points, strict=True))
+    positions = engine.calc_positions(jd_ut, bodies, options, optional=OPTIONAL_BODIES)
+    return (
+        tuple((point_of[pos.body], pos) for pos in positions.bodies),
+        tuple(ChartWarning(w.code, w.message) for w in positions.warnings),
     )
-    point_of = {body: point for point, body in wanted}
-    positions = engine.calc_positions(
-        jd_ut, tuple(body for _, body in wanted), options, optional=OPTIONAL_BODIES
-    )
+
+
+def calc_chart_jd(jd_ut: float, place: GeoPoint, settings: ChartSettings | None = None) -> Chart:
+    """Natal chart for a Julian Day (UT) at ``place``; see ``calc_chart``."""
+    settings = settings or ChartSettings()
+    options = calc_options(settings, place)
+    positions, body_warnings = calc_points(jd_ut, BODY_POINTS, options, settings)
     houses = engine.calc_houses(jd_ut, place, settings.house_system, options)
     cusps = houses.cusps
 
     bodies: list[BodyResult] = []
-    aspect_points: list[AspectPoint] = []
-    for pos in positions.bodies:
-        point = point_of[pos.body]
+    for point, pos in positions:
         bodies.append(_body(point, pos.longitude, pos, cusps))
-        aspect_points.append(_aspect_point(point, pos.longitude, pos.speed_longitude))
         if point is ChartPoint.NORTH_NODE:
             # The south node is the point opposite, moving with the north node.
             south = normalize(pos.longitude + 180.0)
             bodies.append(_body(ChartPoint.SOUTH_NODE, south, pos, cusps, mirror=True))
 
+    asc, mc = houses.ascendant, houses.mc
     angles = (
-        AngleResult(ChartPoint.ASCENDANT, zodiac_position(houses.ascendant)),
-        AngleResult(ChartPoint.MC, zodiac_position(houses.mc)),
-        AngleResult(ChartPoint.DESCENDANT, zodiac_position(houses.ascendant + 180.0)),
-        AngleResult(ChartPoint.IC, zodiac_position(houses.mc + 180.0)),
+        AngleResult(ChartPoint.ASCENDANT, zodiac_position(asc), houses.ascendant_speed),
+        AngleResult(ChartPoint.MC, zodiac_position(mc), houses.mc_speed),
+        AngleResult(ChartPoint.DESCENDANT, zodiac_position(asc + 180.0), houses.ascendant_speed),
+        AngleResult(ChartPoint.IC, zodiac_position(mc + 180.0), houses.mc_speed),
     )
-    # South node, descendant and IC only mirror other points' aspects: not aspected (ADR-0018).
-    aspect_points.append(
-        _aspect_point(ChartPoint.ASCENDANT, houses.ascendant, houses.ascendant_speed)
-    )
-    aspect_points.append(_aspect_point(ChartPoint.MC, houses.mc, houses.mc_speed))
-
-    warnings = tuple(
-        ChartWarning(w.code, w.message) for w in (*positions.warnings, *houses.warnings)
-    )
-    return Chart(
+    chart = Chart(
         jd_ut=jd_ut,
         settings=settings,
         bodies=tuple(bodies),
@@ -191,10 +217,32 @@ def calc_chart(moment: datetime, place: GeoPoint, settings: ChartSettings | None
             requested_system=houses.requested_system,
             system=houses.system,
             cusps=tuple(zodiac_position(c) for c in cusps),
+            armc=houses.armc,
         ),
-        aspects=find_aspects(aspect_points, settings.aspects),
-        warnings=warnings,
+        aspects=(),
+        warnings=(*body_warnings, *(ChartWarning(w.code, w.message) for w in houses.warnings)),
     )
+    return replace(chart, aspects=find_aspects(aspect_points(chart), settings.aspects))
+
+
+# Points that take part in aspects (ADR-0018): never the mirror points.
+_MIRRORS = frozenset({ChartPoint.SOUTH_NODE, ChartPoint.DESCENDANT, ChartPoint.IC})
+
+
+def aspect_points(chart: Chart, *, fixed: bool = False) -> tuple[AspectPoint, ...]:
+    """The chart's ADR-0018 aspect points, in order; ``fixed`` sets every speed to 0 (ADR-0034)."""
+    points = [
+        aspect_point(b.point, b.position.longitude, b.speed_longitude)
+        for b in chart.bodies
+        if b.point not in _MIRRORS
+    ] + [
+        aspect_point(a.point, a.position.longitude, a.speed)
+        for a in chart.angles
+        if a.point not in _MIRRORS
+    ]
+    if fixed:
+        return tuple(replace(p, speed=0.0) for p in points)
+    return tuple(points)
 
 
 def _body(
@@ -216,5 +264,5 @@ def _body(
     )
 
 
-def _aspect_point(point: ChartPoint, longitude: float, speed: float) -> AspectPoint:
+def aspect_point(point: ChartPoint, longitude: float, speed: float) -> AspectPoint:
     return AspectPoint(point.value, longitude, speed, luminary=point in LUMINARIES)

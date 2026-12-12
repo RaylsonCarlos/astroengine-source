@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import math
+from collections.abc import Callable
 from dataclasses import dataclass
 from enum import StrEnum
+from typing import Any
 
 import swisseph as swe
 
@@ -114,33 +117,89 @@ def calc_houses(
     ``house_system_fallback`` warning, never an error (ADR-0006).
     """
     options = options or CalcOptions()
-    used = system
-    warnings: tuple[EngineWarning, ...] = ()
     with engine_lock():
         flags = apply(options) & swe.FLG_SIDEREAL  # topocentric does not affect houses
+        return _with_fallback(
+            system,
+            place.latitude,
+            lambda hsys: swe.houses_ex2(jd_ut, place.latitude, place.longitude, hsys, flags),
+        )
+
+
+def calc_houses_armc(
+    armc: float,
+    latitude: float,
+    jd_ut: float,
+    system: HouseSystem = HouseSystem.PLACIDUS,
+    options: CalcOptions | None = None,
+) -> Houses:
+    """Houses for a given ARMC at ``latitude`` (progressed and composite angles, ADR-0036/0038).
+
+    Uses the true obliquity at ``jd_ut``; in the sidereal zodiac the ayanamsa at ``jd_ut`` is
+    subtracted, which is what ``swe_houses_ex2`` does with ``SEFLG_SIDEREAL``. Same polar fallback
+    as ``calc_houses``. Speeds are per day of ARMC motion at the sidereal rate.
+    """
+    options = options or CalcOptions()
+    with engine_lock():
+        flags = apply(options) & swe.FLG_SIDEREAL
+        eps = _obliquity(jd_ut)
+        shift = swe.get_ayanamsa_ex_ut(jd_ut, flags)[1] if flags else 0.0
+
+        def compute(hsys: bytes) -> tuple[Any, Any, Any, Any]:
+            cusps, ascmc, cusp_speeds, ascmc_speeds = swe.houses_armc_ex2(armc, latitude, eps, hsys)
+            cusps = tuple(c - shift for c in cusps)
+            ascmc = tuple(v if i == 2 else v - shift for i, v in enumerate(ascmc))  # 2: ARMC
+            return cusps, ascmc, cusp_speeds, ascmc_speeds
+
+        return _with_fallback(system, latitude, compute)
+
+
+def armc_of_mc(mc: float, jd_ut: float, options: CalcOptions | None = None) -> float:
+    """ARMC (right ascension of the MC) for an MC ecliptic longitude, at ``jd_ut``'s obliquity.
+
+    ``mc`` is in the zodiac of ``options``: in the sidereal zodiac the ayanamsa is added back
+    first, since right ascension is measured from the tropical equinox.
+    """
+    options = options or CalcOptions()
+    with engine_lock():
+        flags = apply(options) & swe.FLG_SIDEREAL
+        eps = _obliquity(jd_ut)
+        tropical = mc + (swe.get_ayanamsa_ex_ut(jd_ut, flags)[1] if flags else 0.0)
+    lam, e = math.radians(tropical), math.radians(eps)
+    return math.degrees(math.atan2(math.sin(lam) * math.cos(e), math.cos(lam))) % 360.0
+
+
+def _obliquity(jd_ut: float) -> float:
+    """True obliquity of the ecliptic, the one ``swe_houses_ex2`` uses. Call under the lock."""
+    return float(swe.calc_ut(jd_ut, swe.ECL_NUT)[0][0])
+
+
+def _with_fallback(
+    system: HouseSystem,
+    latitude: float,
+    compute: Callable[[bytes], tuple[Any, Any, Any, Any]],
+) -> Houses:
+    used = system
+    warnings: tuple[EngineWarning, ...] = ()
+    try:
+        cusps, ascmc, _, ascmc_speed = compute(system.hsys)
+    except swe.Error as exc:
+        if system is FALLBACK_SYSTEM:
+            raise HouseCalculationError(str(exc)) from exc
         try:
-            cusps, ascmc, _, ascmc_speed = swe.houses_ex2(
-                jd_ut, place.latitude, place.longitude, system.hsys, flags
-            )
-        except swe.Error as exc:
-            if system is FALLBACK_SYSTEM:
-                raise HouseCalculationError(str(exc)) from exc
-            try:
-                cusps, ascmc, _, ascmc_speed = swe.houses_ex2(
-                    jd_ut, place.latitude, place.longitude, FALLBACK_SYSTEM.hsys, flags
-                )
-            except swe.Error as exc2:
-                raise HouseCalculationError(str(exc2)) from exc2
-            used = FALLBACK_SYSTEM
-            warnings = (
-                EngineWarning(
-                    code="house_system_fallback",
-                    message=(
-                        f"House system '{system.value}' is undefined at latitude "
-                        f"{place.latitude:g}; used '{used.value}' instead."
-                    ),
+            cusps, ascmc, _, ascmc_speed = compute(FALLBACK_SYSTEM.hsys)
+        except swe.Error as exc2:
+            raise HouseCalculationError(str(exc2)) from exc2
+        used = FALLBACK_SYSTEM
+        warnings = (
+            EngineWarning(
+                code="house_system_fallback",
+                message=(
+                    f"House system '{system.value}' is undefined at latitude "
+                    f"{latitude:g}; used '{used.value}' instead."
                 ),
-            )
+            ),
+        )
     if len(cusps) != 12:
         raise HouseCalculationError(f"expected 12 cusps, got {len(cusps)}")
     return Houses(

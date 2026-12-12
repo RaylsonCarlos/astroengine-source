@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 import swisseph as swe
 
@@ -32,3 +32,16 @@ def julian_day_ut(moment: datetime) -> float:
         except swe.Error as exc:
             raise InvalidDateError(str(exc)) from exc
     return float(jd_ut)
+
+
+def utc_from_jd_ut(jd_ut: float) -> datetime:
+    """Aware UTC ``datetime`` for a Julian Day in UT, rounded to the second (ADR-0033).
+
+    Inverse of ``julian_day_ut``: from 1972 the result is UTC; before 1972 it is UT1 as is.
+    """
+    with engine_lock():
+        year, month, day, hour, minute, seconds = swe.jdut1_to_utc(jd_ut, swe.GREG_CAL)
+    if not 1 <= year <= 9999:
+        raise InvalidDateError(f"Julian Day {jd_ut} is outside the supported calendar range")
+    # Seconds can round up to 60 (or exceed it during a leap second): add them as a delta.
+    return datetime(year, month, day, hour, minute, tzinfo=UTC) + timedelta(seconds=round(seconds))

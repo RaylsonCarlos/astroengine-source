@@ -62,6 +62,7 @@ _MAJOR = frozenset(
         AspectType.SEXTILE,
     }
 )
+MAJOR_ASPECTS: tuple[AspectType, ...] = tuple(t for t in AspectType if t in _MAJOR)
 
 # ADR-0006. Changing any of these is a breaking change for /v1.
 DEFAULT_ORBS: Mapping[AspectType, float] = MappingProxyType(
@@ -130,23 +131,24 @@ def find_aspects(points: Sequence[AspectPoint], config: AspectConfig) -> tuple[A
 
     When orbs overlap so that a pair qualifies for several aspects, only the tightest one counts.
     """
-    found: list[Aspect] = []
-    for a, b in combinations(points, 2):
-        delta = _signed_delta(a.longitude, b.longitude)
-        separation = abs(delta)
-        bonus = config.luminary_orb_bonus if a.luminary or b.luminary else 0.0
-        best: tuple[float, AspectType] | None = None
-        for kind in config.types:
-            orb = abs(separation - kind.angle)
-            if orb <= config.orbs[kind] + bonus and (best is None or orb < best[0]):
-                best = (orb, kind)
-        if best is None:
-            continue
-        orb, kind = best
-        found.append(
-            Aspect(a.name, b.name, kind, separation, orb, _motion(delta, kind.angle, a, b))
-        )
-    return tuple(found)
+    found = (_aspect(a, b, config) for a, b in combinations(points, 2))
+    return tuple(a for a in found if a is not None)
+
+
+def _aspect(a: AspectPoint, b: AspectPoint, config: AspectConfig) -> Aspect | None:
+    """The tightest configured aspect between ``a`` and ``b``, if any is within orb."""
+    delta = _signed_delta(a.longitude, b.longitude)
+    separation = abs(delta)
+    bonus = config.luminary_orb_bonus if a.luminary or b.luminary else 0.0
+    best: tuple[float, AspectType] | None = None
+    for kind in config.types:
+        orb = abs(separation - kind.angle)
+        if orb <= config.orbs[kind] + bonus and (best is None or orb < best[0]):
+            best = (orb, kind)
+    if best is None:
+        return None
+    orb, kind = best
+    return Aspect(a.name, b.name, kind, separation, orb, _motion(delta, kind.angle, a, b))
 
 
 def _signed_delta(lon_a: float, lon_b: float) -> float:
@@ -167,3 +169,20 @@ def _motion(delta: float, angle: float, a: AspectPoint, b: AspectPoint) -> Aspec
     rate = relative if delta > 0 else -relative if delta < 0 else abs(relative)
     deviation = abs(delta) - angle
     return AspectMotion.APPLYING if deviation * rate < 0 else AspectMotion.SEPARATING
+
+
+def find_cross_aspects(
+    first: Sequence[AspectPoint], second: Sequence[AspectPoint], config: AspectConfig
+) -> tuple[Aspect, ...]:
+    """Every ordered pair (a from ``first``, b from ``second``) within orb (ADR-0034).
+
+    Same rules as ``find_aspects``; pairs with the same name count (transiting Sun to natal Sun).
+    ``Aspect.first`` names the point of ``first``. Reported in ``first`` order, then ``second``.
+    """
+    found: list[Aspect] = []
+    for a in first:
+        for b in second:
+            aspect = _aspect(a, b, config)
+            if aspect is not None:
+                found.append(aspect)
+    return tuple(found)

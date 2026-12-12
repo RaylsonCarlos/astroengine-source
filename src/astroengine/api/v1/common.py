@@ -1,0 +1,694 @@
+"""Request and response pieces shared by the /v1 endpoints (ADR-0017, ADR-0033)."""
+
+from __future__ import annotations
+
+import datetime as dt
+import hashlib
+import re
+from dataclasses import dataclass
+from datetime import UTC, timedelta
+from enum import StrEnum
+from typing import Annotated, Any, ClassVar, Literal, Self
+
+from fastapi import Request, Response
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Discriminator,
+    Field,
+    Tag,
+    field_validator,
+    model_validator,
+)
+
+from astroengine import domain, engine, geo
+from astroengine.api.v1.geo import Candidate
+from astroengine.domain import AspectType, LilithType, NodeType, Observer
+from astroengine.engine import Ayanamsa, HouseSystem, Zodiac
+
+_OFFSET = re.compile(r"^([+-])(\d{2}):(\d{2})(?::(\d{2}))?$")
+MAX_ORB = 15.0
+# The Moshier fallback covers 3000 BCE - 3000 CE; later dates would need data files we do not ship
+# (ADR-0017). Year 0 and BCE dates are not expressible as ISO datetimes.
+MAX_YEAR = 2999
+MAX_LUMINARY_BONUS = 5.0
+# Not personal and deterministic for a given image: a day bounds staleness (ADR-0022, ADR-0039).
+ASTRONOMY_CACHE_CONTROL = "private, max-age=86400"
+
+
+class Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+# --- locations -----------------------------------------------------------------------------
+
+
+class CityLocation(Strict):
+    city: str = Field(min_length=1, max_length=100, description="Exact place name, any accents")
+    country: str | None = Field(
+        default=None, pattern=r"^[A-Za-z]{2}$", description="ISO 3166-1 alpha-2"
+    )
+    admin1: str | None = Field(
+        default=None, max_length=100, description="State/province: name or GeoNames admin1 code"
+    )
+
+
+class GeonameLocation(Strict):
+    geoname_id: int = Field(description="From /v1/geo/search or an ambiguous-location problem")
+
+
+class CoordinatesLocation(Strict):
+    lat: float = Field(ge=-90, le=90, description="Latitude, north positive")
+    lon: float = Field(ge=-180, le=180, description="Longitude, east positive")
+    altitude_m: float = Field(
+        default=0.0, ge=-500, le=10000, description="Only used by the topocentric observer"
+    )
+
+
+def _location_kind(value: Any) -> str:
+    """Pick the location form by its key, so validation errors name only that form's fields."""
+    keys = value.keys() if isinstance(value, dict) else vars(value).keys()
+    if "city" in keys:
+        return "city"
+    if "geoname_id" in keys:
+        return "geoname_id"
+    return "coordinates"
+
+
+Location = Annotated[
+    Annotated[CityLocation, Tag("city")]
+    | Annotated[GeonameLocation, Tag("geoname_id")]
+    | Annotated[CoordinatesLocation, Tag("coordinates")],
+    Discriminator(_location_kind),
+]
+
+
+class PlaceQuery(Strict):
+    """A place in query parameters (GET endpoints): one of the three location forms."""
+
+    lat: float | None = Field(default=None, ge=-90, le=90, description="With lon")
+    lon: float | None = Field(default=None, ge=-180, le=180, description="With lat")
+    altitude_m: float | None = Field(default=None, ge=-500, le=10000, description="With lat/lon")
+    geoname_id: int | None = None
+    city: str | None = Field(default=None, min_length=1, max_length=100)
+    country: str | None = Field(default=None, pattern=r"^[A-Za-z]{2}$", description="With city")
+    admin1: str | None = Field(default=None, max_length=100, description="With city")
+
+    @model_validator(mode="after")
+    def _one_form(self) -> Self:
+        forms = [
+            self.city is not None,
+            self.geoname_id is not None,
+            self.lat is not None or self.lon is not None,
+        ]
+        if sum(forms) > 1:
+            raise ValueError("give the place as city, geoname_id or lat/lon, not several")
+        if (self.lat is None) != (self.lon is None):
+            raise ValueError("lat and lon go together")
+        if self.city is None and (self.country is not None or self.admin1 is not None):
+            raise ValueError("country and admin1 only refine a city")
+        if self.lat is None and self.altitude_m is not None:
+            raise ValueError("altitude_m only applies to lat/lon")
+        return self
+
+    def location(self) -> CityLocation | GeonameLocation | CoordinatesLocation | None:
+        if self.city is not None:
+            return CityLocation(city=self.city, country=self.country, admin1=self.admin1)
+        if self.geoname_id is not None:
+            return GeonameLocation(geoname_id=self.geoname_id)
+        if self.lat is not None and self.lon is not None:
+            return CoordinatesLocation(lat=self.lat, lon=self.lon, altitude_m=self.altitude_m or 0)
+        return None
+
+
+@dataclass(frozen=True, slots=True)
+class Located:
+    place: geo.Place | None
+    point: engine.GeoPoint
+    zone: str  # IANA zone of the point
+
+
+def locate(request: Request, loc: CityLocation | GeonameLocation | CoordinatesLocation) -> Located:
+    if isinstance(loc, CoordinatesLocation):
+        point = engine.GeoPoint(loc.lat, loc.lon, loc.altitude_m)
+        return Located(None, point, geo.timezone_at(loc.lat, loc.lon))
+    db: geo.PlaceDb = request.app.state.placedb
+    if isinstance(loc, GeonameLocation):
+        place = db.by_id(loc.geoname_id)
+    else:
+        place = db.resolve(loc.city, country=loc.country, admin1=loc.admin1)
+    # GeoNames has no reliable elevation for every place: sea level (ADR-0017).
+    return Located(place, engine.GeoPoint(place.lat, place.lon), place.timezone)
+
+
+def located_at(point: engine.GeoPoint) -> Located:
+    """A computed point (Davison midpoint) with its time zone."""
+    return Located(None, point, geo.timezone_at(point.latitude, point.longitude))
+
+
+# --- moments -------------------------------------------------------------------------------
+
+
+def parse_offset(value: str) -> timedelta:
+    m = _OFFSET.match(value)
+    if not m:
+        raise ValueError("utc_offset must look like +HH:MM or -HH:MM:SS")
+    sign, hours, minutes, seconds = m.groups()
+    if int(minutes) > 59 or int(seconds or 0) > 59 or int(hours) > 23:
+        raise ValueError("utc_offset out of range")
+    delta = timedelta(hours=int(hours), minutes=int(minutes), seconds=int(seconds or 0))
+    return -delta if sign == "-" else delta
+
+
+def fmt_offset(offset: timedelta) -> str:
+    sign = "-" if offset < timedelta(0) else "+"
+    total = abs(int(offset.total_seconds()))
+    hours, rest = divmod(total, 3600)
+    minutes, seconds = divmod(rest, 60)
+    return f"{sign}{hours:02d}:{minutes:02d}" + (f":{seconds:02d}" if seconds else "")
+
+
+def check_year(value: dt.datetime) -> dt.datetime:
+    if value.year > MAX_YEAR:
+        raise ValueError(f"dates after year {MAX_YEAR} are not supported")
+    return value
+
+
+class Moment(Strict):
+    """A wall-clock or explicit-offset time, resolved per ADR-0008."""
+
+    datetime: dt.datetime = Field(
+        description="Without an offset it is local wall-clock time at the place (ADR-0008); with "
+        "an offset (e.g. -03:00 or Z) it is used as is.",
+        examples=["1990-05-15T14:30:00"],
+    )
+    utc_offset: str | None = Field(
+        default=None,
+        description="Explicit UTC offset (±HH:MM or ±HH:MM:SS) for a local datetime; overrides "
+        "the place's time zone rules.",
+        examples=["-03:00"],
+    )
+    fold: Literal[0, 1] | None = Field(
+        default=None,
+        description="For a local time that occurs twice (clocks moved back): 0 = first "
+        "occurrence (default), 1 = second.",
+    )
+
+    @field_validator("datetime")
+    @classmethod
+    def _supported_year(cls, value: dt.datetime) -> dt.datetime:
+        return check_year(value)
+
+    @field_validator("utc_offset")
+    @classmethod
+    def _offset_format(cls, value: str | None) -> str | None:
+        if value is not None:
+            parse_offset(value)
+        return value
+
+    @model_validator(mode="after")
+    def _consistent_time(self) -> Self:
+        aware = self.datetime.tzinfo is not None
+        if aware and self.utc_offset is not None:
+            raise ValueError("give the offset either in datetime or in utc_offset, not both")
+        if self.fold is not None and (aware or self.utc_offset is not None):
+            raise ValueError("fold only applies to a local time resolved by the place's time zone")
+        return self
+
+    def resolve(self, zone: str) -> geo.ResolvedTime:
+        return geo.resolve_local_time(
+            self.datetime,
+            zone,
+            utc_offset=parse_offset(self.utc_offset) if self.utc_offset else None,
+            fold=self.fold,
+        )
+
+
+class Subject(Moment):
+    """A birth: time and place (ADR-0033)."""
+
+    location: Location
+
+
+class LocatedMoment(Moment):
+    """A moment with an optional place; the place defaults to the request's main subject."""
+
+    location: Location | None = Field(default=None, description="Default: the (first) birth place")
+
+
+# --- options -------------------------------------------------------------------------------
+
+
+class ChartOptions(Strict):
+    zodiac: Zodiac = Zodiac.TROPICAL
+    ayanamsa: Ayanamsa | None = Field(
+        default=None, description="Sidereal zodiac only; default lahiri"
+    )
+    house_system: HouseSystem = HouseSystem.PLACIDUS
+    node: NodeType = NodeType.TRUE
+    lilith: LilithType = LilithType.MEAN
+    observer: Observer = Observer.GEOCENTRIC
+
+    @model_validator(mode="after")
+    def _ayanamsa_needs_sidereal(self) -> Self:
+        if self.ayanamsa is not None and self.zodiac is not Zodiac.SIDEREAL:
+            raise ValueError("ayanamsa requires zodiac 'sidereal'")
+        return self
+
+    def chart_settings(self, aspects: domain.AspectConfig | None = None) -> domain.ChartSettings:
+        return domain.ChartSettings(
+            zodiac=self.zodiac,
+            ayanamsa=self.ayanamsa or Ayanamsa.LAHIRI,
+            house_system=self.house_system,
+            node=self.node,
+            lilith=self.lilith,
+            observer=self.observer,
+            aspects=aspects or domain.AspectConfig(),
+        )
+
+
+class AspectOptions(Strict):
+    """Aspect selection; subclasses fix the defaults (natal: ADR-0006; tight: ADR-0035/0036)."""
+
+    DEFAULT_ASPECTS: ClassVar[tuple[AspectType, ...]] = tuple(AspectType)
+    DEFAULT_ORB: ClassVar[float | None] = None  # None: the natal table of ADR-0006
+
+    aspects: list[AspectType] | None = Field(
+        default=None, description="Aspects to look for; default all major and minor"
+    )
+    orbs: dict[AspectType, Annotated[float, Field(ge=0, le=MAX_ORB)]] = Field(
+        default_factory=dict, description="Per-aspect orb overrides in degrees"
+    )
+    luminary_orb_bonus: float = Field(
+        default=0.0,
+        ge=0,
+        le=MAX_LUMINARY_BONUS,
+        description="Degrees added to the orb of aspects involving the Sun or the Moon",
+    )
+
+    @model_validator(mode="after")
+    def _consistent_aspects(self) -> Self:
+        if self.aspects is not None and len(set(self.aspects)) != len(self.aspects):
+            raise ValueError("aspects must not repeat")
+        unused = set(self.orbs) - set(self.selected_aspects())
+        if unused:
+            raise ValueError(f"orbs given for aspects not requested: {sorted(unused)}")
+        return self
+
+    def selected_aspects(self) -> tuple[AspectType, ...]:
+        return self.DEFAULT_ASPECTS if self.aspects is None else tuple(self.aspects)
+
+    def aspect_config(self) -> domain.AspectConfig:
+        default = self.DEFAULT_ORB
+        orbs = {
+            t: self.orbs.get(t, t.default_orb if default is None else default)
+            for t in self.selected_aspects()
+        }
+        return domain.AspectConfig(
+            types=tuple(orbs), orbs=orbs, luminary_orb_bonus=self.luminary_orb_bonus
+        )
+
+
+class TightAspectOptions(AspectOptions):
+    """Transits and progressions: the five majors, 1° each (ADR-0035, ADR-0036)."""
+
+    DEFAULT_ASPECTS: ClassVar[tuple[AspectType, ...]] = domain.MAJOR_ASPECTS
+    DEFAULT_ORB: ClassVar[float | None] = 1.0
+
+    aspects: list[AspectType] | None = Field(
+        default=None, description="Aspects to look for; default the five majors"
+    )
+    orbs: dict[AspectType, Annotated[float, Field(ge=0, le=MAX_ORB)]] = Field(
+        default_factory=dict, description="Per-aspect orb overrides in degrees; default 1"
+    )
+
+
+# --- responses -----------------------------------------------------------------------------
+
+
+class OptionsOut(BaseModel):
+    zodiac: Zodiac
+    ayanamsa: Ayanamsa | None
+    house_system: HouseSystem
+    node: NodeType
+    lilith: LilithType
+    observer: Observer
+
+
+def options_fields(s: domain.ChartSettings) -> dict[str, Any]:
+    """``OptionsOut`` fields of effective settings."""
+    return {
+        "zodiac": s.zodiac,
+        "ayanamsa": s.ayanamsa if s.zodiac is Zodiac.SIDEREAL else None,
+        "house_system": s.house_system,
+        "node": s.node,
+        "lilith": s.lilith,
+        "observer": s.observer,
+    }
+
+
+class AspectSettingsOut(BaseModel):
+    aspects: list[AspectType]
+    orbs: dict[AspectType, float]
+    luminary_orb_bonus: float
+
+
+def aspect_settings_fields(config: domain.AspectConfig) -> dict[str, Any]:
+    """``AspectSettingsOut`` fields of an aspect configuration."""
+    return {
+        "aspects": list(config.types),
+        "orbs": {t: config.orbs[t] for t in config.types},
+        "luminary_orb_bonus": config.luminary_orb_bonus,
+    }
+
+
+class TimeInfo(BaseModel):
+    local: str = Field(description="Wall-clock time as interpreted, with the offset used")
+    utc: str
+    utc_offset: str
+    timezone: str | None = Field(description="IANA zone used; null with an explicit offset")
+    source: geo.TimeSource
+    julian_day_ut: float
+    tzdb_version: str
+
+    @classmethod
+    def of(cls, resolved: geo.ResolvedTime, jd_ut: float) -> TimeInfo:
+        return cls(
+            local=resolved.local.isoformat(),
+            utc=resolved.utc.isoformat().replace("+00:00", "Z"),
+            utc_offset=fmt_offset(resolved.utc_offset),
+            timezone=resolved.timezone,
+            source=resolved.source,
+            julian_day_ut=jd_ut,
+            tzdb_version=geo.TZDB_VERSION,
+        )
+
+
+class Instant(BaseModel):
+    """An instant found by a calculation (ADR-0033)."""
+
+    utc: str = Field(description="UTC to the second (UT1 before 1972)")
+    local: str | None = Field(description="Same instant in the place's time zone; null if none")
+    julian_day_ut: float
+
+    @classmethod
+    def of(cls, jd_ut: float, zone: str | None) -> Instant:
+        utc = engine.utc_from_jd_ut(jd_ut)
+        return cls(
+            utc=utc.isoformat().replace("+00:00", "Z"),
+            local=utc.astimezone(geo.zone(zone)).isoformat() if zone else None,
+            julian_day_ut=jd_ut,
+        )
+
+
+def instant(jd_ut: float | None, zone: str | None) -> Instant | None:
+    return None if jd_ut is None else Instant.of(jd_ut, zone)
+
+
+class LocationInfo(BaseModel):
+    lat: float
+    lon: float
+    altitude_m: float
+    place: Candidate | None = Field(description="The resolved place, for city or geoname_id")
+
+    @classmethod
+    def of(cls, located: Located) -> LocationInfo:
+        p = located.point
+        return cls(
+            lat=p.latitude,
+            lon=p.longitude,
+            altitude_m=p.altitude_m,
+            place=Candidate.of(located.place) if located.place else None,
+        )
+
+
+class ZodiacPoint(BaseModel):
+    longitude: float = Field(description="Ecliptic longitude, degrees [0, 360)")
+    sign: domain.Sign
+    degree_in_sign: float = Field(description="Degrees [0, 30)")
+
+    @classmethod
+    def of(cls, pos: domain.ZodiacPosition) -> ZodiacPoint:
+        return cls(longitude=pos.longitude, sign=pos.sign, degree_in_sign=pos.degree_in_sign)
+
+
+class BodyOut(BaseModel):
+    name: domain.ChartPoint
+    longitude: float = Field(description="Ecliptic longitude, degrees [0, 360)")
+    sign: domain.Sign
+    degree_in_sign: float = Field(description="Degrees [0, 30)")
+    latitude: float
+    distance_au: float
+    speed_longitude: float = Field(description="Degrees per day; negative when retrograde")
+    retrograde: bool
+    house: int
+
+    @classmethod
+    def of(cls, b: domain.BodyResult) -> BodyOut:
+        return cls(
+            name=b.point,
+            **ZodiacPoint.of(b.position).model_dump(),
+            latitude=b.latitude,
+            distance_au=b.distance_au,
+            speed_longitude=b.speed_longitude,
+            retrograde=b.retrograde,
+            house=b.house,
+        )
+
+
+class Angles(BaseModel):
+    ascendant: ZodiacPoint
+    mc: ZodiacPoint
+    descendant: ZodiacPoint
+    ic: ZodiacPoint
+
+    @classmethod
+    def of(cls, angles: tuple[domain.AngleResult, ...]) -> Angles:
+        return cls(**{a.point.value: ZodiacPoint.of(a.position) for a in angles})
+
+
+class Cusp(BaseModel):
+    house: int
+    longitude: float
+    sign: domain.Sign
+    degree_in_sign: float
+
+
+class HousesOut(BaseModel):
+    system: HouseSystem = Field(description="System used; differs from settings after fallback")
+    cusps: list[Cusp]
+
+    @classmethod
+    def of(cls, houses: domain.HousesResult) -> HousesOut:
+        return cls(
+            system=houses.system,
+            cusps=[
+                Cusp(house=i, **ZodiacPoint.of(c).model_dump())
+                for i, c in enumerate(houses.cusps, start=1)
+            ],
+        )
+
+
+class AspectOut(BaseModel):
+    first: domain.ChartPoint
+    second: domain.ChartPoint
+    type: AspectType
+    aspect_class: domain.AspectClass = Field(description="major or minor (ADR-0005)")
+    angle: float = Field(description="Exact angle of the aspect type")
+    separation: float = Field(description="Actual angular distance, [0, 180]")
+    orb: float = Field(description="|separation - angle|")
+    motion: domain.AspectMotion
+
+    @classmethod
+    def of(cls, a: domain.Aspect) -> AspectOut:
+        return cls(**aspect_fields(a), motion=a.motion)
+
+
+def aspect_fields(a: domain.Aspect) -> dict[str, Any]:
+    """Common aspect fields; ``first``/``second`` renamed by the endpoints that need to."""
+    return {
+        "first": domain.ChartPoint(a.first),
+        "second": domain.ChartPoint(a.second),
+        "type": a.type,
+        "aspect_class": a.type.aspect_class,
+        "angle": a.type.angle,
+        "separation": a.separation,
+        "orb": a.orb,
+    }
+
+
+class StaticAspectOut(BaseModel):
+    """An aspect between frozen points: no motion (synastry, composite; ADR-0034)."""
+
+    first: domain.ChartPoint
+    second: domain.ChartPoint
+    type: AspectType
+    aspect_class: domain.AspectClass
+    angle: float
+    separation: float
+    orb: float
+
+    @classmethod
+    def of(cls, a: domain.Aspect) -> StaticAspectOut:
+        return cls(**aspect_fields(a))
+
+
+class WarningOut(BaseModel):
+    code: str
+    message: str
+    offsets: list[str] | None = Field(
+        default=None, description="Both UTC offsets in play, for DST warnings"
+    )
+
+
+def warnings_out(
+    times: tuple[geo.ResolvedTime, ...] = (),
+    others: tuple[domain.ChartWarning, ...] = (),
+) -> list[WarningOut]:
+    """Time warnings first, then engine/domain warnings, each code once (ADR-0017, ADR-0033)."""
+    seen: set[tuple[str, str]] = set()
+    out: list[WarningOut] = []
+    for resolved in times:
+        for w in resolved.warnings:
+            if (w.code, w.message) not in seen:
+                seen.add((w.code, w.message))
+                out.append(
+                    WarningOut(
+                        code=w.code,
+                        message=w.message,
+                        offsets=[fmt_offset(o) for o in w.offsets] or None,
+                    )
+                )
+    for cw in others:
+        if (cw.code, cw.message) not in seen:
+            seen.add((cw.code, cw.message))
+            out.append(WarningOut(code=cw.code, message=cw.message))
+    return out
+
+
+class NatalOut(BaseModel):
+    """A chart without its aspects, as context for another technique (ADR-0035..0038)."""
+
+    time: TimeInfo
+    location: LocationInfo
+    bodies: list[BodyOut]
+    angles: Angles
+    houses: HousesOut
+
+    @classmethod
+    def of(cls, chart: domain.Chart, resolved: geo.ResolvedTime, located: Located) -> NatalOut:
+        return cls(
+            time=TimeInfo.of(resolved, chart.jd_ut),
+            location=LocationInfo.of(located),
+            bodies=[BodyOut.of(b) for b in chart.bodies],
+            angles=Angles.of(chart.angles),
+            houses=HousesOut.of(chart.houses),
+        )
+
+
+@dataclass(frozen=True, slots=True)
+class Natal:
+    """A subject resolved and calculated."""
+
+    located: Located
+    resolved: geo.ResolvedTime
+    chart: domain.Chart
+
+    def out(self) -> NatalOut:
+        return NatalOut.of(self.chart, self.resolved, self.located)
+
+
+def natal(request: Request, subject: Subject, settings: domain.ChartSettings) -> Natal:
+    located = locate(request, subject.location)
+    resolved = subject.resolve(located.zone)
+    return Natal(located, resolved, domain.calc_chart(resolved.utc, located.point, settings))
+
+
+def moment_at(
+    request: Request, moment: LocatedMoment, default: Located
+) -> tuple[Located, geo.ResolvedTime, float]:
+    """Resolve a moment at its own place or ``default``; return the place, time and JD UT."""
+    located = default if moment.location is None else locate(request, moment.location)
+    resolved = moment.resolve(located.zone)
+    return located, resolved, engine.julian_day_ut(resolved.utc)
+
+
+def utc_moment(value: dt.datetime) -> dt.datetime:
+    """A query datetime with no place to give it a zone: naive is UTC (ADR-0039)."""
+    return value if value.tzinfo is not None else value.replace(tzinfo=UTC)
+
+
+def cached_json(body: BaseModel, if_none_match: str | None) -> Response:
+    """JSON with ETag and the astronomy Cache-Control; 304 on a matching If-None-Match."""
+    content = body.model_dump_json()
+    etag = '"' + hashlib.sha256(content.encode()).hexdigest()[:32] + '"'
+    headers = {"ETag": etag, "Cache-Control": ASTRONOMY_CACHE_CONTROL}
+    if if_none_match and etag_matches(if_none_match, etag):
+        return Response(status_code=304, headers=headers)
+    return Response(content, media_type="application/json", headers=headers)
+
+
+def etag_matches(if_none_match: str, etag: str) -> bool:
+    """RFC 9110 weak comparison, as required for If-None-Match."""
+    if if_none_match.strip() == "*":
+        return True
+    return any(tag.strip().removeprefix("W/") == etag for tag in if_none_match.split(","))
+
+
+class BodyName(StrEnum):
+    """Chart bodies a client can pick (no south node: it mirrors the north node)."""
+
+    SUN = "sun"
+    MOON = "moon"
+    MERCURY = "mercury"
+    VENUS = "venus"
+    MARS = "mars"
+    JUPITER = "jupiter"
+    SATURN = "saturn"
+    URANUS = "uranus"
+    NEPTUNE = "neptune"
+    PLUTO = "pluto"
+    NORTH_NODE = "north_node"
+    CHIRON = "chiron"
+    LILITH = "lilith"
+
+    @property
+    def point(self) -> domain.ChartPoint:
+        return domain.ChartPoint(self.value)
+
+
+def unique[T](values: list[T] | None, what: str) -> list[T] | None:
+    if values is not None and len(set(values)) != len(values):
+        raise ValueError(f"{what} must not repeat")
+    return values
+
+
+class BodyInNatalOut(BaseModel):
+    """A transiting or progressed body, placed in the natal houses."""
+
+    name: domain.ChartPoint
+    longitude: float = Field(description="Ecliptic longitude, degrees [0, 360)")
+    sign: domain.Sign
+    degree_in_sign: float = Field(description="Degrees [0, 30)")
+    latitude: float
+    distance_au: float
+    speed_longitude: float = Field(description="Degrees per day; negative when retrograde")
+    retrograde: bool
+    natal_house: int
+
+
+def time_info_at(jd_ut: float, zone: str) -> TimeInfo:
+    """``TimeInfo`` for a calculated instant (return, Davison), shown in ``zone``."""
+    utc = engine.utc_from_jd_ut(jd_ut)
+    local = utc.astimezone(geo.zone(zone))
+    offset = local.utcoffset()
+    assert offset is not None
+    return TimeInfo(
+        local=local.isoformat(),
+        utc=utc.isoformat().replace("+00:00", "Z"),
+        utc_offset=fmt_offset(offset),
+        timezone=zone,
+        source=geo.TimeSource.TIMEZONE,
+        julian_day_ut=jd_ut,
+        tzdb_version=geo.TZDB_VERSION,
+    )

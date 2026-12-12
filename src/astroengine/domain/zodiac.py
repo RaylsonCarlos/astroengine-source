@@ -60,3 +60,14 @@ def house_of(longitude: float, cusps: Sequence[float]) -> int:
         if (lon - start) % 360.0 < (end - start) % 360.0:
             return i + 1
     raise ValueError(f"cusps do not cover longitude {lon}: {tuple(cusps)}")
+
+
+def signed_delta(lon_a: float, lon_b: float) -> float:
+    """``lon_a - lon_b`` wrapped to (-180, 180]."""
+    d = (lon_a - lon_b) % 360.0
+    return d - 360.0 if d > 180.0 else d
+
+
+def midpoint(lon_a: float, lon_b: float) -> float:
+    """Short-arc midpoint (ADR-0038): ``a + Δ/2`` with ``Δ = b - a`` wrapped to (-180, 180]."""
+    return normalize(lon_a + signed_delta(lon_b, lon_a) / 2.0)

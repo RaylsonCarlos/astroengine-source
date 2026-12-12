@@ -3,9 +3,19 @@
 from fastapi import APIRouter, Depends
 
 from astroengine.api.auth import require_client
-from astroengine.api.v1 import chart, geo
+from astroengine.api.v1 import (
+    chart,
+    eclipses,
+    ephemeris,
+    geo,
+    progressions,
+    returns,
+    riseset,
+    synastry,
+    transits,
+)
 
 # Every /v1 route needs an API key when authentication is enabled (ADR-0023).
 router = APIRouter(prefix="/v1", dependencies=[Depends(require_client)])
-router.include_router(geo.router)
-router.include_router(chart.router)
+for module in (geo, chart, transits, progressions, returns, synastry, ephemeris, eclipses, riseset):
+    router.include_router(module.router)

@@ -1,0 +1,260 @@
+"""Transits: snapshot and period search (ADR-0034, ADR-0035)."""
+
+from __future__ import annotations
+
+import datetime as dt
+from typing import Annotated, Any
+
+from fastapi import APIRouter, Body, Request, Response
+from pydantic import BaseModel, Field, field_validator
+
+from astroengine import domain, engine, geo
+from astroengine.api.v1.common import (
+    AspectSettingsOut,
+    BodyInNatalOut,
+    BodyName,
+    ChartOptions,
+    Instant,
+    Location,
+    LocationInfo,
+    NatalOut,
+    OptionsOut,
+    Subject,
+    TightAspectOptions,
+    TimeInfo,
+    WarningOut,
+    aspect_settings_fields,
+    check_year,
+    locate,
+    moment_at,
+    natal,
+    options_fields,
+    unique,
+    warnings_out,
+)
+from astroengine.api.v1.common import LocatedMoment as TransitMoment
+from astroengine.domain import AspectType
+from astroengine.domain import transits as tr
+
+router = APIRouter(prefix="/transits", tags=["transits"])
+
+_BIRTH = {"datetime": "1991-02-27T08:00:00", "location": {"city": "Recife", "country": "BR"}}
+
+
+class TransitsRequest(TightAspectOptions, ChartOptions):
+    natal: Subject
+    transit: TransitMoment = Field(description="When (and where) to look at the sky")
+
+
+class TransitSettings(AspectSettingsOut, OptionsOut):
+    pass
+
+
+class TransitAspectOut(BaseModel):
+    transiting: domain.ChartPoint
+    natal: domain.ChartPoint
+    type: AspectType
+    aspect_class: domain.AspectClass
+    angle: float
+    separation: float
+    orb: float
+    motion: domain.AspectMotion = Field(description="Whether the transiting body nears exact")
+
+
+class TransitOut(BaseModel):
+    time: TimeInfo
+    location: LocationInfo
+    bodies: list[BodyInNatalOut]
+
+
+class TransitsResponse(BaseModel):
+    settings: TransitSettings
+    natal: NatalOut
+    transit: TransitOut
+    aspects: list[TransitAspectOut]
+    warnings: list[WarningOut]
+
+
+EXAMPLES: dict[str, Any] = {
+    "minimal": {
+        "summary": "Transits now-ish to a birth chart",
+        "value": {"natal": _BIRTH, "transit": {"datetime": "2026-12-12T12:00:00"}},
+    },
+}
+
+
+@router.post("", response_model=TransitsResponse, summary="Transits at a moment")
+def transits(
+    request: Request,
+    response: Response,
+    body: Annotated[TransitsRequest, Body(openapi_examples=EXAMPLES)],
+) -> TransitsResponse:
+    """Planets at the transit moment, their natal houses and their aspects to the natal chart.
+
+    Default aspects: the five majors with a 1° orb (ADR-0035).
+    """
+    response.headers["Cache-Control"] = "no-store"  # birth data (ADR-0022)
+    config = body.aspect_config()
+    settings = body.chart_settings()
+    n = natal(request, body.natal, settings)
+    located, resolved, jd = moment_at(request, body.transit, n.located)
+    result = tr.calc_transits(n.chart, jd, located.point, config)
+    return TransitsResponse(
+        settings=TransitSettings(**options_fields(settings), **aspect_settings_fields(config)),
+        natal=n.out(),
+        transit=TransitOut(
+            time=TimeInfo.of(resolved, jd),
+            location=LocationInfo.of(located),
+            bodies=[
+                BodyInNatalOut(
+                    name=b.point,
+                    longitude=b.position.longitude,
+                    sign=b.position.sign,
+                    degree_in_sign=b.position.degree_in_sign,
+                    latitude=b.latitude,
+                    distance_au=b.distance_au,
+                    speed_longitude=b.speed_longitude,
+                    retrograde=b.retrograde,
+                    natal_house=b.natal_house,
+                )
+                for b in result.bodies
+            ],
+        ),
+        aspects=[transit_aspect(a) for a in result.aspects],
+        warnings=warnings_out((n.resolved, resolved), (*n.chart.warnings, *result.warnings)),
+    )
+
+
+def transit_aspect(a: domain.Aspect) -> TransitAspectOut:
+    return TransitAspectOut(
+        transiting=domain.ChartPoint(a.first),
+        natal=domain.ChartPoint(a.second),
+        type=a.type,
+        aspect_class=a.type.aspect_class,
+        angle=a.type.angle,
+        separation=a.separation,
+        orb=a.orb,
+        motion=a.motion,
+    )
+
+
+# --- search --------------------------------------------------------------------------------
+
+
+class SearchRequest(ChartOptions):
+    natal: Subject
+    start: dt.datetime = Field(
+        description="Naive: wall-clock time at `location` (default the birth place)",
+        examples=["2027-01-01T00:00:00"],
+    )
+    end: dt.datetime = Field(description="After start; at most 3660 days later (400 with the Moon)")
+    location: Location | None = Field(
+        default=None, description="Time zone of naive start/end and of the local times returned"
+    )
+    bodies: list[BodyName] | None = Field(
+        default=None, description="Transiting bodies; default all but the Moon and Lilith"
+    )
+    aspects: list[AspectType] | None = Field(
+        default=None, description="Aspect types; default the five majors"
+    )
+    events: list[tr.EventKind] | None = Field(
+        default=None, description="Event types; default aspect, station and ingress"
+    )
+
+    @field_validator("start", "end")
+    @classmethod
+    def _supported_year(cls, value: dt.datetime) -> dt.datetime:
+        return check_year(value)
+
+    @field_validator("bodies", "aspects", "events")
+    @classmethod
+    def _no_repeats(cls, value: list[Any] | None) -> list[Any] | None:
+        return unique(value, "list items")
+
+
+class SearchSettings(OptionsOut):
+    bodies: list[domain.ChartPoint]
+    aspects: list[AspectType]
+    events: list[tr.EventKind]
+
+
+class EventOut(BaseModel):
+    type: tr.EventKind
+    time: Instant
+    body: domain.ChartPoint
+    longitude: float
+    sign: domain.Sign = Field(description="Sign of the body; for an ingress, the sign entered")
+    retrograde: bool
+    natal_point: domain.ChartPoint | None = Field(default=None, description="aspect events")
+    aspect: AspectType | None = Field(default=None, description="aspect events")
+    station: tr.Station | None = Field(default=None, description="station events")
+
+
+class SearchResponse(BaseModel):
+    settings: SearchSettings
+    natal: NatalOut
+    events: list[EventOut]
+    warnings: list[WarningOut]
+
+
+SEARCH_EXAMPLES: dict[str, Any] = {
+    "year": {
+        "summary": "One year of exact transits",
+        "value": {"natal": _BIRTH, "start": "2027-01-01T00:00:00", "end": "2028-01-01T00:00:00"},
+    },
+}
+
+
+@router.post("/search", response_model=SearchResponse, summary="Transit events over a period")
+def search(
+    request: Request,
+    response: Response,
+    body: Annotated[SearchRequest, Body(openapi_examples=SEARCH_EXAMPLES)],
+) -> SearchResponse:
+    """Exact aspects of transiting bodies to natal points, stations and sign ingresses.
+
+    A period over the bound answers 422 `range-too-large` (ADR-0035).
+    """
+    response.headers["Cache-Control"] = "no-store"
+    settings = body.chart_settings()
+    n = natal(request, body.natal, settings)
+    located = n.located if body.location is None else locate(request, body.location)
+    start_time = geo.resolve_local_time(body.start, located.zone)
+    end_time = geo.resolve_local_time(body.end, located.zone)
+    start = engine.julian_day_ut(start_time.utc)
+    end = engine.julian_day_ut(end_time.utc)
+    if end <= start:
+        raise engine.InvalidDateError("end must be after start")
+    points = (
+        tr.DEFAULT_SEARCH_POINTS if body.bodies is None else tuple(b.point for b in body.bodies)
+    )
+    aspects = domain.MAJOR_ASPECTS if body.aspects is None else tuple(body.aspects)
+    kinds = tuple(tr.EventKind) if body.events is None else tuple(body.events)
+    events, warnings = tr.search_transits(
+        n.chart, start, end, located.point, points, aspects, frozenset(kinds)
+    )
+    zone = located.zone
+    return SearchResponse(
+        settings=SearchSettings(
+            **options_fields(settings),
+            bodies=list(points),
+            aspects=list(aspects),
+            events=list(kinds),
+        ),
+        natal=n.out(),
+        events=[
+            EventOut(
+                type=e.kind,
+                time=Instant.of(e.jd_ut, zone),
+                body=e.body,
+                longitude=e.longitude,
+                sign=e.sign or domain.zodiac_position(e.longitude).sign,
+                retrograde=e.retrograde,
+                natal_point=e.natal_point,
+                aspect=e.aspect,
+                station=e.station,
+            )
+            for e in events
+        ],
+        warnings=warnings_out((n.resolved, start_time, end_time), (*n.chart.warnings, *warnings)),
+    )

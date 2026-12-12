@@ -154,3 +154,20 @@ def _warnings(results: list[BodyPosition]) -> tuple[EngineWarning, ...]:
             ),
         ),
     )
+
+
+def calc_longitude(
+    jd_ut: float, body: Body, options: CalcOptions | None = None
+) -> tuple[float, float, EphemerisMode]:
+    """Longitude, longitude speed and ephemeris used for one body: the lean path for searches.
+
+    Raises ``BodyUnavailableError`` when the body cannot be computed.
+    """
+    options = options or CalcOptions()
+    with engine_lock():
+        flags = swe.FLG_SWIEPH | swe.FLG_SPEED | apply(options)
+        try:
+            values, ret_flags = swe.calc_ut(jd_ut, body.se_id, flags)
+        except swe.Error as exc:
+            raise BodyUnavailableError(body, str(exc)) from exc
+    return values[0] % 360.0, values[3], ephemeris_used(ret_flags)
