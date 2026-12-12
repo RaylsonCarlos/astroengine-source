@@ -1,0 +1,162 @@
+# Nodo Norte em cada signo e em cada casa (ADR-0044). Textos originais; revisar antes da
+# publicação. Tratamento por "você", sem palavras flexionadas pelo gênero de quem lê.
+
+[sign]
+aries = """
+Com o Nodo Norte em Áries, o caminho de crescimento passa por desenvolver autonomia e coragem de
+afirmar o que você quer. Existe uma facilidade antiga em se adaptar ao outro, buscar consenso e
+cuidar das relações, que é valiosa, mas pode virar dependência da aprovação alheia. O convite é
+tomar decisões por conta própria, arriscar iniciativas e descobrir quem você é quando ninguém
+está dizendo o que fazer.
+"""
+taurus = """
+Com o Nodo Norte em Touro, o caminho de crescimento passa por construir estabilidade, valorizar o
+simples e confiar nos próprios recursos. Existe uma familiaridade com crises, intensidade e
+transformações profundas, que traz força, mas pode manter a vida em constante turbulência. O
+convite é desacelerar, cultivar prazeres tranquilos e permitir que a segurança venha de dentro,
+sem precisar atravessar tempestades para se sentir em movimento.
+"""
+gemini = """
+Com o Nodo Norte em Gêmeos, o caminho de crescimento passa pela curiosidade, pelo diálogo e pela
+disposição de aprender com o que está perto. Existe uma facilidade em ter convicções amplas e
+buscar grandes verdades, que inspira, mas pode fechar a escuta. O convite é fazer perguntas,
+considerar outros pontos de vista e valorizar as conversas do dia a dia, descobrindo que a
+sabedoria também mora nos detalhes.
+"""
+cancer = """
+Com o Nodo Norte em Câncer, o caminho de crescimento passa por acolher as emoções, cuidar dos
+vínculos e criar um lar interior. Existe uma facilidade em assumir responsabilidades, controlar
+situações e buscar conquistas, que traz respeito, mas pode deixar a vida afetiva em segundo
+plano. O convite é permitir-se sentir, pedir apoio e reconhecer que cuidar e receber cuidado de
+quem você ama também é uma forma de realização.
+"""
+leo = """
+Com o Nodo Norte em Leão, o caminho de crescimento passa por expressar a própria criatividade e
+ocupar o seu lugar com alegria. Existe uma facilidade em se diluir no grupo, apoiar causas
+coletivas e manter certa distância, que é generosa, mas pode esconder o seu brilho. O convite é
+mostrar o que você sente e cria, aceitar os olhares e descobrir que a sua individualidade também
+é um presente para os outros.
+"""
+virgo = """
+Com o Nodo Norte em Virgem, o caminho de crescimento passa por dar forma prática aos sonhos,
+cuidar da rotina e servir de modo concreto. Existe uma facilidade em sentir, imaginar e se deixar
+levar, que traz compaixão, mas pode virar fuga ou confusão. O convite é organizar, cuidar do
+corpo, definir prioridades e perceber que pequenos gestos bem feitos, repetidos todos os dias,
+também são uma forma de espiritualidade.
+"""
+libra = """
+Com o Nodo Norte em Libra, o caminho de crescimento passa pela parceria, pela escuta e pela arte
+de considerar o outro. Existe uma facilidade em agir por conta própria, decidir rápido e defender os
+próprios interesses, que traz força, mas pode isolar. O convite é cooperar, negociar e descobrir
+que relações equilibradas não diminuem a sua autonomia: elas mostram partes de você que só
+aparecem no encontro.
+"""
+scorpio = """
+Com o Nodo Norte em Escorpião, o caminho de crescimento passa por se permitir transformar,
+compartilhar recursos e mergulhar na intimidade. Existe uma facilidade em buscar conforto,
+estabilidade e controle sobre o que é seu, que traz segurança, mas pode prender a vida num lugar
+conhecido. O convite é soltar o que já não serve, confiar nas trocas profundas e descobrir a
+força que nasce das mudanças.
+"""
+sagittarius = """
+Com o Nodo Norte em Sagitário, o caminho de crescimento passa por buscar sentido, ampliar
+horizontes e confiar na própria visão. Existe uma facilidade em coletar informações, conversar e
+considerar todas as possibilidades, que é útil, mas pode gerar dúvida sem fim. O convite é
+escolher uma direção, viajar no corpo ou nas ideias e permitir que a fé em algo maior guie as
+suas decisões.
+"""
+capricorn = """
+Com o Nodo Norte em Capricórnio, o caminho de crescimento passa por assumir responsabilidades,
+estabelecer metas e construir algo no mundo. Existe uma facilidade em se apoiar na família, nas
+emoções e no conforto do conhecido, que traz calor, mas pode adiar o amadurecimento. O convite é
+ocupar um lugar de autoridade sobre a própria vida, sustentando os compromissos com disciplina e
+com o mesmo cuidado que você dedica aos seus.
+"""
+aquarius = """
+Com o Nodo Norte em Aquário, o caminho de crescimento passa por participar de grupos, apoiar
+ideias coletivas e valorizar a sua originalidade sem precisar de aplauso. Existe uma facilidade
+em brilhar, criar e buscar reconhecimento pessoal, que é bonita, mas pode centralizar demais. O
+convite é colocar o seu talento a serviço de algo maior, cultivar amizades e descobrir a alegria
+de fazer parte.
+"""
+pisces = """
+Com o Nodo Norte em Peixes, o caminho de crescimento passa por confiar na intuição, aceitar o que
+não se controla e abrir espaço para a compaixão. Existe uma facilidade em analisar, organizar e
+corrigir, que traz eficiência, mas pode virar ansiedade e crítica constante. O convite é soltar a
+necessidade de perfeição, cultivar a imaginação e a espiritualidade e permitir que a vida também
+flua sem um plano.
+"""
+
+[house]
+1 = """
+Com o Nodo Norte na casa 1, o crescimento passa por se colocar em primeiro plano e desenvolver uma
+identidade própria. Existe uma tendência a se definir pelas relações e a esperar que o outro dê
+o primeiro passo. O convite é agir em seu nome, cuidar da própria imagem e da própria saúde e
+aprender que a independência fortalece, inclusive, os vínculos que você valoriza.
+"""
+2 = """
+Com o Nodo Norte na casa 2, o crescimento passa por construir os próprios recursos e reconhecer o
+seu valor. Existe uma tendência a depender de recursos compartilhados, de crises ou da energia
+de outras pessoas. O convite é desenvolver talentos que gerem estabilidade, cuidar das finanças
+com autonomia e descobrir que segurança material e paz interior caminham juntas.
+"""
+3 = """
+Com o Nodo Norte na casa 3, o crescimento passa pela comunicação, pelo aprendizado constante e
+pela convivência com o que está próximo. Existe uma tendência a buscar respostas distantes e a
+confiar demais nas próprias certezas. O convite é escutar, estudar, conversar com vizinhos e
+irmãos e perceber que a sabedoria também se constrói em trocas simples do cotidiano.
+"""
+4 = """
+Com o Nodo Norte na casa 4, o crescimento passa pela vida emocional, pela família e pela
+construção de um lar. Existe uma tendência a investir tudo na carreira e na imagem pública. O
+convite é olhar para as raízes, cuidar do espaço íntimo e permitir que o sucesso tenha uma base
+afetiva sólida, onde você possa simplesmente ser quem é.
+"""
+5 = """
+Com o Nodo Norte na casa 5, o crescimento passa pela criatividade, pela alegria e pela coragem de
+se expressar. Existe uma tendência a se apagar dentro de grupos e causas coletivas. O convite é
+brincar, criar, se apaixonar, cuidar do próprio prazer e permitir que o seu jeito único apareça,
+lembrando que o coração também precisa de palco.
+"""
+6 = """
+Com o Nodo Norte na casa 6, o crescimento passa pela rotina, pelo trabalho bem feito e pelo
+cuidado com o corpo. Existe uma tendência a fugir para a imaginação ou a esperar que as coisas se
+resolvam sozinhas. O convite é criar hábitos saudáveis, ser útil de modo concreto e descobrir que
+a disciplina diária pode ser uma fonte de serenidade.
+"""
+7 = """
+Com o Nodo Norte na casa 7, o crescimento passa pelas parcerias e pela capacidade de construir
+junto. Existe uma tendência a resolver tudo por conta própria e a colocar as próprias necessidades sempre
+à frente. O convite é aprender com o outro, negociar, comprometer-se e perceber que os encontros
+revelam aspectos seus que a independência sozinha não mostra.
+"""
+8 = """
+Com o Nodo Norte na casa 8, o crescimento passa pela intimidade, pela partilha e pela coragem de
+se transformar. Existe uma tendência a se apegar ao que é seu e a buscar segurança no que já se
+conhece. O convite é confiar, fundir recursos e afetos com quem merece e aceitar as mudanças
+profundas como parte natural da vida.
+"""
+9 = """
+Com o Nodo Norte na casa 9, o crescimento passa pela busca de sentido, pelos estudos e pelas
+viagens. Existe uma tendência a se perder em informações e opiniões alheias. O convite é ampliar
+a visão de mundo, conhecer outras culturas e filosofias e desenvolver convicções próprias que
+orientem as suas escolhas.
+"""
+10 = """
+Com o Nodo Norte na casa 10, o crescimento passa por assumir um papel no mundo e construir uma
+trajetória pública. Existe uma tendência a se recolher no conforto da família e das emoções. O
+convite é definir metas, aceitar responsabilidades e permitir que o seu trabalho seja reconhecido,
+sem abandonar as raízes que dão força ao seu caminho.
+"""
+11 = """
+Com o Nodo Norte na casa 11, o crescimento passa pelas amizades, pelos grupos e pelos projetos
+coletivos. Existe uma tendência a buscar destaque pessoal e a esperar aplausos pelo que cria. O
+convite é colaborar, apoiar causas que vão além de você e descobrir que sonhos compartilhados
+costumam chegar mais longe.
+"""
+12 = """
+Com o Nodo Norte na casa 12, o crescimento passa pela vida interior, pela espiritualidade e pela
+entrega ao que não se controla. Existe uma tendência a se ocupar demais com tarefas, críticas e
+detalhes. O convite é reservar tempo para o silêncio, a intuição e a compaixão, permitindo que o
+descanso e a fé também façam parte do seu caminho.
+"""

@@ -1,0 +1,814 @@
+# Aspectos entre dois planetas, por família (ADR-0044): conjunção; harmônicos (sextil, trígono);
+# tensos (quadratura, oposição). Textos originais; revisar antes da publicação.
+# Tratamento por "você", sem palavras flexionadas pelo gênero de quem lê.
+
+[sun-moon]
+conjunction = """
+Com o Sol e a Lua juntos, o que você quer e o que você sente tendem a caminhar na mesma direção.
+Há coerência interna, foco e uma força que vem da unidade entre vontade e emoção. O desafio é
+enxergar além de si: quando tudo parece tão alinhado por dentro, pode ser mais difícil perceber
+outros pontos de vista.
+"""
+flowing = """
+Com o Sol e a Lua em harmonia, a sua vontade e as suas necessidades emocionais tendem a se
+apoiar. Há uma sensação de equilíbrio interior que ajuda nas relações e nas decisões, e você
+costuma se sentir à vontade consigo. O desafio é não se acomodar nessa facilidade e usar a
+estabilidade como base para crescer.
+"""
+tense = """
+Com o Sol e a Lua em tensão, o que você quer e o que você precisa podem puxar para lados
+diferentes. Há momentos de conflito interno entre razão e emoção, ou entre o mundo e a
+intimidade. Esse atrito também gera movimento e autoconhecimento. O desafio é ouvir as duas
+vozes e buscar escolhas que respeitem ambas.
+"""
+
+[sun-mercury]
+conjunction = """
+Com o Sol e Mercúrio juntos, a sua mente e a sua identidade tendem a estar muito ligadas. Você
+pensa, fala e se expressa com convicção, e as ideias são parte essencial de quem você é. O
+desafio é a objetividade: levar críticas às suas ideias para o lado pessoal pode dificultar o
+diálogo.
+"""
+flowing = """
+Com o Sol e Mercúrio em harmonia, você tende a expressar com facilidade quem é e o que pensa. Há
+clareza mental, boa comunicação e capacidade de transformar ideias em ação. O desafio é
+aproveitar esse talento com profundidade, sem se contentar com a facilidade de explicar tudo.
+"""
+tense = """
+Com o Sol e Mercúrio em aspecto tenso, pode haver descompasso entre o que você pensa e o que
+deseja. A mente se inquieta, e as palavras às vezes saem antes ou depois da hora certa. Esse
+atrito pode estimular a reflexão. O desafio é organizar as ideias e alinhar discurso e intenção.
+"""
+
+[sun-venus]
+conjunction = """
+Com o Sol e Vênus juntos, há charme, gentileza e senso estético na sua forma de ser. Você tende
+a buscar harmonia, beleza e afeto, e as relações são importantes para a sua identidade. O
+desafio é não depender da aprovação dos outros para se sentir bem consigo.
+"""
+flowing = """
+Com o Sol e Vênus em harmonia, você tende a se expressar com graça e a atrair afeto com
+naturalidade. Há talento para a arte, para as relações e para tornar os ambientes mais
+agradáveis. O desafio é não evitar todo desconforto: crescer também pede, às vezes, enfrentar o
+que não é bonito.
+"""
+tense = """
+Com o Sol e Vênus em aspecto tenso, pode haver conflito entre o que você deseja para si e o que
+busca nas relações. Às vezes o prazer e a vontade puxam para lados diferentes. O desafio é
+encontrar um amor-próprio que não dependa do outro e escolher afetos que respeitem quem você é.
+"""
+
+[sun-mars]
+conjunction = """
+Com o Sol e Marte juntos, a sua energia é intensa, corajosa e determinada. Você tende a agir com
+força, iniciativa e espírito competitivo, e a vontade é difícil de deter. O desafio é a
+impulsividade e a irritação: canalizar essa potência em metas claras evita conflitos
+desnecessários.
+"""
+flowing = """
+Com o Sol e Marte em harmonia, a sua vontade e a sua ação tendem a trabalhar juntas. Há
+disposição, coragem e capacidade de transformar desejos em conquistas. A vitalidade costuma ser
+boa. O desafio é usar essa energia com propósito, sem desperdiçá-la em batalhas menores.
+"""
+tense = """
+Com o Sol e Marte em aspecto tenso, a energia pode ser intensa e explosiva. Há força para
+superar obstáculos, mas também tendência à impaciência, à pressa ou a conflitos. O desafio é
+transformar a agressividade em determinação e escolher as batalhas que realmente valem a pena.
+"""
+
+[sun-jupiter]
+conjunction = """
+Com o Sol e Júpiter juntos, há otimismo, generosidade e confiança na vida. Você tende a pensar
+grande, inspirar as pessoas e encontrar oportunidades. O desafio é o exagero: promessas demais,
+excesso de confiança ou falta de limites podem atrapalhar uma visão que, em essência, é
+luminosa.
+"""
+flowing = """
+Com o Sol e Júpiter em harmonia, você tende a ter fé em si e no futuro. As oportunidades
+costumam surgir, e há generosidade, bom humor e capacidade de crescer com as experiências. O
+desafio é não contar só com a sorte e transformar esse otimismo em esforço consistente.
+"""
+tense = """
+Com o Sol e Júpiter em aspecto tenso, pode haver tendência a exagerar, prometer além do possível
+ou subestimar dificuldades. Há grande vontade de expandir, mas nem sempre com medida. O desafio
+é equilibrar ambição e realismo, sem perder a fé que impulsiona.
+"""
+
+[sun-saturn]
+conjunction = """
+Com o Sol e Saturno juntos, há seriedade, disciplina e senso de responsabilidade na sua forma de
+ser. Você tende a amadurecer cedo e a construir as coisas com esforço. O desafio é a
+autocobrança e o peso: permitir-se a leveza e reconhecer as próprias conquistas também são
+formas de maturidade.
+"""
+flowing = """
+Com o Sol e Saturno em harmonia, você tende a unir ambição e paciência. Há capacidade de
+planejar, persistir e construir algo duradouro. As responsabilidades costumam ser assumidas com
+naturalidade. O desafio é não se fechar demais na prudência e se permitir riscos calculados.
+"""
+tense = """
+Com o Sol e Saturno em aspecto tenso, pode haver sensação de obstáculos, cobranças ou falta de
+reconhecimento. A confiança em si às vezes precisa ser construída aos poucos. Com o tempo, essa
+tensão gera força e resiliência. O desafio é não se sabotar com o medo de falhar.
+"""
+
+[sun-uranus]
+conjunction = """
+Com o Sol e Urano juntos, há originalidade, independência e um desejo forte de liberdade. Você
+tende a seguir caminhos próprios e a se destacar pelo jeito diferente de pensar e viver. O
+desafio é a rebeldia sem direção e as mudanças bruscas: a autenticidade não exige romper com
+tudo o tempo todo.
+"""
+flowing = """
+Com o Sol e Urano em harmonia, você tende a expressar a sua originalidade com naturalidade. Há
+criatividade, abertura ao novo e facilidade para inovar sem gerar grandes conflitos, e as
+pessoas costumam aceitar bem o seu jeito único. O desafio é transformar ideias inovadoras em
+realizações concretas e duradouras.
+"""
+tense = """
+Com o Sol e Urano em aspecto tenso, pode haver inquietação, impaciência com regras e mudanças
+súbitas de rumo. Há necessidade intensa de liberdade e de ser fiel a si. O desafio é equilibrar
+independência e estabilidade, buscando mudanças conscientes em vez de rupturas impulsivas que
+depois cobram um preço.
+"""
+
+[sun-neptune]
+conjunction = """
+Com o Sol e Netuno juntos, há sensibilidade, imaginação e uma ligação com o sutil. Você tende a
+se orientar pela intuição e pela inspiração, e pode ter talento artístico ou espiritual. O
+desafio é ter clareza sobre a própria identidade e não se perder em idealizações ou nas
+expectativas dos outros.
+"""
+flowing = """
+Com o Sol e Netuno em harmonia, a sua sensibilidade e a sua imaginação tendem a enriquecer a
+forma como você vive. Há compaixão, intuição e criatividade. O desafio é dar forma concreta aos
+sonhos e manter os pés no chão.
+"""
+tense = """
+Com o Sol e Netuno em aspecto tenso, pode haver confusão sobre metas, idealização ou dificuldade
+em enxergar a realidade como ela é. Há uma sensibilidade grande, que às vezes vira fuga ou
+cansaço. O desafio é desenvolver clareza, limites e confiança nas próprias escolhas, sem abrir
+mão dos sonhos.
+"""
+
+[sun-pluto]
+conjunction = """
+Com o Sol e Plutão juntos, há intensidade, força de vontade e capacidade de transformação. Você
+tende a viver as coisas com profundidade e a passar por grandes renascimentos. O desafio é usar
+esse poder com consciência, sem controle ou obsessão.
+"""
+flowing = """
+Com o Sol e Plutão em harmonia, você tende a ter uma força interior capaz de atravessar crises e
+se reinventar. Há determinação, profundidade e poder pessoal. O desafio é usar essa capacidade
+para construir e curar, não apenas para resistir.
+"""
+tense = """
+Com o Sol e Plutão em aspecto tenso, pode haver disputas de poder, crises intensas ou medo de
+perder o controle. Há uma força enorme que precisa de direção. O desafio é transformar a
+intensidade em autoconhecimento e soltar o que precisa terminar.
+"""
+
+[moon-mercury]
+conjunction = """
+Com a Lua e Mercúrio juntos, os pensamentos e as emoções tendem a estar entrelaçados. Você pensa
+a partir do que sente e tem boa memória afetiva. Há sensibilidade na comunicação. O desafio é
+separar fatos de sentimentos para não se deixar levar pela preocupação.
+"""
+flowing = """
+Com a Lua e Mercúrio em harmonia, você tende a expressar o que sente com facilidade. Há
+inteligência emocional, boa escuta e capacidade de colocar sentimentos em palavras. O desafio é
+usar esse talento também para ouvir o que os outros sentem.
+"""
+tense = """
+Com a Lua e Mercúrio em aspecto tenso, pode haver conflito entre razão e emoção. A mente às
+vezes se agita com preocupações, ou as palavras não traduzem o que você sente. O desafio é dar
+tempo para entender os sentimentos antes de falar.
+"""
+
+[moon-venus]
+conjunction = """
+Com a Lua e Vênus juntas, há ternura, sensibilidade e necessidade de afeto. Você tende a buscar
+harmonia, beleza e conforto, e o carinho é essencial para o seu bem-estar. O desafio é não
+evitar conflitos necessários nem depender dos outros para se sentir em paz.
+"""
+flowing = """
+Com a Lua e Vênus em harmonia, você tende a viver os afetos com naturalidade e doçura. Há
+facilidade para criar laços, apreciar a beleza e cuidar de quem ama. O desafio é não se acomodar
+no conforto e enfrentar também as conversas difíceis.
+"""
+tense = """
+Com a Lua e Vênus em aspecto tenso, pode haver conflito entre o que você precisa emocionalmente
+e o que deseja nas relações. Às vezes o prazer e a segurança puxam para lados opostos. O desafio
+é reconhecer as próprias necessidades e comunicá-las com clareza.
+"""
+
+[moon-mars]
+conjunction = """
+Com a Lua e Marte juntos, as emoções tendem a ser intensas, rápidas e diretas. Há coragem para
+defender o que sente e quem ama. O desafio é a irritação súbita: perceber o que está por trás da
+raiva ajuda a reagir com mais consciência.
+"""
+flowing = """
+Com a Lua e Marte em harmonia, você tende a agir a partir das emoções com coragem e iniciativa.
+Há energia para proteger, defender e realizar o que sente ser importante. O desafio é equilibrar
+a ação com momentos de acolhimento e pausa.
+"""
+tense = """
+Com a Lua e Marte em aspecto tenso, as emoções podem ser explosivas ou difíceis de conter. Há
+sensibilidade a provocações e tendência a reagir rápido. O desafio é transformar a raiva em
+energia construtiva e falar do que sente antes que vire conflito.
+"""
+
+[moon-jupiter]
+conjunction = """
+Com a Lua e Júpiter juntos, há generosidade emocional, otimismo e calor humano. Você tende a
+acolher as pessoas com facilidade e a ver o lado bom das situações. O desafio é o excesso, seja
+de promessas, de comida ou de cuidado com os outros.
+"""
+flowing = """
+Com a Lua e Júpiter em harmonia, você tende a ter uma vida emocional otimista e generosa. Há fé,
+bom humor e capacidade de se recuperar das dificuldades, além de facilidade para acolher quem
+precisa. O desafio é não ignorar sentimentos difíceis em nome da positividade.
+"""
+tense = """
+Com a Lua e Júpiter em aspecto tenso, pode haver exageros emocionais ou expectativas grandes
+demais em relação às pessoas e à vida. Há generosidade, mas nem sempre com medida. O desafio é
+equilibrar o desejo de mais com o reconhecimento do que já é suficiente para o seu bem-estar.
+"""
+
+[moon-saturn]
+conjunction = """
+Com a Lua e Saturno juntos, as emoções tendem a ser vividas com contenção e seriedade. Pode
+haver dificuldade em demonstrar sentimentos ou sensação de solidão emocional. Com o tempo, surge
+grande maturidade afetiva. O desafio é permitir-se a vulnerabilidade.
+"""
+flowing = """
+Com a Lua e Saturno em harmonia, você tende a ter estabilidade emocional e senso de
+responsabilidade com quem ama. Há lealdade, paciência e capacidade de lidar com dificuldades sem
+perder o prumo. O desafio é não deixar a prudência sufocar a espontaneidade e o carinho.
+"""
+tense = """
+Com a Lua e Saturno em aspecto tenso, pode haver medo de rejeição, autocobrança ou dificuldade
+de sentir acolhimento. As emoções às vezes ficam guardadas por muito tempo. O desafio é
+construir segurança interior e permitir que outras pessoas cuidem de você também.
+"""
+
+[moon-uranus]
+conjunction = """
+Com a Lua e Urano juntos, as emoções tendem a ser imprevisíveis e a liberdade emocional é
+essencial. Há originalidade nos vínculos e necessidade de espaço. O desafio é equilibrar a
+independência com a intimidade e lidar com mudanças súbitas de humor.
+"""
+flowing = """
+Com a Lua e Urano em harmonia, você tende a lidar com as emoções de forma aberta e original. Há
+facilidade para se adaptar a mudanças e respeito à liberdade dos outros. O desafio é não se
+distanciar demais dos próprios sentimentos.
+"""
+tense = """
+Com a Lua e Urano em aspecto tenso, pode haver inquietação emocional, mudanças bruscas de humor
+ou dificuldade em encontrar estabilidade. Há necessidade intensa de liberdade e de espaço. O
+desafio é criar uma base emocional segura sem sufocar essa necessidade, e avisar quem você ama
+quando precisar se afastar.
+"""
+
+[moon-neptune]
+conjunction = """
+Com a Lua e Netuno juntos, a sensibilidade é profunda e a intuição é forte. Você tende a
+absorver as emoções dos outros e a ter uma vida imaginativa rica. O desafio é proteger as
+próprias fronteiras e distinguir o que é seu do que é dos outros.
+"""
+flowing = """
+Com a Lua e Netuno em harmonia, você tende a ter empatia, imaginação e sensibilidade artística.
+Há capacidade de acolher sem julgar e de perceber o invisível. O desafio é manter os pés no chão
+e cuidar da própria energia.
+"""
+tense = """
+Com a Lua e Netuno em aspecto tenso, pode haver confusão emocional, idealização ou tendência a
+fugir das dificuldades. Há uma sensibilidade grande, que precisa de proteção e de descanso. O
+desafio é buscar clareza e limites saudáveis nos vínculos, sem perder a compaixão que é tão sua.
+"""
+
+[moon-pluto]
+conjunction = """
+Com a Lua e Plutão juntos, as emoções são intensas, profundas e transformadoras. Você tende a
+sentir tudo com força e a viver vínculos marcantes. O desafio é lidar com o ciúme, o controle e
+o medo da perda, permitindo que as emoções se renovem.
+"""
+flowing = """
+Com a Lua e Plutão em harmonia, você tende a ter força emocional e capacidade de atravessar
+crises. Há profundidade, intuição e poder de regeneração, e as pessoas costumam buscar você em
+momentos difíceis. O desafio é usar essa intensidade para curar e apoiar, não para controlar.
+"""
+tense = """
+Com a Lua e Plutão em aspecto tenso, pode haver emoções avassaladoras, crises afetivas ou medo
+de mostrar vulnerabilidade. Há uma força enorme a ser trabalhada, muitas vezes ligada a
+experiências antigas. O desafio é soltar o controle e transformar feridas em sabedoria.
+"""
+
+[mercury-venus]
+conjunction = """
+Com Mercúrio e Vênus juntos, a sua comunicação tende a ser gentil, agradável e diplomática. Há
+talento para escrever, falar com charme e apreciar a arte e a beleza das palavras. As conversas
+costumam aproximar as pessoas. O desafio é não evitar verdades incômodas para manter a harmonia.
+"""
+flowing = """
+Com Mercúrio e Vênus em harmonia, você tende a se expressar com graça e a criar boas relações
+pela palavra. Há senso estético, tato e facilidade para negociar e conciliar interesses. O
+desafio é usar esse talento também para dizer o que precisa ser dito, mesmo quando não é
+agradável.
+"""
+tense = """
+Com Mercúrio e Vênus em aspecto tenso, pode haver dificuldade em equilibrar razão e afeto nas
+conversas. Às vezes as palavras não traduzem o carinho, ou o desejo de agradar atrapalha a
+sinceridade. O desafio é encontrar uma comunicação que seja, ao mesmo tempo, honesta e gentil.
+"""
+
+[mercury-mars]
+conjunction = """
+Com Mercúrio e Marte juntos, a mente é rápida, direta e combativa. Você tende a falar com
+franqueza, decidir depressa e gostar de debates. Há coragem intelectual e agilidade. O desafio é
+a língua afiada: pensar antes de falar evita conflitos e mágoas desnecessárias.
+"""
+flowing = """
+Com Mercúrio e Marte em harmonia, você tende a transformar ideias em ação com rapidez. Há
+iniciativa mental, capacidade de argumentar e de defender pontos de vista com clareza. O desafio
+é manter a escuta aberta e não transformar toda conversa numa disputa.
+"""
+tense = """
+Com Mercúrio e Marte em aspecto tenso, a mente pode ser inquieta, impaciente e propensa a
+discussões. Há energia intelectual intensa, que às vezes vira irritação. O desafio é canalizar
+essa força em projetos, estudos ou debates construtivos, sem ferir quem está por perto.
+"""
+
+[mercury-jupiter]
+conjunction = """
+Com Mercúrio e Júpiter juntos, a mente tende a ser ampla, otimista e curiosa. Há interesse por
+grandes ideias, filosofias, viagens e conhecimento em geral, e talento para ensinar. O desafio é
+cuidar dos detalhes e não prometer mais do que é possível cumprir.
+"""
+flowing = """
+Com Mercúrio e Júpiter em harmonia, você tende a aprender com facilidade e a comunicar com
+entusiasmo. Há visão ampla, bom senso e capacidade de inspirar pela palavra. O desafio é
+aprofundar o conhecimento em vez de apenas acumular informações.
+"""
+tense = """
+Com Mercúrio e Júpiter em aspecto tenso, pode haver tendência a exagerar, generalizar ou falar
+demais. Há curiosidade e entusiasmo, mas nem sempre foco. O desafio é verificar os fatos, cuidar
+dos detalhes e equilibrar a visão ampla com a precisão.
+"""
+
+[mercury-saturn]
+conjunction = """
+Com Mercúrio e Saturno juntos, a mente tende a ser séria, concentrada e cuidadosa. Você pensa
+com método, fala com responsabilidade e valoriza a precisão. O desafio é o pessimismo e a
+autocrítica intelectual: confiar nas próprias ideias abre espaço para a criatividade.
+"""
+flowing = """
+Com Mercúrio e Saturno em harmonia, você tende a ter pensamento organizado, prático e
+disciplinado. Há capacidade de concentração, planejamento e estudo aprofundado, e as suas
+palavras costumam inspirar confiança. O desafio é não se prender ao que já é conhecido e dar
+espaço à imaginação.
+"""
+tense = """
+Com Mercúrio e Saturno em aspecto tenso, pode haver insegurança intelectual, medo de errar ou
+dificuldade em se expressar. Com esforço, a mente se torna profunda e confiável. O desafio é não
+se calar por receio de julgamento e valorizar o próprio raciocínio.
+"""
+
+[mercury-uranus]
+conjunction = """
+Com Mercúrio e Urano juntos, a mente é original, rápida e inventiva. Você tende a ter ideias
+fora do comum, intuições súbitas e interesse por tecnologia e inovação. O desafio é a
+impaciência e a dispersão: organizar o pensamento ajuda a transformar ideias brilhantes em
+realidade.
+"""
+flowing = """
+Com Mercúrio e Urano em harmonia, você tende a pensar de forma criativa e independente. Há
+facilidade para aprender coisas novas, enxergar soluções diferentes e se comunicar com
+originalidade. O desafio é dar continuidade às ideias e ouvir outros pontos de vista.
+"""
+tense = """
+Com Mercúrio e Urano em aspecto tenso, a mente pode ser inquieta, nervosa e propensa a mudanças
+bruscas de opinião. Há genialidade, mas também impaciência. O desafio é desacelerar, cuidar do
+sistema nervoso e expressar as ideias sem provocar rupturas desnecessárias.
+"""
+
+[mercury-neptune]
+conjunction = """
+Com Mercúrio e Netuno juntos, a mente é imaginativa, intuitiva e poética. Você tende a pensar
+por imagens, perceber nuances e ter talento para a arte e a escrita criativa. O desafio é a
+clareza: confirmar informações e organizar ideias evita confusões.
+"""
+flowing = """
+Com Mercúrio e Netuno em harmonia, você tende a unir intuição e inteligência. Há sensibilidade
+na comunicação, talento artístico e capacidade de compreender o que não é dito, o que favorece a
+escrita, a música e a escuta. O desafio é dar forma prática às inspirações.
+"""
+tense = """
+Com Mercúrio e Netuno em aspecto tenso, pode haver confusão mental, mal-entendidos ou tendência
+a idealizar informações. Há uma imaginação rica, que pede discernimento. O desafio é verificar
+os fatos, anotar compromissos e buscar clareza antes de decidir ou assinar algo importante.
+"""
+
+[mercury-pluto]
+conjunction = """
+Com Mercúrio e Plutão juntos, a mente é profunda, investigativa e persuasiva. Você tende a ir ao
+fundo das questões, perceber o que está escondido e falar com intensidade. O desafio é não usar
+as palavras para controlar e evitar pensamentos obsessivos.
+"""
+flowing = """
+Com Mercúrio e Plutão em harmonia, você tende a ter grande capacidade de análise, concentração e
+pesquisa. As suas palavras têm força e podem transformar situações e pessoas, e você percebe o
+que outros deixam passar. O desafio é usar essa perspicácia com ética e generosidade.
+"""
+tense = """
+Com Mercúrio e Plutão em aspecto tenso, pode haver desconfiança, debates intensos ou pensamentos
+que voltam sem parar. Há um poder mental que precisa de direção. O desafio é comunicar com
+transparência, ouvir sem buscar vencer e soltar ideias fixas que já não servem.
+"""
+
+[venus-mars]
+conjunction = """
+Com Vênus e Marte juntos, há paixão, magnetismo e uma energia afetiva intensa. Você tende a
+viver o amor e o desejo com entrega e iniciativa. A criatividade também costuma ser forte. O
+desafio é equilibrar ternura e impulso, respeitando o ritmo do outro.
+"""
+flowing = """
+Com Vênus e Marte em harmonia, você tende a unir afeto e desejo com naturalidade. Há charme,
+criatividade e facilidade para conquistar e se relacionar, e o equilíbrio entre dar e receber
+costuma fluir. O desafio é não se acomodar e cultivar a profundidade nos vínculos.
+"""
+tense = """
+Com Vênus e Marte em aspecto tenso, pode haver atrito entre o que você deseja e o que valoriza
+nas relações. A paixão pode vir acompanhada de conflitos. O desafio é transformar essa tensão em
+criatividade e encontrar um equilíbrio entre dar e receber.
+"""
+
+[venus-jupiter]
+conjunction = """
+Com Vênus e Júpiter juntos, há generosidade, alegria e abundância afetiva. Você tende a atrair
+pessoas e oportunidades com facilidade e a apreciar os prazeres da vida, a arte e a boa
+companhia. O desafio é o excesso, seja de gastos, de indulgências ou de promessas no amor.
+"""
+flowing = """
+Com Vênus e Júpiter em harmonia, você tende a viver os afetos com otimismo e generosidade. Há
+sorte nas relações, senso artístico e capacidade de espalhar boas energias por onde passa. O
+desafio é valorizar o que você tem sem buscar sempre mais.
+"""
+tense = """
+Com Vênus e Júpiter em aspecto tenso, pode haver exageros no amor, nos prazeres ou nos gastos, e
+expectativas grandes demais podem trazer desilusões. O desafio é equilibrar generosidade e
+medida, escolhendo com consciência o que realmente traz felicidade e não apenas satisfação
+passageira.
+"""
+
+[venus-saturn]
+conjunction = """
+Com Vênus e Saturno juntos, o amor tende a ser vivido com seriedade, lealdade e compromisso.
+Pode haver timidez afetiva ou demora para se entregar. Com o tempo, os vínculos se tornam
+sólidos. O desafio é permitir-se o prazer e a leveza sem culpa.
+"""
+flowing = """
+Com Vênus e Saturno em harmonia, você tende a construir relações estáveis e duradouras. Há
+fidelidade, maturidade e senso de responsabilidade no amor, e os vínculos costumam melhorar com
+o tempo. O desafio é não deixar a prudência afastar a espontaneidade e o romance.
+"""
+tense = """
+Com Vênus e Saturno em aspecto tenso, pode haver medo de rejeição, sensação de não receber amor
+suficiente ou dificuldade em demonstrar afeto. Há lições importantes sobre valor próprio. O
+desafio é reconhecer que você merece carinho e se abrir aos poucos, sem precisar provar nada.
+"""
+
+[venus-uranus]
+conjunction = """
+Com Vênus e Urano juntos, o amor tende a ser livre, original e cheio de surpresas. Você valoriza
+a independência nos vínculos e pode se atrair por pessoas diferentes. O desafio é equilibrar a
+liberdade com a estabilidade que uma relação também pede.
+"""
+flowing = """
+Com Vênus e Urano em harmonia, você tende a viver os afetos com abertura e originalidade. Há
+criatividade artística, gosto por experiências novas e respeito à individualidade do outro. O
+desafio é sustentar o compromisso quando a novidade passa e o encanto pede cuidado diário.
+"""
+tense = """
+Com Vênus e Urano em aspecto tenso, pode haver instabilidade afetiva, atrações súbitas ou
+rupturas inesperadas. Há uma necessidade intensa de liberdade nas relações. O desafio é criar
+vínculos em que exista espaço para os dois sem perder a confiança, conversando sobre o que cada
+pessoa precisa.
+"""
+
+[venus-neptune]
+conjunction = """
+Com Vênus e Netuno juntos, o amor é romântico, idealista e compassivo. Há sensibilidade
+artística e capacidade de amar sem julgamentos, muitas vezes com talento para música e imagem. O
+desafio é a idealização: enxergar as pessoas como são evita desilusões e relações
+desequilibradas.
+"""
+flowing = """
+Com Vênus e Netuno em harmonia, você tende a viver os afetos com ternura, inspiração e empatia.
+Há talento para a arte e a música. O desafio é manter os pés no chão e cuidar dos próprios
+limites no amor.
+"""
+tense = """
+Com Vênus e Netuno em aspecto tenso, pode haver idealização, confusão afetiva ou tendência a se
+sacrificar nas relações. Há uma sensibilidade bonita, que pede proteção. O desafio é buscar
+clareza e reciprocidade nos vínculos e perceber quando o cuidado oferecido não volta.
+"""
+
+[venus-pluto]
+conjunction = """
+Com Vênus e Plutão juntos, o amor é intenso, magnético e transformador. Você tende a viver
+relações profundas e marcantes, que mudam a sua vida. O desafio é lidar com ciúme,
+possessividade e o medo de perder, confiando na entrega sem precisar de controle.
+"""
+flowing = """
+Com Vênus e Plutão em harmonia, você tende a viver os afetos com profundidade e lealdade. Há
+magnetismo e capacidade de transformar as relações em crescimento para os dois lados. O desafio
+é usar essa intensidade com cuidado e respeito ao tempo do outro.
+"""
+tense = """
+Com Vênus e Plutão em aspecto tenso, pode haver relações intensas com disputas de poder, ciúme
+ou obsessão. Há uma força afetiva enorme. O desafio é transformar o desejo de controle em
+confiança e curar feridas antigas ligadas ao amor.
+"""
+
+[mars-jupiter]
+conjunction = """
+Com Marte e Júpiter juntos, há entusiasmo, coragem e vontade de ir longe. Você tende a agir com
+confiança, assumir riscos e lutar por grandes causas. O desafio é o excesso de confiança e a
+impulsividade, que podem levar a exageros.
+"""
+flowing = """
+Com Marte e Júpiter em harmonia, você tende a ter energia, otimismo e capacidade de realizar. As
+iniciativas costumam dar certo quando há propósito, e o esporte ou a aventura recarregam você. O
+desafio é não desperdiçar essa boa sorte com projetos demais ao mesmo tempo.
+"""
+tense = """
+Com Marte e Júpiter em aspecto tenso, pode haver impaciência, exagero ou tendência a assumir
+mais do que consegue sustentar. Há uma grande energia de expansão. O desafio é planejar,
+respeitar limites do corpo e do tempo e canalizar o entusiasmo de forma consistente.
+"""
+
+[mars-saturn]
+conjunction = """
+Com Marte e Saturno juntos, a energia é disciplinada, persistente e estratégica. Você tende a
+controlar os impulsos e a trabalhar duro para alcançar resultados. O desafio é a frustração e a
+raiva contida: encontrar canais saudáveis para a energia evita tensões.
+"""
+flowing = """
+Com Marte e Saturno em harmonia, você tende a unir ação e paciência. Há resistência, foco e
+capacidade de sustentar esforços por muito tempo, o que favorece metas longas e trabalhos
+exigentes. O desafio é permitir-se agir também por prazer, não apenas por dever.
+"""
+tense = """
+Com Marte e Saturno em aspecto tenso, pode haver sensação de bloqueio, frustração ou conflito
+entre impulso e cautela. Com o tempo, surge uma grande capacidade de superação. O desafio é não
+reprimir a energia nem agir com dureza, encontrando no movimento físico uma válvula saudável.
+"""
+
+[mars-uranus]
+conjunction = """
+Com Marte e Urano juntos, a energia é súbita, original e independente. Você tende a agir de
+forma inesperada, buscar liberdade e romper limites. O desafio é a impulsividade e os riscos
+desnecessários: direcionar essa força para inovação traz grandes resultados.
+"""
+flowing = """
+Com Marte e Urano em harmonia, você tende a agir com criatividade e coragem para inovar. Há
+iniciativa, rapidez e facilidade para lidar com mudanças e imprevistos. O desafio é dar
+continuidade aos projetos depois do impulso inicial, quando a novidade já passou.
+"""
+tense = """
+Com Marte e Urano em aspecto tenso, pode haver impaciência, rebeldia e reações explosivas. Há
+uma energia intensa e imprevisível. O desafio é evitar acidentes e conflitos por pressa, prestar
+atenção ao corpo e transformar a inquietação em ação consciente.
+"""
+
+[mars-neptune]
+conjunction = """
+Com Marte e Netuno juntos, a energia é sutil, inspirada e compassiva. Você tende a agir a partir
+de ideais, intuições ou do desejo de ajudar, e pode ter talento para arte e movimento. O desafio
+é a falta de direção: definir objetivos concretos fortalece a sua vontade.
+"""
+flowing = """
+Com Marte e Netuno em harmonia, você tende a agir com criatividade e sensibilidade. Há talento
+para dança, música, arte ou causas humanitárias, e uma capacidade de lutar pelos outros com
+delicadeza. O desafio é manter a energia firme diante de obstáculos práticos.
+"""
+tense = """
+Com Marte e Netuno em aspecto tenso, pode haver confusão sobre o que você quer, cansaço
+inexplicado ou dificuldade em se afirmar. Há uma grande sensibilidade na ação. O desafio é
+buscar clareza, cuidar da energia física e evitar fugas quando algo exige enfrentamento.
+"""
+
+[mars-pluto]
+conjunction = """
+Com Marte e Plutão juntos, a energia é intensa, poderosa e determinada. Você tende a não
+desistir do que deseja e a enfrentar crises com coragem. O desafio é usar essa força de forma
+ética, sem dominar nem se deixar consumir pela raiva.
+"""
+flowing = """
+Com Marte e Plutão em harmonia, você tende a ter grande força de vontade e capacidade de
+regeneração. Há coragem, foco e resistência em situações que derrubariam outras pessoas. O
+desafio é direcionar esse poder para construir e transformar de forma positiva.
+"""
+tense = """
+Com Marte e Plutão em aspecto tenso, pode haver disputas de poder, raiva intensa ou situações
+extremas. Há uma força enorme que pede consciência e direção. O desafio é transformar a
+intensidade em determinação, reconhecer quando parar e evitar confrontos destrutivos.
+"""
+
+[jupiter-saturn]
+conjunction = """
+Com Júpiter e Saturno juntos, há um encontro entre expansão e estrutura. Você tende a unir
+ambição, visão de longo prazo e senso prático, e esse encontro costuma marcar a sua relação com
+a carreira e com a sociedade. O desafio é equilibrar otimismo e cautela, sem deixar que um anule
+o outro.
+"""
+flowing = """
+Com Júpiter e Saturno em harmonia, você tende a crescer de forma consistente, sem pular etapas.
+Há capacidade de transformar oportunidades em conquistas duradouras e de planejar com fé e
+realismo ao mesmo tempo. O desafio é não se acomodar no que já deu certo e continuar com
+abertura para novos horizontes.
+"""
+tense = """
+Com Júpiter e Saturno em aspecto tenso, pode haver alternância entre otimismo e pessimismo, ou
+entre o desejo de crescer e o medo de arriscar. Às vezes você acelera e freia ao mesmo tempo. O
+desafio é encontrar um ritmo de expansão realista e confiante, em que planejamento e coragem
+caminhem juntos.
+"""
+
+[jupiter-uranus]
+conjunction = """
+Com Júpiter e Urano juntos, há desejo de liberdade, inovação e expansão. Você tende a buscar
+oportunidades novas e inesperadas, e reviravoltas positivas costumam aparecer quando você ousa
+sair do previsível. O desafio é a inquietação e o risco excessivo, que podem fazer você
+abandonar boas bases cedo demais.
+"""
+flowing = """
+Com Júpiter e Urano em harmonia, você tende a ter sorte com mudanças e ideias inovadoras. Há
+abertura, criatividade e facilidade para enxergar possibilidades onde outras pessoas veem
+obstáculos. Mudanças de rumo costumam trazer crescimento. O desafio é transformar essas
+inspirações em realizações concretas.
+"""
+tense = """
+Com Júpiter e Urano em aspecto tenso, pode haver mudanças súbitas, impaciência ou exageros na
+busca por liberdade. Há uma vontade grande de romper limites e experimentar. O desafio é
+equilibrar ousadia e prudência, avaliando os riscos antes de largar o que é seguro por algo
+apenas novo.
+"""
+
+[jupiter-neptune]
+conjunction = """
+Com Júpiter e Netuno juntos, há idealismo, compaixão e uma fé profunda. Você tende a sonhar
+alto, a se interessar por espiritualidade e arte e a desejar um mundo mais generoso. O desafio é
+não se perder em ilusões, promessas fáceis ou na tendência a ajudar todo mundo sem medir as
+próprias forças.
+"""
+flowing = """
+Com Júpiter e Netuno em harmonia, você tende a unir fé, imaginação e generosidade. Há talento
+artístico e espiritual, além de uma confiança suave na vida que ajuda em momentos difíceis. O
+desafio é dar forma concreta aos ideais, para que a inspiração vire obra e ação.
+"""
+tense = """
+Com Júpiter e Netuno em aspecto tenso, pode haver idealização excessiva, confusão ou atração por
+promessas irreais. Há uma enorme capacidade de sonhar, que às vezes atrapalha a percepção dos
+limites. O desafio é cultivar o discernimento sem perder a esperança e a sensibilidade.
+"""
+
+[jupiter-pluto]
+conjunction = """
+Com Júpiter e Plutão juntos, há ambição, poder de transformação e desejo de grandes realizações.
+Você tende a pensar em escala e a não se contentar com pouco, e consegue mobilizar recursos e
+pessoas. O desafio é usar essa força com ética e responsabilidade, lembrando que influência é
+também compromisso.
+"""
+flowing = """
+Com Júpiter e Plutão em harmonia, você tende a ter capacidade de regeneração e de crescer a
+partir das crises. Há uma confiança profunda de que é possível recomeçar, e um talento para
+transformar situações difíceis em oportunidades. O desafio é usar essa força também para o bem
+comum.
+"""
+tense = """
+Com Júpiter e Plutão em aspecto tenso, pode haver desejo intenso de poder, de controle ou de
+conquistar a qualquer custo. Há uma energia enorme de expansão que pede consciência. O desafio é
+equilibrar ambição e humildade e perceber quando a vontade de crescer passa por cima de outras
+pessoas.
+"""
+
+[saturn-uranus]
+conjunction = """
+Com Saturno e Urano juntos, há um encontro entre tradição e inovação, que marca toda uma
+geração. Pessoalmente, você pode sentir a tensão entre a vontade de segurança e o impulso de
+mudar. Há talento para reformar estruturas por dentro. O desafio é integrar estrutura e
+liberdade, sem se prender a uma delas.
+"""
+flowing = """
+Com Saturno e Urano em harmonia, você tende a conseguir inovar de forma prática, unindo método e
+criatividade. Há habilidade para modernizar o que já existe sem destruir o que funciona, e para
+dar forma a ideias novas. O desafio é manter a abertura ao novo mesmo depois de construir algo
+estável.
+"""
+tense = """
+Com Saturno e Urano em aspecto tenso, pode haver conflito entre segurança e mudança, como se uma
+parte de você quisesse ficar e outra quisesse partir. Essa tensão, bem trabalhada, gera reformas
+importantes. O desafio é encontrar equilíbrio, mudando com responsabilidade e conservando o que
+ainda tem valor.
+"""
+
+[saturn-neptune]
+conjunction = """
+Com Saturno e Netuno juntos, há um encontro entre realidade e sonho, que marca toda uma geração.
+Pessoalmente, pode haver o desejo de dar forma concreta a ideais, à arte ou à espiritualidade. O
+desafio é dar estrutura aos sonhos sem desistir deles quando a realidade parece dura demais.
+"""
+flowing = """
+Com Saturno e Netuno em harmonia, você tende a concretizar sonhos com paciência e método. Há
+capacidade de unir imaginação e disciplina, o que favorece a arte, o cuidado e projetos de longo
+prazo com propósito. O desafio é não perder a sensibilidade no meio das responsabilidades.
+"""
+tense = """
+Com Saturno e Netuno em aspecto tenso, pode haver desilusão, medo do desconhecido ou dificuldade
+em confiar no que não pode ser controlado. Às vezes o sonho parece distante da realidade. O
+desafio é construir uma fé com os pés no chão, dando pequenos passos concretos na direção do que
+inspira você.
+"""
+
+[saturn-pluto]
+conjunction = """
+Com Saturno e Plutão juntos, há grande resistência e capacidade de reconstrução, uma marca de
+toda uma geração. Pessoalmente, você pode ter força para atravessar períodos difíceis e reerguer
+estruturas. O desafio é lidar com o controle e com o medo, sem endurecer diante das mudanças
+necessárias.
+"""
+flowing = """
+Com Saturno e Plutão em harmonia, você tende a ter força para transformar estruturas com
+persistência. Há disciplina, profundidade e capacidade de sustentar esforços longos em situações
+exigentes. O desafio é usar esse poder com sabedoria e generosidade, sem transformar a
+resistência em rigidez.
+"""
+tense = """
+Com Saturno e Plutão em aspecto tenso, pode haver pressões intensas, lições sobre poder e
+momentos em que tudo parece exigir demais. Com o tempo, essas experiências constroem uma
+resiliência rara. O desafio é aceitar as perdas necessárias e não carregar a sós o peso das
+crises.
+"""
+
+[uranus-neptune]
+conjunction = """
+Com Urano e Netuno juntos, você faz parte de uma geração idealista e inovadora, que sonha com
+novas formas de viver, criar e se conectar. Pessoalmente, pode haver intuição aguçada e
+interesse por tecnologia, arte e espiritualidade. O desafio é integrar visão e realidade, dando
+forma prática aos sonhos coletivos.
+"""
+flowing = """
+Com Urano e Netuno em harmonia, você faz parte de uma geração com inspiração e intuição
+coletivas. Pessoalmente, pode haver facilidade para unir criatividade e sensibilidade e para
+captar tendências antes que apareçam. O desafio é concretizar essas percepções, sem deixá-las
+apenas no plano das ideias.
+"""
+tense = """
+Com Urano e Netuno em aspecto tenso, você faz parte de uma geração marcada por inquietação
+coletiva e busca de novos ideais. Pessoalmente, pode haver ansiedade diante de mudanças e
+dificuldade em distinguir intuição de fantasia. O desafio é a clareza: escolher em que acreditar
+e agir com coerência.
+"""
+
+[uranus-pluto]
+conjunction = """
+Com Urano e Plutão juntos, você faz parte de uma geração marcada por transformações radicais na
+sociedade, na cultura e na tecnologia. Pessoalmente, pode haver desejo intenso de mudança e
+coragem para romper estruturas. O desafio é usar essa força para renovar e construir, e não
+apenas para destruir.
+"""
+flowing = """
+Com Urano e Plutão em harmonia, você faz parte de uma geração com capacidade de transformar o
+mundo por meio da inovação. Pessoalmente, pode haver facilidade para promover mudanças profundas
+sem grandes rupturas. O desafio é a consciência: lembrar que toda transformação tem efeitos
+sobre outras pessoas.
+"""
+tense = """
+Com Urano e Plutão em aspecto tenso, você faz parte de uma geração marcada por rupturas intensas
+e crises de transformação coletiva. Pessoalmente, pode haver inquietação e sensação de que tudo
+muda rápido demais. O desafio é a adaptação: encontrar estabilidade interior enquanto o mundo ao
+redor se reorganiza.
+"""
+
+[neptune-pluto]
+conjunction = """
+Com Netuno e Plutão juntos, você faz parte de um período raro de transformação espiritual e
+cultural profunda, que se repete apenas a cada cinco séculos. Pessoalmente, isso pode aparecer
+como sensibilidade aos grandes movimentos coletivos. O desafio é a consciência: perceber como
+essas forças se refletem nas suas escolhas.
+"""
+flowing = """
+Com Netuno e Plutão em harmonia, você faz parte de uma longa época de transformação espiritual e
+coletiva, compartilhada por várias gerações. Pessoalmente, pode haver interesse pelos mistérios
+da vida e capacidade de regeneração. O desafio é a profundidade: não ficar na superfície dos
+grandes temas que atraem você.
+"""
+tense = """
+Com Netuno e Plutão em aspecto tenso, você faz parte de uma geração que vive crises coletivas
+profundas ligadas a crenças e valores. Pessoalmente, pode haver sensibilidade às dores do mundo
+e necessidade de sentido. O desafio é a fé: encontrar no que acreditar sem cair no desânimo ou
+em ilusões.
+"""

@@ -17,6 +17,7 @@ from starlette.exceptions import HTTPException
 from astroengine import domain, engine, geo
 from astroengine.api.auth import RateLimitedError, UnauthorizedError
 from astroengine.api.v1.geo import Candidate
+from astroengine.metrics import note_problem
 from astroengine.observability import current_request_id
 
 # Problem types are URNs: stable identifiers that need no hosted page.
@@ -32,6 +33,7 @@ def problem(status: int, slug: str, title: str, detail: str, **extra: object) ->
         "status": status,
         "detail": detail,
     }
+    note_problem(slug)  # counted per type when the request ends (ADR-0045)
     request_id = current_request_id()
     if request_id:
         body["request_id"] = request_id  # ADR-0021: quote it when reporting a problem

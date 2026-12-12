@@ -1,0 +1,719 @@
+# Sol a Plutão em cada signo (ADR-0044). Textos originais; revisar antes da publicação.
+# Tratamento por "você", sem palavras flexionadas pelo gênero de quem lê.
+
+[sun]
+aries = """
+Com o Sol em Áries, a sua vitalidade nasce da ação e do começo. Você tende a se sentir com mais
+vida quando enfrenta desafios, toma a iniciativa e segue a própria vontade. Há coragem,
+franqueza e uma energia que contagia. O desafio é a impaciência: nem tudo acontece no seu ritmo,
+e aprender a esperar, ouvir e terminar o que começou dá à sua força um alcance muito maior.
+"""
+taurus = """
+Com o Sol em Touro, a sua identidade se apoia na estabilidade, na constância e no prazer de viver
+bem. Você tende a construir aos poucos, com paciência e senso prático, e a valorizar o que é
+duradouro: afetos, bens, natureza, beleza. Há uma força tranquila que resiste às pressões. O
+desafio é a resistência à mudança, que às vezes mantém por tempo demais o que já não faz bem.
+"""
+gemini = """
+Com o Sol em Gêmeos, a sua vitalidade vem da curiosidade e da troca. Você tende a se sentir com
+mais vida aprendendo, conversando e circulando entre pessoas e assuntos diferentes. Há leveza,
+humor e uma mente que conecta ideias com rapidez. O desafio é a dispersão: aprofundar alguns
+interesses e sustentar compromissos ajuda a transformar tanta inquietação em algo consistente.
+"""
+cancer = """
+Com o Sol em Câncer, a sua identidade se constrói a partir dos vínculos, da memória e do cuidado.
+Você tende a se sentir com mais vida quando cria espaços de acolhimento e protege quem ama. Há
+sensibilidade, intuição e uma força que aparece sobretudo quando alguém precisa de você. O
+desafio é não se esconder atrás da proteção nem guardar mágoas por tempo demais.
+"""
+leo = """
+Com o Sol em Leão, a sua vitalidade nasce da expressão e da criatividade. Você tende a se sentir
+com mais vida quando pode mostrar o que sente, criar, liderar e compartilhar o seu calor com os
+outros. Há generosidade, lealdade e um brilho natural. O desafio é não depender do aplauso para
+reconhecer o próprio valor e lembrar que o centro do palco também pode ser compartilhado.
+"""
+virgo = """
+Com o Sol em Virgem, a sua identidade se constrói pelo trabalho bem feito e pela vontade de
+ser útil. Você tende a perceber detalhes que escapam aos outros, organizar, analisar e
+aperfeiçoar. Há inteligência prática, discrição e dedicação. O desafio é a autocrítica: exigir
+perfeição de si cansa, e aceitar o suficiente libera energia para aproveitar o que já está
+bom.
+"""
+libra = """
+Com o Sol em Libra, a sua vitalidade vem do encontro, da harmonia e do senso de justiça. Você
+tende a se sentir com mais vida em relações equilibradas e em ambientes bonitos, onde há
+diálogo e respeito. Há diplomacia, charme e a habilidade de ver todos os lados. O desafio é a
+indecisão e o medo do conflito, que às vezes fazem você calar o que realmente pensa.
+"""
+scorpio = """
+Com o Sol em Escorpião, a sua identidade se forma na intensidade e na profundidade. Você tende a
+se sentir com mais vida quando mergulha de verdade em algo, seja um projeto, um vínculo ou uma
+busca interior. Há coragem para encarar o que os outros evitam e uma enorme capacidade de
+renascer. O desafio é soltar o controle e confiar, sem transformar a autoproteção em muralha.
+"""
+sagittarius = """
+Com o Sol em Sagitário, a sua vitalidade vem da liberdade e da busca de sentido. Você tende a se
+sentir com mais vida viajando, estudando, explorando ideias e compartilhando o que descobriu. Há
+otimismo, franqueza e uma fé que inspira. O desafio é o exagero: prometer mais do que cabe no
+tempo ou falar sem filtro pode atrapalhar uma visão que, em essência, é generosa.
+"""
+capricorn = """
+Com o Sol em Capricórnio, a sua identidade se constrói com responsabilidade, disciplina e metas
+de longo prazo. Você tende a se sentir com mais vida quando realiza algo concreto e reconhecido,
+passo a passo. Há maturidade, persistência e um humor discreto. O desafio é não carregar o mundo
+nas costas: descansar, pedir ajuda e celebrar as conquistas também fazem parte do caminho.
+"""
+aquarius = """
+Com o Sol em Aquário, a sua vitalidade nasce da liberdade e da originalidade. Você tende a se
+sentir com mais vida quando pode pensar diferente, apoiar causas coletivas e conviver com
+pessoas diversas. Há visão de futuro, espírito independente e senso de amizade. O desafio é
+equilibrar a necessidade de distância com a intimidade, sem tratar os próprios sentimentos como
+se fossem uma teoria.
+"""
+pisces = """
+Com o Sol em Peixes, a sua identidade se forma na sensibilidade, na imaginação e na compaixão.
+Você tende a se sentir com mais vida quando cria, sonha, ajuda ou se conecta com algo maior. Há
+empatia, intuição e uma capacidade rara de compreender o outro. O desafio é manter os pés no chão
+e proteger as próprias fronteiras, sem fugir da realidade quando ela pesa.
+"""
+
+[moon]
+aries = """
+Com a Lua em Áries, as suas emoções tendem a ser rápidas, diretas e intensas. Você costuma reagir
+na hora e precisa de espaço para agir quando algo mexe por dentro. Há coragem emocional e
+facilidade para recomeçar. O desafio é a irritação súbita: perceber o que está por trás da raiva,
+muitas vezes uma necessidade não atendida, ajuda a cuidar de si sem ferir quem está perto.
+"""
+taurus = """
+Com a Lua em Touro, você tende a encontrar segurança emocional na estabilidade, no conforto e na
+presença do corpo. Boa comida, natureza, rotina e afetos constantes acalmam. Há uma serenidade
+que transmite confiança aos outros. O desafio é o apego: mudanças podem doer mais do que o
+necessário, e soltar o que já passou abre espaço para novas formas de bem-estar.
+"""
+gemini = """
+Com a Lua em Gêmeos, você tende a lidar com as emoções conversando, pensando e trocando ideias.
+Falar sobre o que sente traz alívio, e a variedade de estímulos alimenta o seu bem-estar. Há
+leveza, humor e adaptabilidade. O desafio é não racionalizar tudo: às vezes o sentimento precisa
+apenas ser sentido, sem explicação, para que a inquietação interior encontre descanso.
+"""
+cancer = """
+Com a Lua em Câncer, a sua vida emocional é profunda, protetora e cheia de memória. Você tende a
+precisar de um lar acolhedor e de vínculos em que exista cuidado mútuo. Há intuição forte e um
+talento natural para nutrir. O desafio é a sensibilidade à rejeição: aprender a pedir o que
+precisa, em vez de esperar que adivinhem, evita mágoas guardadas por muito tempo.
+"""
+leo = """
+Com a Lua em Leão, você tende a precisar de afeto expresso, reconhecimento e espaço para ser
+quem é. Há calor, generosidade e uma vontade de alegrar as pessoas que ama. Criar e brincar
+fazem bem à sua alma. O desafio é o orgulho ferido: quando a atenção falta, vale lembrar que o
+seu valor não depende do olhar alheio, e que pedir carinho também é legítimo.
+"""
+virgo = """
+Com a Lua em Virgem, você tende a encontrar calma na ordem, na utilidade e no cuidado com os
+detalhes. Ajudar de forma concreta é um jeito de demonstrar amor, e uma rotina organizada traz
+segurança. Há discernimento e dedicação. O desafio é a preocupação constante: a autocrítica e a
+ansiedade diminuem quando você aceita que nem tudo precisa estar sob controle para ficar bem.
+"""
+libra = """
+Com a Lua em Libra, você tende a precisar de harmonia, beleza e boas relações para se sentir em
+paz. Conflitos incomodam muito, e há um talento natural para mediar e perceber o que o outro
+sente. O desafio é não abrir mão das próprias necessidades para manter a paz: reconhecer o que
+você quer de verdade também é um gesto de equilíbrio.
+"""
+scorpio = """
+Com a Lua em Escorpião, as suas emoções são intensas, profundas e muitas vezes guardadas. Você
+tende a sentir tudo com força e precisa de vínculos verdadeiros, sem superficialidade. Há
+lealdade, percepção aguçada e capacidade de atravessar crises. O desafio é soltar o controle e
+o ressentimento: confiar aos poucos e expressar o que dói evita que as emoções se acumulem.
+"""
+sagittarius = """
+Com a Lua em Sagitário, você tende a precisar de liberdade, movimento e sentido para se sentir
+bem. Viagens, estudos, risadas e horizontes amplos alimentam a sua alma. Há otimismo e uma
+capacidade de enxergar o lado bom das coisas. O desafio é não fugir das emoções difíceis com
+excesso de planos ou de positividade: elas também têm algo a ensinar.
+"""
+capricorn = """
+Com a Lua em Capricórnio, você tende a lidar com as emoções com contenção e senso de dever. Ter
+estrutura, metas e controle sobre a própria vida traz segurança. Há maturidade, resiliência e
+uma lealdade discreta. O desafio é permitir-se a vulnerabilidade: mostrar cansaço, pedir
+colo e reconhecer as próprias necessidades não diminui a sua força.
+"""
+aquarius = """
+Com a Lua em Aquário, você tende a precisar de liberdade emocional e de vínculos baseados em
+amizade e respeito à individualidade. Há uma capacidade de olhar os sentimentos com certa
+distância, o que ajuda em momentos de crise. O desafio é não se desconectar do que sente:
+permitir-se a proximidade e a dependência saudável também faz parte de ser livre.
+"""
+pisces = """
+Com a Lua em Peixes, a sua vida emocional é sensível, empática e cheia de imaginação. Você tende
+a absorver o clima dos ambientes e o sentimento das pessoas ao redor. Há compaixão, intuição e
+uma ligação com a arte e o sagrado. O desafio é cuidar das próprias fronteiras: momentos de
+recolhimento ajudam a separar o que é seu do que pertence aos outros.
+"""
+
+[mercury]
+aries = """
+Com Mercúrio em Áries, a sua mente tende a ser rápida, direta e competitiva. Você pensa e fala com
+franqueza, chega logo ao ponto e gosta de debates. Há agilidade para decidir e coragem para dizer
+o que pensa. O desafio é a pressa: ouvir até o fim, revisar antes de responder e aceitar que nem
+toda discussão precisa ser vencida tornam a sua comunicação mais eficaz.
+"""
+taurus = """
+Com Mercúrio em Touro, você tende a pensar com calma, de forma prática e concreta. Prefere
+aprender no seu ritmo e, quando entende algo, não esquece. As suas palavras transmitem segurança
+e bom senso. O desafio é a teimosia mental: mudar de opinião diante de novos fatos não é
+fraqueza, e sim uma forma de manter o pensamento vivo.
+"""
+gemini = """
+Com Mercúrio em Gêmeos, a sua mente é curiosa, ágil e cheia de conexões. Você tende a aprender
+rápido, conversar com facilidade e se interessar por muitos assuntos ao mesmo tempo. Há humor,
+versatilidade e talento para a comunicação. O desafio é a superficialidade: aprofundar alguns
+temas e concluir raciocínios evita que tantas ideias fiquem pela metade.
+"""
+cancer = """
+Com Mercúrio em Câncer, você tende a pensar a partir do que sente e do que lembra. A memória é
+forte, e as palavras costumam carregar afeto e cuidado. Há intuição para perceber o que não foi
+dito. O desafio é separar fato de sentimento: nem toda crítica é pessoal, e ouvir com distância
+ajuda a responder com mais clareza.
+"""
+leo = """
+Com Mercúrio em Leão, a sua comunicação tende a ser expressiva, calorosa e criativa. Você fala com
+convicção, gosta de contar histórias e sabe inspirar quem escuta. Há confiança nas próprias
+ideias. O desafio é aceitar outros pontos de vista sem sentir que o seu valor está em jogo:
+escutar também é uma forma generosa de liderar.
+"""
+virgo = """
+Com Mercúrio em Virgem, a sua mente é analítica, precisa e atenta aos detalhes. Você tende a
+organizar informações, identificar falhas e buscar soluções práticas. Há clareza, método e
+habilidade para explicar coisas complexas. O desafio é o excesso de crítica e preocupação: nem
+todo erro precisa ser corrigido, e nem toda dúvida precisa de resposta imediata.
+"""
+libra = """
+Com Mercúrio em Libra, você tende a pensar considerando todos os lados e a se comunicar com
+diplomacia. Há talento para negociar, mediar e encontrar palavras que aproximam. Conversas
+equilibradas estimulam muito a sua mente. O desafio é a indecisão: pesar demais as opções ou
+evitar opiniões fortes para agradar pode adiar escolhas importantes.
+"""
+scorpio = """
+Com Mercúrio em Escorpião, a sua mente é investigativa, profunda e perspicaz. Você tende a
+perceber segundas intenções, ir ao fundo das questões e guardar segredos com cuidado. Há poder de
+concentração e palavras certeiras. O desafio é a desconfiança e o tom cortante: nem tudo esconde
+algo, e a sua intensidade comunica melhor quando vem com gentileza.
+"""
+sagittarius = """
+Com Mercúrio em Sagitário, você tende a pensar em grandes ideias, princípios e possibilidades. A
+mente busca sentido, gosta de filosofia, viagens e culturas, e a comunicação é franca e
+entusiasmada. O desafio é cuidar dos detalhes e do tato: generalizações e promessas feitas no
+calor do momento podem precisar de revisão.
+"""
+capricorn = """
+Com Mercúrio em Capricórnio, a sua mente é estruturada, realista e voltada para resultados. Você
+tende a planejar com cuidado, falar com objetividade e confiar no que já foi testado. Há
+seriedade, organização e um humor seco. O desafio é a rigidez e o pessimismo: espaço para
+imaginar e para ideias ainda imperfeitas também alimenta bons planos.
+"""
+aquarius = """
+Com Mercúrio em Aquário, você tende a pensar de forma original, independente e voltada para o
+futuro. Ideias novas, ciência, tecnologia e questões coletivas atraem a sua mente. Há
+inventividade e capacidade de ver padrões que outros não percebem. O desafio é a teimosia
+intelectual: ser diferente não garante estar certo, e ouvir também renova o pensamento.
+"""
+pisces = """
+Com Mercúrio em Peixes, a sua mente é imaginativa, intuitiva e poética. Você tende a pensar por
+imagens, sentir antes de explicar e perceber nuances emocionais nas conversas. Há talento para a
+arte e para a escuta compassiva. O desafio é a clareza: organizar ideias, anotar e confirmar
+informações evita confusões e mal-entendidos.
+"""
+
+[venus]
+aries = """
+Com Vênus em Áries, você tende a amar com entusiasmo, iniciativa e franqueza. A conquista
+estimula, e você costuma demonstrar interesse sem rodeios. Há paixão, espontaneidade e coragem
+afetiva. O desafio é sustentar o encanto depois do início: a paciência e a atenção às
+necessidades do outro mantêm viva uma chama que tende a se acender muito rápido.
+"""
+taurus = """
+Com Vênus em Touro, você tende a amar com constância, sensualidade e lealdade. Gestos concretos,
+toque, conforto e presença valem mais que promessas. Há um gosto refinado pelo que é belo e
+duradouro. O desafio é a possessividade e o apego ao conhecido: segurança afetiva também inclui
+liberdade e espaço para mudanças.
+"""
+gemini = """
+Com Vênus em Gêmeos, você tende a se encantar pela conversa, pelo humor e pela inteligência. O
+afeto cresce na troca de ideias, e a variedade mantém o interesse aceso. Há leveza, charme e
+curiosidade pelas pessoas. O desafio é a inconstância: aprofundar os vínculos e permanecer quando
+a novidade passa revela outras camadas do amor.
+"""
+cancer = """
+Com Vênus em Câncer, você tende a amar cuidando, protegendo e criando intimidade. Os vínculos
+precisam de segurança emocional, e o lar costuma ser um lugar de afeto. Há ternura, memória e
+dedicação. O desafio é a sensibilidade excessiva: comunicar o que precisa, em vez de se
+retrair, evita mágoas e fortalece a confiança mútua.
+"""
+leo = """
+Com Vênus em Leão, você tende a amar com generosidade, calor e expressão. Gestos grandiosos,
+romance e admiração mútua fazem o coração brilhar. Há lealdade e alegria nos vínculos. O desafio
+é a necessidade de atenção: quando o reconhecimento falta, vale lembrar que o amor maduro também
+se mostra nos gestos discretos do dia a dia.
+"""
+virgo = """
+Com Vênus em Virgem, você tende a demonstrar amor pelo cuidado prático e pela atenção aos
+detalhes. Ajudar, organizar e estar presente são formas de afeto. Há discrição, lealdade e um
+gosto pela simplicidade. O desafio é a crítica: aceitar as imperfeições, suas e do outro, deixa
+espaço para a ternura e para o prazer sem cobranças.
+"""
+libra = """
+Com Vênus em Libra, você tende a valorizar a harmonia, a delicadeza e a parceria. Relacionar-se
+é essencial, e há talento para criar beleza e equilíbrio nos vínculos. Há charme, cortesia e
+senso de justiça. O desafio é a dependência da aprovação: ser fiel ao que você sente, mesmo que
+isso gere atrito, fortalece relações verdadeiras.
+"""
+scorpio = """
+Com Vênus em Escorpião, você tende a amar com intensidade, profundidade e entrega total. Vínculos
+superficiais não satisfazem, e a intimidade verdadeira é essencial. Há magnetismo, lealdade e
+coragem afetiva. O desafio é o ciúme e o controle: confiar e permitir a liberdade do outro
+transforma a intensidade em força, e não em prisão.
+"""
+sagittarius = """
+Com Vênus em Sagitário, você tende a amar com liberdade, alegria e espírito de aventura. Pessoas
+que ampliam horizontes, fazem rir e compartilham ideais despertam o seu interesse. Há
+generosidade e franqueza. O desafio é o medo de compromissos que limitam: um vínculo pode ser
+uma grande viagem quando existe espaço para os dois crescerem.
+"""
+capricorn = """
+Com Vênus em Capricórnio, você tende a amar com seriedade, compromisso e lealdade. O afeto se
+prova com tempo, responsabilidade e projetos em comum. Há maturidade e constância. O desafio é a
+reserva emocional: permitir-se demonstrar carinho, brincar e receber afeto sem precisar merecer
+torna os vínculos mais leves e calorosos.
+"""
+aquarius = """
+Com Vênus em Aquário, você tende a amar com amizade, liberdade e respeito à individualidade.
+Vínculos pouco convencionais e pessoas originais costumam atrair. Há abertura, tolerância e
+companheirismo. O desafio é o distanciamento: permitir-se a intimidade emocional, mesmo quando
+ela parece ameaçar a autonomia, aprofunda os laços.
+"""
+pisces = """
+Com Vênus em Peixes, você tende a amar com romantismo, compaixão e entrega. Há sensibilidade para
+perceber o outro, talento artístico e uma ternura que acolhe sem julgar. O desafio é a
+idealização: enxergar as pessoas como elas são e cuidar dos próprios limites evita desilusões e
+relações em que só um lado se doa.
+"""
+
+[mars]
+aries = """
+Com Marte em Áries, a sua energia é direta, rápida e corajosa. Você tende a agir sem hesitar,
+gostar de competição e enfrentar obstáculos de frente. Há iniciativa e força de vontade. O
+desafio é a impulsividade e a irritação: canalizar essa energia em esporte, projetos e metas
+claras evita conflitos desnecessários e explosões que depois cansam.
+"""
+taurus = """
+Com Marte em Touro, a sua energia é constante, firme e persistente. Você tende a agir com calma,
+mas, quando decide, vai até o fim. Há resistência física e capacidade de construir com
+paciência. O desafio é a teimosia e a raiva acumulada: falar sobre o que incomoda antes que vire
+explosão mantém a sua força a seu favor.
+"""
+gemini = """
+Com Marte em Gêmeos, a sua energia se expressa pela mente, pela palavra e pela variedade. Você
+tende a agir em várias frentes, argumentar com rapidez e se entediar com a repetição. Há
+agilidade e versatilidade. O desafio é a dispersão e a língua afiada: escolher batalhas e
+concluir tarefas dá direção a tanta inquietação.
+"""
+cancer = """
+Com Marte em Câncer, a sua energia se mobiliza sobretudo para proteger o que ama. Você tende a
+agir a partir das emoções e a defender a família e as pessoas próximas com força. Há
+persistência e intuição na ação. O desafio é a raiva indireta: expressar o descontentamento com
+clareza, em vez de se fechar, evita mágoas e ressentimentos.
+"""
+leo = """
+Com Marte em Leão, a sua energia é calorosa, confiante e expressiva. Você tende a agir com
+entusiasmo, liderar com coração e colocar paixão naquilo que faz. Há coragem, criatividade e
+generosidade. O desafio é o orgulho: aceitar críticas e dividir o protagonismo torna a sua força
+ainda mais inspiradora.
+"""
+virgo = """
+Com Marte em Virgem, a sua energia é precisa, metódica e eficiente. Você tende a agir com
+planejamento, cuidar dos detalhes e trabalhar com dedicação. Há habilidade técnica e senso de
+responsabilidade. O desafio é a tensão e o perfeccionismo: saber descansar e aceitar o bom o
+suficiente protege a sua saúde e o seu bom humor.
+"""
+libra = """
+Com Marte em Libra, você tende a agir buscando equilíbrio, justiça e cooperação. Há habilidade
+para negociar e defender causas com diplomacia. A sua energia funciona bem em parceria. O desafio
+é a dificuldade de lidar com o conflito direto: adiar decisões ou engolir a raiva para manter a
+paz pode gerar frustração mais tarde.
+"""
+scorpio = """
+Com Marte em Escorpião, a sua energia é intensa, estratégica e profunda. Você tende a agir com
+determinação silenciosa e a não desistir do que deseja. Há coragem para enfrentar crises e
+grande poder de regeneração. O desafio é o controle e o rancor: transformar a intensidade em
+foco, e não em disputa, faz dessa força uma aliada.
+"""
+sagittarius = """
+Com Marte em Sagitário, a sua energia é entusiasmada, aventureira e idealista. Você tende a agir
+em nome de causas, crenças e da vontade de explorar. Há otimismo, franqueza e espírito
+esportivo. O desafio é a impaciência com detalhes e a tendência a exagerar: planejar e
+respeitar limites ajuda a chegar mais longe.
+"""
+capricorn = """
+Com Marte em Capricórnio, a sua energia é disciplinada, estratégica e persistente. Você tende a
+agir com metas claras, controlar os impulsos e trabalhar duro para alcançar resultados. Há
+ambição, resistência e senso de responsabilidade. O desafio é a frieza e a exigência excessiva:
+reservar tempo para o prazer mantém a motivação viva.
+"""
+aquarius = """
+Com Marte em Aquário, a sua energia se expressa de forma independente, inovadora e coletiva. Você
+tende a agir por causas, ideias e pelo desejo de mudar estruturas. Há originalidade e coragem
+para ser diferente. O desafio é a rebeldia sem direção e a teimosia: cooperar e ouvir aumenta o
+impacto das suas iniciativas.
+"""
+pisces = """
+Com Marte em Peixes, a sua energia é sutil, intuitiva e compassiva. Você tende a agir a partir
+da inspiração, dos sentimentos e do desejo de ajudar. Há criatividade e sensibilidade na
+ação. O desafio é a falta de direção e a dificuldade de se afirmar: definir objetivos concretos
+e dizer não quando necessário fortalece a sua vontade.
+"""
+
+[jupiter]
+aries = """
+Com Júpiter em Áries, você tende a crescer quando toma a iniciativa e confia na própria coragem.
+As oportunidades costumam surgir quando você arrisca, lidera e começa algo novo. Há otimismo,
+entusiasmo e fé na própria capacidade. O desafio é o excesso de confiança: avaliar riscos e
+ouvir conselhos evita que o impulso de expansão atropele etapas importantes.
+"""
+taurus = """
+Com Júpiter em Touro, você tende a crescer construindo com paciência e valorizando o que é
+concreto. Há talento para multiplicar recursos, apreciar os prazeres da vida e criar
+estabilidade. A generosidade aparece em gestos práticos. O desafio é o excesso de conforto ou de
+consumo: abundância verdadeira também inclui saber quando já é suficiente.
+"""
+gemini = """
+Com Júpiter em Gêmeos, você tende a crescer pelo aprendizado, pela comunicação e pelas trocas.
+Conversas, cursos, escrita e contatos variados abrem portas. Há curiosidade generosa e talento
+para compartilhar conhecimento. O desafio é a dispersão: muitas informações não substituem
+compreensão profunda, e escolher alguns caminhos amplia de fato a visão.
+"""
+cancer = """
+Com Júpiter em Câncer, você tende a crescer por meio do cuidado, da família e dos vínculos
+afetivos. Há generosidade emocional, capacidade de acolher e um lar que costuma ser fonte de
+proteção. A intuição orienta boas escolhas. O desafio é a superproteção: confiar que as pessoas
+amadas podem crescer por conta própria também é uma forma de amor.
+"""
+leo = """
+Com Júpiter em Leão, você tende a crescer pela expressão criativa, pela liderança e pela alegria
+de viver. Há generosidade, confiança e um talento para inspirar e animar os outros. As
+oportunidades costumam surgir quando você se mostra com autenticidade. O desafio é o exagero e a
+vaidade: brilhar fica mais bonito quando a luz também ilumina quem está por perto.
+"""
+virgo = """
+Com Júpiter em Virgem, você tende a crescer pelo trabalho dedicado, pelo aperfeiçoamento e pelo
+serviço. Há habilidade para organizar, melhorar processos e ajudar de modo concreto. A
+competência abre portas. O desafio é perder a visão do todo nos detalhes: lembrar o propósito
+maior do que você faz evita que o perfeccionismo limite o crescimento.
+"""
+libra = """
+Com Júpiter em Libra, você tende a crescer por meio das parcerias, da cooperação e do senso de
+justiça. Há talento para mediar, criar harmonia e reunir pessoas. As oportunidades costumam vir
+através dos outros. O desafio é a dependência do acordo: decisões importantes às vezes exigem
+assumir uma posição mesmo sem a aprovação de todos.
+"""
+scorpio = """
+Com Júpiter em Escorpião, você tende a crescer atravessando transformações e mergulhando fundo
+naquilo que importa. Há força para lidar com crises, investigar e regenerar situações difíceis.
+Recursos compartilhados podem trazer oportunidades. O desafio é o excesso de intensidade ou de
+controle: confiar no processo amplia o seu poder de renovação.
+"""
+sagittarius = """
+Com Júpiter em Sagitário, você tende a crescer pela busca de sentido, pelos estudos, pelas
+viagens e pela fé na vida. Há otimismo contagiante, generosidade e uma visão ampla. As
+oportunidades aparecem quando você se arrisca a explorar. O desafio é o exagero e a falta de
+limites: promessas e planos também precisam de chão para florescer.
+"""
+capricorn = """
+Com Júpiter em Capricórnio, você tende a crescer com disciplina, planejamento e responsabilidade.
+As conquistas vêm aos poucos e costumam durar. Há prudência, realismo e capacidade de
+transformar oportunidades em estruturas sólidas. O desafio é o excesso de cautela: confiar um
+pouco mais na sorte e na generosidade da vida também ajuda a expandir.
+"""
+aquarius = """
+Com Júpiter em Aquário, você tende a crescer por meio de ideias inovadoras, amizades e projetos
+coletivos. Há generosidade com causas sociais, tolerância e visão de futuro. As oportunidades
+costumam vir de redes e grupos. O desafio é o idealismo distante: transformar grandes ideias em
+ações concretas dá força às suas convicções.
+"""
+pisces = """
+Com Júpiter em Peixes, você tende a crescer pela compaixão, pela imaginação e pela conexão com o
+sagrado. Há generosidade, fé e uma sensibilidade que acolhe as dores do mundo. A intuição costuma
+guiar bons caminhos. O desafio é a falta de limites: ajudar sem se esgotar e manter os pés no
+chão preservam essa bondade.
+"""
+
+[saturn]
+aries = """
+Com Saturno em Áries, a sua lição passa por aprender a agir com autonomia e firmeza. Tomar a
+iniciativa pode parecer difícil no começo, como se a coragem precisasse ser conquistada. Com o
+tempo, você desenvolve uma liderança madura e consistente. O desafio é equilibrar a frustração e
+a impaciência, transformando a pressa em determinação.
+"""
+taurus = """
+Com Saturno em Touro, a sua lição passa pela segurança material e pelo valor próprio. Pode haver
+receio de faltar recursos ou dificuldade em se permitir prazeres. Com paciência, você constrói
+estabilidade sólida e aprende a reconhecer o próprio valor. O desafio é não deixar o medo da
+escassez endurecer a relação com o dinheiro e com o corpo.
+"""
+gemini = """
+Com Saturno em Gêmeos, a sua lição passa pela comunicação e pelo aprendizado. Pode haver
+insegurança ao falar ou sensação de que precisa provar a própria inteligência. Com estudo e
+prática, a mente se torna precisa, profunda e confiável. O desafio é não se calar por medo de
+errar, permitindo que as ideias circulem.
+"""
+cancer = """
+Com Saturno em Câncer, a sua lição passa pelo mundo emocional e pelos vínculos familiares. Pode
+haver dificuldade em demonstrar sentimentos ou em se sentir em casa. Com o tempo, você aprende a
+construir um porto seguro dentro de si. O desafio é baixar a guarda e aceitar o cuidado que os
+outros oferecem.
+"""
+leo = """
+Com Saturno em Leão, a sua lição passa pela autoexpressão e pela confiança em si. Pode haver
+receio de se mostrar, de errar em público ou de não estar à altura. Com o tempo, você
+desenvolve uma criatividade disciplinada e uma liderança respeitada. O desafio é permitir-se a
+alegria sem precisar de aprovação.
+"""
+virgo = """
+Com Saturno em Virgem, a sua lição passa pelo trabalho, pela rotina e pela saúde. Pode haver
+exigência excessiva consigo e medo de falhar. Com o tempo, você desenvolve competência,
+organização e um senso de serviço muito valioso. O desafio é aceitar a imperfeição e não
+transformar a preocupação em ansiedade constante.
+"""
+libra = """
+Com Saturno em Libra, a sua lição passa pelas relações e pelo compromisso. Pode haver receio de
+se envolver ou tendência a assumir responsabilidades demais nos vínculos. Com o tempo, você
+constrói parcerias justas, maduras e duradouras. O desafio é equilibrar dever e afeto, sem
+transformar a relação em obrigação.
+"""
+scorpio = """
+Com Saturno em Escorpião, a sua lição passa pela intimidade, pelo controle e pela
+transformação. Pode haver medo de perder o domínio das situações ou de confiar plenamente. Com o
+tempo, você desenvolve uma força emocional profunda e resiliente. O desafio é aceitar as mudanças
+e soltar o que precisa terminar.
+"""
+sagittarius = """
+Com Saturno em Sagitário, a sua lição passa pelas crenças, pelos estudos e pela busca de
+sentido. Pode haver dúvidas sobre o que acreditar ou rigidez nas próprias convicções. Com o
+tempo, você constrói uma filosofia de vida sólida e coerente. O desafio é manter a mente aberta
+sem perder a firmeza dos valores.
+"""
+capricorn = """
+Com Saturno em Capricórnio, a sua lição passa pela responsabilidade, pela ambição e pelo uso da
+autoridade. Há grande capacidade de disciplina e de construir algo duradouro. O peso das
+obrigações pode aparecer cedo. O desafio é não se definir apenas pelo dever e reservar espaço
+para o descanso e os afetos.
+"""
+aquarius = """
+Com Saturno em Aquário, a sua lição passa pela liberdade, pelos grupos e pelo papel na
+coletividade. Há capacidade de organizar ideias inovadoras e transformá-las em estruturas
+práticas. Pode haver sensação de não pertencer. O desafio é equilibrar individualidade e
+cooperação sem se isolar.
+"""
+pisces = """
+Com Saturno em Peixes, a sua lição passa por dar forma à sensibilidade e à espiritualidade. Pode
+haver medo do caos, do desconhecido ou dos próprios sentimentos. Com o tempo, você aprende a
+transformar a intuição em algo concreto, como arte, cuidado ou fé madura. O desafio é criar
+limites sem endurecer o coração.
+"""
+
+[uranus]
+aries = """
+Com Urano em Áries, você faz parte de uma geração marcada pelo impulso de romper e começar de
+novo. Pessoalmente, isso pode aparecer como necessidade forte de independência e de agir do seu
+jeito. Há coragem para inovar e abrir caminhos. O desafio é a rebeldia impulsiva: nem toda
+mudança precisa ser abrupta para ser verdadeira.
+"""
+taurus = """
+Com Urano em Touro, você faz parte de uma geração que transforma a relação com o dinheiro, o
+trabalho, o corpo e a natureza. Pessoalmente, pode haver desejo de mudar a forma de buscar
+segurança e de lidar com recursos. Há criatividade prática. O desafio é aceitar mudanças sem
+resistência excessiva nem instabilidade desnecessária.
+"""
+gemini = """
+Com Urano em Gêmeos, você faz parte de uma geração que revoluciona a comunicação e a circulação
+de ideias. Pessoalmente, pode haver uma mente inventiva, rápida e inquieta, com interesse por
+tecnologia e novas formas de aprender. O desafio é a dispersão: tantas ideias pedem foco para se
+tornar realidade.
+"""
+cancer = """
+Com Urano em Câncer, você faz parte de uma geração que reinventa a família e o conceito de lar.
+Pessoalmente, pode haver necessidade de liberdade dentro dos vínculos íntimos e formas pouco
+convencionais de pertencimento. O desafio é equilibrar a independência com a necessidade de
+segurança emocional.
+"""
+leo = """
+Com Urano em Leão, você faz parte de uma geração que transforma a expressão individual e
+criativa. Pessoalmente, pode haver desejo de se destacar de maneira original e de viver o amor e
+a arte com liberdade. O desafio é diferenciar autenticidade de necessidade de chamar atenção.
+"""
+virgo = """
+Com Urano em Virgem, você faz parte de uma geração que transforma o trabalho, a saúde e os
+métodos. Pessoalmente, pode haver talento para encontrar soluções novas para problemas práticos e
+interesse por tecnologia e cuidado com o corpo. O desafio é a inquietação diante de rotinas
+rígidas.
+"""
+libra = """
+Com Urano em Libra, você faz parte de uma geração que reinventa as relações e os acordos.
+Pessoalmente, pode haver necessidade de liberdade dentro das parcerias e um senso de justiça
+inovador. O desafio é conciliar independência e compromisso sem fugir quando a relação exige
+estabilidade.
+"""
+scorpio = """
+Com Urano em Escorpião, você faz parte de uma geração que transforma tabus ligados ao poder, à
+sexualidade e à morte. Pessoalmente, pode haver intensidade, desejo de ir ao fundo das questões e
+capacidade de provocar mudanças profundas. O desafio é usar essa força de forma consciente e não
+destrutiva.
+"""
+sagittarius = """
+Com Urano em Sagitário, você faz parte de uma geração que questiona crenças, religiões e
+fronteiras. Pessoalmente, pode haver desejo de liberdade, viagens e novas filosofias de vida. Há
+abertura para o diferente. O desafio é encontrar um sentido próprio sem rejeitar tudo o que é
+tradicional.
+"""
+capricorn = """
+Com Urano em Capricórnio, você faz parte de uma geração que transforma estruturas, instituições
+e formas de autoridade. Pessoalmente, pode haver talento para reformar sistemas por dentro,
+unindo inovação e senso prático. O desafio é equilibrar a vontade de mudança com a necessidade de
+estabilidade.
+"""
+aquarius = """
+Com Urano em Aquário, você faz parte de uma geração ligada à tecnologia, às redes e às ideias
+coletivas. Pessoalmente, pode haver originalidade forte, visão de futuro e desejo de contribuir
+para o bem comum. O desafio é não se distanciar das emoções e das pessoas próximas em nome de
+ideais amplos.
+"""
+pisces = """
+Com Urano em Peixes, você faz parte de uma geração que transforma a espiritualidade, a arte e a
+imaginação coletiva. Pessoalmente, pode haver intuição aguçada e inspiração súbita. O desafio é
+dar forma concreta às visões e manter os pés no chão em meio a tantas possibilidades.
+"""
+
+[neptune]
+aries = """
+Com Netuno em Áries, você faz parte de uma geração que idealiza a coragem, a individualidade e o
+pioneirismo. Pessoalmente, pode haver sonhos ligados à ação e a causas pelas quais lutar. O
+desafio é distinguir inspiração de impulso e cuidar para que a fé no próprio caminho não ignore
+os limites da realidade.
+"""
+taurus = """
+Com Netuno em Touro, você faz parte de uma geração que sonha com abundância, beleza e uma nova
+relação com a natureza. Pessoalmente, pode haver sensibilidade artística e uma busca espiritual
+ligada ao corpo e à terra. O desafio é não idealizar a segurança material.
+"""
+gemini = """
+Com Netuno em Gêmeos, você faz parte de uma geração que sonha por meio das palavras, das ideias e
+da comunicação. Pessoalmente, pode haver imaginação verbal e talento para contar histórias. O
+desafio é separar fatos de fantasias e cuidar da clareza ao transmitir informações.
+"""
+cancer = """
+Com Netuno em Câncer, você faz parte de uma geração que idealiza a família, a pátria e o lar.
+Pessoalmente, pode haver grande sensibilidade emocional e nostalgia. O desafio é aceitar as
+raízes como são, sem perder a capacidade de sonhar com vínculos mais acolhedores.
+"""
+leo = """
+Com Netuno em Leão, você faz parte de uma geração que idealiza o amor romântico, a arte e o
+brilho pessoal. Pessoalmente, pode haver talento criativo e encanto pelo glamour. O desafio é não
+confundir a imagem com a essência e valorizar a criatividade pelo prazer de criar.
+"""
+virgo = """
+Com Netuno em Virgem, você faz parte de uma geração que busca dar sentido ao trabalho, à saúde e
+ao serviço. Pessoalmente, pode haver idealismo ligado ao cuidado e à vontade de ajudar. O desafio
+é a confusão entre perfeição e realidade, aceitando que servir não exige se sacrificar.
+"""
+libra = """
+Com Netuno em Libra, você faz parte de uma geração que idealiza as relações, a paz e a harmonia.
+Pessoalmente, pode haver sensibilidade estética e um anseio por parcerias perfeitas. O desafio é
+enxergar o outro como ele é e construir vínculos reais, com imperfeições.
+"""
+scorpio = """
+Com Netuno em Escorpião, você faz parte de uma geração que explora os mistérios da intimidade,
+do poder e da transformação. Pessoalmente, pode haver intuição profunda e fascínio pelo oculto. O
+desafio é não se perder em intensidades emocionais e usar essa sensibilidade para curar.
+"""
+sagittarius = """
+Com Netuno em Sagitário, você faz parte de uma geração que sonha com liberdade, viagens e novas
+formas de espiritualidade. Pessoalmente, pode haver idealismo e busca de sentido. O desafio é
+não trocar a experiência concreta por promessas grandiosas ou crenças sem questionamento.
+"""
+capricorn = """
+Com Netuno em Capricórnio, você faz parte de uma geração que questiona as estruturas e sonha com
+instituições mais justas. Pessoalmente, pode haver idealismo prático e desejo de dar forma aos
+sonhos. O desafio é não se desiludir com a autoridade nem com as próprias ambições.
+"""
+aquarius = """
+Com Netuno em Aquário, você faz parte de uma geração que sonha com um mundo conectado e
+solidário. Pessoalmente, pode haver ideais coletivos fortes e sensibilidade para causas
+humanitárias. O desafio é transformar visão em ação concreta e cuidar dos vínculos próximos.
+"""
+pisces = """
+Com Netuno em Peixes, você faz parte de uma geração muito sensível à espiritualidade, à arte e à
+compaixão. Pessoalmente, pode haver intuição forte, imaginação rica e empatia profunda. O desafio
+é proteger as próprias fronteiras e não fugir da realidade quando ela se torna dura.
+"""
+
+[pluto]
+aries = """
+Com Plutão em Áries, você faz parte de uma geração marcada pela transformação por meio da ação e
+da afirmação individual. Pessoalmente, pode haver uma força intensa de vontade e coragem para
+recomeçar. O desafio é usar esse poder sem agressividade e com consciência dos efeitos.
+"""
+taurus = """
+Com Plutão em Touro, você faz parte de uma geração que transforma a relação com recursos, valores
+e natureza. Pessoalmente, pode haver grande persistência e intensidade no desejo de segurança. O
+desafio é soltar apegos e redefinir o que realmente tem valor.
+"""
+gemini = """
+Com Plutão em Gêmeos, você faz parte de uma geração que transforma a comunicação e o
+conhecimento. Pessoalmente, pode haver mente investigativa, vontade de descobrir o que está oculto e poder
+nas palavras. O desafio é usar a informação com responsabilidade e sem manipulação.
+"""
+cancer = """
+Com Plutão em Câncer, você faz parte de uma geração marcada por transformações profundas na
+família e no sentimento de pertencimento. Pessoalmente, pode haver emoções intensas ligadas às
+raízes e à memória familiar. O desafio é curar heranças afetivas e construir segurança interior.
+"""
+leo = """
+Com Plutão em Leão, você faz parte de uma geração que transforma a expressão pessoal, a
+criatividade e a liderança. Pessoalmente, pode haver desejo intenso de reconhecimento e de deixar
+uma marca. O desafio é usar o poder pessoal com generosidade e não como controle.
+"""
+virgo = """
+Com Plutão em Virgem, você faz parte de uma geração que transforma o trabalho, a saúde e os
+métodos. Pessoalmente, pode haver grande capacidade analítica e desejo de aperfeiçoar o mundo. O
+desafio é não se tornar refém da crítica e da exigência.
+"""
+libra = """
+Com Plutão em Libra, você faz parte de uma geração que transforma as relações, os acordos e a
+ideia de justiça. Pessoalmente, os vínculos tendem a ser intensos e transformadores. O desafio é
+lidar com dinâmicas de poder nas parcerias e buscar equilíbrio verdadeiro.
+"""
+scorpio = """
+Com Plutão em Escorpião, você faz parte de uma geração intensa, ligada à transformação profunda,
+aos tabus e à regeneração. Pessoalmente, pode haver força emocional e capacidade de atravessar
+crises. O desafio é usar essa intensidade para curar, e não para controlar.
+"""
+sagittarius = """
+Com Plutão em Sagitário, você faz parte de uma geração que transforma crenças, religiões e visões
+de mundo. Pessoalmente, pode haver busca intensa por sentido e verdade. O desafio é não cair
+no dogmatismo e respeitar a diversidade de caminhos.
+"""
+capricorn = """
+Com Plutão em Capricórnio, você faz parte de uma geração que vive grandes transformações nas
+estruturas sociais e nas formas de poder. Pessoalmente, pode haver ambição intensa e capacidade
+de reconstruir. O desafio é exercer autoridade com ética e responsabilidade.
+"""
+aquarius = """
+Com Plutão em Aquário, você faz parte de uma geração que transforma a coletividade, a tecnologia
+e as formas de organização social. Pessoalmente, pode haver desejo de mudar o mundo junto com
+outras pessoas. O desafio é preservar a individualidade dentro das grandes causas.
+"""
+pisces = """
+Com Plutão em Peixes, você faz parte de uma geração que transforma a espiritualidade, a arte e a
+compaixão coletiva. Pessoalmente, pode haver sensibilidade intensa e intuição profunda. O desafio
+é não se perder em fugas e usar essa força para curar e inspirar.
+"""

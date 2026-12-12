@@ -16,6 +16,7 @@ from starlette.responses import Response
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from astroengine.api.problems import problem
+from astroengine.metrics import Metrics, end_request, start_request
 from astroengine.observability import request_id_var, trace_var
 
 REQUEST_ID_HEADER = "X-Request-ID"
@@ -41,9 +42,15 @@ class RequestContextMiddleware:
     streaming is untouched.
     """
 
-    def __init__(self, app: ASGIApp, gcp_project: str | None = None) -> None:
+    def __init__(
+        self,
+        app: ASGIApp,
+        gcp_project: str | None = None,
+        metrics: Metrics | None = None,
+    ) -> None:
         self.app = app
         self.gcp_project = gcp_project
+        self.metrics = metrics or Metrics(None)
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] != "http":
@@ -56,6 +63,7 @@ class RequestContextMiddleware:
         )
         token = request_id_var.set(request_id)
         trace_token = trace_var.set(self._trace(scope))
+        notes, notes_token = start_request()
         start = time.perf_counter()
         status = 500
         response_started = False
@@ -107,6 +115,15 @@ class RequestContextMiddleware:
                     }
                 },
             )
+            self.metrics.record_request(
+                method=scope["method"],
+                route=self.metrics.route_of(path),
+                status=status,
+                client=client,
+                seconds=elapsed,
+                notes=notes,
+            )
+            end_request(notes_token)
             request_id_var.reset(token)
             trace_var.reset(trace_token)
 

@@ -1,6 +1,6 @@
 [project]
 name = "astroengine"
-version = "0.3.0"
+version = "0.4.0"
 description = "HTTP API wrapping the Swiss Ephemeris for astrological calculations"
 readme = "README.md"
 license = "AGPL-3.0-or-later"
@@ -8,6 +8,9 @@ license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.166.0",
+    "google-auth[requests]>=2.63.5",
+    "opentelemetry-exporter-otlp-proto-http>=1.46.1",
+    "opentelemetry-sdk>=1.46.1",
     "pydantic-settings>=2.16.4",
     "pyswisseph>=2.10.3.2",
     "timezonefinder>=9.2.0",

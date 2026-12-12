@@ -1,0 +1,698 @@
+# Sol a Plutão em cada casa (ADR-0044). Textos originais; revisar antes da publicação.
+# Tratamento por "você", sem palavras flexionadas pelo gênero de quem lê.
+
+[sun]
+1 = """
+Com o Sol na casa 1, a sua identidade tende a estar muito visível. As pessoas costumam notar
+logo a sua energia pessoal, a sua presença e o seu jeito próprio de agir. Há vitalidade e
+vontade de seguir o próprio caminho. O desafio é equilibrar a afirmação de si com a escuta:
+reconhecer o espaço dos outros torna a sua luz mais acolhedora.
+"""
+2 = """
+Com o Sol na casa 2, você tende a encontrar a sua identidade naquilo que constrói e valoriza.
+Recursos, talentos e conquistas materiais ganham importância, e há capacidade de gerar segurança
+com o próprio esforço. O desafio é não medir o seu valor apenas pelo que possui: a autoestima
+verdadeira vem de dentro.
+"""
+3 = """
+Com o Sol na casa 3, a sua vitalidade se expressa pela comunicação, pelo aprendizado e pelas
+trocas do dia a dia. Conversar, escrever, ensinar e circular pela cidade costumam energizar
+você. Irmãos, vizinhos e colegas podem ter papel importante. O desafio é aprofundar o que
+aprende, sem se espalhar em muitos interesses.
+"""
+4 = """
+Com o Sol na casa 4, a sua identidade se apoia nas raízes, na família e no lar. Criar um espaço
+próprio e acolhedor é essencial, e a história familiar costuma marcar muito o seu caminho. Há
+força interior e senso de pertencimento. O desafio é não se esconder no conforto do conhecido
+quando a vida pede expansão.
+"""
+5 = """
+Com o Sol na casa 5, a sua vitalidade nasce da criatividade, do prazer e da autoexpressão. Arte,
+romance, jogos, filhos ou projetos pessoais trazem alegria e sentido. Há um brilho que aparece
+quando você se diverte. O desafio é não depender de aplausos e cuidar para que o prazer não vire
+excesso.
+"""
+6 = """
+Com o Sol na casa 6, você tende a se realizar pelo trabalho bem feito, pela rotina organizada e
+pelo cuidado com a saúde. Ser útil e aperfeiçoar habilidades dá sentido ao dia a dia. Há
+dedicação e senso de serviço. O desafio é não se definir só pelo que produz e reservar tempo
+para descansar.
+"""
+7 = """
+Com o Sol na casa 7, a sua identidade se revela nas relações. Parcerias, casamento, sociedades e
+encontros importantes ajudam você a se conhecer. Há talento para colaborar e para perceber o
+outro. O desafio é não depender de alguém para ter paz consigo: a relação fica mais forte quando
+cada pessoa tem o próprio centro.
+"""
+8 = """
+Com o Sol na casa 8, a sua vitalidade se expressa nas transformações, na intimidade e nos temas
+profundos da vida. Crises costumam trazer renascimentos, e há interesse pelo que está oculto,
+como psicologia, finanças compartilhadas e mistérios. O desafio é lidar com o controle e confiar
+nas trocas íntimas.
+"""
+9 = """
+Com o Sol na casa 9, você tende a encontrar a sua identidade na busca de sentido. Estudos,
+viagens, filosofias e culturas diferentes ampliam a sua visão e energizam você. Há otimismo e
+vontade de ensinar o que aprendeu. O desafio é não se prender a certezas e manter os pés no
+chão.
+"""
+10 = """
+Com o Sol na casa 10, a sua vitalidade se expressa na carreira e na vida pública. Você tende a
+buscar realização, reconhecimento e um lugar de responsabilidade no mundo. Há ambição e
+capacidade de liderança. O desafio é não confundir quem você é com o cargo que ocupa e cuidar da
+vida pessoal.
+"""
+11 = """
+Com o Sol na casa 11, você tende a se realizar em grupos, amizades e projetos coletivos. Ideais
+compartilhados e redes de contato dão energia ao seu caminho. Há espírito de equipe e visão de
+futuro. O desafio é não se perder na identidade do grupo e manter claros os seus próprios
+objetivos.
+"""
+12 = """
+Com o Sol na casa 12, a sua identidade se forma em grande parte no mundo interior. Há
+sensibilidade, vida imaginativa rica e interesse por espiritualidade, arte ou trabalhos de
+ajuda. Você pode preferir agir nos bastidores. O desafio é não se esconder demais e permitir que
+o seu brilho também seja visto.
+"""
+
+[moon]
+1 = """
+Com a Lua na casa 1, as suas emoções tendem a aparecer com facilidade no rosto e nos gestos. As
+pessoas costumam perceber a sua sensibilidade e a sua capacidade de acolher. O humor pode variar
+com o ambiente. O desafio é cuidar de si sem reagir a tudo e reconhecer quando o que você sente
+vem, na verdade, das pessoas ao redor.
+"""
+2 = """
+Com a Lua na casa 2, você tende a buscar segurança emocional por meio da estabilidade material.
+Ter recursos, conforto e coisas que trazem boas lembranças acalma. Os ganhos podem oscilar ao
+longo da vida. O desafio é não usar o consumo para lidar com as emoções e confiar no seu valor
+interior.
+"""
+3 = """
+Com a Lua na casa 3, as suas emoções se expressam pela comunicação. Conversar, escrever e trocar
+ideias com pessoas próximas traz alívio. Há memória afetiva forte e laços importantes com irmãos
+ou vizinhos. O desafio é não se deixar levar pela inquietação mental e saber quando silenciar.
+"""
+4 = """
+Com a Lua na casa 4, o lar e a família são centrais para o seu bem-estar. Você tende a precisar
+de um refúgio acolhedor, e as raízes, a mãe ou as figuras de cuidado marcam muito a sua vida
+emocional. O desafio é não se prender ao passado e construir também uma segurança interior.
+"""
+5 = """
+Com a Lua na casa 5, as suas emoções encontram expressão na criatividade, no romance e no
+prazer. Brincar, criar e cuidar de crianças ou projetos pessoais alimentam a sua alma. Há calor
+afetivo. O desafio é não buscar no aplauso ou na paixão a única fonte de segurança emocional.
+"""
+6 = """
+Com a Lua na casa 6, o seu bem-estar está ligado à rotina, ao trabalho e ao cuidado com o corpo.
+Ser útil traz conforto, e o humor pode influenciar a saúde. Há dedicação e atenção aos detalhes.
+O desafio é não transformar a preocupação em ansiedade e permitir-se pausas.
+"""
+7 = """
+Com a Lua na casa 7, você tende a buscar nas relações a segurança emocional. Parcerias são muito
+importantes, e há sensibilidade para perceber as necessidades do outro. O desafio é não depender
+do parceiro para se sentir bem e aprender a cuidar das próprias emoções.
+"""
+8 = """
+Com a Lua na casa 8, as suas emoções são profundas e intensas. Você tende a buscar intimidade
+verdadeira e a viver as transformações com grande carga emocional. Há intuição aguçada. O
+desafio é lidar com o medo da perda e permitir que as crises se tornem oportunidades de
+renovação.
+"""
+9 = """
+Com a Lua na casa 9, você tende a encontrar conforto emocional nas viagens, nos estudos e na
+busca de sentido. Filosofias, crenças e culturas diferentes alimentam a sua alma. Há otimismo e
+abertura. O desafio é não fugir das emoções cotidianas em nome de grandes ideais.
+"""
+10 = """
+Com a Lua na casa 10, as suas emoções estão ligadas à carreira e à imagem pública. Você pode
+trabalhar com o público, com cuidado ou com temas afetivos. Há sensibilidade para o que as
+pessoas precisam. O desafio é não depender do reconhecimento externo para se sentir em paz.
+"""
+11 = """
+Com a Lua na casa 11, você tende a encontrar segurança emocional nas amizades e nos grupos. Há
+facilidade para criar laços e acolher pessoas diferentes. Sonhos compartilhados trazem conforto.
+O desafio é não se perder nas necessidades do grupo e reservar espaço para a própria intimidade.
+"""
+12 = """
+Com a Lua na casa 12, a sua vida emocional é profunda, sensível e muitas vezes reservada. Você
+tende a precisar de silêncio e recolhimento para se recompor. Há intuição forte e compaixão. O
+desafio é não guardar sentimentos por tempo demais e buscar formas de expressá-los.
+"""
+
+[mercury]
+1 = """
+Com Mercúrio na casa 1, a sua mente tende a estar à mostra. As pessoas costumam notar a sua
+curiosidade, a sua fala e a agilidade do seu raciocínio. Há facilidade para se comunicar e se
+adaptar. O desafio é a inquietação: desacelerar e escutar ajuda a mostrar a profundidade das
+suas ideias.
+"""
+2 = """
+Com Mercúrio na casa 2, a sua mente tende a se voltar para recursos, valores e questões
+práticas. Há talento para negociar, planejar finanças e ganhar com a comunicação. O desafio é
+não reduzir tudo a cálculo e reconhecer que nem todo valor pode ser medido.
+"""
+3 = """
+Com Mercúrio na casa 3, você tende a ter uma mente curiosa, comunicativa e ágil. Aprender,
+escrever, conversar e circular pela cidade estimulam o seu pensamento. Há talento para ensinar e
+explicar. O desafio é a dispersão: concluir o que começa dá força às suas ideias.
+"""
+4 = """
+Com Mercúrio na casa 4, a sua mente se volta para o lar, a família e as memórias. Conversas em
+casa, histórias familiares e estudos sobre o passado costumam interessar você. Há capacidade de
+reflexão e de compreender as próprias origens. O desafio é rever, com carinho, formas de pensar
+herdadas que já não combinam com quem você é hoje.
+"""
+5 = """
+Com Mercúrio na casa 5, a sua mente é criativa, lúdica e expressiva. Você tende a se comunicar
+com humor, gostar de jogos e ter talento para escrever ou atuar. Há prazer em aprender. O
+desafio é não buscar apenas a atenção e cuidar da profundidade do que comunica.
+"""
+6 = """
+Com Mercúrio na casa 6, a sua mente é prática, organizada e voltada para o trabalho. Há
+habilidade para resolver problemas, analisar detalhes, criar métodos e melhorar processos, e o
+dia a dia costuma ficar mais leve quando há listas e planos. O desafio é a preocupação
+excessiva: aprender a desligar a mente ajuda a preservar a saúde.
+"""
+7 = """
+Com Mercúrio na casa 7, a comunicação é central nas suas relações. Você tende a buscar parceiros
+com quem possa conversar e trocar ideias. Há talento para negociar e mediar. O desafio é não
+depender da opinião do outro para decidir e expressar também o que pensa.
+"""
+8 = """
+Com Mercúrio na casa 8, a sua mente é investigativa e profunda. Você tende a se interessar por
+mistérios, psicologia, pesquisas e assuntos que outras pessoas evitam, e sabe guardar segredos.
+Há capacidade de ir ao fundo das questões. O desafio é não se deixar dominar por pensamentos
+obsessivos ou desconfiados.
+"""
+9 = """
+Com Mercúrio na casa 9, a sua mente busca sentido, conhecimento e horizontes amplos. Estudos
+superiores, idiomas, viagens e filosofias estimulam o seu pensamento, e há talento para ensinar,
+escrever e publicar. O desafio é cuidar dos detalhes, verificar as fontes e não generalizar
+demais a partir de poucas experiências.
+"""
+10 = """
+Com Mercúrio na casa 10, a comunicação tende a ser importante na carreira. Você pode se destacar
+falando, escrevendo, ensinando ou negociando, e há habilidade para planejar os passos da vida
+profissional. O desafio é cuidar da coerência entre o que diz e o que faz publicamente, para que
+a sua palavra ganhe peso.
+"""
+11 = """
+Com Mercúrio na casa 11, a sua mente se estimula em grupos, redes e conversas coletivas. Há
+facilidade para fazer contatos, trocar ideias e planejar projetos com amigos, e muitas
+oportunidades chegam por indicação. O desafio é não se dispersar entre tantas conexões e
+aprofundar as amizades que importam.
+"""
+12 = """
+Com Mercúrio na casa 12, a sua mente é intuitiva, reservada e imaginativa. Você tende a pensar
+muito antes de falar e a perceber o que está nas entrelinhas. Há talento para escrita, pesquisa
+e reflexão interior. O desafio é expressar as ideias com clareza e confiança.
+"""
+
+[venus]
+1 = """
+Com Vênus na casa 1, você tende a transmitir charme, gentileza e senso estético. As pessoas
+costumam se sentir à vontade na sua presença. Há facilidade para agradar e criar harmonia. O
+desafio é não depender da aprovação alheia e valorizar a sua beleza interior.
+"""
+2 = """
+Com Vênus na casa 2, você tende a valorizar o conforto, a beleza e a estabilidade material. Há
+talento para atrair recursos e apreciar os prazeres da vida. O desafio é o excesso de gastos ou
+o apego aos bens: a segurança afetiva não depende apenas do que se possui.
+"""
+3 = """
+Com Vênus na casa 3, você tende a se comunicar com doçura, charme e diplomacia. As relações com
+irmãos, vizinhos e colegas costumam ser afetuosas. Há talento para escrever e falar de forma
+agradável. O desafio é não evitar conversas difíceis para manter a harmonia.
+"""
+4 = """
+Com Vênus na casa 4, o lar tende a ser um lugar de beleza, afeto e acolhimento. Você valoriza a
+família e gosta de criar um ambiente harmonioso. Há laços afetivos fortes com as raízes. O
+desafio é não idealizar o passado nem evitar conflitos familiares necessários.
+"""
+5 = """
+Com Vênus na casa 5, o amor, a criatividade e o prazer têm grande importância. Você tende a
+viver romances intensos, gostar de arte e se divertir com facilidade. Há charme e alegria. O
+desafio é não buscar no prazer uma fuga e equilibrar paixão e compromisso.
+"""
+6 = """
+Com Vênus na casa 6, você tende a encontrar prazer no trabalho, na rotina e no cuidado com o
+corpo. Ambientes harmoniosos e relações cordiais com colegas fazem diferença. O desafio é não se
+acomodar e cuidar para que o desejo de agradar não vire excesso de trabalho.
+"""
+7 = """
+Com Vênus na casa 7, as parcerias são uma fonte importante de felicidade. Você tende a atrair
+relações harmoniosas e valorizar o compromisso. Há talento para a diplomacia. O desafio é não
+abrir mão das próprias vontades para manter a paz e escolher parcerias que respeitem a sua
+individualidade.
+"""
+8 = """
+Com Vênus na casa 8, o amor tende a ser intenso, profundo e transformador. A intimidade é
+essencial, e pode haver benefícios por meio de recursos compartilhados, heranças ou sociedades.
+O desafio é lidar com ciúme, posse e com o medo de perder quem se ama, confiando que a entrega
+não precisa de controle.
+"""
+9 = """
+Com Vênus na casa 9, você tende a se encantar por culturas, viagens, estudos e filosofias. O
+amor pode surgir longe de casa ou com pessoas de outras origens. Há idealismo e generosidade. O
+desafio é não idealizar demais as relações nem os lugares distantes.
+"""
+10 = """
+Com Vênus na casa 10, o seu charme, a sua diplomacia ou o seu talento artístico tendem a ganhar
+reconhecimento público. A carreira pode envolver beleza, arte, moda ou relações públicas, e as
+boas relações abrem portas. O desafio é não depender da imagem e cuidar da autenticidade no que
+você mostra ao mundo.
+"""
+11 = """
+Com Vênus na casa 11, você tende a ter amizades afetuosas e a se dar bem em grupos. O amor pode
+surgir entre amigos. Há talento para unir pessoas e criar harmonia coletiva. O desafio é não se
+perder em relações superficiais e valorizar laços mais profundos.
+"""
+12 = """
+Com Vênus na casa 12, o amor tende a ter um lado secreto, sensível ou espiritual. Há compaixão,
+talento artístico e capacidade de amar sem esperar retorno, às vezes cuidando de quem precisa. O
+desafio é não viver relações escondidas ou idealizadas e permitir-se receber afeto de forma
+aberta.
+"""
+
+[mars]
+1 = """
+Com Marte na casa 1, a sua energia tende a ser visível, direta e assertiva. Você costuma agir
+com iniciativa e coragem, e pode transmitir espírito competitivo. Há vitalidade física e
+disposição para começar. O desafio é a impulsividade e a irritação: canalizar essa força em
+atividades e metas claras evita conflitos desnecessários.
+"""
+2 = """
+Com Marte na casa 2, você tende a empregar muita energia para conquistar recursos e segurança.
+Há determinação para ganhar dinheiro, desenvolver talentos produtivos e defender o que é seu. O
+desafio é a impulsividade com gastos e a tendência a se envolver em disputas por posses ou por
+valores.
+"""
+3 = """
+Com Marte na casa 3, a sua energia se expressa pela comunicação e pelo pensamento. Você tende a
+falar com franqueza, gostar de debates, aprender rápido e se movimentar bastante no dia a dia.
+Há agilidade mental. O desafio é a língua afiada: escolher as palavras evita conflitos com
+pessoas próximas.
+"""
+4 = """
+Com Marte na casa 4, a sua energia tende a se voltar para o lar e a família. Pode haver muita
+atividade em casa ou conflitos familiares que pedem atenção. Há força para proteger os seus. O
+desafio é não descarregar no ambiente íntimo as tensões de fora.
+"""
+5 = """
+Com Marte na casa 5, a sua energia se expressa na criatividade, nos esportes e no romance. Há
+paixão, competitividade saudável e vontade de viver intensamente, colocando o coração no que
+faz. Hobbies físicos e projetos criativos são ótimos canais. O desafio é o excesso de risco e a
+impulsividade nas relações amorosas.
+"""
+6 = """
+Com Marte na casa 6, você tende a colocar muita energia no trabalho e na rotina. Há eficiência,
+disposição e vontade de resolver problemas, e você costuma trabalhar bem com metas e prazos. O
+desafio é a tensão e o estresse: atividade física regular e pausas ajudam a cuidar da saúde e do
+humor.
+"""
+7 = """
+Com Marte na casa 7, as relações tendem a ser intensas e dinâmicas. Você pode atrair parcerias
+de personalidade forte ou viver conflitos que estimulam o crescimento dos dois lados. Há energia
+para defender acordos e lutar pelo que é justo. O desafio é transformar disputa em cooperação,
+sem ver o outro como adversário.
+"""
+8 = """
+Com Marte na casa 8, a sua energia é intensa e voltada para transformações profundas. Há coragem
+para enfrentar crises, paixão na intimidade e determinação para resolver questões difíceis. O
+desafio é lidar com disputas de poder, ciúme e conflitos ligados a recursos compartilhados,
+buscando acordos claros.
+"""
+9 = """
+Com Marte na casa 9, você tende a agir em nome de crenças, ideais e causas. Há entusiasmo para
+viajar, estudar, explorar e defender aquilo em que acredita, e a aventura costuma revigorar
+você. O desafio é o fanatismo ou a impaciência com opiniões diferentes, que fecham caminhos de
+aprendizado.
+"""
+10 = """
+Com Marte na casa 10, a sua energia se volta para a carreira e a realização. Há ambição,
+coragem, capacidade de liderança e vontade de construir um nome pelo próprio esforço. O desafio
+é a competição excessiva e os conflitos com figuras de autoridade: estratégia e paciência levam
+mais longe que o confronto.
+"""
+11 = """
+Com Marte na casa 11, você tende a mobilizar grupos, defender causas e agir em projetos
+coletivos. Há energia para liderar amigos e iniciativas e coragem para lutar por um futuro
+melhor. O desafio é evitar disputas dentro dos grupos e respeitar o ritmo e as ideias das outras
+pessoas.
+"""
+12 = """
+Com Marte na casa 12, a sua energia tende a agir nos bastidores. Pode haver dificuldade em
+expressar a raiva diretamente ou tendência a guardar tensões até que pesem. O desafio é
+encontrar canais saudáveis para a ação, como esportes, arte, meditação ativa ou trabalhos de
+ajuda.
+"""
+
+[jupiter]
+1 = """
+Com Júpiter na casa 1, você tende a transmitir otimismo, generosidade e confiança. A sua presença
+costuma animar as pessoas, e há uma sensação de que as portas se abrem quando você se mostra com
+entusiasmo. O desafio é o excesso: exagerar na autoconfiança, nas promessas ou nos hábitos pede
+atenção aos limites do corpo e do tempo.
+"""
+2 = """
+Com Júpiter na casa 2, você tende a ter facilidade para atrair recursos e multiplicar talentos. Há
+generosidade com o que possui e confiança de que a vida provê. As oportunidades financeiras
+costumam surgir quando você valoriza as próprias habilidades. O desafio é o desperdício: gastar
+com consciência garante que a abundância se mantenha.
+"""
+3 = """
+Com Júpiter na casa 3, você tende a crescer por meio da comunicação, dos estudos e das trocas do
+cotidiano. Há facilidade para aprender, ensinar e fazer contatos, e as relações com irmãos ou
+vizinhos podem ser fonte de apoio. O desafio é a dispersão e o excesso de palavras: falar menos e
+aprofundar mais amplia o alcance das suas ideias.
+"""
+4 = """
+Com Júpiter na casa 4, o lar tende a ser um lugar de proteção, abundância e crescimento. Há laços
+familiares generosos e um sentimento de segurança que vem das raízes. Muitas vezes, a vida
+melhora com o tempo e com a construção de um espaço próprio. O desafio é não se acomodar no
+conforto familiar quando o mundo chama.
+"""
+5 = """
+Com Júpiter na casa 5, a criatividade, o prazer e o romance tendem a trazer crescimento e alegria.
+Há generosidade afetiva, talento artístico e uma relação calorosa com crianças ou projetos
+pessoais. A vida costuma sorrir quando você se diverte. O desafio é não exagerar nos riscos, nos
+gastos com lazer ou na busca por aplausos.
+"""
+6 = """
+Com Júpiter na casa 6, você tende a crescer por meio do trabalho, do serviço e do cuidado com a
+saúde. Há boas relações com colegas, disposição para ajudar e oportunidades que surgem do esforço
+diário. O desafio é não assumir tarefas demais nem descuidar do corpo por excesso de confiança na
+própria resistência.
+"""
+7 = """
+Com Júpiter na casa 7, as parcerias tendem a trazer crescimento, oportunidades e aprendizado. Você
+costuma atrair pessoas generosas, que ampliam os seus horizontes. Há talento para cooperar e
+negociar. O desafio é não idealizar o outro nem esperar que a relação resolva tudo: o crescimento
+é melhor quando é mútuo.
+"""
+8 = """
+Com Júpiter na casa 8, você tende a crescer atravessando crises e transformações profundas. Pode
+haver benefícios por meio de recursos compartilhados, heranças ou sociedades, e há fé na
+capacidade de renascer. O desafio é o excesso de confiança em assuntos financeiros conjuntos e a
+dificuldade de soltar o controle na intimidade.
+"""
+9 = """
+Com Júpiter na casa 9, a busca de sentido tende a ser uma grande fonte de crescimento. Viagens,
+estudos superiores, filosofias e culturas diferentes abrem portas. Há otimismo, fé e talento para
+ensinar. O desafio é não achar que tem a verdade nas mãos e lembrar que a sabedoria cresce com a dúvida
+e com o diálogo.
+"""
+10 = """
+Com Júpiter na casa 10, você tende a encontrar oportunidades na carreira e na vida pública. Há
+ambição generosa, capacidade de liderança e uma reputação que costuma crescer com o tempo. O
+reconhecimento pode vir de forma natural. O desafio é não prometer além do possível nem medir o
+seu valor apenas pelo sucesso profissional.
+"""
+11 = """
+Com Júpiter na casa 11, você tende a crescer por meio de amizades, grupos e projetos coletivos. Há
+facilidade para fazer contatos, e muitas oportunidades chegam por indicação. Ideais sociais e
+sonhos compartilhados trazem sentido. O desafio é escolher bem os grupos e não se comprometer com
+mais causas do que consegue sustentar.
+"""
+12 = """
+Com Júpiter na casa 12, você tende a encontrar proteção e crescimento no mundo interior. Há fé,
+compaixão e uma sensação de amparo nos momentos difíceis. Espiritualidade, retiros e trabalhos de
+ajuda podem trazer sentido. O desafio é não fugir da realidade nem se sacrificar além do
+necessário em nome dos outros.
+"""
+
+[saturn]
+1 = """
+Com Saturno na casa 1, você tende a se apresentar com seriedade, reserva e senso de
+responsabilidade. Na juventude pode haver timidez ou sensação de peso, que com o tempo se
+transforma em maturidade e autoridade pessoal. O desafio é não se cobrar tanto e permitir
+que a leveza também faça parte da sua imagem.
+"""
+2 = """
+Com Saturno na casa 2, a segurança material tende a ser construída com esforço, disciplina e
+paciência. Pode haver receio de escassez ou dificuldade em se permitir prazeres. Com o tempo, você
+desenvolve estabilidade sólida e um valor próprio bem fundado. O desafio é não deixar o medo
+controlar a relação com o dinheiro.
+"""
+3 = """
+Com Saturno na casa 3, a comunicação e o aprendizado tendem a exigir dedicação. Pode haver
+insegurança para falar ou estudar no início, que se transforma em pensamento preciso e palavra
+confiável. As relações com irmãos ou vizinhos podem envolver responsabilidades. O desafio é não se
+calar por medo de errar.
+"""
+4 = """
+Com Saturno na casa 4, a família e o lar tendem a envolver responsabilidades e lições importantes.
+Pode haver sensação de pouca segurança emocional na infância ou deveres familiares cedo. Com o
+tempo, você constrói uma base interior sólida. O desafio é permitir-se receber cuidado e criar um
+lar acolhedor, não apenas funcional.
+"""
+5 = """
+Com Saturno na casa 5, a criatividade, o romance e o prazer tendem a ser vividos com cautela. Pode
+haver receio de se expor ou dificuldade em brincar sem culpa. Com o tempo, a expressão criativa
+amadurece e ganha consistência. O desafio é permitir-se a alegria espontânea e o risco saudável de
+se mostrar.
+"""
+6 = """
+Com Saturno na casa 6, o trabalho e a rotina tendem a ser levados muito a sério. Há disciplina,
+responsabilidade e capacidade de assumir tarefas difíceis. A saúde pede atenção constante e
+hábitos regulares. O desafio é não se sobrecarregar nem transformar a cobrança interna em
+ansiedade.
+"""
+7 = """
+Com Saturno na casa 7, as relações tendem a ser vividas com seriedade e compromisso. Pode haver
+atração por pessoas mais maduras ou demora para se comprometer. Com o tempo, as parcerias se
+tornam sólidas e confiáveis. O desafio é não transformar o vínculo em obrigação e manter espaço
+para o afeto e a leveza.
+"""
+8 = """
+Com Saturno na casa 8, a intimidade e as transformações tendem a trazer lições profundas. Pode
+haver medo de perder o controle, de confiar ou de lidar com recursos compartilhados. Com o tempo,
+você desenvolve força emocional e maturidade diante das crises. O desafio é aceitar as mudanças
+sem endurecer.
+"""
+9 = """
+Com Saturno na casa 9, as crenças e os estudos tendem a ser levados a sério. Pode haver dúvidas
+sobre o que acreditar ou caminhos acadêmicos mais longos. Com o tempo, você constrói uma visão de
+mundo sólida e coerente. O desafio é não se prender a dogmas e permitir que novas experiências
+ampliem a sua filosofia.
+"""
+10 = """
+Com Saturno na casa 10, a carreira tende a ser construída com esforço, disciplina e paciência. Há
+ambição, senso de responsabilidade e capacidade de chegar a posições de autoridade com o tempo. O
+desafio é não se definir apenas pelas conquistas e equilibrar as exigências profissionais com a
+vida pessoal.
+"""
+11 = """
+Com Saturno na casa 11, as amizades e os grupos tendem a ser poucos, mas duradouros. Pode haver
+sensação de não pertencer ou responsabilidades assumidas em projetos coletivos. Com o tempo, você
+constrói redes sólidas e confiáveis. O desafio é não se isolar e acreditar que os seus sonhos
+também merecem espaço.
+"""
+12 = """
+Com Saturno na casa 12, você tende a carregar responsabilidades silenciosas e medos que nem sempre
+aparecem. Pode haver necessidade de solidão para se reorganizar. Com o tempo, a disciplina
+interior se torna fonte de força, por meio de terapia, espiritualidade ou trabalho nos bastidores.
+O desafio é não se isolar nem guardar culpas antigas.
+"""
+
+[uranus]
+1 = """
+Com Urano na casa 1, você tende a se apresentar de forma original, independente e às vezes
+surpreendente. Há necessidade forte de liberdade e de ser fiel ao próprio jeito, mesmo que isso
+fuja do comum. O desafio é a imprevisibilidade: mudanças bruscas podem confundir quem está ao seu
+redor e cansar você também.
+"""
+2 = """
+Com Urano na casa 2, as finanças e os valores tendem a passar por mudanças inesperadas. Pode haver
+ganhos e perdas súbitos ou talento para ganhar dinheiro de formas inovadoras, com tecnologia ou
+ideias originais. O desafio é criar alguma estabilidade sem abrir mão da liberdade de reinventar o
+próprio caminho.
+"""
+3 = """
+Com Urano na casa 3, a mente tende a ser inventiva, rápida e cheia de ideias originais. Há
+interesse por tecnologia, novidades e formas diferentes de aprender e comunicar. O desafio é a
+dispersão e a impaciência: organizar o pensamento ajuda a transmitir com clareza tanta
+criatividade.
+"""
+4 = """
+Com Urano na casa 4, o lar e a família tendem a ser marcados por mudanças, formas pouco
+convencionais ou necessidade de liberdade. Pode haver mudanças de casa ou uma família diferente do
+padrão. O desafio é construir uma sensação de segurança interior que não dependa de um lugar
+fixo.
+"""
+5 = """
+Com Urano na casa 5, a criatividade, o romance e o prazer tendem a ser vividos de forma original e
+livre. Há talento artístico inovador e atração por relações estimulantes ou fora do comum. O
+desafio é equilibrar a busca por novidade com a capacidade de sustentar compromissos afetivos.
+"""
+6 = """
+Com Urano na casa 6, o trabalho e a rotina tendem a precisar de variedade e liberdade. Há talento
+para inovar métodos, usar tecnologia e resolver problemas de forma criativa. O desafio é a
+inquietação com rotinas fixas e o cuidado com o sistema nervoso, que pede pausas e regularidade.
+"""
+7 = """
+Com Urano na casa 7, as relações tendem a precisar de liberdade, originalidade e respeito à
+individualidade. Pode haver atração por pessoas diferentes ou parcerias que começam e mudam de
+forma inesperada. O desafio é conciliar a independência com o compromisso e a estabilidade que um
+vínculo também pede.
+"""
+8 = """
+Com Urano na casa 8, as transformações tendem a acontecer de forma súbita e libertadora. Há
+interesse por temas profundos, como psicologia e mistérios, e capacidade de romper padrões
+emocionais antigos. O desafio é lidar com mudanças inesperadas em recursos compartilhados e com a
+intensidade da intimidade.
+"""
+9 = """
+Com Urano na casa 9, você tende a buscar conhecimento e sentido de forma independente e
+inovadora. Há atração por filosofias alternativas, viagens inesperadas e ideias que desafiam o
+convencional. O desafio é não rejeitar toda tradição e encontrar uma visão própria que seja
+consistente.
+"""
+10 = """
+Com Urano na casa 10, a carreira tende a seguir caminhos originais, com mudanças e reinvenções.
+Há talento para inovar, trabalhar com tecnologia ou atuar em áreas pouco convencionais. O desafio
+é lidar com figuras de autoridade e com a instabilidade profissional, buscando liberdade sem
+perder a direção.
+"""
+11 = """
+Com Urano na casa 11, as amizades e os grupos tendem a ser variados, originais e estimulantes. Há
+interesse por causas sociais, tecnologia e projetos inovadores. O desafio é sustentar vínculos ao
+longo do tempo, já que pessoas e grupos podem entrar e sair da sua vida com rapidez.
+"""
+12 = """
+Com Urano na casa 12, você tende a ter intuições súbitas e uma vida interior inquieta e criativa.
+Há interesse por espiritualidade alternativa, psicologia ou formas originais de autoconhecimento. O
+desafio é integrar essas percepções ao cotidiano e lidar com ansiedades que surgem sem aviso.
+"""
+
+[neptune]
+1 = """
+Com Netuno na casa 1, você tende a transmitir sensibilidade, mistério e uma aura difícil de
+definir. As pessoas podem projetar em você as próprias expectativas. Há empatia, imaginação e
+talento artístico. O desafio é ter clareza sobre quem você é e proteger a própria energia dos
+ambientes e das pessoas ao redor.
+"""
+2 = """
+Com Netuno na casa 2, a relação com o dinheiro e os valores tende a ser idealista ou pouco
+definida. Pode haver talento para ganhar com arte, espiritualidade ou atividades criativas. O
+desafio é a confusão financeira: organizar as contas e definir o que realmente tem valor evita
+perdas e desilusões.
+"""
+3 = """
+Com Netuno na casa 3, a mente tende a ser imaginativa, intuitiva e poética. Há talento para
+escrever, contar histórias e perceber o que não é dito. O desafio é a clareza: confirmar
+informações, organizar ideias e evitar mal-entendidos com pessoas próximas torna a comunicação
+mais eficiente.
+"""
+4 = """
+Com Netuno na casa 4, o lar e a família tendem a ter uma atmosfera sensível, idealizada ou difícil
+de definir. Pode haver forte ligação emocional com as raízes ou desejo de um lar perfeito. O
+desafio é enxergar a família com realismo e construir um refúgio interior verdadeiro.
+"""
+5 = """
+Com Netuno na casa 5, a criatividade e o romance tendem a ser vividos com sensibilidade e
+imaginação. Há talento artístico, especialmente em música, dança ou cinema, e um amor romântico e
+idealista. O desafio é não se perder em fantasias amorosas e escolher relações que existam de fato.
+"""
+6 = """
+Com Netuno na casa 6, o trabalho tende a buscar sentido, cuidado e inspiração. Há vocação para
+ajudar, curar ou atuar com arte. O desafio é a rotina confusa e a saúde sensível: hábitos
+regulares, limites claros no trabalho e atenção ao corpo ajudam a manter o equilíbrio.
+"""
+7 = """
+Com Netuno na casa 7, as relações tendem a ser vividas com idealismo, romantismo e compaixão. Há
+capacidade de compreender profundamente o outro. O desafio é não idealizar demais nem se
+sacrificar pela outra pessoa: enxergar a pessoa real e preservar os próprios limites evita
+desilusões.
+"""
+8 = """
+Com Netuno na casa 8, a intimidade e as transformações tendem a ter um caráter espiritual ou
+misterioso. Há intuição profunda e interesse pelo oculto. O desafio é a confusão em questões
+financeiras compartilhadas e a necessidade de clareza e confiança nos vínculos íntimos.
+"""
+9 = """
+Com Netuno na casa 9, a busca de sentido tende a ser espiritual, idealista e inspirada. Há
+atração por religiões, filosofias, viagens a lugares sagrados e conhecimentos místicos. O desafio
+é não aceitar crenças sem questionar e manter o discernimento diante de promessas grandiosas.
+"""
+10 = """
+Com Netuno na casa 10, a carreira tende a envolver arte, cuidado, espiritualidade ou causas
+humanitárias. A imagem pública pode ser inspiradora, mas difícil de definir. O desafio é a
+indefinição profissional: dar contornos práticos aos sonhos ajuda a construir uma trajetória
+consistente.
+"""
+11 = """
+Com Netuno na casa 11, as amizades e os grupos tendem a ser ligados a ideais, arte ou
+espiritualidade. Há compaixão e desejo de contribuir para um mundo melhor. O desafio é escolher
+bem as pessoas em quem confia e não se decepcionar com expectativas idealizadas sobre os amigos.
+"""
+12 = """
+Com Netuno na casa 12, a vida interior tende a ser rica, sensível e espiritual. Há intuição forte,
+compaixão e talento para a arte, a meditação ou o cuidado. O desafio é proteger a própria energia,
+evitar fugas da realidade e encontrar formas concretas de expressar o que sente.
+"""
+
+[pluto]
+1 = """
+Com Plutão na casa 1, você tende a transmitir intensidade, magnetismo e força. A sua presença
+costuma provocar reações fortes, e a vida pode passar por grandes renascimentos pessoais. O
+desafio é usar esse poder de forma consciente, sem controlar os outros nem se esconder atrás de
+uma armadura.
+"""
+2 = """
+Com Plutão na casa 2, a relação com dinheiro e valores tende a passar por transformações
+profundas. Há capacidade de reconstruir recursos e de gerar valor a partir de crises. O desafio é
+o apego e o controle: entender que segurança verdadeira vem de dentro ajuda a lidar com perdas e
+ganhos.
+"""
+3 = """
+Com Plutão na casa 3, a mente tende a ser investigativa, profunda e persuasiva. As palavras têm
+peso, e há talento para pesquisar e revelar verdades escondidas. O desafio é não usar a
+comunicação para manipular e lidar com intensidade nas relações com irmãos ou pessoas próximas.
+"""
+4 = """
+Com Plutão na casa 4, o lar e a família tendem a ser cenário de transformações profundas. Pode
+haver heranças emocionais intensas a serem compreendidas. Há grande força interior. O desafio é
+curar o passado e construir um lar onde exista poder compartilhado, e não controle.
+"""
+5 = """
+Com Plutão na casa 5, a criatividade e o amor tendem a ser vividos com paixão e intensidade. Há
+poder criativo e capacidade de transformar experiências em arte. O desafio é o ciúme e o desejo de
+controle nos romances, além de cuidar para que o prazer não se torne obsessão.
+"""
+6 = """
+Com Plutão na casa 6, o trabalho e a saúde tendem a passar por transformações importantes. Há
+capacidade de reformar métodos, investigar problemas e trabalhar com intensidade. O desafio é não
+se esgotar e prestar atenção aos sinais do corpo, que pedem mudanças de hábitos.
+"""
+7 = """
+Com Plutão na casa 7, as relações tendem a ser intensas, magnéticas e transformadoras. As
+parcerias podem provocar mudanças profundas na sua vida. O desafio é lidar com disputas de poder e
+ciúme, buscando vínculos em que ambos cresçam sem dominação.
+"""
+8 = """
+Com Plutão na casa 8, a intimidade, as crises e os recursos compartilhados tendem a ter grande
+peso na sua vida. Há capacidade extraordinária de renascer e interesse por mistérios e
+psicologia. O desafio é soltar o controle e confiar nos processos de transformação.
+"""
+9 = """
+Com Plutão na casa 9, a busca de sentido tende a ser intensa e transformadora. Crenças podem mudar
+radicalmente ao longo da vida, e há desejo de ir fundo em filosofias e culturas. O desafio é não
+cair no fanatismo e respeitar outras verdades.
+"""
+10 = """
+Com Plutão na casa 10, a carreira tende a envolver poder, influência e transformações profundas.
+Há ambição intensa e capacidade de reconstruir a trajetória profissional mais de uma vez. O
+desafio é exercer autoridade com ética e lidar com conflitos de poder no ambiente de trabalho.
+"""
+11 = """
+Com Plutão na casa 11, as amizades e os grupos tendem a ser intensos e transformadores. Há
+capacidade de mobilizar pessoas por causas profundas. O desafio é lidar com disputas de poder nos
+grupos e escolher alianças baseadas em confiança e propósito comum.
+"""
+12 = """
+Com Plutão na casa 12, a vida interior tende a guardar forças intensas e às vezes ocultas. Há
+grande potencial de transformação por meio de terapia, espiritualidade e autoconhecimento. O
+desafio é encarar medos guardados e transformar essa profundidade em cura.
+"""

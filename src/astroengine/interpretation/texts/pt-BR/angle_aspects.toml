@@ -1,0 +1,367 @@
+# Aspectos entre Sol a Plutão e o Ascendente ou o Meio do Céu, por família (ADR-0044):
+# conjunção; harmônicos (sextil, trígono); tensos (quadratura, oposição). Textos originais;
+# revisar antes da publicação. Tratamento por "você", sem palavras flexionadas pelo gênero de
+# quem lê.
+
+[sun-ascendant]
+conjunction = """
+Com o Sol junto ao Ascendente, quem você é por dentro tende a aparecer logo à primeira vista. Há
+presença, vitalidade e uma forma espontânea de se mostrar, e as pessoas costumam perceber a sua
+essência sem muito esforço. O desafio é equilibrar a afirmação pessoal com a escuta, para que o
+seu brilho não ocupe o espaço de todos.
+"""
+flowing = """
+Com o Sol em harmonia com o Ascendente, a sua identidade e a forma como você se apresenta tendem
+a combinar. Há naturalidade, autoconfiança e facilidade para causar boa impressão sem precisar
+representar um papel. O desafio é não se acomodar nessa facilidade e continuar se conhecendo
+além da imagem que funciona bem.
+"""
+tense = """
+Com o Sol em tensão com o Ascendente, pode haver uma diferença entre quem você sente que é e a
+forma como os outros percebem você. Às vezes a primeira impressão não traduz a sua essência, ou
+as relações pedem ajustes constantes. O desafio é integrar essas partes, mostrando com mais
+confiança o que você carrega por dentro.
+"""
+
+[sun-mc]
+conjunction = """
+Com o Sol junto ao Meio do Céu, a carreira e a vida pública tendem a ocupar um lugar central na
+sua identidade. Há desejo de realização, de reconhecimento e de deixar uma marca no mundo, e
+muitas vezes uma vocação clara. O desafio é não confundir o seu valor com o cargo ou com o
+sucesso, reservando espaço para a vida pessoal.
+"""
+flowing = """
+Com o Sol em harmonia com o Meio do Céu, a sua identidade e os seus objetivos profissionais
+tendem a caminhar juntos. Há facilidade para encontrar um trabalho que expresse quem você é e
+para conquistar respeito. O desafio é não se acomodar e continuar buscando metas que façam
+sentido em cada fase da vida.
+"""
+tense = """
+Com o Sol em tensão com o Meio do Céu, pode haver conflito entre o que você deseja para si e o
+que o mundo ou a carreira exigem. Às vezes a vida pessoal e a profissional puxam para lados
+diferentes. O desafio é encontrar uma trajetória que respeite a sua essência, mesmo que isso
+peça escolhas corajosas.
+"""
+
+[moon-ascendant]
+conjunction = """
+Com a Lua junto ao Ascendente, as suas emoções tendem a ficar visíveis no rosto, nos gestos e
+nas reações. Há sensibilidade, receptividade e uma capacidade de acolher que as pessoas percebem
+logo. O humor pode variar conforme o ambiente. O desafio é cuidar de si sem absorver tudo o que
+acontece ao redor.
+"""
+flowing = """
+Com a Lua em harmonia com o Ascendente, você tende a expressar o que sente com naturalidade e a
+criar empatia com facilidade. Há uma presença acolhedora, que deixa as pessoas à vontade. O
+desafio é lembrar que as suas necessidades também merecem atenção, e não apenas as dos outros.
+"""
+tense = """
+Com a Lua em tensão com o Ascendente, pode haver uma diferença entre o que você sente e o que
+mostra. Às vezes as emoções aparecem em momentos inesperados, ou ficam escondidas por trás de
+outra imagem. Nas relações, isso pode gerar mal-entendidos. O desafio é reconhecer os próprios
+sentimentos e comunicá-los com clareza.
+"""
+
+[moon-mc]
+conjunction = """
+Com a Lua junto ao Meio do Céu, as emoções e a vida pública tendem a estar ligadas. Você pode
+trabalhar com pessoas, cuidado, alimentação ou temas afetivos, e a sua imagem costuma transmitir
+sensibilidade. A carreira pode ter fases. O desafio é não depender do reconhecimento externo
+para se sentir em paz.
+"""
+flowing = """
+Com a Lua em harmonia com o Meio do Céu, há equilíbrio entre a vida emocional e a profissional.
+Você tende a perceber o que as pessoas precisam, o que favorece trabalhos com o público e com
+cuidado. O desafio é não deixar a dedicação aos outros apagar as suas próprias ambições.
+"""
+tense = """
+Com a Lua em tensão com o Meio do Céu, pode haver conflito entre as necessidades da família ou
+da vida íntima e as exigências da carreira. Às vezes é difícil conciliar casa e trabalho. O
+desafio é encontrar um arranjo em que os dois mundos sejam cuidados, sem culpa por priorizar um
+deles em certos momentos.
+"""
+
+[mercury-ascendant]
+conjunction = """
+Com Mercúrio junto ao Ascendente, a sua mente tende a estar à mostra. Você costuma se apresentar
+pela conversa, pela curiosidade e pela agilidade de pensamento, e as pessoas notam logo a sua
+inteligência. O desafio é a inquietação: desacelerar e escutar ajuda a mostrar a profundidade
+das suas ideias.
+"""
+flowing = """
+Com Mercúrio em harmonia com o Ascendente, você tende a se comunicar com facilidade e a causar
+boa impressão pela palavra. Há clareza, bom humor e habilidade para se adaptar a pessoas
+diferentes. O desafio é usar esse talento também para ouvir e aprofundar as conversas.
+"""
+tense = """
+Com Mercúrio em tensão com o Ascendente, pode haver descompasso entre o que você pensa e o que
+consegue expressar. Às vezes as palavras saem apressadas, ou a mente se agita diante dos outros.
+O desafio é organizar o pensamento antes de falar e confiar que as suas ideias merecem ser
+ouvidas.
+"""
+
+[mercury-mc]
+conjunction = """
+Com Mercúrio junto ao Meio do Céu, a comunicação tende a ser central na carreira. Falar,
+escrever, ensinar, negociar ou trabalhar com informação pode ser o seu caminho, e a sua imagem
+pública se associa à inteligência. O desafio é cuidar da coerência entre o que você diz e o que
+faz.
+"""
+flowing = """
+Com Mercúrio em harmonia com o Meio do Céu, você tende a usar a inteligência e a palavra a favor
+dos seus objetivos profissionais. Há habilidade para planejar a carreira e para se comunicar com
+pessoas influentes. O desafio é não se dispersar entre muitas oportunidades ao mesmo tempo.
+"""
+tense = """
+Com Mercúrio em tensão com o Meio do Céu, pode haver dúvidas sobre a direção profissional ou
+dificuldade em comunicar os seus objetivos. Às vezes muitas opções confundem as escolhas. O
+desafio é definir prioridades e expressar com clareza o que você deseja construir.
+"""
+
+[venus-ascendant]
+conjunction = """
+Com Vênus junto ao Ascendente, há charme, gentileza e senso estético na forma como você se
+apresenta. As pessoas costumam se sentir à vontade na sua presença, e há facilidade para criar
+harmonia. O desafio é não depender da aprovação alheia e valorizar também o que não é agradável
+aos olhos dos outros.
+"""
+flowing = """
+Com Vênus em harmonia com o Ascendente, você tende a atrair afeto e simpatia com naturalidade.
+Há diplomacia, bom gosto e talento para tornar os encontros mais agradáveis. O desafio é não
+evitar conflitos necessários só para manter a boa impressão.
+"""
+tense = """
+Com Vênus em tensão com o Ascendente, pode haver dificuldade em equilibrar o que você deseja nas
+relações e a forma como se apresenta. Às vezes o desejo de agradar entra em conflito com a
+autenticidade. O desafio é encontrar uma beleza que nasça de dentro e escolher vínculos que
+acolham quem você é.
+"""
+
+[venus-mc]
+conjunction = """
+Com Vênus junto ao Meio do Céu, a carreira tende a envolver beleza, arte, relações públicas ou
+diplomacia. A sua imagem pública costuma ser agradável, e as boas relações abrem portas
+profissionais. O desafio é não depender da imagem e cuidar da autenticidade no que você mostra
+ao mundo.
+"""
+flowing = """
+Com Vênus em harmonia com o Meio do Céu, você tende a encontrar prazer no trabalho e boa
+acolhida nos ambientes profissionais. Há talento para negociar, unir pessoas e criar beleza. O
+desafio é não se acomodar no conforto e continuar desenvolvendo os seus talentos.
+"""
+tense = """
+Com Vênus em tensão com o Meio do Céu, pode haver conflito entre a vida afetiva e as exigências
+profissionais, ou entre o prazer e o dever. Às vezes é difícil conciliar amor e carreira. O
+desafio é encontrar um equilíbrio em que nenhuma dessas áreas seja sacrificada por completo.
+"""
+
+[mars-ascendant]
+conjunction = """
+Com Marte junto ao Ascendente, a sua energia tende a ser visível, direta e assertiva. Você
+costuma agir com iniciativa e coragem, e a sua presença transmite força e determinação. O
+desafio é a impulsividade: canalizar essa energia em atividades físicas e metas claras evita
+atritos desnecessários.
+"""
+flowing = """
+Com Marte em harmonia com o Ascendente, você tende a agir com confiança e a se afirmar sem
+agressividade. Há vitalidade, coragem e disposição para começar coisas novas. O desafio é usar
+essa energia com propósito, sem desperdiçá-la em disputas pequenas.
+"""
+tense = """
+Com Marte em tensão com o Ascendente, pode haver conflitos nas relações ou dificuldade em lidar
+com a própria raiva. Às vezes a energia sai em forma de impaciência ou confronto. O desafio é
+transformar essa força em ação construtiva e aprender a se afirmar sem ferir os outros.
+"""
+
+[mars-mc]
+conjunction = """
+Com Marte junto ao Meio do Céu, a sua energia se volta com força para a carreira e as
+conquistas. Há ambição, coragem e capacidade de liderança, e você tende a construir o próprio
+caminho com iniciativa. O desafio é a competição excessiva e os conflitos com figuras de
+autoridade.
+"""
+flowing = """
+Com Marte em harmonia com o Meio do Céu, você tende a transformar a sua energia em realizações
+profissionais. Há disposição, foco e coragem para assumir desafios e responsabilidades. O
+desafio é respeitar os próprios limites e não se esgotar em nome do sucesso.
+"""
+tense = """
+Com Marte em tensão com o Meio do Céu, pode haver conflitos no trabalho, impaciência com
+hierarquias ou dificuldade em equilibrar ambição e vida pessoal. O desafio é canalizar a energia
+com estratégia, escolhendo as batalhas certas e construindo resultados com persistência.
+"""
+
+[jupiter-ascendant]
+conjunction = """
+Com Júpiter junto ao Ascendente, você tende a transmitir otimismo, generosidade e confiança. A
+sua presença costuma animar as pessoas, e há uma sensação de que as portas se abrem quando você
+se mostra. O desafio é o excesso, seja de autoconfiança, de promessas ou de indulgências.
+"""
+flowing = """
+Com Júpiter em harmonia com o Ascendente, você tende a atrair boas oportunidades e pessoas
+generosas. Há bom humor, fé na vida e facilidade para crescer com as experiências. O desafio é
+não contar só com a sorte e transformar o otimismo em esforço consistente.
+"""
+tense = """
+Com Júpiter em tensão com o Ascendente, pode haver tendência a exagerar, prometer demais ou
+subestimar limites nas relações e no cuidado com o corpo. Há uma grande vontade de expandir e de
+viver tudo intensamente. O desafio é encontrar medida, equilibrando generosidade e realismo.
+"""
+
+[jupiter-mc]
+conjunction = """
+Com Júpiter junto ao Meio do Céu, a carreira tende a trazer oportunidades, crescimento e
+reconhecimento. Há ambição generosa, visão ampla e capacidade de inspirar pessoas. O desafio é
+não prometer além do possível nem medir o seu valor apenas pelo sucesso profissional.
+"""
+flowing = """
+Com Júpiter em harmonia com o Meio do Céu, você tende a crescer profissionalmente com
+naturalidade. Há boa reputação, apoio de pessoas influentes e oportunidades que surgem no
+momento certo. O desafio é aproveitar essas portas abertas com dedicação e responsabilidade.
+"""
+tense = """
+Com Júpiter em tensão com o Meio do Céu, pode haver expectativas grandes demais na carreira ou
+dificuldade em escolher entre muitas oportunidades. Há desejo intenso de crescer. O desafio é
+planejar com realismo e manter o foco nos objetivos que realmente importam.
+"""
+
+[saturn-ascendant]
+conjunction = """
+Com Saturno junto ao Ascendente, você tende a se apresentar com seriedade, reserva e senso de
+responsabilidade. Pode haver timidez na juventude, que com o tempo se transforma em maturidade e
+autoridade. O desafio é não se cobrar tanto e permitir que a leveza também faça parte da sua
+imagem.
+"""
+flowing = """
+Com Saturno em harmonia com o Ascendente, você tende a transmitir confiabilidade e maturidade.
+As pessoas costumam reconhecer a sua seriedade e a sua capacidade de cumprir compromissos. O
+desafio é não se fechar demais na prudência e se permitir mais espontaneidade.
+"""
+tense = """
+Com Saturno em tensão com o Ascendente, pode haver insegurança na forma de se mostrar ou
+sensação de que as relações exigem esforço. Com o tempo, essa tensão constrói força e
+autoconhecimento. O desafio é não se esconder por medo de julgamento e reconhecer o próprio
+valor.
+"""
+
+[saturn-mc]
+conjunction = """
+Com Saturno junto ao Meio do Céu, a carreira tende a ser construída com disciplina, paciência e
+responsabilidade. Há ambição de longo prazo e capacidade de chegar a posições de autoridade. O
+desafio é não se definir apenas pelas conquistas e equilibrar trabalho e vida pessoal.
+"""
+flowing = """
+Com Saturno em harmonia com o Meio do Céu, você tende a construir uma trajetória sólida e
+respeitada. Há planejamento, persistência e senso de dever, e o reconhecimento costuma crescer
+com o tempo. O desafio é permitir-se arriscar um pouco mais quando surgir uma boa oportunidade.
+"""
+tense = """
+Com Saturno em tensão com o Meio do Céu, pode haver obstáculos na carreira, cobranças intensas
+ou sensação de que o reconhecimento demora. Com persistência, essas dificuldades se tornam
+degraus. O desafio é não desistir diante dos atrasos e cuidar para que a ambição não endureça o
+coração.
+"""
+
+[uranus-ascendant]
+conjunction = """
+Com Urano junto ao Ascendente, você tende a se apresentar de forma original, independente e às
+vezes surpreendente. Há necessidade forte de liberdade e de ser fiel ao próprio jeito. O desafio
+é a imprevisibilidade: mudanças bruscas podem confundir quem está ao seu redor.
+"""
+flowing = """
+Com Urano em harmonia com o Ascendente, você tende a expressar a sua originalidade com leveza.
+Há abertura ao novo, criatividade e facilidade para se adaptar a mudanças. O desafio é dar
+continuidade às ideias e aos projetos depois do entusiasmo inicial.
+"""
+tense = """
+Com Urano em tensão com o Ascendente, pode haver inquietação, mudanças súbitas nas relações ou
+dificuldade em se sentir à vontade com rotinas. Há grande necessidade de espaço. O desafio é
+equilibrar liberdade e compromisso, avisando as pessoas próximas sobre o que você precisa.
+"""
+
+[uranus-mc]
+conjunction = """
+Com Urano junto ao Meio do Céu, a carreira tende a seguir caminhos originais, com mudanças e
+reinvenções ao longo da vida. Há talento para inovar, trabalhar com tecnologia ou atuar de forma
+independente. O desafio é encontrar estabilidade sem abrir mão da liberdade.
+"""
+flowing = """
+Com Urano em harmonia com o Meio do Céu, você tende a ter facilidade para inovar no trabalho e a
+aproveitar mudanças a seu favor. Há criatividade e visão de futuro. O desafio é transformar
+ideias novas em resultados concretos e consistentes.
+"""
+tense = """
+Com Urano em tensão com o Meio do Céu, pode haver instabilidade profissional, conflitos com
+autoridades ou mudanças inesperadas de rumo. Há um desejo intenso de independência e de fazer as
+coisas do seu jeito. O desafio é buscar liberdade com planejamento, sem romper estruturas de
+forma impulsiva.
+"""
+
+[neptune-ascendant]
+conjunction = """
+Com Netuno junto ao Ascendente, você tende a transmitir sensibilidade, mistério e uma aura
+difícil de definir. As pessoas podem projetar em você as próprias expectativas. Há empatia e
+talento artístico. O desafio é ter clareza sobre quem você é e proteger a sua energia.
+"""
+flowing = """
+Com Netuno em harmonia com o Ascendente, você tende a se apresentar com gentileza, imaginação e
+compaixão. Há sensibilidade para perceber o outro e talento para a arte. O desafio é manter os
+pés no chão e não se perder nas necessidades alheias.
+"""
+tense = """
+Com Netuno em tensão com o Ascendente, pode haver confusão sobre a própria imagem, idealização
+nas relações ou dificuldade em impor limites. Há grande sensibilidade. O desafio é buscar
+clareza, enxergar as pessoas como elas são e proteger a sua energia em ambientes intensos.
+"""
+
+[neptune-mc]
+conjunction = """
+Com Netuno junto ao Meio do Céu, a carreira tende a envolver arte, cuidado, espiritualidade ou
+causas humanitárias. A imagem pública pode ser inspiradora, mas difícil de definir. O desafio é
+dar contornos práticos aos sonhos profissionais e evitar ilusões sobre o caminho.
+"""
+flowing = """
+Com Netuno em harmonia com o Meio do Céu, você tende a encontrar sentido em trabalhos criativos
+ou de ajuda ao próximo. Há intuição para escolher caminhos e sensibilidade para o que as pessoas
+precisam. O desafio é transformar a inspiração em uma trajetória concreta.
+"""
+tense = """
+Com Netuno em tensão com o Meio do Céu, pode haver indefinição profissional, idealização da
+carreira ou desilusões com figuras de autoridade. O desafio é buscar clareza sobre os seus
+objetivos, verificar promessas e dar passos concretos na direção do que inspira você.
+"""
+
+[pluto-ascendant]
+conjunction = """
+Com Plutão junto ao Ascendente, você tende a transmitir intensidade, magnetismo e força. A sua
+presença costuma provocar reações fortes, e a vida pode passar por grandes renascimentos
+pessoais. O desafio é usar esse poder de forma consciente, sem controlar os outros nem se
+esconder atrás de uma armadura.
+"""
+flowing = """
+Com Plutão em harmonia com o Ascendente, você tende a ter uma força interior que as pessoas
+percebem e respeitam. Há capacidade de se reinventar e de atravessar crises com coragem. O
+desafio é usar essa intensidade para construir relações profundas e verdadeiras.
+"""
+tense = """
+Com Plutão em tensão com o Ascendente, pode haver disputas de poder nas relações, desconfiança
+ou transformações pessoais intensas. Há uma força enorme a ser trabalhada. O desafio é soltar o
+controle e permitir que as mudanças revelem uma versão mais autêntica de você.
+"""
+
+[pluto-mc]
+conjunction = """
+Com Plutão junto ao Meio do Céu, a carreira tende a envolver poder, influência e transformações
+profundas. Há ambição intensa e capacidade de reconstruir a trajetória mais de uma vez. O
+desafio é exercer autoridade com ética e lidar com conflitos de poder no ambiente profissional.
+"""
+flowing = """
+Com Plutão em harmonia com o Meio do Céu, você tende a ter capacidade de transformar o ambiente
+de trabalho e de crescer a partir de crises. Há determinação e visão estratégica. O desafio é
+usar essa influência de forma positiva e generosa.
+"""
+tense = """
+Com Plutão em tensão com o Meio do Céu, pode haver crises na carreira, conflitos com autoridades
+ou mudanças profissionais radicais. Há força para se reerguer. O desafio é não se deixar dominar
+pela ambição ou pelo medo de perder o controle sobre o próprio caminho.
+"""

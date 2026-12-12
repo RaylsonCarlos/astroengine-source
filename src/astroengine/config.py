@@ -32,6 +32,10 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     # Google Cloud project id: when set, log lines carry the request's Cloud Trace id (ADR-0024).
     gcp_project: str | None = None
+    # Application metrics (ADR-0045): "off", "otlp" (standard OTEL_EXPORTER_OTLP_* variables) or
+    # "gcp" (Google Cloud's Telemetry API with Application Default Credentials; needs
+    # gcp_project and a location in OTEL_RESOURCE_ATTRIBUTES, e.g. cloud.region=<region>).
+    metrics: Literal["off", "otlp", "gcp"] = "off"
     # API keys (ADR-0023). "disabled" for local development and self-hosting; the Docker image
     # sets "required", and then at least one key must be configured or startup fails.
     auth: Literal["required", "disabled"] = "disabled"
@@ -54,6 +58,8 @@ class Settings(BaseSettings):
             raise ValueError("ASTROENGINE_AUTH=required but ASTROENGINE_API_KEYS is empty")
         if self.rate_limit_per_minute < 1 or self.rate_limit_burst < 1:
             raise ValueError("rate limits must be at least 1")
+        if self.metrics == "gcp" and not self.gcp_project:
+            raise ValueError("ASTROENGINE_METRICS=gcp needs ASTROENGINE_GCP_PROJECT")
         if self.max_body_bytes < 1024:
             raise ValueError("max_body_bytes must be at least 1024")
         return self

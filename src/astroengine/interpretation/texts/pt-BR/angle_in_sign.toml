@@ -1,0 +1,174 @@
+# Ascendente e Meio do Céu em cada signo (ADR-0044). Textos originais; revisar antes da
+# publicação. Tratamento por "você", sem palavras flexionadas pelo gênero de quem lê.
+
+[ascendant]
+aries = """
+Com o Ascendente em Áries, você tende a chegar aos lugares com energia e franqueza. A primeira
+impressão costuma ser de alguém direto, que age rápido e não foge de um desafio. Encarar o novo
+de frente é o seu jeito natural de se apresentar ao mundo. O aprendizado está em dosar o
+impulso: ouvir antes de reagir e perceber que nem toda situação pede uma resposta imediata
+torna a sua coragem ainda mais eficaz.
+"""
+taurus = """
+Com o Ascendente em Touro, você tende a transmitir calma, presença e confiabilidade. As pessoas
+costumam sentir que podem contar com você, e o seu ritmo é firme, sem pressa desnecessária. Há
+um gosto pelo conforto, pela beleza simples e pelo que dá prazer aos sentidos. O aprendizado
+está em lidar com mudanças: quando algo sai do previsto, flexibilidade evita que a firmeza se
+transforme em teimosia.
+"""
+gemini = """
+Com o Ascendente em Gêmeos, você tende a se mostrar com curiosidade, leveza e muita conversa.
+Perguntar, comentar e fazer conexões é o seu modo de entrar em qualquer ambiente, e a sua mente
+ágil costuma ser notada logo. A versatilidade abre portas e aproxima pessoas diferentes. O
+aprendizado está em aprofundar: escolher algumas trilhas e permanecer nelas evita que tanta
+energia se espalhe sem chegar a lugar algum.
+"""
+cancer = """
+Com o Ascendente em Câncer, você tende a se aproximar do mundo com cuidado e sensibilidade. Antes
+de se abrir, observa o ambiente e sente se ali existe acolhimento. Depois que confia, oferece
+proteção, memória e um calor que faz as pessoas se sentirem em casa. O aprendizado está em não
+se fechar demais quando algo machuca e em reconhecer que as suas necessidades também merecem
+o cuidado que você oferece aos outros.
+"""
+leo = """
+Com o Ascendente em Leão, você tende a ter uma presença marcante, mesmo sem procurar o centro das
+atenções. Há calor, generosidade e um desejo de se expressar com autenticidade e brilho. As
+pessoas costumam se lembrar de você. O aprendizado está em não depender demais do reconhecimento
+alheio: quando o seu valor vem de dentro, a sua luz fica mais estável e ilumina também quem está
+por perto.
+"""
+virgo = """
+Com o Ascendente em Virgem, você tende a se apresentar com discrição, atenção aos detalhes e
+vontade de ser útil. Observa antes de agir, percebe o que precisa de ajuste e costuma oferecer
+ajuda concreta. A sua presença traz ordem e clareza. O aprendizado está em suavizar a
+autocrítica: nem tudo precisa estar perfeito para ter valor, e permitir-se errar torna o seu
+olhar cuidadoso mais leve, para você e para os outros.
+"""
+libra = """
+Com o Ascendente em Libra, você tende a chegar com cordialidade, charme e atenção ao outro. Há
+um talento para criar harmonia, perceber diferentes lados de uma questão e tornar os ambientes
+mais agradáveis. Relacionar-se é parte essencial do seu caminho. O aprendizado está em não
+sacrificar a própria opinião para evitar conflitos: dizer o que você pensa, com a delicadeza
+que lhe é natural, também é uma forma de equilíbrio.
+"""
+scorpio = """
+Com o Ascendente em Escorpião, você tende a transmitir intensidade e mistério. Observa muito,
+revela pouco no início e percebe o que está por trás das aparências. Quando confia, a entrega é
+profunda e leal. Há uma força que atravessa crises e se renova. O aprendizado está em baixar a
+guarda aos poucos: nem todo mundo representa uma ameaça, e compartilhar vulnerabilidades pode
+fortalecer em vez de expor.
+"""
+sagittarius = """
+Com o Ascendente em Sagitário, você tende a se mostrar com otimismo, franqueza e vontade de
+expandir horizontes. Viagens, ideias, culturas e grandes perguntas despertam o seu entusiasmo,
+e a sua presença costuma animar quem está por perto. O aprendizado está em lidar com limites e
+detalhes: a sinceridade precisa de tato, e as promessas feitas no entusiasmo pedem tempo e
+dedicação para virar realidade.
+"""
+capricorn = """
+Com o Ascendente em Capricórnio, você tende a se apresentar com seriedade, responsabilidade e
+autocontrole. As pessoas costumam confiar na sua capacidade de assumir tarefas e chegar a
+resultados. Há maturidade desde cedo e uma ambição que se constrói passo a passo. O aprendizado
+está em permitir leveza: nem tudo precisa ser conquistado com esforço, e mostrar o lado mais
+afetuoso não diminui a sua competência.
+"""
+aquarius = """
+Com o Ascendente em Aquário, você tende a se mostrar com originalidade e um jeito próprio de ver
+as coisas. Há interesse pelo coletivo, pelo futuro e por ideias que fogem do comum, além de um
+respeito grande pela liberdade de cada pessoa. O aprendizado está em equilibrar independência
+e proximidade: manter distância emocional pode proteger, mas também pode afastar quem gostaria
+de conhecer você de verdade.
+"""
+pisces = """
+Com o Ascendente em Peixes, você tende a se apresentar com sensibilidade, gentileza e uma aura
+sonhadora. Percebe o clima emocional dos ambientes e costuma acolher sem julgamento. Há
+imaginação, compaixão e abertura para o invisível. O aprendizado está em proteger as próprias
+fronteiras: absorver tudo ao redor cansa, e saber dizer não, com a mesma delicadeza com que
+você diz sim, preserva a sua energia.
+"""
+
+[mc]
+aries = """
+Com o Meio do Céu em Áries, a sua vocação tende a pedir iniciativa, autonomia e desafio. Você
+costuma se realizar quando pode abrir caminhos, liderar projetos ou começar algo do zero.
+Ambientes lentos ou muito hierárquicos podem incomodar. O aprendizado na carreira está em
+combinar coragem com constância: a energia de largada é um dom, e aprender a sustentar o ritmo
+transforma impulsos em conquistas reconhecidas.
+"""
+taurus = """
+Com o Meio do Céu em Touro, a sua vocação tende a envolver construção sólida, valor concreto e
+estabilidade. Você costuma se realizar em trabalhos que geram resultados palpáveis, lidam com
+recursos, beleza ou natureza, e crescem com o tempo. A reputação vem da constância. O
+aprendizado na carreira está em aceitar mudanças necessárias: segurança é importante, mas
+oportunidades às vezes pedem um passo fora do conhecido.
+"""
+gemini = """
+Com o Meio do Céu em Gêmeos, a sua vocação tende a passar pela comunicação, pela troca de
+informações e pela variedade. Ensinar, escrever, negociar, conectar pessoas ou atuar em várias
+frentes pode trazer satisfação, e a sua agilidade mental costuma ser notada. O
+aprendizado na carreira está em escolher prioridades: a versatilidade é valiosa, e o foco ajuda
+a transformar talentos diversos numa trajetória coerente.
+"""
+cancer = """
+Com o Meio do Céu em Câncer, a sua vocação tende a envolver cuidado, acolhimento e proteção.
+Trabalhos ligados a pessoas, famílias, alimentação, história ou bem-estar costumam fazer
+sentido, assim como ambientes em que exista confiança e sensação de pertencimento. O
+aprendizado na carreira está em não levar tudo para o lado pessoal e em equilibrar a dedicação
+aos outros com o reconhecimento das próprias ambições.
+"""
+leo = """
+Com o Meio do Céu em Leão, a sua vocação tende a pedir expressão, criatividade e visibilidade.
+Você costuma se realizar quando pode deixar a sua marca, liderar com generosidade ou inspirar
+pessoas com o que cria. Ter o próprio talento reconhecido motiva muito. O aprendizado na
+carreira está em brilhar sem precisar ofuscar: dividir o palco e celebrar o trabalho coletivo
+amplia o alcance da sua luz.
+"""
+virgo = """
+Com o Meio do Céu em Virgem, a sua vocação tende a valorizar competência, método e utilidade.
+Você costuma se realizar quando pode aperfeiçoar processos, resolver problemas concretos ou
+cuidar da saúde e do bem-estar das pessoas. A reputação nasce da qualidade do que entrega. O
+aprendizado na carreira está em não se perder no perfeccionismo e em reconhecer publicamente o
+valor do seu próprio trabalho.
+"""
+libra = """
+Com o Meio do Céu em Libra, a sua vocação tende a envolver parcerias, estética e senso de
+justiça. Mediar, negociar, criar beleza ou trabalhar em colaboração costuma trazer satisfação, e
+a sua imagem pública se associa à elegância e ao equilíbrio. O aprendizado na carreira está em
+tomar decisões firmes mesmo quando nem todos ficarão satisfeitos: a harmonia verdadeira também
+inclui posicionamentos claros.
+"""
+scorpio = """
+Com o Meio do Céu em Escorpião, a sua vocação tende a envolver profundidade, investigação e
+transformação. Trabalhos que lidam com crises, pesquisa, finanças, psicologia ou aquilo que está
+escondido podem atrair você. Há uma capacidade de recomeçar a carreira mais de uma vez com força
+renovada. O aprendizado está em lidar com o poder de forma ética e em confiar nas pessoas com
+quem você trabalha.
+"""
+sagittarius = """
+Com o Meio do Céu em Sagitário, a sua vocação tende a envolver expansão, conhecimento e sentido.
+Ensinar, viajar, publicar, trabalhar com culturas diferentes ou com ideias que ampliam a visão
+de mundo costuma trazer realização. Você tende a buscar uma carreira que faça sentido além do
+salário. O aprendizado está em cuidar dos detalhes práticos e em cumprir com paciência o que o
+entusiasmo prometeu.
+"""
+capricorn = """
+Com o Meio do Céu em Capricórnio, a sua vocação tende a envolver responsabilidade, estrutura e
+metas de longo prazo. Você costuma se realizar construindo uma trajetória sólida, assumindo
+papéis de autoridade ou organizando o que outros não conseguem. A reputação cresce com o tempo
+e com a seriedade. O aprendizado está em não medir o próprio valor só pelas conquistas e em
+reservar espaço para a vida fora do trabalho.
+"""
+aquarius = """
+Com o Meio do Céu em Aquário, a sua vocação tende a envolver inovação, tecnologia, causas
+coletivas ou formas diferentes de trabalhar. Você costuma se realizar quando tem liberdade para
+propor ideias novas e contribuir para algo maior que você. Estruturas rígidas podem sufocar. O
+aprendizado na carreira está em transformar visão em prática e em cooperar com sistemas que,
+mesmo imperfeitos, ajudam as ideias a chegar longe.
+"""
+pisces = """
+Com o Meio do Céu em Peixes, a sua vocação tende a envolver imaginação, cuidado e inspiração.
+Arte, música, espiritualidade, saúde ou trabalhos de ajuda ao próximo costumam fazer sentido,
+assim como caminhos que fogem de definições rígidas. A sua trajetória pode seguir rumos
+inesperados. O aprendizado está em dar contornos práticos aos sonhos e em proteger a própria
+energia em ambientes muito exigentes.
+"""

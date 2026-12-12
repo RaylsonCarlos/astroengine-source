@@ -21,7 +21,7 @@ from pydantic import (
     model_validator,
 )
 
-from astroengine import domain, engine, geo
+from astroengine import domain, engine, geo, metrics
 from astroengine.api.v1.geo import Candidate
 from astroengine.domain import AspectType, LilithType, NodeType, Observer
 from astroengine.engine import Ayanamsa, HouseSystem, Zodiac
@@ -563,6 +563,8 @@ def warnings_out(
         if (cw.code, cw.message) not in seen:
             seen.add((cw.code, cw.message))
             out.append(WarningOut(code=cw.code, message=cw.message))
+    for item in out:
+        metrics.note_warning(item.code)  # counted per code when the request ends (ADR-0045)
     return out
 
 

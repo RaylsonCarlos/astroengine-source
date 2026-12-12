@@ -1,0 +1,85 @@
+# Ênfase e ausência de elementos e modalidades (ADR-0044). Textos originais; revisar antes da
+# publicação. Tratamento por "você", sem palavras flexionadas pelo gênero de quem lê.
+
+[element_emphasis]
+fire = """
+Com o Fogo em destaque, sua energia tende a se acender rápido diante do que é novo. Há em você
+entusiasmo, coragem para começar e uma vontade de viver as coisas em primeira pessoa, sem esperar
+permissão. Essa chama inspira outras pessoas e abre caminhos. O desafio é sustentar o brilho
+depois do impulso inicial: a impaciência, o cansaço súbito e a tendência a agir antes de ouvir
+pedem pausas conscientes, para que a chama aqueça em vez de queimar.
+"""
+earth = """
+Com a Terra em destaque, você tende a confiar no que pode ver, tocar e construir. Há em você
+senso prático, constância e uma relação próxima com o corpo, o tempo e os recursos. Projetos
+ganham forma nas suas mãos porque você valoriza cada etapa. O desafio é não confundir segurança
+com imobilidade: o apego à rotina, o medo do desperdício e a desconfiança do que ainda não tem
+forma podem fechar portas que só se abrem com um pouco de improviso.
+"""
+air = """
+Com o Ar em destaque, sua vida tende a girar em torno de ideias, palavras e encontros. Você
+percebe conexões, compara pontos de vista e precisa de troca para se sentir parte do mundo.
+A curiosidade é uma das suas maiores forças, e conversar é uma forma de pensar. O desafio é
+descer da cabeça para o corpo e para o coração: explicar um sentimento não é o mesmo que senti-lo,
+e muitas possibilidades abertas ao mesmo tempo podem dispersar a sua energia.
+"""
+water = """
+Com a Água em destaque, você tende a perceber o mundo pelo que sente. Há em você empatia,
+memória afetiva e uma capacidade de captar o clima de um lugar antes que alguém diga uma palavra.
+Os vínculos importam muito, e a intuição costuma acertar. O desafio é cuidar das próprias
+margens: absorver as emoções alheias, guardar mágoas ou se proteger demais pode afogar a clareza.
+Dar forma aos sentimentos, pela arte ou pela conversa, ajuda essa água a correr.
+"""
+
+[element_absence]
+fire = """
+Nenhum planeta em signos de Fogo não significa falta de vontade, mas que o entusiasmo talvez não
+surja de forma espontânea. Você pode precisar de um motivo claro antes de agir, ou sentir que a
+coragem vem com esforço. Isso também traz cautela e a capacidade de pensar antes do impulso. Vale
+buscar o que acende você de verdade: movimento, desafios do tamanho certo e pessoas animadas
+costumam despertar esse fogo que está menos à mostra.
+"""
+earth = """
+Nenhum planeta em signos de Terra sugere que o mundo prático talvez não seja o seu território
+natural. Prazos, contas, rotina e cuidados com o corpo podem parecer menos interessantes que
+ideias, sonhos ou sentimentos. Em compensação, há liberdade para imaginar além do que já existe.
+O convite é criar estruturas simples que sustentem os seus planos: pequenos hábitos e metas
+concretas ajudam a transformar inspiração em algo que dura.
+"""
+air = """
+Nenhum planeta em signos de Ar sugere que você talvez viva as coisas de forma mais direta que
+reflexiva. A ação, a sensação ou o sentimento vêm antes da análise, e às vezes falta distância
+para enxergar a situação de fora. Isso traz autenticidade e presença. O convite é cultivar a
+troca de ideias: conversar, escrever ou pedir outros pontos de vista ajuda a nomear o que você
+vive e a se fazer entender por quem pensa de outro jeito.
+"""
+water = """
+Nenhum planeta em signos de Água não significa ausência de sentimentos, mas que eles talvez não
+fluam com facilidade para fora. Você pode preferir resolver, entender ou agir em vez de se
+deixar sentir, e às vezes perceber uma emoção só depois. Isso traz objetividade em momentos
+difíceis. O convite é dar espaço à vida emocional: música, natureza, silêncio e vínculos de
+confiança ajudam a reconhecer o que se move por dentro.
+"""
+
+[modality_emphasis]
+cardinal = """
+Com a modalidade Cardinal em destaque, você tende a ser quem dá o primeiro passo. Iniciar,
+propor, tomar a frente e mudar o rumo das coisas vem com naturalidade, e situações paradas
+costumam incomodar. Essa energia abre caminhos e mobiliza pessoas. O desafio é acompanhar o que
+foi começado até o fim e aceitar que nem tudo depende da sua iniciativa: às vezes a melhor ação
+é esperar o momento certo.
+"""
+fixed = """
+Com a modalidade Fixa em destaque, sua força está na persistência. Quando você se compromete com
+algo, tende a ir até o fim, com lealdade e capacidade de concentração. Você dá estabilidade ao
+que constrói e às pessoas ao redor. O desafio é a rigidez: mudar de opinião, largar o que já não
+serve ou se adaptar a uma surpresa pode custar mais do que precisa. Flexibilidade não apaga a sua
+firmeza, apenas a torna mais sábia.
+"""
+mutable = """
+Com a modalidade Mutável em destaque, você tende a se adaptar com facilidade. Há em você
+versatilidade, curiosidade e uma habilidade para circular entre pessoas, ideias e situações
+diferentes. Mudanças assustam menos, e você costuma achar outra saída quando um caminho se fecha.
+O desafio é a dispersão: muitas frentes abertas, decisões adiadas ou a tendência a se moldar
+demais ao outro podem enfraquecer o seu próprio centro.
+"""

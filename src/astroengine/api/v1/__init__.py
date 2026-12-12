@@ -8,6 +8,7 @@ from astroengine.api.v1 import (
     eclipses,
     ephemeris,
     geo,
+    interpretation,
     progressions,
     returns,
     riseset,
@@ -17,5 +18,16 @@ from astroengine.api.v1 import (
 
 # Every /v1 route needs an API key when authentication is enabled (ADR-0023).
 router = APIRouter(prefix="/v1", dependencies=[Depends(require_client)])
-for module in (geo, chart, transits, progressions, returns, synastry, ephemeris, eclipses, riseset):
+for module in (
+    geo,
+    chart,
+    interpretation,
+    transits,
+    progressions,
+    returns,
+    synastry,
+    ephemeris,
+    eclipses,
+    riseset,
+):
     router.include_router(module.router)
