@@ -22,6 +22,7 @@ class EngineStatus(BaseModel):
 class GeoStatus(BaseModel):
     available: bool
     places: int | None = Field(description="Number of places in the database")
+    snapshot: str | None = Field(description="Pinned GeoNames snapshot the database was built from")
     downloaded_at: str | None = Field(description="When the GeoNames dump was downloaded (UTC)")
     schema_version: str | None
     tzdb_version: str = Field(description="IANA tzdb release used for local-time resolution")
@@ -61,6 +62,7 @@ def health(request: Request) -> Health:
         geo=GeoStatus(
             available=geo_info.available,
             places=int(places) if places else None,
+            snapshot=geo_info.meta.get("snapshot"),
             downloaded_at=geo_info.meta.get("downloaded_at"),
             schema_version=geo_info.meta.get("schema_version"),
             tzdb_version=geo.TZDB_VERSION,

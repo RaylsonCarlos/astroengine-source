@@ -11,12 +11,14 @@ import hashlib
 import math
 import secrets
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from typing import Annotated
 
 from fastapi import Depends, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+
+from astroengine.config import ClientLimit
 
 KEY_PREFIX = "ae_"
 
@@ -43,18 +45,27 @@ def digest(key: str) -> str:
 
 @dataclass
 class _Bucket:
+    rate: float  # tokens per second
+    burst: float
     tokens: float
     updated: float
 
 
 class RateLimiter:
-    """Token bucket per client: `burst` requests at once, refilled at `per_minute`."""
+    """Token bucket per client: `burst` requests at once, refilled at `per_minute`.
+
+    `limits` gives some clients their own values (ADR-0031); the others get the defaults.
+    """
 
     def __init__(
-        self, per_minute: int, burst: int, clock: Callable[[], float] = time.monotonic
+        self,
+        per_minute: int,
+        burst: int,
+        clock: Callable[[], float] = time.monotonic,
+        limits: Mapping[str, ClientLimit] | None = None,
     ) -> None:
-        self.rate = per_minute / 60.0
-        self.burst = float(burst)
+        self.default = ClientLimit(per_minute, burst)
+        self.limits = dict(limits or {})
         self.clock = clock
         # Only authenticated clients get buckets, so the map is bounded by the configured keys.
         self._buckets: dict[str, _Bucket] = {}
@@ -67,13 +78,15 @@ class RateLimiter:
         now = self.clock()
         b = self._buckets.get(client_id)
         if b is None:
-            b = self._buckets[client_id] = _Bucket(self.burst, now)
-        b.tokens = min(self.burst, b.tokens + (now - b.updated) * self.rate)
+            limit = self.limits.get(client_id, self.default)
+            b = _Bucket(limit.per_minute / 60.0, float(limit.burst), float(limit.burst), now)
+            self._buckets[client_id] = b
+        b.tokens = min(b.burst, b.tokens + (now - b.updated) * b.rate)
         b.updated = now
         if b.tokens >= 1.0:
             b.tokens -= 1.0
             return None
-        return max(1, math.ceil((1.0 - b.tokens) / self.rate))
+        return max(1, math.ceil((1.0 - b.tokens) / b.rate))
 
 
 _bearer = HTTPBearer(

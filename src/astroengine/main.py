@@ -39,7 +39,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.placedb = geo.PlaceDb(settings.geodb_path)  # opened lazily, per thread
     app.state.api_keys = settings.key_digests()
     app.state.rate_limiter = auth.RateLimiter(
-        settings.rate_limit_per_minute, settings.rate_limit_burst
+        settings.rate_limit_per_minute,
+        settings.rate_limit_burst,
+        limits=settings.client_limits(),
     )
     problems.install(app)
     # The last one added runs first: the body limit sits inside the request context, so a 413

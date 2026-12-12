@@ -81,11 +81,13 @@ async def _invalid_request(_: Request, exc: Exception) -> JSONResponse:
 
 
 async def _geo_unavailable(_: Request, exc: Exception) -> JSONResponse:
+    # The cause goes to the log; the client gets a generic message.
+    log.error("place database unavailable: %s", exc)
     return problem(
         503,
         "geo-unavailable",
         "Place database unavailable",
-        f"{exc}. Build it with scripts/build_geodb.py.",
+        "City names cannot be resolved right now; coordinates still work.",
     )
 
 

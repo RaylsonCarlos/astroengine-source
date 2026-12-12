@@ -7,7 +7,7 @@ import re
 from datetime import timedelta
 from typing import Annotated, Any, Literal, Self
 
-from fastapi import APIRouter, Request, Response
+from fastapi import APIRouter, Body, Request, Response
 from pydantic import (
     BaseModel,
     ConfigDict,
@@ -269,6 +269,46 @@ class ChartResponse(BaseModel):
 
 # --- endpoint ------------------------------------------------------------------------------
 
+# Request bodies offered by the interactive docs (/docs). Each one must be accepted as is
+# (tests/api/test_chart.py runs them all).
+CHART_EXAMPLES: dict[str, Any] = {
+    "city": {
+        "summary": "City name, local time",
+        "value": {
+            "datetime": "1991-02-27T08:00:00",
+            "location": {"city": "Recife", "country": "BR"},
+        },
+    },
+    "options": {
+        "summary": "State to disambiguate, explicit offset, chosen aspects and orbs",
+        "value": {
+            "datetime": "1990-05-15T14:30:00",
+            "utc_offset": "-03:00",
+            "location": {"city": "Santa Maria", "country": "BR", "admin1": "Rio Grande do Sul"},
+            "house_system": "koch",
+            "aspects": ["conjunction", "opposition", "trine", "square", "sextile"],
+            "orbs": {"conjunction": 8, "opposition": 8},
+            "luminary_orb_bonus": 2,
+        },
+    },
+    "coordinates": {
+        "summary": "Coordinates, time in UTC",
+        "value": {
+            "datetime": "1990-05-15T17:30:00Z",
+            "location": {"lat": -23.5505, "lon": -46.6333},
+        },
+    },
+    "sidereal": {
+        "summary": "Place id from /v1/geo/search, sidereal zodiac",
+        "value": {
+            "datetime": "1991-02-27T08:00:00",
+            "location": {"geoname_id": 3390760},
+            "zodiac": "sidereal",
+            "ayanamsa": "lahiri",
+        },
+    },
+}
+
 
 @router.post(
     "/chart",
@@ -276,7 +316,11 @@ class ChartResponse(BaseModel):
     summary="Natal chart",
     responses={422: {"description": "Invalid request, ambiguous or unknown location, bad date"}},
 )
-def chart(request: Request, response: Response, body: ChartRequest) -> ChartResponse:
+def chart(
+    request: Request,
+    response: Response,
+    body: Annotated[ChartRequest, Body(openapi_examples=CHART_EXAMPLES)],
+) -> ChartResponse:
     """Positions, angles, houses and aspects for a birth time and place.
 
     An ambiguous city name answers 422 `ambiguous-location` with `candidates`; retry with a

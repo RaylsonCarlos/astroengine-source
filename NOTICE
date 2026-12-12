@@ -27,7 +27,8 @@ GeoNames
   licensed under Creative Commons Attribution 4.0 (CC BY 4.0).
   The place database is built at image build time from the files cities1000.zip,
   admin1CodesASCII.txt and countryInfo.txt; names are normalized and indexed
-  (scripts/build_geodb.py).
+  (scripts/build_geodb.py). A dated snapshot of those files is redistributed,
+  unmodified, as a release of the source repository (see SNAPSHOT_URL there).
 
 timezonefinder / timezonefinder-data
   Offline time zone lookup by coordinates (MIT license), with boundary data
