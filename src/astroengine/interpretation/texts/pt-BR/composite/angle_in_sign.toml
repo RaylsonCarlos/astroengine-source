@@ -1,0 +1,138 @@
+# Mapa composto: Ascendente e Meio do Céu em cada signo (ADR-0048). Textos originais; rascunho
+# aguardando revisão. Falam da relação e do par por "vocês".
+
+[ascendant]
+aries = """
+Com o Ascendente do composto em Áries, a relação se mostra ao mundo com energia, franqueza e
+iniciativa. Quem vê vocês juntos tende a perceber uma dupla ativa, que não espera as coisas
+acontecerem. O vínculo começa e recomeça com entusiasmo. O desafio é cultivar paciência e
+delicadeza, para que a pressa não atropele o cuidado entre vocês.
+"""
+taurus = """
+Com o Ascendente do composto em Touro, a relação transmite calma, estabilidade e confiabilidade.
+Quem vê vocês juntos tende a perceber um vínculo sólido e acolhedor, que valoriza conforto e
+constância. O desafio é não se fechar em hábitos rígidos e permitir que a relação se renove com
+novas experiências ao longo do tempo.
+"""
+gemini = """
+Com o Ascendente do composto em Gêmeos, a relação se mostra curiosa, comunicativa e leve. Quem vê
+vocês juntos tende a perceber uma dupla que conversa muito e circula com facilidade por ambientes
+diversos. O desafio é dar profundidade ao vínculo e não deixar que tanto movimento impeça momentos
+de intimidade e de silêncio.
+"""
+cancer = """
+Com o Ascendente do composto em Câncer, a relação transmite acolhimento, ternura e cuidado. Quem vê
+vocês juntos tende a perceber um vínculo familiar, protetor e afetuoso. O desafio é não se fechar
+para o mundo nem reagir com sensibilidade excessiva às opiniões externas, mantendo a casa aberta a
+novas pessoas.
+"""
+leo = """
+Com o Ascendente do composto em Leão, a relação se mostra calorosa, alegre e marcante. Quem vê
+vocês juntos tende a perceber uma dupla que brilha e gosta de celebrar. Há generosidade e orgulho
+do vínculo. O desafio é não depender da admiração alheia e cuidar da relação também quando ninguém
+está olhando.
+"""
+virgo = """
+Com o Ascendente do composto em Virgem, a relação transmite discrição, cuidado e senso prático.
+Quem vê vocês juntos tende a perceber uma dupla organizada e prestativa. O desafio é não deixar que
+a preocupação com detalhes e a autocrítica tirem a leveza da convivência, reservando espaço para
+o prazer sem propósito.
+"""
+libra = """
+Com o Ascendente do composto em Libra, a relação se mostra harmoniosa, gentil e elegante. Quem vê
+vocês juntos tende a perceber um par equilibrado e agradável de conviver. O desafio é não esconder
+as tensões por trás da boa imagem e enfrentar com honestidade as diferenças que inevitavelmente
+aparecem.
+"""
+scorpio = """
+Com o Ascendente do composto em Escorpião, a relação transmite intensidade, mistério e
+profundidade. Quem vê vocês juntos tende a perceber um vínculo forte e reservado. O desafio é não
+se fechar demais nem deixar que a desconfiança em relação ao mundo se transforme em desconfiança
+entre vocês.
+"""
+sagittarius = """
+Com o Ascendente do composto em Sagitário, a relação se mostra otimista, aventureira e livre. Quem
+vê vocês juntos tende a perceber uma dupla que gosta de explorar e aprender. O desafio é dar conta
+das responsabilidades do cotidiano e não deixar que a vontade de novidade enfraqueça o
+compromisso.
+"""
+capricorn = """
+Com o Ascendente do composto em Capricórnio, a relação transmite seriedade, responsabilidade e
+maturidade. Quem vê vocês juntos tende a perceber um vínculo sólido, com objetivos claros. O
+desafio é não deixar que a imagem de dupla eficiente esconda a necessidade de afeto, diversão e
+espontaneidade.
+"""
+aquarius = """
+Com o Ascendente do composto em Aquário, a relação se mostra original, livre e amigável. Quem vê
+vocês juntos tende a perceber uma dupla pouco convencional, que valoriza a individualidade. O
+desafio é não manter distância emocional em nome da liberdade e permitir uma intimidade mais
+calorosa.
+"""
+pisces = """
+Com o Ascendente do composto em Peixes, a relação transmite sensibilidade, gentileza e um toque de
+sonho. Quem vê vocês juntos tende a perceber um vínculo delicado e compassivo. O desafio é manter
+limites claros, cuidar das questões práticas e não se deixar levar pelas expectativas dos outros.
+"""
+
+[mc]
+aries = """
+Com o Meio do Céu do composto em Áries, a relação tende a ter um propósito ligado à iniciativa e à
+coragem. Juntos, vocês podem abrir caminhos, começar projetos e assumir posições pioneiras. O
+desafio é manter a constância depois do entusiasmo inicial e alinhar as ambições de cada pessoa
+antes de partir para a ação.
+"""
+taurus = """
+Com o Meio do Céu do composto em Touro, o propósito da relação se liga à construção de segurança,
+patrimônio e beleza. Vocês tendem a ser vistos como uma dupla estável e confiável. O desafio é não
+medir o sucesso do vínculo apenas pelo que acumulam e valorizar também o que não se compra.
+"""
+gemini = """
+Com o Meio do Céu do composto em Gêmeos, o propósito da relação passa pela comunicação, pelo
+aprendizado e pelas conexões. Vocês podem trabalhar bem juntos em projetos que envolvem ideias e
+pessoas. O desafio é escolher prioridades e não se dispersar em muitos objetivos ao mesmo tempo.
+"""
+cancer = """
+Com o Meio do Céu do composto em Câncer, o propósito da relação se liga ao cuidado, à família e à
+construção de um lar. Vocês tendem a ser vistos como um vínculo acolhedor. O desafio é equilibrar
+vida pública e privada e não deixar que a proteção da intimidade impeça o crescimento externo.
+"""
+leo = """
+Com o Meio do Céu do composto em Leão, o propósito da relação envolve criatividade, liderança e
+visibilidade. Vocês podem inspirar outras pessoas com o que constroem juntos. O desafio é não
+depender de reconhecimento para valorizar o vínculo e dividir os holofotes com generosidade.
+"""
+virgo = """
+Com o Meio do Céu do composto em Virgem, o propósito da relação se liga ao serviço, ao trabalho bem
+feito e à utilidade. Vocês tendem a ser vistos como uma dupla competente e dedicada. O desafio é
+não se cobrar perfeição e celebrar as conquistas, mesmo as pequenas.
+"""
+libra = """
+Com o Meio do Céu do composto em Libra, o propósito da relação envolve parceria, justiça e beleza.
+Vocês podem ter papel de mediação ou de harmonia nos ambientes que frequentam. O desafio é não
+viver em função da imagem de casal ou de dupla perfeita e assumir posições com firmeza.
+"""
+scorpio = """
+Com o Meio do Céu do composto em Escorpião, o propósito da relação envolve transformação,
+profundidade e poder. Vocês podem atravessar juntos mudanças importantes e ajudar outros a fazer o
+mesmo. O desafio é usar a influência com ética e não deixar que a ambição gere disputas internas.
+"""
+sagittarius = """
+Com o Meio do Céu do composto em Sagitário, o propósito da relação se liga a ideais, ensino,
+viagens e expansão. Vocês podem compartilhar uma missão inspiradora. O desafio é transformar a
+visão em metas concretas e não prometer ao mundo mais do que conseguem entregar.
+"""
+capricorn = """
+Com o Meio do Céu do composto em Capricórnio, o propósito da relação envolve construção, ambição e
+responsabilidade. Vocês tendem a ser vistos como uma dupla séria e realizadora. O desafio é não
+deixar que as metas ocupem todo o espaço e cuidar do afeto com a mesma dedicação.
+"""
+aquarius = """
+Com o Meio do Céu do composto em Aquário, o propósito da relação se liga a inovação, causas
+coletivas e futuro. Vocês podem se unir em projetos que ajudem grupos e comunidades. O desafio é
+não negligenciar o vínculo pessoal em nome dos ideais e manter a proximidade.
+"""
+pisces = """
+Com o Meio do Céu do composto em Peixes, o propósito da relação envolve compaixão, arte ou
+espiritualidade. Vocês podem se dedicar juntos a algo maior. O desafio é dar forma prática a essa
+vocação, manter limites e não se perder em sacrifícios pelo bem dos outros.
+"""

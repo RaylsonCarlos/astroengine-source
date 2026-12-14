@@ -1,0 +1,197 @@
+# Revolução solar: Ascendente da revolução em cada signo; Sol e Lua da revolução em cada casa da
+# revolução (ADR-0048). Textos originais; rascunho aguardando revisão. Falam do ano que começa
+# neste aniversário, nunca de um acontecimento certo; tratamento por "você", sem palavras
+# flexionadas pelo gênero de quem lê.
+
+[ascendant]
+aries = """
+Com o Ascendente da revolução solar em Áries, o ano que começa neste aniversário tende a pedir
+iniciativa, coragem e atitude. Você pode sentir vontade de começar projetos, se afirmar e agir com
+mais independência. O tom é de recomeço. O desafio é não agir apenas por impulso e reservar fôlego
+para terminar o que começar ao longo do ano.
+"""
+taurus = """
+Com o Ascendente da revolução solar em Touro, o ano que começa neste aniversário tende a ter ritmo
+mais calmo e foco em estabilidade. Você pode querer cuidar do corpo, das finanças e do conforto, e
+construir com paciência. O desafio é não resistir às mudanças que o ano trouxer e manter a
+flexibilidade diante do inesperado.
+"""
+gemini = """
+Com o Ascendente da revolução solar em Gêmeos, o ano que começa neste aniversário tende a ser
+movimentado, comunicativo e cheio de contatos. Estudos, viagens curtas e conversas ganham espaço.
+O desafio é escolher prioridades para não se dispersar em muitas frentes e transformar o que
+aprende em resultados concretos.
+"""
+cancer = """
+Com o Ascendente da revolução solar em Câncer, o ano que começa neste aniversário tende a se voltar
+para a família, o lar e as emoções. Você pode sentir necessidade de cuidar, de pertencer e de
+rever raízes. O desafio é não se fechar demais nem levar tudo para o lado pessoal, mantendo a
+abertura ao mundo.
+"""
+leo = """
+Com o Ascendente da revolução solar em Leão, o ano que começa neste aniversário tende a pedir
+expressão, criatividade e visibilidade. Você pode querer se mostrar, liderar e viver com mais
+alegria. O desafio é não depender do reconhecimento dos outros e usar o próprio brilho com
+generosidade.
+"""
+virgo = """
+Com o Ascendente da revolução solar em Virgem, o ano que começa neste aniversário tende a pedir
+organização, cuidado com a saúde e atenção aos detalhes. É um bom período para ajustar rotinas e
+aperfeiçoar o trabalho. O desafio é não cair no excesso de crítica e reservar espaço para o
+descanso e o prazer.
+"""
+libra = """
+Com o Ascendente da revolução solar em Libra, o ano que começa neste aniversário tende a se voltar
+para as relações, os acordos e a harmonia. Parcerias ganham importância. O desafio é não se anular
+em nome do equilíbrio e tomar decisões com firmeza quando agradar a todos não for possível.
+"""
+scorpio = """
+Com o Ascendente da revolução solar em Escorpião, o ano que começa neste aniversário tende a ser
+intenso e transformador. Você pode encarar questões profundas, encerrar ciclos e renascer em algum
+aspecto da vida. O desafio é atravessar as mudanças com coragem, sem tentar controlar tudo.
+"""
+sagittarius = """
+Com o Ascendente da revolução solar em Sagitário, o ano que começa neste aniversário tende a pedir
+expansão, aprendizado e aventura. Viagens, estudos e novas crenças podem marcar o período. O
+desafio é transformar o entusiasmo em projetos concretos e não prometer mais do que pode cumprir.
+"""
+capricorn = """
+Com o Ascendente da revolução solar em Capricórnio, o ano que começa neste aniversário tende a ser
+sério, produtivo e voltado para metas. Responsabilidades podem aumentar, assim como as conquistas
+construídas com esforço. O desafio é não endurecer e reservar tempo para o afeto e o lazer.
+"""
+aquarius = """
+Com o Ascendente da revolução solar em Aquário, o ano que começa neste aniversário tende a trazer
+liberdade, ideias novas e mudanças. Amizades, grupos e projetos de futuro ganham força. O desafio é
+não se distanciar das emoções e dar continuidade às novidades que fazem sentido.
+"""
+pisces = """
+Com o Ascendente da revolução solar em Peixes, o ano que começa neste aniversário tende a ser
+sensível, intuitivo e voltado para o mundo interior. Arte, espiritualidade e compaixão ganham
+espaço. O desafio é manter os pés no chão, cuidar dos limites e conferir com atenção os assuntos
+práticos.
+"""
+
+[sun]
+h1 = """
+Com o Sol da revolução solar na casa 1, o ano que começa neste aniversário tende a colocar você no
+centro. É um período para afirmar a identidade, cuidar da imagem e tomar iniciativas pessoais. O
+desafio é não se fechar nos próprios interesses e manter a atenção a quem caminha ao seu lado.
+"""
+h2 = """
+Com o Sol da revolução solar na casa 2, o ano que começa neste aniversário tende a destacar
+finanças, recursos e autoestima. É um bom período para organizar o dinheiro e valorizar talentos.
+O desafio é não medir o próprio valor apenas pelo que se ganha e evitar gastos por impulso.
+"""
+h3 = """
+Com o Sol da revolução solar na casa 3, o ano que começa neste aniversário tende a ser movimentado,
+com estudos, conversas, contatos e deslocamentos frequentes. O desafio é aprofundar o que aprende e
+não se espalhar por compromissos demais ao mesmo tempo.
+"""
+h4 = """
+Com o Sol da revolução solar na casa 4, o ano que começa neste aniversário tende a se voltar para o
+lar e a família. Mudanças, reformas ou um olhar renovado para as raízes podem marcar o período. O
+desafio é equilibrar a vida doméstica com as outras áreas da vida.
+"""
+h5 = """
+Com o Sol da revolução solar na casa 5, o ano que começa neste aniversário tende a favorecer
+criatividade, prazer, romance e convívio com crianças. É um período para se expressar com
+alegria. O desafio é equilibrar diversão e responsabilidade e não arriscar além da conta.
+"""
+h6 = """
+Com o Sol da revolução solar na casa 6, o ano que começa neste aniversário tende a destacar o
+trabalho diário, a rotina e a saúde. É um bom período para melhorar hábitos e organizar tarefas.
+O desafio é não se sobrecarregar e respeitar os sinais do corpo.
+"""
+h7 = """
+Com o Sol da revolução solar na casa 7, o ano que começa neste aniversário tende a colocar as
+parcerias em evidência. Relações e acordos podem se fortalecer ou pedir ajustes. O desafio é manter
+a própria individualidade dentro dos vínculos e decidir junto, não pelo outro.
+"""
+h8 = """
+Com o Sol da revolução solar na casa 8, o ano que começa neste aniversário tende a ser de
+transformação. Questões de intimidade, recursos compartilhados e encerramento de ciclos podem
+ganhar destaque. O desafio é atravessar as mudanças com coragem e transparência.
+"""
+h9 = """
+Com o Sol da revolução solar na casa 9, o ano que começa neste aniversário tende a ampliar
+horizontes. Viagens, estudos, publicações e a busca de sentido podem marcar o período. O desafio é
+transformar as descobertas em prática e não impor as novas certezas aos outros.
+"""
+h10 = """
+Com o Sol da revolução solar na casa 10, o ano que começa neste aniversário tende a destacar a
+carreira e a vida pública. Responsabilidades e oportunidades de reconhecimento podem crescer. O
+desafio é equilibrar ambição e vida pessoal, cuidando da saúde e dos afetos.
+"""
+h11 = """
+Com o Sol da revolução solar na casa 11, o ano que começa neste aniversário tende a favorecer
+amizades, grupos e projetos de futuro. Novas redes de apoio podem surgir. O desafio é escolher bem
+as causas e as companhias e não se dispersar entre compromissos coletivos.
+"""
+h12 = """
+Com o Sol da revolução solar na casa 12, o ano que começa neste aniversário tende a pedir
+recolhimento, reflexão e preparação para um novo ciclo. É um período para cuidar do mundo interior
+e encerrar pendências. O desafio é não se isolar demais e buscar apoio quando precisar.
+"""
+
+[moon]
+h1 = """
+Com a Lua da revolução solar na casa 1, as emoções ficam à flor da pele no ano que começa neste
+aniversário. Você tende a sentir mais necessidade de cuidar de si e de ser fiel ao que sente. O
+desafio é não deixar que o humor do momento conduza todas as decisões do ano.
+"""
+h2 = """
+Com a Lua da revolução solar na casa 2, o ano que começa neste aniversário tende a ligar emoção e
+segurança material. Pode haver oscilações nas finanças e vontade de conforto. O desafio é manter o
+controle dos gastos e buscar segurança também por dentro.
+"""
+h3 = """
+Com a Lua da revolução solar na casa 3, o ano que começa neste aniversário tende a trazer
+conversas, aprendizados e contato frequente com irmãos, vizinhos e o ambiente próximo. O desafio é
+não deixar que a agitação mental atrapalhe o descanso emocional.
+"""
+h4 = """
+Com a Lua da revolução solar na casa 4, o ano que começa neste aniversário tende a ter forte foco
+no lar e na família. Pode haver necessidade de aconchego, mudanças domésticas ou cuidado com
+familiares. O desafio é acolher sem se fechar e manter outras áreas da vida em movimento.
+"""
+h5 = """
+Com a Lua da revolução solar na casa 5, o ano que começa neste aniversário tende a pedir alegria,
+afeto e criatividade. Romances e projetos criativos podem tocar o coração. O desafio é viver as
+emoções com leveza, sem dramatizar os altos e baixos.
+"""
+h6 = """
+Com a Lua da revolução solar na casa 6, o ano que começa neste aniversário tende a ligar emoções,
+trabalho e saúde. A rotina pode oscilar, e o corpo tende a refletir o estado emocional. O desafio é
+cuidar de hábitos regulares e de momentos de descanso.
+"""
+h7 = """
+Com a Lua da revolução solar na casa 7, o ano que começa neste aniversário tende a colocar as
+emoções nas relações. Parcerias podem trazer acolhimento ou pedir sensibilidade extra. O desafio é
+não depender do outro para o equilíbrio emocional e conversar com abertura.
+"""
+h8 = """
+Com a Lua da revolução solar na casa 8, o ano que começa neste aniversário tende a ser
+emocionalmente intenso. Questões de intimidade e recursos compartilhados podem mexer com
+sentimentos profundos. O desafio é buscar apoio e não guardar em silêncio o que pesa.
+"""
+h9 = """
+Com a Lua da revolução solar na casa 9, o ano que começa neste aniversário tende a trazer vontade
+de viajar, estudar e ampliar horizontes. Há necessidade emocional de sentido. O desafio é não fugir
+dos compromissos do cotidiano em busca do que está longe.
+"""
+h10 = """
+Com a Lua da revolução solar na casa 10, o ano que começa neste aniversário tende a ligar emoções e
+carreira. A vida profissional pode ficar mais exposta e sujeita a mudanças. O desafio é proteger o
+equilíbrio emocional diante das demandas públicas.
+"""
+h11 = """
+Com a Lua da revolução solar na casa 11, o ano que começa neste aniversário tende a valorizar
+amizades e grupos como fonte de apoio emocional. O desafio é escolher bem as companhias e reservar
+tempo também para a intimidade.
+"""
+h12 = """
+Com a Lua da revolução solar na casa 12, o ano que começa neste aniversário tende a pedir
+recolhimento emocional e escuta interior. Sonhos e intuições podem ganhar força. O desafio é não se
+isolar e cuidar do descanso e da saúde emocional.
+"""

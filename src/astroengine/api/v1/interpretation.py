@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from typing import Annotated, Any, ClassVar, Self
+from typing import Annotated, Any, ClassVar
 
 from fastapi import APIRouter, Body, Request, Response
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field
 
 from astroengine import domain, interpretation
 from astroengine.api.v1.common import (
@@ -13,6 +13,7 @@ from astroengine.api.v1.common import (
     AspectOptions,
     AspectSettingsOut,
     ChartOptions,
+    Instant,
     LocationInfo,
     OptionsOut,
     Subject,
@@ -25,36 +26,39 @@ from astroengine.api.v1.common import (
 )
 from astroengine.domain import AspectType
 
-__all__ = ["INTERPRETATION_EXAMPLES", "InterpretationRequest", "InterpretationResponse", "router"]
+__all__ = [
+    "INTERPRETATION_EXAMPLES",
+    "InterpretationRequest",
+    "InterpretationResponse",
+    "SectionOut",
+    "router",
+]
 
 router = APIRouter(tags=["interpretation"])
 
 
-class MajorAspectOptions(AspectOptions):
-    """The five majors, natal orbs (ADR-0006): the catalog has texts for these only."""
+class NatalAspectOptions(AspectOptions):
+    """Default the five majors, natal orbs (ADR-0006); minors on request (ADR-0047)."""
 
     DEFAULT_ASPECTS: ClassVar[tuple[AspectType, ...]] = domain.MAJOR_ASPECTS
 
     aspects: list[AspectType] | None = Field(
-        default=None, description="Major aspects to interpret; default all five"
+        default=None, description="Aspects to interpret; default the five majors"
     )
     orbs: dict[AspectType, Annotated[float, Field(ge=0, le=MAX_ORB)]] = Field(
         default_factory=dict, description="Per-aspect orb overrides in degrees; default natal"
     )
 
-    @model_validator(mode="after")
-    def _majors_only(self) -> Self:
-        minor = [a for a in self.selected_aspects() if a not in domain.MAJOR_ASPECTS]
-        if minor:
-            raise ValueError(f"only major aspects have interpretation texts: {minor}")
-        return self
 
-
-class InterpretationRequest(MajorAspectOptions, ChartOptions, Subject):
-    """The chart request (ADR-0017), major aspects only, and the language of the texts."""
+class InterpretationRequest(NatalAspectOptions, ChartOptions, Subject):
+    """The chart request (ADR-0017), the language of the texts and the rulership scheme."""
 
     language: interpretation.Language = Field(
         default=interpretation.Language.PT_BR, description="Language of the texts"
+    )
+    rulership: interpretation.Rulership = Field(
+        default=interpretation.Rulership.MODERN,
+        description="Sign rulers used for house rulers (ADR-0047)",
     )
 
 
@@ -62,6 +66,7 @@ class Settings(AspectSettingsOut, OptionsOut):
     """Every option that applied, defaults included."""
 
     language: interpretation.Language
+    rulership: interpretation.Rulership
 
 
 class SectionOut(BaseModel):
@@ -70,7 +75,10 @@ class SectionOut(BaseModel):
     text: str
     name: domain.ChartPoint | None = Field(
         default=None,
-        description="The body, node or angle, as `name` in /v1/chart (kinds *_in_sign, *_in_house)",
+        description="The point, as `name` in /v1/chart (kinds *_in_sign, *_in_house)",
+    )
+    point: domain.ChartPoint | None = Field(
+        default=None, description="synastry_overlay: the point, as in /v1/synastry overlays"
     )
     sign: domain.Sign | None = None
     house: int | None = None
@@ -83,14 +91,35 @@ class SectionOut(BaseModel):
     quality: interpretation.BalanceQuality | None = Field(
         default=None, description="Balance: emphasized or absent"
     )
+    ruler: domain.ChartPoint | None = Field(
+        default=None, description="house_ruler: the ruler of the sign on the cusp of `house`"
+    )
+    ruler_house: int | None = Field(default=None, description="house_ruler: the ruler's house")
+    transiting: domain.ChartPoint | None = Field(
+        default=None, description="transit_*: the transiting body"
+    )
+    natal: domain.ChartPoint | None = Field(
+        default=None, description="transit_aspect: the natal point"
+    )
+    motion: domain.AspectMotion | None = Field(
+        default=None, description="transit_aspect (snapshot): applying or separating"
+    )
+    owner: interpretation.Owner | None = Field(
+        default=None, description="synastry_overlay: whose point falls in the other's `house`"
+    )
+    time: Instant | None = Field(
+        default=None, description="Transit search: the moment the aspect is exact"
+    )
 
     @classmethod
-    def of(cls, s: interpretation.Section) -> SectionOut:
+    def of(cls, s: interpretation.Section, zone: str | None = None) -> SectionOut:
+        overlay = s.kind is interpretation.SectionKind.SYNASTRY_OVERLAY
         return cls(
             kind=s.kind,
             title=s.title,
             text=s.text,
-            name=s.point,
+            name=None if overlay else s.point,
+            point=s.point if overlay else None,
             sign=s.sign,
             house=s.house,
             first=s.first,
@@ -100,6 +129,13 @@ class SectionOut(BaseModel):
             element=s.element,
             modality=s.modality,
             quality=s.quality,
+            ruler=s.ruler,
+            ruler_house=s.ruler_house,
+            transiting=s.transiting,
+            natal=s.natal,
+            motion=s.motion,
+            owner=s.owner,
+            time=None if s.jd_ut is None else Instant.of(s.jd_ut, zone),
         )
 
 
@@ -120,13 +156,15 @@ INTERPRETATION_EXAMPLES: dict[str, Any] = {
         },
     },
     "options": {
-        "summary": "Coordinates, Koch houses, tighter orbs",
+        "summary": "Coordinates, Koch houses, tighter orbs, quincunx, traditional rulers",
         "value": {
             "datetime": "1990-05-15T17:30:00Z",
             "location": {"lat": -23.5505, "lon": -46.6333},
             "house_system": "koch",
+            "aspects": ["conjunction", "opposition", "trine", "square", "sextile", "quincunx"],
             "orbs": {"conjunction": 6, "opposition": 6},
             "language": "pt-BR",
+            "rulership": "traditional",
         },
     },
 }
@@ -145,7 +183,10 @@ def interpret(
     body: Annotated[InterpretationRequest, Body(openapi_examples=INTERPRETATION_EXAMPLES)],
 ) -> InterpretationResponse:
     """Texts for the chart's factors: element and modality balance, Ascendant and Midheaven
-    signs, each planet's sign and house, the north node, and major aspects by increasing orb.
+    signs, each planet's sign and house, the north node, Chiron and Lilith, the twelve house
+    rulers, and aspects by increasing orb (minor aspects only when requested).
+
+    New section kinds may be added within /v1: clients should skip kinds they do not know.
 
     Texts are fixed and original (the same chart always gives the same text) and describe
     tendencies, not predictions.
@@ -153,12 +194,15 @@ def interpret(
     response.headers["Cache-Control"] = "no-store"  # birth data (ADR-0022)
     settings = body.chart_settings(body.aspect_config())
     n = natal(request, body, settings)
-    sections = interpretation.interpret(n.chart, interpretation.catalog(body.language))
+    sections = interpretation.interpret(
+        n.chart, interpretation.catalog(body.language), body.rulership
+    )
     return InterpretationResponse(
         settings=Settings(
             **options_fields(settings),
             **aspect_settings_fields(settings.aspects),
             language=body.language,
+            rulership=body.rulership,
         ),
         time=TimeInfo.of(n.resolved, n.chart.jd_ut),
         location=LocationInfo.of(n.located),

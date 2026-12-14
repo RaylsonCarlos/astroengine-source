@@ -16,6 +16,8 @@ POINT_NAMES: dict[ChartPoint, str] = {
     ChartPoint.NEPTUNE: "Netuno",
     ChartPoint.PLUTO: "Plutão",
     ChartPoint.NORTH_NODE: "Nodo Norte",
+    ChartPoint.CHIRON: "Quíron",
+    ChartPoint.LILITH: "Lilith",
     ChartPoint.ASCENDANT: "Ascendente",
     ChartPoint.MC: "Meio do Céu",
 }
@@ -47,6 +49,12 @@ ASPECT_NAMES: dict[AspectType, str] = {
     AspectType.SQUARE: "quadratura",
     AspectType.TRINE: "trígono",
     AspectType.OPPOSITION: "oposição",
+    AspectType.QUINCUNX: "quincúncio",
+    AspectType.SEMISEXTILE: "semissextil",
+    AspectType.SEMISQUARE: "semiquadratura",
+    AspectType.SESQUIQUADRATE: "sesquiquadratura",
+    AspectType.QUINTILE: "quintil",
+    AspectType.BIQUINTILE: "biquintil",
 }
 ELEMENT_NAMES = {"fire": "Fogo", "earth": "Terra", "air": "Ar", "water": "Água"}
 MODALITY_NAMES = {"cardinal": "Cardinal", "fixed": "Fixa", "mutable": "Mutável"}
@@ -75,6 +83,10 @@ def aspect(first: ChartPoint, kind: AspectType, second: ChartPoint) -> str:
     return f"{POINT_NAMES[first]} em {ASPECT_NAMES[kind]} {_with_article(second, preposition)}"
 
 
+def house_ruler(ruler: ChartPoint, house: int, ruler_house: int) -> str:
+    return f"{POINT_NAMES[ruler]}, regente da casa {house}, na casa {ruler_house}"
+
+
 def element_emphasis(element: str) -> str:
     return f"Ênfase no elemento {ELEMENT_NAMES[element]}"
 
@@ -85,3 +97,67 @@ def element_absence(element: str) -> str:
 
 def modality_emphasis(modality: str) -> str:
     return f"Ênfase na modalidade {MODALITY_NAMES[modality]}"
+
+
+# --- other techniques (ADR-0048) -----------------------------------------------------------
+
+_PEOPLE = {"first": "da primeira pessoa", "second": "da segunda pessoa"}
+_OTHER = {"first": "second", "second": "first"}
+
+
+def _aspect_phrase(kind: AspectType, second: ChartPoint) -> str:
+    preposition = "a" if kind is AspectType.OPPOSITION else "com"
+    return f"em {ASPECT_NAMES[kind]} {_with_article(second, preposition)}"
+
+
+def transit_aspect(transiting: ChartPoint, kind: AspectType, natal: ChartPoint) -> str:
+    return f"{POINT_NAMES[transiting]} em trânsito {_aspect_phrase(kind, natal)} natal"
+
+
+def transit_in_house(transiting: ChartPoint, house: int) -> str:
+    return f"{POINT_NAMES[transiting]} em trânsito pela casa {house}"
+
+
+def synastry_aspect(first: ChartPoint, kind: AspectType, second: ChartPoint) -> str:
+    """``first`` belongs to the first person, ``second`` to the second."""
+    return (
+        f"{POINT_NAMES[first]} {_PEOPLE['first']} {_aspect_phrase(kind, second)} "
+        f"{_PEOPLE['second']}"
+    )
+
+
+def synastry_overlay(point: ChartPoint, owner: str, house: int) -> str:
+    return f"{POINT_NAMES[point]} {_PEOPLE[owner]} na casa {house} {_PEOPLE[_OTHER[owner]]}"
+
+
+def composite_in_sign(point: ChartPoint, sign: Sign) -> str:
+    return f"{POINT_NAMES[point]} do composto em {SIGN_NAMES[sign]}"
+
+
+def composite_in_house(point: ChartPoint, house: int) -> str:
+    return f"{POINT_NAMES[point]} do composto na casa {house}"
+
+
+def composite_aspect(first: ChartPoint, kind: AspectType, second: ChartPoint) -> str:
+    return f"{POINT_NAMES[first]} do composto {_aspect_phrase(kind, second)}"
+
+
+def _progressed(point: ChartPoint) -> str:
+    ending = "progredida" if _ARTICLES.get(point) == "a" else "progredido"
+    return f"{POINT_NAMES[point]} {ending}"
+
+
+def progressed_in_sign(point: ChartPoint, sign: Sign) -> str:
+    return f"{_progressed(point)} em {SIGN_NAMES[sign]}"
+
+
+def progressed_in_house(point: ChartPoint, house: int) -> str:
+    return f"{_progressed(point)} na casa {house}"
+
+
+def return_angle_in_sign(angle: ChartPoint, sign: Sign) -> str:
+    return f"{POINT_NAMES[angle]} da revolução solar em {SIGN_NAMES[sign]}"
+
+
+def return_in_house(point: ChartPoint, house: int) -> str:
+    return f"{POINT_NAMES[point]} na casa {house} da revolução solar"

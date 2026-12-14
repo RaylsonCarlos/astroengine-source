@@ -1,0 +1,773 @@
+# Regente da casa X na casa Y (ADR-0047): os assuntos da casa X se realizam por meio da casa Y.
+# O texto não depende do planeta regente (nomeado no título), por isso serve às regências moderna
+# e tradicional. Textos originais; rascunho aguardando revisão. Tratamento por "você", sem
+# palavras flexionadas pelo gênero de quem lê.
+
+[h1]
+h1 = """
+Com o regente da casa 1 na própria casa, a sua identidade se apoia em si e se afirma de forma
+direta. Você tende a seguir os próprios impulsos e a construir a vida a partir da sua vontade,
+com autonomia e presença marcante. O desafio é lembrar que outras pessoas também têm caminhos
+legítimos e que ouvir não diminui a sua força.
+"""
+h2 = """
+Com o regente da casa 1 na casa 2, a sua identidade se expressa por meio do que você constrói,
+possui e valoriza. Você tende a se reconhecer nos próprios talentos e na capacidade de gerar
+recursos, com senso prático e persistência. O desafio é não medir o seu valor pessoal apenas pelo
+que tem ou ganha.
+"""
+h3 = """
+Com o regente da casa 1 na casa 3, a sua identidade se afirma pela comunicação, pela curiosidade
+e pelas trocas do dia a dia. Você tende a se encontrar conversando, estudando, escrevendo e
+circulando pelo ambiente próximo. O desafio é aprofundar algumas conexões em vez de se espalhar
+por muitas ao mesmo tempo.
+"""
+h4 = """
+Com o regente da casa 1 na casa 4, a sua identidade tem raízes fortes na família, no lar e na
+história de origem. Você tende a se sentir mais você quando tem uma base segura e um espaço
+próprio para voltar. O desafio é não deixar que o passado ou as expectativas familiares definam
+por conta própria quem você pode se tornar.
+"""
+h5 = """
+Com o regente da casa 1 na casa 5, a sua identidade se expressa pela criatividade, pelo prazer e
+pela vontade de se mostrar. Você tende a se sentir com mais vida quando cria, brinca, ama ou
+inspira os outros. O desafio é não depender de aplauso para reconhecer o próprio brilho.
+"""
+h6 = """
+Com o regente da casa 1 na casa 6, a sua identidade se constrói no trabalho, na rotina e no
+cuidado com o corpo. Você tende a se reconhecer naquilo que faz bem feito e na utilidade do seu
+esforço diário. O desafio é não se definir só pela produtividade e reservar espaço para o
+descanso e o prazer.
+"""
+h7 = """
+Com o regente da casa 1 na casa 7, a sua identidade se desenvolve em diálogo com o outro. Você
+tende a se descobrir nas parcerias, nos acordos e nas relações próximas, com talento para
+cooperar. O desafio é não perder a própria referência ao procurar equilíbrio, e manter a sua voz
+dentro dos vínculos.
+"""
+h8 = """
+Com o regente da casa 1 na casa 8, a sua identidade passa por experiências profundas, crises e
+transformações. Você tende a se reinventar várias vezes e a encontrar força nos momentos de
+mudança. Há intensidade e capacidade de regeneração. O desafio é não buscar a profundidade apenas
+por meio de situações extremas.
+"""
+h9 = """
+Com o regente da casa 1 na casa 9, a sua identidade se expande pela busca de sentido, pelos
+estudos e pelas viagens. Você tende a se encontrar ao explorar ideias, culturas e horizontes
+distantes. Há entusiasmo e visão ampla. O desafio é transformar o que aprende em prática, sem
+viver apenas de planos.
+"""
+h10 = """
+Com o regente da casa 1 na casa 10, a sua identidade está muito ligada à vocação e ao lugar que
+você ocupa no mundo. Você tende a se afirmar por meio da carreira e das responsabilidades
+públicas, com ambição e determinação. O desafio é não confundir quem você é com o cargo ou a
+reputação.
+"""
+h11 = """
+Com o regente da casa 1 na casa 11, a sua identidade se fortalece nos grupos, nas amizades e nos
+projetos coletivos. Você tende a se reconhecer em causas e ideais compartilhados e a contribuir
+para algo maior. O desafio é não se diluir no coletivo e manter a sua singularidade dentro dele.
+"""
+h12 = """
+Com o regente da casa 1 na casa 12, a sua identidade tem uma dimensão reservada e interior. Você
+tende a se conhecer melhor no recolhimento, na espiritualidade ou no serviço discreto. Há
+sensibilidade e intuição profundas. O desafio é não se esconder demais e permitir que o mundo
+conheça quem você é.
+"""
+
+[h2]
+h1 = """
+Com o regente da casa 2 na casa 1, os seus recursos e valores dependem muito da iniciativa
+pessoal. Você tende a ganhar a vida com o próprio esforço, a presença e os talentos que carrega.
+Há autonomia financeira e senso de valor próprio. O desafio é não tomar decisões materiais por
+impulso.
+"""
+h2 = """
+Com o regente da casa 2 na própria casa, os seus recursos tendem a crescer de forma constante e
+autônoma. Você costuma ter clareza sobre o que valoriza e talento para administrar o que
+conquista. Há estabilidade e senso prático. O desafio é não se apegar demais à segurança material
+a ponto de evitar mudanças necessárias.
+"""
+h3 = """
+Com o regente da casa 2 na casa 3, os recursos chegam por meio da comunicação, do comércio, dos
+estudos ou das trocas do cotidiano. Você tende a valorizar ideias e informações e a ganhar com
+elas. Há versatilidade para gerar renda. O desafio é dar foco às fontes de recurso, em vez de
+dispersá-las.
+"""
+h4 = """
+Com o regente da casa 2 na casa 4, os recursos estão ligados à família, ao lar ou a imóveis. Você
+tende a valorizar a segurança do espaço doméstico e a investir nele. Pode haver apoio ou
+herança de valores familiares. O desafio é construir uma base material própria, sem depender
+apenas do que veio das origens.
+"""
+h5 = """
+Com o regente da casa 2 na casa 5, os recursos se relacionam com criatividade, lazer e expressão
+pessoal. Você tende a ganhar com talentos artísticos ou atividades que dão prazer, e a gastar com
+o que alegra. O desafio é equilibrar generosidade e risco, sem apostar mais do que é prudente.
+"""
+h6 = """
+Com o regente da casa 2 na casa 6, os recursos vêm do trabalho diário, da competência e do
+serviço. Você tende a valorizar a segurança de uma rotina produtiva e a ganhar com dedicação e
+método. O desafio é não condicionar todo o seu valor ao quanto trabalha.
+"""
+h7 = """
+Com o regente da casa 2 na casa 7, os recursos estão ligados às parcerias, aos contratos e ao
+público. Você tende a prosperar cooperando, negociando e unindo forças com outras pessoas. O
+desafio é manter clareza nos acordos financeiros e não depender do outro para ter segurança
+no plano material.
+"""
+h8 = """
+Com o regente da casa 2 na casa 8, os recursos passam por bens compartilhados, investimentos,
+heranças ou dinheiro de terceiros. Você tende a ter talento para lidar com finanças complexas e
+a transformar crises em oportunidades. O desafio é cuidar das dívidas e da transparência nas
+questões de dinheiro com outras pessoas.
+"""
+h9 = """
+Com o regente da casa 2 na casa 9, os recursos se ligam a estudos, ensino, viagens, publicações
+ou ao exterior. Você tende a valorizar o conhecimento e a ganhar ao ampliar horizontes. Há
+otimismo nas finanças. O desafio é não superestimar ganhos futuros e manter o planejamento com os
+pés no chão.
+"""
+h10 = """
+Com o regente da casa 2 na casa 10, os recursos estão ligados à carreira e à reputação. Você
+tende a ganhar por meio de uma posição de responsabilidade e a construir patrimônio com ambição.
+O desafio é não sacrificar o equilíbrio pessoal em nome do sucesso financeiro e lembrar que o seu
+valor vai além do status.
+"""
+h11 = """
+Com o regente da casa 2 na casa 11, os recursos vêm de redes, grupos, amizades e projetos
+coletivos. Você tende a prosperar com contatos e ideias inovadoras, e a usar o que tem em favor de
+causas. O desafio é distinguir generosidade de descuido e cuidar das próprias necessidades
+materiais.
+"""
+h12 = """
+Com o regente da casa 2 na casa 12, os recursos têm uma relação discreta ou pouco evidente com a
+vida. Você pode ganhar com trabalhos de bastidor, instituições ou atividades ligadas ao cuidado e
+à espiritualidade. O desafio é manter clareza sobre as finanças e não deixar que gastos invisíveis
+ou culpa desorganizem o seu valor.
+"""
+
+[h3]
+h1 = """
+Com o regente da casa 3 na casa 1, a comunicação faz parte de quem você é. Você tende a pensar
+rápido, falar com espontaneidade e ser reconhecível pelas ideias que compartilha. Há curiosidade e
+iniciativa intelectual. O desafio é ouvir tanto quanto fala e pensar antes de responder.
+"""
+h2 = """
+Com o regente da casa 3 na casa 2, a mente e a comunicação se tornam recursos. Você tende a dar
+valor ao conhecimento prático e a ganhar com palavras, ensino ou comércio. Há pensamento concreto
+e objetivo. O desafio é não limitar as ideias ao que parece útil de imediato.
+"""
+h3 = """
+Com o regente da casa 3 na própria casa, a comunicação e o aprendizado fluem com força própria.
+Você tende a ter mente ágil, interesse por muitos assuntos e facilidade com irmãos, vizinhos e o
+ambiente próximo. O desafio é transformar tanta informação em conhecimento aprofundado.
+"""
+h4 = """
+Com o regente da casa 3 na casa 4, a comunicação e o pensamento estão ligados à família e ao lar.
+Você tende a aprender muito em casa, a conversar sobre memórias e a valorizar a história familiar.
+O desafio é não se prender a ideias herdadas e abrir espaço para novas perspectivas.
+"""
+h5 = """
+Com o regente da casa 3 na casa 5, a mente se volta para a criatividade e o prazer. Você tende a
+se comunicar com humor e expressividade, e pode ter talento para escrita criativa, ensino ou
+atividades com crianças. O desafio é usar a palavra também para assuntos sérios, sem dramatizar.
+"""
+h6 = """
+Com o regente da casa 3 na casa 6, a mente se aplica ao trabalho e à organização. Você tende a se
+comunicar com precisão e a pensar de forma metódica, útil para análise e solução de problemas. O
+desafio é não se perder em detalhes nem se preocupar demais com o que pode dar errado.
+"""
+h7 = """
+Com o regente da casa 3 na casa 7, a comunicação se desenvolve nas relações. Você tende a
+aprender por meio do diálogo e a ter talento para negociar e mediar. As parcerias costumam
+estimular a mente. O desafio é formar opiniões próprias sem depender sempre da visão do outro.
+"""
+h8 = """
+Com o regente da casa 3 na casa 8, a mente busca o que está por trás das aparências. Você tende a
+pesquisar, investigar e falar de temas profundos ou delicados. Há perspicácia e intensidade no
+pensamento. O desafio é não guardar segredos demais nem usar a palavra como forma de controle.
+"""
+h9 = """
+Com o regente da casa 3 na casa 9, o pensamento se amplia para filosofia, estudos superiores e
+culturas distantes. Você tende a aprender viajando e a buscar ideias que deem sentido à vida. O
+desafio é não desprezar o conhecimento prático do dia a dia em nome de grandes teorias.
+"""
+h10 = """
+Com o regente da casa 3 na casa 10, a comunicação se torna parte da carreira. Você tende a ganhar
+reconhecimento pela capacidade de falar, escrever ou ensinar, e a usar as ideias para construir
+reputação. O desafio é medir as palavras em público e manter coerência entre o que diz e o que faz.
+"""
+h11 = """
+Com o regente da casa 3 na casa 11, a mente se conecta com grupos, redes e ideias inovadoras.
+Você tende a trocar conhecimento com amizades e a se interessar por temas coletivos e futuros. O
+desafio é não se dispersar em muitos contatos e dar profundidade às conversas que importam.
+"""
+h12 = """
+Com o regente da casa 3 na casa 12, o pensamento tem uma dimensão intuitiva e reservada. Você
+tende a refletir em silêncio, a escrever para si e a perceber o que não é dito. O desafio é
+expressar as ideias com clareza e não guardar por medo o que poderia ser compartilhado.
+"""
+
+[h4]
+h1 = """
+Com o regente da casa 4 na casa 1, a família e as raízes moldam muito a sua identidade. Você
+tende a carregar a história de origem no jeito de ser e a buscar segurança emocional em si. Há
+força e senso de pertencimento. O desafio é diferenciar a sua identidade daquilo que a família
+esperava.
+"""
+h2 = """
+Com o regente da casa 4 na casa 2, o lar e a família estão ligados aos recursos e aos valores.
+Você tende a buscar segurança material como base emocional e a investir na casa. O desafio é
+lembrar que um lar acolhedor depende também de afeto, não apenas de conforto.
+"""
+h3 = """
+Com o regente da casa 4 na casa 3, as raízes se ligam à comunicação, a irmãos e ao ambiente
+próximo. Você tende a manter laços com a vizinhança e a valorizar conversas em família. Pode haver
+mudanças de casa. O desafio é encontrar estabilidade interior mesmo em meio a muito movimento.
+"""
+h4 = """
+Com o regente da casa 4 na própria casa, a família e o lar ganham peso e estabilidade. Você
+tende a cultivar raízes profundas, tradições e um espaço doméstico que é refúgio. O desafio é não
+se fechar no conhecido e permitir que o lar também seja ponto de partida para novas experiências.
+"""
+h5 = """
+Com o regente da casa 4 na casa 5, o lar é espaço de alegria, criatividade e convivência. Você
+tende a viver a família com afeto expressivo e a transformar a casa em lugar de encontro. O
+desafio é equilibrar diversão e responsabilidade nas questões domésticas.
+"""
+h6 = """
+Com o regente da casa 4 na casa 6, o lar está ligado ao trabalho, à rotina e ao cuidado. Você
+pode trabalhar em casa ou dedicar muita energia às tarefas domésticas e ao bem-estar da família.
+O desafio é não transformar o lar em obrigação e reservar nele espaço para o descanso.
+"""
+h7 = """
+Com o regente da casa 4 na casa 7, as raízes se relacionam com as parcerias. Você tende a buscar
+nas relações um senso de lar e a construir família junto de alguém. O desafio é não esperar que
+apenas o outro preencha as suas necessidades de segurança emocional.
+"""
+h8 = """
+Com o regente da casa 4 na casa 8, a família envolve temas profundos: heranças, segredos ou
+transformações marcantes. Você tende a viver o lar com intensidade e a passar por mudanças
+importantes nas raízes. O desafio é olhar para a história familiar com coragem e transformar o
+que pesa.
+"""
+h9 = """
+Com o regente da casa 4 na casa 9, o lar se liga a viagens, culturas e crenças. Você pode morar
+longe da terra natal ou ter uma família com forte visão de mundo. O desafio é encontrar um senso
+de casa que acompanhe você onde estiver, sem perder o contato com as raízes.
+"""
+h10 = """
+Com o regente da casa 4 na casa 10, família e carreira estão entrelaçadas. Você pode seguir uma
+vocação ligada às origens ou sentir a família presente nas escolhas públicas. O desafio é
+equilibrar vida privada e profissional e não deixar que uma absorva a outra.
+"""
+h11 = """
+Com o regente da casa 4 na casa 11, o lar se abre para amizades e grupos. Você tende a
+considerar amigos como família e a fazer da casa um lugar de encontro coletivo. O desafio é
+preservar também momentos de intimidade e não diluir as necessidades emocionais no grupo.
+"""
+h12 = """
+Com o regente da casa 4 na casa 12, as raízes têm algo de oculto ou pouco falado. Pode haver
+memórias familiares guardadas ou uma necessidade forte de recolhimento no lar. Há sensibilidade e
+vida interior rica. O desafio é dar nome ao que foi silenciado na família e encontrar paz com o
+passado.
+"""
+
+[h5]
+h1 = """
+Com o regente da casa 5 na casa 1, a criatividade e a alegria fazem parte da sua presença. Você
+tende a se expressar com espontaneidade, a buscar prazer e a inspirar os outros com o seu
+entusiasmo. O desafio é não transformar a necessidade de se mostrar em busca constante de
+atenção.
+"""
+h2 = """
+Com o regente da casa 5 na casa 2, a criatividade se liga aos recursos. Você tende a ganhar com
+talentos expressivos e a encontrar prazer no conforto e nas coisas bonitas. O desafio é não gastar
+por impulso em busca de alegria e valorizar os prazeres que não custam dinheiro.
+"""
+h3 = """
+Com o regente da casa 5 na casa 3, a criatividade aparece na comunicação. Você tende a escrever,
+falar ou ensinar com graça e entusiasmo, e a se divertir com ideias e conversas. O desafio é dar
+continuidade aos projetos criativos, sem trocar de interesse a cada novidade.
+"""
+h4 = """
+Com o regente da casa 5 na casa 4, a alegria e a criatividade florescem no lar e na família.
+Você tende a encontrar prazer em casa, nas tradições e no convívio próximo. O desafio é levar essa
+expressividade também para fora do círculo íntimo e não depender só do ambiente familiar para se
+divertir.
+"""
+h5 = """
+Com o regente da casa 5 na própria casa, a criatividade, o romance e o prazer têm força própria.
+Você tende a viver com entusiasmo, a se expressar com coragem e a valorizar a alegria. O desafio
+é equilibrar prazer e responsabilidade e não buscar sempre o próximo estímulo.
+"""
+h6 = """
+Com o regente da casa 5 na casa 6, a criatividade se aplica ao trabalho e à rotina. Você tende a
+encontrar satisfação em fazer bem feito e a colocar talento nas tarefas diárias. O desafio é não
+transformar o lazer em mais uma obrigação e reservar tempo para criar sem objetivo.
+"""
+h7 = """
+Com o regente da casa 5 na casa 7, o romance e a criatividade se desenvolvem nas parcerias. Você
+tende a buscar relações que tragam alegria e a criar em colaboração. O desafio é não esperar que
+o outro seja a sua única fonte de entusiasmo e cultivar também os próprios prazeres.
+"""
+h8 = """
+Com o regente da casa 5 na casa 8, o prazer e a criatividade têm intensidade profunda. Você tende
+a viver paixões marcantes e a criar a partir de experiências transformadoras. O desafio é não
+confundir intensidade com drama e permitir que o prazer também seja leve.
+"""
+h9 = """
+Com o regente da casa 5 na casa 9, a alegria vem de viagens, estudos e aventuras. Você tende a se
+divertir explorando o mundo e a criar a partir de ideias amplas. O desafio é não buscar sempre o
+prazer longe e perceber também as alegrias simples do cotidiano.
+"""
+h10 = """
+Com o regente da casa 5 na casa 10, a criatividade pode se tornar vocação. Você tende a buscar
+uma carreira que permita expressão pessoal e reconhecimento. Há brilho público. O desafio é não
+depender do sucesso para se permitir criar e manter o prazer no próprio ato de fazer.
+"""
+h11 = """
+Com o regente da casa 5 na casa 11, a alegria se encontra nos grupos e nas amizades. Você tende a
+criar em coletivo e a se divertir em meio a pessoas com ideais parecidos. O desafio é não perder
+a expressão individual no meio do grupo e cultivar também paixões próprias.
+"""
+h12 = """
+Com o regente da casa 5 na casa 12, a criatividade tem uma dimensão íntima e reservada. Você pode
+criar em silêncio ou viver amores discretos, e encontra prazer na imaginação. O desafio é mostrar
+ao mundo o que cria e não esconder a própria alegria por timidez ou culpa.
+"""
+
+[h6]
+h1 = """
+Com o regente da casa 6 na casa 1, o trabalho e o cuidado com o corpo fazem parte de quem você é.
+Você tende a se reconhecer como alguém que resolve, organiza e serve. Há disposição e senso de
+dever. O desafio é não se cobrar a ponto de esgotar a própria energia.
+"""
+h2 = """
+Com o regente da casa 6 na casa 2, o trabalho está ligado à segurança material. Você tende a
+trabalhar com constância para construir recursos e a valorizar a competência prática. O desafio
+é não deixar que a preocupação financeira defina toda a sua rotina.
+"""
+h3 = """
+Com o regente da casa 6 na casa 3, o trabalho envolve comunicação, deslocamentos ou ensino. Você
+tende a ter uma rotina movimentada, com muitas trocas e tarefas variadas. O desafio é organizar o
+fluxo de informações e evitar que a agitação prejudique a saúde.
+"""
+h4 = """
+Com o regente da casa 6 na casa 4, o trabalho e o lar se misturam. Você pode trabalhar em casa,
+cuidar de familiares ou dedicar-se muito às tarefas domésticas. O desafio é separar momentos de
+trabalho e de descanso, para que a casa continue sendo um refúgio.
+"""
+h5 = """
+Com o regente da casa 6 na casa 5, o trabalho pode envolver criatividade, lazer ou crianças. Você
+tende a precisar de prazer naquilo que faz no dia a dia. O desafio é manter a disciplina mesmo
+quando a tarefa não é divertida e não abandonar a rotina por tédio.
+"""
+h6 = """
+Com o regente da casa 6 na própria casa, o trabalho e os hábitos ganham força e método. Você
+tende a agir com eficiência, cuidar da saúde e prestar atenção aos detalhes. O desafio é não se
+prender demais a rotinas e permitir alguma flexibilidade quando a vida pede mudanças.
+"""
+h7 = """
+Com o regente da casa 6 na casa 7, o trabalho se desenvolve em parceria ou no atendimento ao
+público. Você tende a se dedicar às relações com senso de serviço. O desafio é não transformar os
+vínculos em obrigação e garantir que o cuidado seja recíproco.
+"""
+h8 = """
+Com o regente da casa 6 na casa 8, o trabalho pode envolver recursos de terceiros, pesquisa ou
+temas delicados. Você tende a trabalhar com intensidade e profundidade. O desafio é cuidar da
+saúde em períodos de crise e não carregar sem apoio o peso de situações difíceis.
+"""
+h9 = """
+Com o regente da casa 6 na casa 9, o trabalho se liga a ensino, viagens ou ideias amplas. Você
+tende a buscar sentido no dia a dia e a se interessar por atividades que ensinam algo novo. O
+desafio é não perder de vista as tarefas práticas em nome dos ideais.
+"""
+h10 = """
+Com o regente da casa 6 na casa 10, o trabalho diário constrói a sua reputação. Você tende a ganhar
+reconhecimento pela competência e pela dedicação. O desafio é não viver apenas para a carreira e
+lembrar que o cuidado com o corpo também sustenta o sucesso.
+"""
+h11 = """
+Com o regente da casa 6 na casa 11, o trabalho se conecta com grupos, redes e causas coletivas.
+Você tende a colaborar em equipe e a usar o esforço diário a favor de ideais. O desafio é não se
+sobrecarregar com demandas do grupo e respeitar o próprio ritmo.
+"""
+h12 = """
+Com o regente da casa 6 na casa 12, o trabalho pode acontecer nos bastidores, em instituições ou
+em atividades de cuidado. Você tende a servir de forma discreta e sensível. O desafio é perceber
+sinais de cansaço a tempo e não se sacrificar em silêncio pelo trabalho.
+"""
+
+[h7]
+h1 = """
+Com o regente da casa 7 na casa 1, as parcerias têm grande peso na sua identidade. Você tende a
+atrair relações que espelham quem é, e a buscar o outro de forma ativa. O desafio é equilibrar a
+própria vontade com a do parceiro, sem impor nem se moldar demais.
+"""
+h2 = """
+Com o regente da casa 7 na casa 2, as parcerias se ligam a recursos e valores. Você tende a buscar
+relações estáveis e a construir patrimônio a dois. O desafio é não confundir afeto com segurança
+material e manter clareza sobre o que cada pessoa traz.
+"""
+h3 = """
+Com o regente da casa 7 na casa 3, as parcerias nascem e crescem pela comunicação. Você tende a
+se relacionar com quem estimula a mente e a conhecer pessoas no ambiente próximo. O desafio é
+cultivar profundidade além da conversa e não fugir dos assuntos difíceis.
+"""
+h4 = """
+Com o regente da casa 7 na casa 4, as parcerias estão ligadas ao lar e à família. Você tende a
+buscar relações que tragam segurança emocional e a construir um lar junto de alguém. O desafio é
+não repetir padrões familiares sem perceber nas escolhas afetivas.
+"""
+h5 = """
+Com o regente da casa 7 na casa 5, as parcerias trazem romance, alegria e criatividade. Você tende
+a buscar relações vibrantes e divertidas. O desafio é manter o vínculo vivo também quando a
+paixão inicial passa e construir compromisso sem perder a leveza.
+"""
+h6 = """
+Com o regente da casa 7 na casa 6, as parcerias se ligam ao trabalho e à rotina. Você pode
+conhecer pessoas no ambiente profissional ou viver relações baseadas em cuidado mútuo. O desafio
+é não transformar o vínculo em obrigação e reservar espaço para o afeto e o lazer.
+"""
+h7 = """
+Com o regente da casa 7 na própria casa, as parcerias têm força e importância central. Você tende
+a valorizar compromissos, acordos e a vida a dois, com talento para cooperar. O desafio é não
+depender da relação para se sentir em plenitude e manter a própria individualidade.
+"""
+h8 = """
+Com o regente da casa 7 na casa 8, as parcerias são intensas e transformadoras. Você tende a buscar
+vínculos profundos, que mexem com recursos compartilhados e com a intimidade. O desafio é não
+viver relações como luta de poder e permitir confiança mútua.
+"""
+h9 = """
+Com o regente da casa 7 na casa 9, as parcerias ampliam horizontes. Você pode se relacionar com
+pessoas de outras culturas ou com quem compartilha visões de mundo. O desafio é não idealizar o
+outro e cuidar também das questões práticas do dia a dia a dois.
+"""
+h10 = """
+Com o regente da casa 7 na casa 10, as parcerias se ligam à carreira e à imagem pública. Você
+pode encontrar parceiros no meio profissional ou construir uma trajetória em sociedade. O
+desafio é separar o afeto dos interesses de status e cuidar do vínculo além das aparências.
+"""
+h11 = """
+Com o regente da casa 7 na casa 11, as parcerias nascem da amizade e dos ideais em comum. Você
+tende a valorizar a liberdade e o companheirismo no vínculo. O desafio é não manter distância
+emocional em nome da independência e permitir intimidade.
+"""
+h12 = """
+Com o regente da casa 7 na casa 12, as parcerias têm algo de reservado ou sacrificial. Você pode
+viver relações discretas ou se dedicar muito ao outro. O desafio é não idealizar nem se anular
+nos vínculos, e enxergar o parceiro com clareza.
+"""
+
+[h8]
+h1 = """
+Com o regente da casa 8 na casa 1, a transformação faz parte da sua identidade. Você tende a se
+reinventar ao longo da vida e a transmitir intensidade e profundidade. O desafio é não viver em
+estado de crise permanente e usar essa força com equilíbrio.
+"""
+h2 = """
+Com o regente da casa 8 na casa 2, recursos compartilhados e recursos próprios se cruzam. Você
+pode ganhar com investimentos ou heranças e tem talento para transformar finanças. O desafio é
+cuidar da autonomia material e não depender demais do dinheiro de outras pessoas.
+"""
+h3 = """
+Com o regente da casa 8 na casa 3, a mente busca o que está escondido. Você tende a pesquisar,
+investigar e falar sobre temas profundos. O desafio é usar a palavra para revelar e curar, não
+para manipular, e cuidar das relações com irmãos e vizinhos.
+"""
+h4 = """
+Com o regente da casa 8 na casa 4, a família envolve heranças, segredos ou transformações
+profundas. Você tende a passar por mudanças marcantes nas raízes. O desafio é olhar para a
+história familiar com coragem e transformar padrões que pesam.
+"""
+h5 = """
+Com o regente da casa 8 na casa 5, a criatividade e o prazer têm intensidade. Você tende a viver
+paixões transformadoras e a criar a partir de experiências profundas. O desafio é não buscar
+sempre o extremo e permitir que a alegria tenha também leveza.
+"""
+h6 = """
+Com o regente da casa 8 na casa 6, o trabalho pode envolver crises, pesquisa ou recursos de
+terceiros. Você tende a trabalhar com profundidade e capacidade de transformar processos. O
+desafio é cuidar da saúde em períodos intensos e não acumular tensões no corpo.
+"""
+h7 = """
+Com o regente da casa 8 na casa 7, as parcerias passam por transformações profundas. Você tende a
+buscar vínculos intensos e a lidar com recursos compartilhados a dois. O desafio é construir
+confiança e evitar disputas de poder dentro da relação.
+"""
+h8 = """
+Com o regente da casa 8 na própria casa, a vida é marcada por ciclos de transformação. Você tende
+a lidar bem com crises e a ter talento para finanças compartilhadas e temas delicados. O desafio
+é não temer a mudança nem se apegar ao controle quando ela chega.
+"""
+h9 = """
+Com o regente da casa 8 na casa 9, a transformação vem por meio de crenças, estudos e viagens.
+Você tende a buscar respostas profundas sobre a vida e a morte. O desafio é não se prender a
+explicações absolutas e manter a curiosidade aberta.
+"""
+h10 = """
+Com o regente da casa 8 na casa 10, a carreira pode envolver poder, finanças ou temas profundos.
+Você tende a passar por transformações marcantes na vida profissional. O desafio é usar a
+influência com ética e lidar com mudanças de status sem perder a própria essência.
+"""
+h11 = """
+Com o regente da casa 8 na casa 11, grupos e amizades trazem transformação. Você pode participar
+de projetos coletivos com recursos compartilhados ou viver mudanças profundas pelas amizades. O
+desafio é manter clareza e confiança nos vínculos de grupo.
+"""
+h12 = """
+Com o regente da casa 8 na casa 12, a transformação acontece em silêncio, no mundo interior. Você
+tende a ter intuição forte e a passar por processos profundos de forma reservada. O desafio é não
+guardar em silêncio as dores e buscar apoio quando a carga for grande.
+"""
+
+[h9]
+h1 = """
+Com o regente da casa 9 na casa 1, a busca de sentido faz parte de quem você é. Você tende a viver
+com entusiasmo, curiosidade e abertura a novas experiências e ideias. O desafio é não impor a sua visão de
+mundo e lembrar que outras verdades também existem.
+"""
+h2 = """
+Com o regente da casa 9 na casa 2, crenças e conhecimento se ligam aos recursos. Você pode ganhar
+com ensino, viagens ou publicações, e tende a valorizar o saber como bem. O desafio é não
+superestimar ganhos futuros e manter os pés no chão nas finanças.
+"""
+h3 = """
+Com o regente da casa 9 na casa 3, o pensamento amplo se aplica ao cotidiano. Você tende a
+ensinar, escrever e conversar sobre ideias que dão sentido à vida. O desafio é aprofundar o
+conhecimento em vez de colecionar opiniões e respeitar quem pensa diferente.
+"""
+h4 = """
+Com o regente da casa 9 na casa 4, as crenças têm raiz na família. Você pode ter recebido valores
+fortes de casa ou viver longe da terra natal. O desafio é construir uma visão própria, sem
+rejeitar nem repetir automaticamente o que aprendeu nas origens.
+"""
+h5 = """
+Com o regente da casa 9 na casa 5, a busca de sentido se expressa pela criatividade e pelo
+prazer. Você tende a se divertir aprendendo e viajando, e a inspirar outras pessoas com
+entusiasmo. O desafio é não transformar tudo em aventura e manter compromissos.
+"""
+h6 = """
+Com o regente da casa 9 na casa 6, os ideais se aplicam ao trabalho diário. Você tende a buscar
+sentido na rotina e pode trabalhar com ensino ou com algo ligado ao exterior. O desafio é não se
+frustrar quando a prática não corresponde aos ideais.
+"""
+h7 = """
+Com o regente da casa 9 na casa 7, as parcerias ampliam a sua visão de mundo. Você pode se
+relacionar com pessoas de outras culturas ou crenças. O desafio é respeitar as diferenças de
+pensamento no vínculo e não buscar no outro um mestre ou um discípulo.
+"""
+h8 = """
+Com o regente da casa 9 na casa 8, a busca de sentido passa por experiências profundas. Você
+tende a se interessar por mistérios, psicologia e transformação. O desafio é não buscar respostas
+apenas nas crises e cultivar uma fé que acompanhe também os dias tranquilos.
+"""
+h9 = """
+Com o regente da casa 9 na própria casa, a busca de sentido tem força própria. Você tende a ter
+mente aberta, gosto por viagens e estudos e uma visão de mundo ampla. O desafio é transformar o
+conhecimento em prática e não viver apenas de ideias.
+"""
+h10 = """
+Com o regente da casa 9 na casa 10, a visão de mundo orienta a carreira. Você pode trabalhar com
+ensino, direito, publicações ou relações internacionais. O desafio é manter coerência entre os
+valores que defende e as escolhas profissionais.
+"""
+h11 = """
+Com o regente da casa 9 na casa 11, os ideais se realizam em grupo. Você tende a participar de
+movimentos, redes e causas que ampliam horizontes. O desafio é não perder o espírito crítico
+dentro do coletivo e manter a sua própria busca de sentido.
+"""
+h12 = """
+Com o regente da casa 9 na casa 12, a busca de sentido tem uma dimensão espiritual e interior.
+Você tende a encontrar respostas no silêncio, na meditação ou na intuição. O desafio é não se
+afastar demais do mundo concreto e compartilhar o que descobre.
+"""
+
+[h10]
+h1 = """
+Com o regente da casa 10 na casa 1, a vocação está ligada à sua própria presença. Você tende a
+construir a carreira com iniciativa e a ganhar reconhecimento pelo que é. O desafio é não confundir
+identidade com reputação e manter espaço para ser além do papel público.
+"""
+h2 = """
+Com o regente da casa 10 na casa 2, a carreira se liga aos recursos e aos talentos. Você tende a
+buscar uma profissão que traga segurança material e a construir patrimônio com ela. O desafio é
+não escolher caminhos apenas pelo retorno financeiro.
+"""
+h3 = """
+Com o regente da casa 10 na casa 3, a vocação envolve comunicação, ensino, escrita ou comércio.
+Você tende a construir reputação pelas ideias e pela capacidade de conectar pessoas. O desafio é
+manter foco profissional sem se dispersar em muitas frentes.
+"""
+h4 = """
+Com o regente da casa 10 na casa 4, a carreira está ligada ao lar e às raízes. Você pode trabalhar
+em casa, em negócios familiares ou com temas ligados à família. O desafio é equilibrar ambição e
+vida privada, e não deixar que uma sufoque a outra.
+"""
+h5 = """
+Com o regente da casa 10 na casa 5, a vocação pede criatividade e expressão. Você tende a buscar
+uma carreira que dê prazer e permita brilhar. O desafio é sustentar a disciplina profissional
+mesmo quando o trabalho deixa de ser divertido.
+"""
+h6 = """
+Com o regente da casa 10 na casa 6, a carreira se constrói no trabalho diário e na competência.
+Você tende a ganhar reconhecimento pela dedicação e pelo serviço. O desafio é não se sobrecarregar em
+nome da reputação e cuidar da saúde ao longo da trajetória.
+"""
+h7 = """
+Com o regente da casa 10 na casa 7, a carreira se desenvolve em parcerias ou no contato com o
+público. Você tende a crescer profissionalmente por meio de acordos e colaborações. O desafio é
+manter a própria direção e não depender do outro para tomar decisões de carreira.
+"""
+h8 = """
+Com o regente da casa 10 na casa 8, a vocação pode envolver finanças, pesquisa, crises ou temas
+profundos. Você tende a passar por transformações marcantes na carreira. O desafio é usar o poder
+com ética e aceitar as mudanças como parte do caminho.
+"""
+h9 = """
+Com o regente da casa 10 na casa 9, a carreira se liga a ensino, viagens ou ideais amplos. Você
+tende a buscar uma profissão que tenha sentido e alcance. O desafio é transformar a visão em metas
+concretas e não depender apenas do entusiasmo.
+"""
+h10 = """
+Com o regente da casa 10 na própria casa, a vocação tem força e clareza. Você tende a ter
+ambição, senso de responsabilidade e capacidade de construir uma trajetória sólida. O desafio é
+não viver apenas para a carreira e cuidar também dos afetos.
+"""
+h11 = """
+Com o regente da casa 10 na casa 11, a carreira se conecta com grupos, redes e causas. Você tende
+a crescer profissionalmente com contatos e projetos coletivos. O desafio é manter a sua
+singularidade e não depender apenas da aprovação do grupo.
+"""
+h12 = """
+Com o regente da casa 10 na casa 12, a vocação tem algo de discreto ou de bastidor. Você pode
+trabalhar em instituições, com cuidado ou com atividades espirituais e artísticas. O desafio é
+reconhecer o próprio valor profissional mesmo longe dos holofotes.
+"""
+
+[h11]
+h1 = """
+Com o regente da casa 11 na casa 1, amizades e ideais fazem parte da sua identidade. Você tende a
+atrair pessoas com facilidade e a liderar projetos coletivos. O desafio é não usar o grupo apenas
+como espelho e se interessar de fato pelas necessidades dos outros.
+"""
+h2 = """
+Com o regente da casa 11 na casa 2, redes e amizades se ligam aos recursos. Você pode ganhar com
+contatos e projetos coletivos, e tende a valorizar o apoio do grupo. O desafio é manter clareza
+nas questões materiais entre amigos.
+"""
+h3 = """
+Com o regente da casa 11 na casa 3, amizades nascem das conversas e do ambiente próximo. Você
+tende a trocar ideias com muitos grupos e a se interessar por temas coletivos. O desafio é dar
+profundidade às amizades além do contato frequente.
+"""
+h4 = """
+Com o regente da casa 11 na casa 4, amigos se tornam família. Você tende a receber pessoas em casa
+e a criar um ambiente comunitário. O desafio é proteger momentos de intimidade e não diluir o
+próprio espaço no coletivo.
+"""
+h5 = """
+Com o regente da casa 11 na casa 5, amizades trazem alegria e criatividade. Você tende a se
+divertir com o grupo e a criar em coletivo. O desafio é distinguir amizade de romance quando os
+dois se misturam e cuidar de cada vínculo com clareza.
+"""
+h6 = """
+Com o regente da casa 11 na casa 6, as amizades se ligam ao trabalho e ao serviço. Você tende a
+fazer amigos no ambiente profissional e a colaborar em equipe. O desafio é não transformar as
+amizades em obrigação e preservar a leveza dos laços.
+"""
+h7 = """
+Com o regente da casa 11 na casa 7, amizade e parceria se misturam. Você tende a se relacionar
+com quem também compartilha os seus ideais. O desafio é cuidar da intimidade no vínculo e não deixar
+que o grupo ocupe todo o espaço da relação.
+"""
+h8 = """
+Com o regente da casa 11 na casa 8, as amizades são intensas e transformadoras. Você tende a
+construir laços profundos com poucas pessoas. O desafio é confiar sem controlar e lidar com
+mudanças nos grupos sem sentir perda total.
+"""
+h9 = """
+Com o regente da casa 11 na casa 9, amizades ampliam horizontes. Você tende a se conectar com
+pessoas de outros lugares ou com quem compartilha visões de mundo. Há troca rica de experiências. O
+desafio é respeitar diferenças de pensamento dentro do grupo.
+"""
+h10 = """
+Com o regente da casa 11 na casa 10, a carreira se beneficia de redes e amizades. Você tende a
+alcançar metas profissionais com apoio coletivo. O desafio é não usar as amizades apenas como
+contatos e cultivar laços genuínos.
+"""
+h11 = """
+Com o regente da casa 11 na própria casa, amizades, grupos e projetos coletivos têm força. Você
+tende a ter muitos contatos e a se engajar em causas. O desafio é manter tempo para si e não se
+perder nas demandas do coletivo.
+"""
+h12 = """
+Com o regente da casa 11 na casa 12, as amizades têm algo de reservado. Você pode preferir poucos
+amigos íntimos ou participar de grupos ligados ao cuidado e à espiritualidade. O desafio é não se
+isolar e permitir apoio quando precisar.
+"""
+
+[h12]
+h1 = """
+Com o regente da casa 12 na casa 1, o mundo interior aparece na sua presença. Você tende a ter
+sensibilidade e intuição evidentes, e uma aura de mistério. O desafio é não absorver o ambiente
+a ponto de perder a própria referência e cultivar limites claros.
+"""
+h2 = """
+Com o regente da casa 12 na casa 2, recursos se ligam a atividades discretas ou ao cuidado. Você
+pode ganhar com trabalhos de bastidor ou ligados à espiritualidade. O desafio é manter clareza
+financeira e evitar gastos impulsivos para compensar emoções.
+"""
+h3 = """
+Com o regente da casa 12 na casa 3, a intuição aparece no pensamento e na fala. Você tende a
+perceber o que não é dito e a escrever sobre temas sutis. O desafio é expressar com clareza o
+que sente, sem medo de não ser compreensível.
+"""
+h4 = """
+Com o regente da casa 12 na casa 4, o lar é espaço de recolhimento e de vida interior. Pode haver
+histórias familiares guardadas. O desafio é transformar a casa em refúgio sem fazer dela um lugar
+de isolamento e olhar com coragem para o que foi silenciado.
+"""
+h5 = """
+Com o regente da casa 12 na casa 5, a criatividade nasce da imaginação e do inconsciente. Você
+tende a criar com sensibilidade artística profunda. O desafio é mostrar ao mundo o que cria e não
+esconder os próprios prazeres por culpa ou timidez.
+"""
+h6 = """
+Com o regente da casa 12 na casa 6, o trabalho pode envolver cuidado, instituições ou bastidores.
+Você tende a servir com dedicação discreta e sensibilidade. O desafio é perceber os sinais do corpo e não se
+sacrificar além do necessário.
+"""
+h7 = """
+Com o regente da casa 12 na casa 7, as parcerias trazem temas sutis e espirituais. Você pode
+idealizar o outro ou se dedicar muito nas relações. O desafio é enxergar o parceiro com clareza e
+manter limites saudáveis no vínculo.
+"""
+h8 = """
+Com o regente da casa 12 na casa 8, o mundo interior se liga a transformações profundas. Você
+tende a ter intuição forte em momentos de crise e interesse por mistérios. O desafio é não se
+perder em medos ocultos e buscar apoio para atravessar processos intensos.
+"""
+h9 = """
+Com o regente da casa 12 na casa 9, a espiritualidade e a busca de sentido se encontram. Você
+tende a se interessar por filosofias e práticas contemplativas. O desafio é não fugir da
+realidade em nome de ideais e integrar a fé ao cotidiano.
+"""
+h10 = """
+Com o regente da casa 12 na casa 10, a vocação pode envolver cuidado, arte ou espiritualidade.
+Você tende a trabalhar com sensibilidade e a se dedicar a causas maiores. O desafio é não deixar
+que o idealismo apague o reconhecimento concreto pelo seu trabalho.
+"""
+h11 = """
+Com o regente da casa 12 na casa 11, grupos e amizades trazem temas espirituais ou de cuidado.
+Você tende a participar de causas humanitárias. O desafio é escolher com clareza em quem confiar
+e não se sacrificar pelos interesses do grupo.
+"""
+h12 = """
+Com o regente da casa 12 na própria casa, o mundo interior tem grande força. Você tende a
+precisar de recolhimento e a ter intuição e imaginação profundas. O desafio é não se isolar demais
+e trazer para a vida concreta o que descobre no silêncio.
+"""

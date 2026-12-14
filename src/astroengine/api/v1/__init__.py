@@ -5,10 +5,12 @@ from fastapi import APIRouter, Depends
 from astroengine.api.auth import require_client
 from astroengine.api.v1 import (
     chart,
+    drawing,
     eclipses,
     ephemeris,
     geo,
     interpretation,
+    interpretation_techniques,
     progressions,
     returns,
     riseset,
@@ -22,6 +24,7 @@ for module in (
     geo,
     chart,
     interpretation,
+    interpretation_techniques,
     transits,
     progressions,
     returns,
@@ -29,5 +32,6 @@ for module in (
     ephemeris,
     eclipses,
     riseset,
+    drawing,
 ):
     router.include_router(module.router)

@@ -1,0 +1,655 @@
+# Mapa composto: Sol a Plutão em cada casa do composto (ADR-0048). Textos originais; rascunho
+# aguardando revisão. Falam da relação e do par por "vocês".
+
+[sun]
+h1 = """
+Com o Sol do composto na casa 1, a relação tem identidade forte e visível. Vocês tendem a ser
+reconhecidos como dupla, com uma presença marcante e iniciativa conjunta. O vínculo costuma se
+afirmar com facilidade. O desafio é não deixar que a imagem do par ofusque a individualidade de
+cada pessoa.
+"""
+h2 = """
+Com o Sol do composto na casa 2, a relação se fortalece ao construir recursos, valores e segurança.
+Vocês tendem a investir juntos e a valorizar o que conquistam em comum. Há senso prático e
+estabilidade. O desafio é não medir o vínculo apenas pelo patrimônio e cuidar também do afeto.
+"""
+h3 = """
+Com o Sol do composto na casa 3, a relação vive da comunicação e das trocas cotidianas. Vocês
+tendem a conversar muito, aprender juntos e circular pelo ambiente próximo. Há leveza e
+curiosidade. O desafio é aprofundar o vínculo além das conversas e assumir compromissos.
+"""
+h4 = """
+Com o Sol do composto na casa 4, o centro da relação é o lar, a família e a vida íntima. Vocês
+tendem a construir um espaço seguro e a valorizar raízes. Há acolhimento e lealdade. O desafio é
+não se fechar demais para o mundo e manter uma vida social e profissional ativa.
+"""
+h5 = """
+Com o Sol do composto na casa 5, a relação é alegre, criativa e expressiva. Vocês tendem a se
+divertir juntos, criar projetos e celebrar a vida, e pode haver forte romance. O desafio é manter o
+vínculo vivo nos períodos de responsabilidade e não depender só da diversão.
+"""
+h6 = """
+Com o Sol do composto na casa 6, a relação se expressa no trabalho, na rotina e no cuidado mútuo.
+Vocês tendem a funcionar bem como equipe e a se ajudar no dia a dia. Há dedicação. O desafio é que
+a convivência não se reduza a tarefas e que haja espaço para o prazer.
+"""
+h7 = """
+Com o Sol do composto na casa 7, a relação tem vocação forte para parceria e compromisso. Vocês
+tendem a se ver como um time e a valorizar as decisões compartilhadas. O desafio é que cada pessoa
+mantenha a própria identidade e que o vínculo também se abra para outras relações.
+"""
+h8 = """
+Com o Sol do composto na casa 8, a relação é intensa e transformadora. Vocês tendem a atravessar
+crises juntos, compartilhar recursos e viver uma intimidade profunda. O desafio é construir
+confiança e evitar disputas de poder ou controle sobre o que é comum.
+"""
+h9 = """
+Com o Sol do composto na casa 9, a relação se expande por meio de viagens, estudos e ideais. Vocês
+tendem a compartilhar uma visão de mundo e a se inspirar mutuamente. O desafio é não viver apenas
+de planos e sonhos e cuidar também das questões do cotidiano.
+"""
+h10 = """
+Com o Sol do composto na casa 10, a relação tem visibilidade e propósito público. Vocês tendem a
+construir algo reconhecido juntos, seja na carreira, seja na comunidade. O desafio é que a imagem
+pública não importe mais do que a intimidade e o bem-estar das duas pessoas.
+"""
+h11 = """
+Com o Sol do composto na casa 11, a relação tem base de amizade e ideais compartilhados. Vocês
+tendem a se envolver em grupos, causas e projetos de futuro. O desafio é cultivar a intimidade a
+dois e não diluir o vínculo na vida social.
+"""
+h12 = """
+Com o Sol do composto na casa 12, a relação tem uma dimensão reservada e interior. Vocês tendem a
+se recolher juntos e a compartilhar espiritualidade ou um mundo particular. O desafio é não
+esconder o vínculo do mundo nem deixar que segredos e silêncios pesem na convivência.
+"""
+
+[moon]
+h1 = """
+Com a Lua do composto na casa 1, as emoções da relação ficam à mostra. Vocês tendem a reagir juntos
+ao ambiente e a demonstrar o que sentem com facilidade. Há sensibilidade e acolhimento. O desafio é
+não deixar que o humor do momento defina a convivência e cultivar estabilidade emocional.
+"""
+h2 = """
+Com a Lua do composto na casa 2, a segurança emocional da relação está ligada ao conforto material.
+Vocês tendem a se sentir bem quando há estabilidade financeira e um espaço agradável. O desafio é
+não confundir afeto com bens e conversar sobre dinheiro com tranquilidade.
+"""
+h3 = """
+Com a Lua do composto na casa 3, a relação lida com as emoções conversando. Vocês tendem a
+compartilhar o dia a dia e a se sentir próximos por meio do diálogo. O desafio é não racionalizar
+os sentimentos e dar espaço também para o que não se explica com palavras.
+"""
+h4 = """
+Com a Lua do composto na casa 4, a relação tem forte necessidade de lar e de pertencimento. Vocês
+tendem a criar um ninho acolhedor e a valorizar a família. O desafio é não se fechar demais nem
+repetir sem perceber padrões emocionais herdados.
+"""
+h5 = """
+Com a Lua do composto na casa 5, as emoções da relação se expressam com alegria e criatividade.
+Vocês tendem a se divertir juntos e a cuidar de crianças ou de projetos com carinho. O desafio é
+lidar com os momentos difíceis com a mesma disposição dos momentos leves.
+"""
+h6 = """
+Com a Lua do composto na casa 6, o afeto da relação aparece no cuidado cotidiano. Vocês tendem a se
+ajudar com rotina, saúde e tarefas. O desafio é que o cuidado seja recíproco e que as obrigações não
+abafem a ternura.
+"""
+h7 = """
+Com a Lua do composto na casa 7, a relação tem forte necessidade emocional de parceria. Vocês
+tendem a se apoiar e a buscar conforto um no outro. O desafio é equilibrar as necessidades das duas
+pessoas e evitar dependência emocional.
+"""
+h8 = """
+Com a Lua do composto na casa 8, as emoções da relação são profundas e intensas. Vocês tendem a
+viver uma intimidade forte e a atravessar crises juntos. O desafio é evitar ciúme e controle e
+deixar que a confiança cresça com o tempo.
+"""
+h9 = """
+Com a Lua do composto na casa 9, a relação encontra conforto emocional em viagens, estudos e
+crenças compartilhadas. Vocês tendem a se sentir mais próximos quando exploram lugares e ideias
+novas juntos, e a fé de um costuma acalmar o outro. O desafio é respeitar as diferenças de visão de
+mundo e cuidar também da convivência diária, que precisa de atenção.
+"""
+h10 = """
+Com a Lua do composto na casa 10, as emoções da relação ficam visíveis publicamente. Vocês tendem a
+ser vistos como um vínculo afetuoso e a ter a vida pública influenciada pelo humor do casal ou da
+dupla. O desafio é proteger a intimidade e equilibrar casa e carreira.
+"""
+h11 = """
+Com a Lua do composto na casa 11, a relação encontra conforto emocional nas amizades e nos grupos.
+Vocês tendem a ter uma convivência social rica. O desafio é reservar tempo para a intimidade a dois
+e não depender do grupo para se sentir bem.
+"""
+h12 = """
+Com a Lua do composto na casa 12, as emoções da relação são sutis e, às vezes, escondidas. Vocês
+tendem a se compreender intuitivamente e a precisar de momentos de recolhimento a dois, longe do
+barulho do mundo. Há compaixão profunda. O desafio é falar abertamente sobre os sentimentos e não
+deixar que mágoas fiquem guardadas por tempo demais.
+"""
+
+[mercury]
+h1 = """
+Com Mercúrio do composto na casa 1, a comunicação é uma marca da relação. Vocês tendem a ser vistos
+como uma dupla falante, curiosa e esperta, que se apresenta pelas ideias. As conversas costumam
+começar com facilidade e animar quem está por perto. O desafio é ouvir de verdade um ao outro e não
+ficar apenas na troca rápida de comentários.
+"""
+h2 = """
+Com Mercúrio do composto na casa 2, as conversas da relação giram muitas vezes em torno de planos
+práticos, dinheiro e valores. Vocês tendem a negociar bem e a organizar juntos as finanças e as
+prioridades materiais. Há senso prático no diálogo. O desafio é não reduzir a comunicação a
+questões materiais e reservar espaço para falar de sentimentos.
+"""
+h3 = """
+Com Mercúrio do composto na casa 3, a relação conversa com facilidade e sobre todo tipo de assunto.
+Vocês tendem a aprender juntos, trocar informações o tempo todo e se divertir com as ideias um do
+outro. Há curiosidade e leveza. O desafio é aprofundar os assuntos importantes e não deixar que
+decisões se percam na dispersão.
+"""
+h4 = """
+Com Mercúrio do composto na casa 4, as conversas da relação giram em torno da casa, da família e
+das memórias. Vocês tendem a planejar juntos a vida doméstica e a contar histórias do passado. Há
+intimidade no diálogo. O desafio é falar de temas familiares com delicadeza e manter a conversa
+aberta também sobre o futuro.
+"""
+h5 = """
+Com Mercúrio do composto na casa 5, a comunicação da relação é divertida, criativa e cheia de
+humor. Vocês tendem a rir juntos, brincar com as palavras e inventar projetos com entusiasmo. A
+conversa é uma forma de prazer. O desafio é que a leveza não impeça as conversas sérias quando elas
+forem necessárias.
+"""
+h6 = """
+Com Mercúrio do composto na casa 6, as conversas da relação se voltam para a rotina, o trabalho e a
+saúde. Vocês tendem a se organizar bem, dividir tarefas e resolver problemas práticos com
+eficiência. Há cooperação no dia a dia. O desafio é que a atenção aos detalhes não se transforme em
+crítica constante entre vocês.
+"""
+h7 = """
+Com Mercúrio do composto na casa 7, o diálogo é a base da relação. Vocês tendem a resolver as
+diferenças conversando, negociando e buscando acordos justos. A parceria se fortalece pela troca de
+ideias. O desafio é que as palavras venham acompanhadas de atitudes e que os combinados sejam
+cumpridos pelas duas pessoas.
+"""
+h8 = """
+Com Mercúrio do composto na casa 8, as conversas da relação tendem a ser profundas e reveladoras.
+Vocês costumam falar de medos, desejos e assuntos que não dividem com mais ninguém, e a confiança
+cresce assim. O desafio é tratar as confidências com respeito e nunca usar o que se sabe como forma
+de poder sobre o outro.
+"""
+h9 = """
+Com Mercúrio do composto na casa 9, a relação conversa sobre ideias amplas, filosofia, crenças e
+viagens. Vocês tendem a ampliar os horizontes um do outro e a planejar experiências que façam
+crescer. Há entusiasmo intelectual. O desafio é respeitar as diferenças de opinião e transformar os
+grandes planos em passos concretos.
+"""
+h10 = """
+Com Mercúrio do composto na casa 10, a comunicação da relação pode ter papel público ou
+profissional. Vocês podem trabalhar bem juntos em projetos que envolvem ideias, escrita ou
+negociação, e ser reconhecidos por isso. O desafio é manter conversas íntimas além dos assuntos de
+trabalho e de imagem.
+"""
+h11 = """
+Com Mercúrio do composto na casa 11, a relação troca muitas ideias sobre projetos, amizades e
+planos de futuro. Vocês tendem a se conectar com grupos e redes e a circular entre pessoas
+diferentes. Há abertura e curiosidade. O desafio é aprofundar o diálogo a dois, além das conversas
+em grupo.
+"""
+h12 = """
+Com Mercúrio do composto na casa 12, a comunicação da relação tem algo de reservado e intuitivo.
+Vocês tendem a se entender por olhares e silêncios, e podem compartilhar reflexões íntimas que não
+mostram a mais ninguém. O desafio é falar com clareza e não deixar que coisas importantes fiquem sem
+ser ditas.
+"""
+
+[venus]
+h1 = """
+Com Vênus do composto na casa 1, a relação transmite encanto, afeto e harmonia. Vocês tendem a ser
+vistos como um par agradável, gentil e bonito de ver junto, e a convivência costuma atrair
+simpatia. O desafio é que a boa imagem não esconda as tensões que precisam ser tratadas com
+honestidade.
+"""
+h2 = """
+Com Vênus do composto na casa 2, a relação valoriza conforto, beleza e prazeres compartilhados.
+Vocês tendem a ter gostos parecidos e a gostar de cuidar do que é de vocês, da casa às pequenas
+coisas do dia. O desafio é não medir o afeto por bens nem por presentes e evitar gastos excessivos
+em nome do prazer.
+"""
+h3 = """
+Com Vênus do composto na casa 3, a relação se expressa por meio de conversas gentis e afetuosas.
+Vocês tendem a tornar o cotidiano mais leve, com mensagens carinhosas, passeios curtos e bom humor.
+Há delicadeza nas palavras. O desafio é manter a sinceridade mesmo quando ela é menos doce ou
+desconfortável.
+"""
+h4 = """
+Com Vênus do composto na casa 4, o afeto da relação se concentra no lar e na vida íntima. Vocês
+tendem a criar uma casa bonita e acolhedora, onde gostam de receber pessoas queridas. Há ternura e
+aconchego. O desafio é não esconder os conflitos domésticos em nome da harmonia e falar do que
+incomoda.
+"""
+h5 = """
+Com Vênus do composto na casa 5, a relação é romântica, divertida e criativa. Vocês tendem a
+aproveitar a vida juntos, buscar momentos de prazer e celebrar com frequência. Há encanto e
+alegria. O desafio é sustentar o vínculo quando a fase de encantamento passar, investindo em
+compromisso e companheirismo.
+"""
+h6 = """
+Com Vênus do composto na casa 6, o afeto aparece em gestos práticos e no cuidado diário. Vocês
+tendem a tornar a rotina mais agradável um para o outro, dividindo tarefas com carinho. O desafio é
+que o carinho não se limite às obrigações e que haja também momentos de prazer sem nenhuma tarefa a
+cumprir.
+"""
+h7 = """
+Com Vênus do composto na casa 7, a relação tem forte vocação para parceria harmoniosa. Vocês
+tendem a valorizar a cooperação, a gentileza e os acordos justos, e costumam se entender bem. O
+desafio é não evitar conflitos necessários e manter o equilíbrio entre dar e receber ao longo do
+tempo.
+"""
+h8 = """
+Com Vênus do composto na casa 8, o afeto da relação é intenso e profundo. Vocês tendem a viver uma
+intimidade forte e a se entregar por inteiro, e pode haver recursos compartilhados. O desafio é
+evitar possessividade e ciúme e cultivar uma confiança que deixe as duas pessoas livres.
+"""
+h9 = """
+Com Vênus do composto na casa 9, o afeto se liga a viagens, estudos e ideais compartilhados. Vocês
+tendem a se encantar com o mundo juntos e a crescer pelo contato com culturas e ideias diferentes.
+O desafio é cuidar também do cotidiano e não viver a relação apenas no plano das aventuras e dos
+sonhos.
+"""
+h10 = """
+Com Vênus do composto na casa 10, a relação tem boa imagem pública e pode favorecer a vida social e
+profissional das duas pessoas. Vocês tendem a ser admirados como par ou dupla. O desafio é cuidar
+da intimidade além das aparências e não deixar que a reputação importe mais do que o afeto.
+"""
+h11 = """
+Com Vênus do composto na casa 11, a relação combina afeto e amizade. Vocês tendem a ter uma vida
+social agradável, cercada de amigos, e a compartilhar ideais e projetos de futuro. O desafio é
+reservar tempo para a intimidade a dois, sem que o vínculo se dilua na convivência em grupo.
+"""
+h12 = """
+Com Vênus do composto na casa 12, o afeto da relação é discreto, compassivo e às vezes reservado.
+Vocês tendem a se amar de um jeito silencioso, com grande capacidade de perdão. O desafio é
+expressar o amor abertamente, trazer o vínculo para a luz e evitar sacrifícios excessivos em nome
+do outro.
+"""
+
+[mars]
+h1 = """
+Com Marte do composto na casa 1, a relação tem energia, iniciativa e presença marcante. Vocês
+tendem a agir juntos com coragem e a enfrentar os desafios de frente, e isso costuma ser notado por
+quem está por perto. O desafio é que a impulsividade não gere brigas frequentes e que a pressa não
+atropele o cuidado.
+"""
+h2 = """
+Com Marte do composto na casa 2, a energia da relação se volta para conquistar recursos e
+segurança. Vocês tendem a trabalhar com garra por objetivos materiais em comum. Há determinação. O
+desafio é evitar disputas sobre dinheiro e gastos impulsivos, combinando com clareza como decidem
+sobre o que é de vocês.
+"""
+h3 = """
+Com Marte do composto na casa 3, as conversas da relação são rápidas, diretas e às vezes
+acaloradas. Vocês tendem a debater com energia e a decidir depressa. Há estímulo intelectual. O
+desafio é discordar sem ferir, ouvir até o fim e lembrar que vencer a discussão não resolve o
+problema.
+"""
+h4 = """
+Com Marte do composto na casa 4, a energia da relação se concentra no lar, com reformas, mudanças e
+muitas iniciativas domésticas, mas também com atritos na convivência. O desafio é transformar essa
+energia em cuidado com a casa e combinar regras claras para dividir espaço e tarefas.
+"""
+h5 = """
+Com Marte do composto na casa 5, a relação tem paixão, diversão e espírito competitivo. Vocês
+tendem a gostar de esportes, jogos e aventuras juntos, e a atração costuma ser forte. O desafio é
+manter a competição saudável e a intensidade viva quando a rotina chegar.
+"""
+h6 = """
+Com Marte do composto na casa 6, a energia da relação vai para o trabalho e a rotina. Vocês tendem
+a ser uma dupla produtiva, que resolve as coisas com rapidez. O desafio é não se sobrecarregar de
+tarefas, respeitar o ritmo de cada pessoa e não transformar a convivência numa corrida contra o
+relógio.
+"""
+h7 = """
+Com Marte do composto na casa 7, a relação é ativa e intensa, com atração e também potencial de
+conflito. Vocês tendem a se estimular e a se provocar na mesma medida. O desafio é aprender a
+discordar com respeito, dividir as decisões e transformar a disputa em parceria.
+"""
+h8 = """
+Com Marte do composto na casa 8, a relação tem desejo e intensidade fortes. Vocês tendem a viver a
+intimidade com paixão e a enfrentar juntos situações difíceis. O desafio é evitar lutas de poder
+sobre intimidade e recursos comuns e canalizar a intensidade em confiança.
+"""
+h9 = """
+Com Marte do composto na casa 9, a relação tem entusiasmo por aventuras, viagens e debates sobre
+crenças. Vocês tendem a defender ideais juntos e a buscar experiências desafiadoras. O desafio é
+não transformar diferenças de visão de mundo em batalhas e respeitar as convicções de cada pessoa.
+"""
+h10 = """
+Com Marte do composto na casa 10, a relação tem ambição e energia para conquistas públicas. Vocês
+tendem a lutar juntos por metas profissionais ou sociais. O desafio é não deixar que a competição
+externa invada a vida a dois e não disputar quem lidera.
+"""
+h11 = """
+Com Marte do composto na casa 11, a energia da relação vai para grupos, causas e projetos
+coletivos. Vocês tendem a se engajar com força em movimentos e amizades. O desafio é evitar
+conflitos com amigos e manter o foco nos objetivos comuns, sem desperdiçar energia em disputas de
+opinião.
+"""
+h12 = """
+Com Marte do composto na casa 12, a energia da relação pode ficar contida ou escondida. Vocês
+tendem a evitar confrontos diretos, e irritações podem se acumular em silêncio. O desafio é falar
+abertamente sobre desejos e incômodos antes que virem ressentimento e encontrar canais saudáveis
+para a energia.
+"""
+
+[jupiter]
+h1 = """
+Com Júpiter do composto na casa 1, a relação transmite otimismo, generosidade e confiança. Vocês
+tendem a se incentivar mutuamente e a encarar a vida com bom humor, e a presença do par costuma
+animar quem está perto. O desafio é não exagerar nas promessas e manter os pés no chão.
+"""
+h2 = """
+Com Júpiter do composto na casa 2, a relação tende a prosperar materialmente e a valorizar o
+conforto. Vocês costumam ser generosos com o que têm e a confiar no futuro. O desafio é evitar
+gastos excessivos, investir com critério e não confundir abundância com segurança.
+"""
+h3 = """
+Com Júpiter do composto na casa 3, a relação aprende muito em conjunto e tem conversas
+inspiradoras. Vocês tendem a estudar, ler e trocar ideias com entusiasmo, e a curiosidade cresce no
+convívio. O desafio é transformar tantas ideias em ação e verificar os detalhes dos planos.
+"""
+h4 = """
+Com Júpiter do composto na casa 4, o lar da relação tende a ser farto, acolhedor e aberto às
+pessoas queridas. Vocês costumam ter prazer em receber e em ampliar a família ou o espaço. O desafio
+é não assumir mais compromissos domésticos do que conseguem sustentar.
+"""
+h5 = """
+Com Júpiter do composto na casa 5, a relação é alegre, criativa e generosa. Vocês tendem a
+celebrar a vida, viajar por prazer e incentivar os talentos um do outro. O desafio é equilibrar
+prazer e responsabilidade e evitar excessos compartilhados.
+"""
+h6 = """
+Com Júpiter do composto na casa 6, a relação traz otimismo para a rotina e o trabalho. Vocês tendem
+a se apoiar nas tarefas e a melhorar juntos os hábitos de saúde. O desafio é não assumir tarefas
+demais por entusiasmo e manter a constância no dia a dia.
+"""
+h7 = """
+Com Júpiter do composto na casa 7, a parceria tende a ser generosa, otimista e protetora. Vocês
+costumam acreditar no vínculo e crescer por meio dele. O desafio é não idealizar a relação e cuidar
+das questões práticas com a mesma disposição com que cuidam dos sonhos.
+"""
+h8 = """
+Com Júpiter do composto na casa 8, a relação cresce por meio da intimidade e dos recursos
+compartilhados. Vocês tendem a se ajudar a atravessar crises e a sair delas mais fortes. O desafio
+é manter transparência financeira e não subestimar a seriedade das dívidas em comum.
+"""
+h9 = """
+Com Júpiter do composto na casa 9, a relação se expande por meio de viagens, estudos e fé. Vocês
+tendem a compartilhar uma visão de mundo e a se inspirar mutuamente a crescer. O desafio é
+transformar a inspiração em realizações concretas e não viver apenas de planos.
+"""
+h10 = """
+Com Júpiter do composto na casa 10, a relação tende a ter sucesso e reconhecimento público. Vocês
+podem construir juntos algo admirado na carreira ou na comunidade. O desafio é manter a humildade,
+cuidar da intimidade e não deixar que a ambição tome todo o espaço.
+"""
+h11 = """
+Com Júpiter do composto na casa 11, a relação tem amizades generosas e projetos de futuro em
+comum. Vocês tendem a ampliar a rede de contatos e a se envolver em causas. O desafio é dar
+profundidade ao vínculo a dois e não se comprometer com tudo o que aparece.
+"""
+h12 = """
+Com Júpiter do composto na casa 12, a relação tem uma proteção discreta e compassiva. Vocês tendem
+a se apoiar em momentos difíceis e a compartilhar fé ou espiritualidade. O desafio é não fugir do
+mundo juntos nem se sacrificar demais em nome dos outros.
+"""
+
+[saturn]
+h1 = """
+Com Saturno do composto na casa 1, a relação transmite seriedade, responsabilidade e maturidade.
+Vocês tendem a ser vistos como uma dupla confiável, que cumpre o que promete. O desafio é não deixar
+que a rigidez apague a espontaneidade e permitir-se leveza na forma de estar junto.
+"""
+h2 = """
+Com Saturno do composto na casa 2, a relação é prudente com recursos e constrói segurança devagar.
+Vocês tendem a economizar e planejar com cuidado. O desafio é não deixar que o medo da escassez
+limite o prazer de viver e reconhecer quando já há o suficiente para aproveitar.
+"""
+h3 = """
+Com Saturno do composto na casa 3, a comunicação da relação é cuidadosa e responsável. Vocês
+tendem a pesar as palavras e levar os acordos a sério. O desafio é não travar as conversas por medo
+de errar e criar um espaço onde as duas pessoas falem com liberdade.
+"""
+h4 = """
+Com Saturno do composto na casa 4, a relação assume responsabilidades com o lar e a família, às
+vezes cedo ou com peso. Vocês tendem a construir uma base sólida. O desafio é manter a casa
+acolhedora e não deixar que as obrigações domésticas sufoquem a ternura.
+"""
+h5 = """
+Com Saturno do composto na casa 5, a diversão e a criatividade da relação encontram seriedade.
+Vocês tendem a levar a sério os projetos e o afeto. O desafio é preservar a alegria dentro do
+compromisso e permitir-se brincar sem precisar de um propósito.
+"""
+h6 = """
+Com Saturno do composto na casa 6, a relação é disciplinada na rotina e no trabalho. Vocês tendem a
+ser responsáveis com tarefas e com a saúde. O desafio é não pesar demais nas cobranças mútuas e
+reconhecer o esforço de cada pessoa com gentileza.
+"""
+h7 = """
+Com Saturno do composto na casa 7, a relação é comprometida e tende a durar. Vocês costumam levar a
+parceria a sério e atravessar provas juntos. O desafio é não transformar o vínculo em obrigação e
+cuidar para que o afeto continue presente ao lado da responsabilidade.
+"""
+h8 = """
+Com Saturno do composto na casa 8, a intimidade e os recursos comuns da relação pedem paciência.
+Pode haver receio de se entregar ou cuidado excessivo com o que é compartilhado. O desafio é
+construir confiança aos poucos, com acordos claros e respeito.
+"""
+h9 = """
+Com Saturno do composto na casa 9, a relação estrutura crenças e planos de longo alcance com
+realismo. Vocês tendem a estudar ou viajar com objetivos definidos. O desafio é não perder o
+otimismo e a abertura ao novo enquanto planejam com cuidado.
+"""
+h10 = """
+Com Saturno do composto na casa 10, a relação tem metas sérias e responsabilidade pública. Vocês
+tendem a construir juntos algo sólido e respeitado. O desafio é não viver apenas para o dever e
+reservar tempo para o afeto e o descanso.
+"""
+h11 = """
+Com Saturno do composto na casa 11, a relação tem amizades leais, mas poucas, e projetos de futuro
+pensados com cuidado. A amizade é a base do vínculo. O desafio é manter abertura para novas
+conexões e não se fechar num círculo pequeno por desconfiança.
+"""
+h12 = """
+Com Saturno do composto na casa 12, a relação pode tocar medos e inseguranças profundas das duas
+pessoas. Vocês tendem a precisar de recolhimento. O desafio é enfrentar esses medos juntos com
+paciência e compaixão, buscando ajuda quando o peso aumentar.
+"""
+
+[uranus]
+h1 = """
+Com Urano do composto na casa 1, a relação é original, imprevisível e pouco convencional. Vocês
+tendem a ser vistos como uma dupla diferente, que segue as próprias regras. O desafio é equilibrar
+liberdade e presença, para que a independência não enfraqueça o vínculo.
+"""
+h2 = """
+Com Urano do composto na casa 2, as finanças e os valores da relação podem oscilar e se renovar.
+Vocês tendem a buscar formas novas de ganhar e usar recursos. O desafio é inovar com prudência e
+manter alguma reserva para os momentos de instabilidade.
+"""
+h3 = """
+Com Urano do composto na casa 3, a comunicação da relação é estimulante e cheia de ideias novas.
+Vocês tendem a conversar sobre temas diferentes e a mudar de assunto com rapidez. O desafio é dar
+continuidade às conversas e às decisões que tomam juntos.
+"""
+h4 = """
+Com Urano do composto na casa 4, o lar da relação é pouco convencional e sujeito a mudanças. Vocês
+podem mudar de casa com frequência ou viver arranjos domésticos diferentes. O desafio é encontrar
+segurança interior mesmo quando o ambiente muda.
+"""
+h5 = """
+Com Urano do composto na casa 5, a relação tem diversão, criatividade e romance inesperados. Vocês
+tendem a surpreender um ao outro e a experimentar coisas novas. O desafio é criar raízes além da
+empolgação e manter a constância quando a novidade passar.
+"""
+h6 = """
+Com Urano do composto na casa 6, a rotina da relação tende a mudar com frequência. Vocês tendem a
+buscar formas originais de organizar o dia a dia e o trabalho. O desafio é manter hábitos
+saudáveis e não desorganizar a vida prática por inquietação.
+"""
+h7 = """
+Com Urano do composto na casa 7, a parceria precisa de liberdade e originalidade para funcionar.
+Vocês tendem a recusar modelos prontos de relação. Há espaço para a individualidade de cada pessoa.
+O desafio é conversar abertamente sobre espaço e compromisso e evitar rupturas repentinas.
+"""
+h8 = """
+Com Urano do composto na casa 8, a intimidade e os recursos comuns da relação podem ter
+reviravoltas. Vocês tendem a se libertar juntos de padrões antigos. Mudanças súbitas podem
+aprofundar o vínculo. O desafio é cuidar da confiança e da estabilidade nas questões
+compartilhadas.
+"""
+h9 = """
+Com Urano do composto na casa 9, a relação busca liberdade de pensamento, viagens inesperadas e
+aventuras. Vocês tendem a renovar as crenças um do outro. Há gosto por mudar de cenário. O desafio
+é manter a constância e transformar as descobertas em projetos duradouros.
+"""
+h10 = """
+Com Urano do composto na casa 10, a relação pode mudar de rumo publicamente ou profissionalmente.
+Vocês tendem a buscar caminhos inovadores juntos. Há coragem para virar a página. O desafio é
+planejar as transições para que a busca de liberdade não comprometa a estabilidade.
+"""
+h11 = """
+Com Urano do composto na casa 11, a relação tem amizades originais e ideais de futuro. Vocês tendem
+a se envolver em redes e movimentos inovadores. O desafio é cultivar a intimidade a dois e não se
+dispersar entre tantas conexões.
+"""
+h12 = """
+Com Urano do composto na casa 12, a relação traz despertares interiores inesperados. Vocês podem
+ter intuições súbitas e mudanças silenciosas na forma de ver a vida. Sonhos podem trazer pistas
+importantes. O desafio é integrar essas percepções com calma e cuidar do descanso.
+"""
+
+[neptune]
+h1 = """
+Com Netuno do composto na casa 1, a relação transmite sensibilidade, encanto e um ar de mistério.
+Vocês tendem a ser vistos como um par delicado e inspirador. O desafio é manter contornos claros e
+evitar idealizações sobre o vínculo que escondam a realidade.
+"""
+h2 = """
+Com Netuno do composto na casa 2, as finanças e os valores da relação pedem atenção redobrada.
+Vocês podem ser generosos e pouco práticos com dinheiro. O desafio é manter clareza com os recursos
+comuns, registrar acordos e não idealizar o que o outro pode oferecer.
+"""
+h3 = """
+Com Netuno do composto na casa 3, a comunicação da relação é intuitiva e poética, mas às vezes
+imprecisa. Vocês se entendem por sinais sutis. O desafio é conferir os combinados e falar com
+clareza para que mal-entendidos não se acumulem.
+"""
+h4 = """
+Com Netuno do composto na casa 4, o lar da relação é um refúgio sensível, quase sagrado. Vocês
+tendem a buscar paz e beleza em casa. O desafio é manter limites claros com familiares e não
+idealizar a convivência doméstica.
+"""
+h5 = """
+Com Netuno do composto na casa 5, a relação é romântica, criativa e cheia de imaginação. Vocês
+tendem a viver o afeto como um sonho compartilhado. O desafio é não viver de ilusões e permitir que
+o romance resista ao encontro com a realidade.
+"""
+h6 = """
+Com Netuno do composto na casa 6, a rotina da relação pode se desorganizar com facilidade. Vocês
+tendem a cuidar um do outro com compaixão. O desafio é manter a ordem prática e não se sacrificar
+além do necessário nas tarefas diárias.
+"""
+h7 = """
+Com Netuno do composto na casa 7, a parceria tende a ser idealizada e romântica. Vocês podem sentir
+uma ligação quase espiritual. O desafio é enxergar o vínculo como ele é, construir acordos claros e
+não se anular pelo outro.
+"""
+h8 = """
+Com Netuno do composto na casa 8, a intimidade da relação é profunda e espiritual, mas pode ser
+confusa. Sonhos e intuições compartilhados podem revelar sentimentos profundos que as palavras não
+alcançam. O desafio é manter transparência nos recursos comuns e cuidar da confiança com conversas
+honestas.
+"""
+h9 = """
+Com Netuno do composto na casa 9, a relação compartilha ideais espirituais e sonhos de viagem ou de
+sentido. Viagens podem ter um tom de peregrinação. O desafio é manter o discernimento diante de
+crenças e mestres e não fugir da realidade em nome dos ideais.
+"""
+h10 = """
+Com Netuno do composto na casa 10, a imagem pública da relação pode ser idealizada. Vocês podem se
+unir em vocações ligadas a arte ou cuidado. O desafio é manter os pés no chão e evitar promessas
+vagas sobre o futuro.
+"""
+h11 = """
+Com Netuno do composto na casa 11, a relação se une por sonhos coletivos e causas humanitárias. Há
+compaixão e desejo sincero de ajudar quem precisa, junto de amigos que pensam parecido. O desafio é
+escolher bem as causas e as companhias e não se perder em projetos sem forma.
+"""
+h12 = """
+Com Netuno do composto na casa 12, a relação tem uma ligação espiritual muito sutil. Vocês tendem a
+se compreender em silêncio. Há uma ternura silenciosa entre vocês. O desafio é manter limites
+saudáveis e não fazer da relação um lugar de fuga da vida.
+"""
+
+[pluto]
+h1 = """
+Com Plutão do composto na casa 1, a relação tem presença intensa e transformadora. Vocês tendem a
+mudar profundamente ao longo do convívio, e o par costuma despertar reações fortes. O desafio é não
+usar essa força para controlar um ao outro.
+"""
+h2 = """
+Com Plutão do composto na casa 2, a relação transforma a forma de lidar com recursos e valores.
+Vocês podem passar por mudanças financeiras importantes juntos. Apegos antigos tendem a ser
+revistos. O desafio é evitar controle sobre o dinheiro e manter transparência.
+"""
+h3 = """
+Com Plutão do composto na casa 3, as conversas da relação são profundas e capazes de mudar a forma
+de pensar das duas pessoas. Segredos podem vir à tona. O desafio é não usar a palavra como arma e
+respeitar a liberdade de opinião.
+"""
+h4 = """
+Com Plutão do composto na casa 4, a relação transforma o lar e as raízes. Questões familiares
+antigas podem vir à tona. A casa pode ser reconstruída em vários sentidos. O desafio é curar
+padrões herdados e evitar disputas de poder dentro de casa.
+"""
+h5 = """
+Com Plutão do composto na casa 5, a relação tem paixão intensa e criatividade transformadora.
+Romances e projetos criativos podem mudar a vida das duas pessoas, com uma intensidade que marca e
+renova a forma de buscar prazer. O desafio é evitar ciúme e possessividade e permitir que a alegria
+também seja leve.
+"""
+h6 = """
+Com Plutão do composto na casa 6, a relação transforma hábitos e rotina, às vezes de forma radical.
+Velhos hábitos tendem a dar lugar a novos. O desafio é não impor controle sobre o dia a dia do
+outro e cuidar da saúde em períodos intensos.
+"""
+h7 = """
+Com Plutão do composto na casa 7, a parceria é intensa e transformadora. Vocês tendem a mudar muito
+por meio do vínculo. As crises costumam deixar a relação mais verdadeira. O desafio é evitar lutas
+de poder e cultivar confiança e respeito mútuo.
+"""
+h8 = """
+Com Plutão do composto na casa 8, a intimidade da relação é muito intensa e pode passar por crises
+que renovam o vínculo. Há magnetismo e uma lealdade que se fortalece com o tempo. O desafio é
+transformar a intensidade em confiança e evitar o controle.
+"""
+h9 = """
+Com Plutão do composto na casa 9, a relação transforma crenças e visões de mundo. Vocês podem viver
+experiências que mudam o sentido da vida. Estudos e viagens podem ter efeito profundo e duradouro.
+O desafio é não impor verdades um ao outro.
+"""
+h10 = """
+Com Plutão do composto na casa 10, a relação busca poder e influência pública. Vocês podem
+construir algo de grande impacto. A carreira de cada pessoa pode mudar por causa do vínculo. O
+desafio é usar a força com ética e evitar disputas de autoridade.
+"""
+h11 = """
+Com Plutão do composto na casa 11, a relação transforma amizades e grupos. Laços superficiais podem
+se desfazer. Amizades profundas e metas coletivas renovadas tendem a ocupar o lugar dos contatos
+superficiais. O desafio é lidar com dinâmicas de poder nos grupos com respeito e clareza.
+"""
+h12 = """
+Com Plutão do composto na casa 12, a relação traz à tona medos e memórias escondidas para serem
+curados. A relação pode ajudar a curar feridas antigas, com delicadeza e coragem. O desafio é
+buscar apoio e não guardar em silêncio o que pesa.
+"""

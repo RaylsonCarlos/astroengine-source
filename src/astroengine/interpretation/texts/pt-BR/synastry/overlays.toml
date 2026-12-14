@@ -1,0 +1,646 @@
+# Sinastria: Sol a Plutão de uma pessoa em cada casa da outra (ADR-0048). Textos originais;
+# rascunho aguardando revisão. Falam com o par por "vocês" e servem a qualquer tipo de relação.
+
+[sun]
+h1 = """
+Quando o Sol de uma pessoa cai na casa 1 da outra, quem tem o Sol tende a iluminar a identidade e
+a autoconfiança de quem recebe. A presença de um faz o outro se mostrar com mais coragem, e a
+afinidade costuma ser percebida logo. O desafio é que quem tem o Sol não ocupe todo o espaço e que
+quem recebe mantenha a própria iniciativa.
+"""
+h2 = """
+Quando o Sol de uma pessoa cai na casa 2 da outra, a relação toca valores, recursos e autoestima.
+Quem tem o Sol tende a ajudar quem recebe a reconhecer o próprio valor e os próprios talentos, às
+vezes também no plano material. O desafio é manter clareza nas questões de dinheiro e não criar
+dependência de nenhum dos lados.
+"""
+h3 = """
+Quando o Sol de uma pessoa cai na casa 3 da outra, as conversas, os estudos e as trocas do dia a
+dia ganham vida. Quem tem o Sol tende a estimular a curiosidade e a comunicação de quem recebe.
+Vocês costumam aprender muito juntos. O desafio é ouvir tanto quanto falar e aprofundar os
+assuntos além da troca rápida de ideias.
+"""
+h4 = """
+Quando o Sol de uma pessoa cai na casa 4 da outra, a relação toca o lar, a família e o sentimento
+de pertencimento. Quem tem o Sol tende a trazer calor e segurança para a vida íntima de quem
+recebe, que pode sentir que encontrou um lar. O desafio é respeitar as raízes e os hábitos de
+cada pessoa na convivência.
+"""
+h5 = """
+Quando o Sol de uma pessoa cai na casa 5 da outra, há alegria, criatividade e prazer na
+companhia. Quem tem o Sol tende a despertar o lado brincalhão e expressivo de quem recebe, e pode
+haver romance. O desafio é manter o vínculo vivo também quando a diversão dá lugar às
+responsabilidades.
+"""
+h6 = """
+Quando o Sol de uma pessoa cai na casa 6 da outra, a relação se expressa no trabalho, na rotina e
+no cuidado cotidiano. Quem tem o Sol tende a ajudar quem recebe a organizar a vida e a cuidar da
+saúde. O desafio é que a convivência não se reduza a tarefas e que o apoio seja recíproco e
+reconhecido.
+"""
+h7 = """
+Quando o Sol de uma pessoa cai na casa 7 da outra, há uma forte sensação de parceria. Quem recebe
+tende a ver em quem tem o Sol um par, um sócio ou alguém com quem quer firmar compromisso. O
+desafio é que cada pessoa mantenha a própria individualidade dentro do vínculo e que as decisões
+sejam realmente compartilhadas.
+"""
+h8 = """
+Quando o Sol de uma pessoa cai na casa 8 da outra, a relação toca intimidade, confiança e
+transformação. Quem tem o Sol tende a mobilizar camadas profundas de quem recebe, e pode haver
+recursos compartilhados. O desafio é construir confiança aos poucos e evitar disputas de poder ou
+controle sobre o que é comum.
+"""
+h9 = """
+Quando o Sol de uma pessoa cai na casa 9 da outra, a relação amplia horizontes. Quem tem o Sol
+tende a inspirar quem recebe a estudar, viajar ou rever crenças. Vocês podem compartilhar uma
+visão de mundo ou aprender com as diferenças. O desafio é não transformar a relação em mestre e
+discípulo e manter a troca equilibrada.
+"""
+h10 = """
+Quando o Sol de uma pessoa cai na casa 10 da outra, quem tem o Sol tende a apoiar e dar
+visibilidade às ambições e à carreira de quem recebe. A relação pode ter peso na vida pública. O
+desafio é que o incentivo não vire cobrança e que o vínculo tenha valor também longe das metas e
+da reputação.
+"""
+h11 = """
+Quando o Sol de uma pessoa cai na casa 11 da outra, há amizade, companheirismo e ideais em comum.
+Quem tem o Sol tende a estimular os projetos de futuro e a vida social de quem recebe. O desafio é
+cultivar também a intimidade, sem que a relação se dilua em meio aos grupos e às causas
+compartilhadas.
+"""
+h12 = """
+Quando o Sol de uma pessoa cai na casa 12 da outra, há uma ligação sutil, quase silenciosa. Quem
+tem o Sol pode tocar o mundo interior e as fragilidades de quem recebe, oferecendo cura ou
+despertando inseguranças. O desafio é cultivar a transparência e não deixar que o vínculo fique
+escondido ou cercado de segredos.
+"""
+
+[moon]
+h1 = """
+Quando a Lua de uma pessoa cai na casa 1 da outra, há uma resposta emocional imediata à presença
+de quem recebe. Quem tem a Lua tende a perceber e acolher o jeito de ser do outro, criando
+intimidade rapidamente. O desafio é que a sensibilidade de um não reaja a cada gesto do outro e
+que o cuidado não vire superproteção.
+"""
+h2 = """
+Quando a Lua de uma pessoa cai na casa 2 da outra, a relação toca segurança e conforto material.
+Quem tem a Lua tende a se preocupar com o bem-estar e os recursos de quem recebe e a oferecer
+estabilidade. O desafio é que o cuidado com o que é material não substitua a expressão de afeto e
+que as decisões financeiras sejam conversadas.
+"""
+h3 = """
+Quando a Lua de uma pessoa cai na casa 3 da outra, as conversas ganham tom afetivo e
+confortável. Quem tem a Lua tende a se interessar pelo dia a dia de quem recebe e a conversar
+sobre sentimentos com naturalidade. O desafio é não levar palavras para o lado pessoal e manter a
+leveza nas trocas cotidianas.
+"""
+h4 = """
+Quando a Lua de uma pessoa cai na casa 4 da outra, há uma forte sensação de lar e de família. Quem
+recebe tende a se sentir em casa ao lado de quem tem a Lua, e a convivência doméstica costuma ser
+natural. O desafio é que memórias e padrões familiares antigos não sejam repetidos sem perceber.
+"""
+h5 = """
+Quando a Lua de uma pessoa cai na casa 5 da outra, há ternura, diversão e afeto espontâneo. Quem
+tem a Lua tende a se encantar com a criatividade e a alegria de quem recebe. Pode haver romance ou
+um forte laço lúdico. O desafio é sustentar o vínculo nos momentos mais sérios e não depender só
+do clima leve.
+"""
+h6 = """
+Quando a Lua de uma pessoa cai na casa 6 da outra, o cuidado aparece na rotina, na saúde e nas
+tarefas do dia a dia. Quem tem a Lua tende a ajudar quem recebe a cuidar de si. O desafio é que
+esse cuidado seja reconhecido e recíproco, sem que uma só pessoa assuma o peso das obrigações.
+"""
+h7 = """
+Quando a Lua de uma pessoa cai na casa 7 da outra, há vínculo emocional voltado para a parceria.
+Quem recebe tende a sentir em quem tem a Lua uma companhia acolhedora e confiável. O desafio é que
+as necessidades emocionais das duas pessoas sejam ouvidas e que a relação não gire em torno do
+humor de apenas uma.
+"""
+h8 = """
+Quando a Lua de uma pessoa cai na casa 8 da outra, as emoções ganham profundidade e intensidade.
+Quem tem a Lua tende a se envolver fortemente com quem recebe, e a intimidade cresce. O desafio é
+evitar ciúme e dependência emocional e permitir que a confiança seja construída com tempo.
+"""
+h9 = """
+Quando a Lua de uma pessoa cai na casa 9 da outra, há apoio emocional às buscas de sentido de quem
+recebe. Viagens, estudos e conversas sobre crenças tendem a aproximar vocês. O desafio é respeitar
+as diferenças de visão de mundo e não transformar convicções em fonte de mágoa.
+"""
+h10 = """
+Quando a Lua de uma pessoa cai na casa 10 da outra, quem tem a Lua tende a apoiar emocionalmente
+as metas e a carreira de quem recebe. Pode haver sensação de cuidado parental. O desafio é
+equilibrar vida privada e pública e evitar que a preocupação com a imagem tome o lugar do afeto.
+"""
+h11 = """
+Quando a Lua de uma pessoa cai na casa 11 da outra, há afeto de amizade e companheirismo. Quem tem
+a Lua tende a se sentir à vontade nos grupos e nos projetos de quem recebe. O desafio é dar espaço
+à intimidade a dois, sem que a relação se resuma à convivência social.
+"""
+h12 = """
+Quando a Lua de uma pessoa cai na casa 12 da outra, há uma ligação emocional sutil e intuitiva.
+Quem tem a Lua tende a perceber medos e sentimentos escondidos de quem recebe. O desafio é cuidar
+com delicadeza, manter a transparência e não deixar que emoções fiquem guardadas por tempo
+demais.
+"""
+
+[mercury]
+h1 = """
+Quando o Mercúrio de uma pessoa cai na casa 1 da outra, a comunicação gira em torno de quem
+recebe: quem tem Mercúrio tende a observar, comentar e estimular a forma de ser do outro. As
+conversas são frequentes. O desafio é que os comentários sejam construtivos e não soem como
+críticas constantes à aparência ou ao jeito.
+"""
+h2 = """
+Quando o Mercúrio de uma pessoa cai na casa 2 da outra, as conversas tocam dinheiro, valores e
+planos práticos. Quem tem Mercúrio pode dar boas ideias sobre como quem recebe usa os próprios
+recursos. O desafio é oferecer conselhos sem impor e respeitar as prioridades materiais de cada
+pessoa.
+"""
+h3 = """
+Quando o Mercúrio de uma pessoa cai na casa 3 da outra, a comunicação flui com facilidade. Há
+conversas animadas, troca de informações e curiosidade mútua. Vocês costumam aprender juntos e se
+divertir com ideias. O desafio é aprofundar o diálogo e não ficar apenas nas trocas rápidas e
+superficiais.
+"""
+h4 = """
+Quando o Mercúrio de uma pessoa cai na casa 4 da outra, as conversas tocam família, memórias e
+assuntos da casa. Quem tem Mercúrio tende a ajudar a organizar a vida doméstica de quem recebe. O
+desafio é falar de temas familiares com delicadeza e respeitar o que o outro prefere guardar.
+"""
+h5 = """
+Quando o Mercúrio de uma pessoa cai na casa 5 da outra, há conversas divertidas, humor e jogos de
+palavras. Quem tem Mercúrio tende a estimular a criatividade de quem recebe. O desafio é que a
+leveza não impeça conversas sérias quando forem necessárias.
+"""
+h6 = """
+Quando o Mercúrio de uma pessoa cai na casa 6 da outra, a comunicação se volta para o trabalho, a
+rotina e a saúde. Quem tem Mercúrio tende a oferecer soluções práticas para o dia a dia de quem
+recebe. O desafio é que a atenção aos detalhes não vire cobrança ou crítica constante.
+"""
+h7 = """
+Quando o Mercúrio de uma pessoa cai na casa 7 da outra, o diálogo é a base da parceria. Vocês
+tendem a negociar, combinar e resolver as coisas conversando. O desafio é que as palavras venham
+acompanhadas de atitudes e que os acordos sejam cumpridos pelas duas pessoas.
+"""
+h8 = """
+Quando o Mercúrio de uma pessoa cai na casa 8 da outra, as conversas tendem a ir fundo, tocando
+segredos, medos e assuntos delicados. Quem tem Mercúrio pode ajudar quem recebe a entender questões
+íntimas. O desafio é tratar as confidências com respeito e não usar informações como instrumento de
+poder.
+"""
+h9 = """
+Quando o Mercúrio de uma pessoa cai na casa 9 da outra, as conversas giram em torno de ideias
+amplas, filosofia, viagens e estudos. Vocês tendem a ampliar os horizontes um do outro. O desafio
+é respeitar as diferenças de opinião e não transformar debates em disputas por quem tem razão.
+"""
+h10 = """
+Quando o Mercúrio de uma pessoa cai na casa 10 da outra, quem tem Mercúrio tende a contribuir com
+ideias, contatos e conselhos para a carreira de quem recebe. O desafio é que as opiniões sobre a
+vida profissional do outro sejam oferecidas com cuidado e apenas quando forem bem-vindas.
+"""
+h11 = """
+Quando o Mercúrio de uma pessoa cai na casa 11 da outra, há troca de ideias sobre projetos,
+amizades e o futuro. Quem tem Mercúrio tende a conectar quem recebe com novas pessoas e
+informações. O desafio é aprofundar a amizade além das conversas sobre planos e redes.
+"""
+h12 = """
+Quando o Mercúrio de uma pessoa cai na casa 12 da outra, a comunicação tem algo de sutil ou
+reservado. Pode haver conversas profundas e íntimas, mas também coisas não ditas. O desafio é
+cultivar a clareza e falar abertamente, para que suposições não ocupem o lugar do diálogo.
+"""
+
+[venus]
+h1 = """
+Quando a Vênus de uma pessoa cai na casa 1 da outra, quem tem Vênus tende a se encantar com a
+forma de ser de quem recebe. Há admiração, simpatia e, muitas vezes, atração. O desafio é que o
+encanto pela aparência se aprofunde em afeto pela pessoa inteira, com qualidades e limites.
+"""
+h2 = """
+Quando a Vênus de uma pessoa cai na casa 2 da outra, há afinidade de valores e prazer em
+compartilhar conforto. Quem tem Vênus tende a valorizar e presentear quem recebe. O desafio é que
+o afeto não se meça por bens ou gastos e que as finanças comuns sejam tratadas com clareza.
+"""
+h3 = """
+Quando a Vênus de uma pessoa cai na casa 3 da outra, as conversas são gentis e agradáveis. Quem
+tem Vênus tende a tornar o dia a dia de quem recebe mais leve, com palavras de carinho e boas
+companhias. O desafio é manter a sinceridade mesmo quando ela é menos doce.
+"""
+h4 = """
+Quando a Vênus de uma pessoa cai na casa 4 da outra, há afeto ligado ao lar e à família. Quem tem
+Vênus tende a trazer beleza e harmonia para a vida doméstica de quem recebe. O desafio é que a
+busca de paz em casa não esconda conflitos que precisam ser conversados.
+"""
+h5 = """
+Quando a Vênus de uma pessoa cai na casa 5 da outra, há romance, diversão e prazer. É uma das
+combinações mais ligadas ao encantamento e à alegria compartilhada. O desafio é sustentar o
+vínculo quando a fase de encantamento passar, investindo em compromisso e companheirismo.
+"""
+h6 = """
+Quando a Vênus de uma pessoa cai na casa 6 da outra, o afeto aparece em gestos práticos e no
+cuidado cotidiano. Quem tem Vênus tende a tornar a rotina de quem recebe mais agradável. O desafio é
+que o carinho não se limite às tarefas e que haja também momentos de prazer sem obrigação.
+"""
+h7 = """
+Quando a Vênus de uma pessoa cai na casa 7 da outra, há um forte potencial de parceria
+harmoniosa. Quem recebe tende a ver em quem tem Vênus um par agradável e afetuoso. O desafio é que a
+busca de harmonia não leve a evitar conflitos e que a relação cresça com honestidade.
+"""
+h8 = """
+Quando a Vênus de uma pessoa cai na casa 8 da outra, há atração intensa e desejo de intimidade.
+Pode haver também recursos compartilhados. O desafio é que a intensidade não vire ciúme ou
+possessividade e que a confiança seja construída com transparência.
+"""
+h9 = """
+Quando a Vênus de uma pessoa cai na casa 9 da outra, há afeto ligado a viagens, estudos e ideais.
+Vocês tendem a gostar de explorar o mundo juntos e de compartilhar crenças. O desafio é cuidar
+também do cotidiano e não viver a relação apenas no plano das ideias e das aventuras.
+"""
+h10 = """
+Quando a Vênus de uma pessoa cai na casa 10 da outra, quem tem Vênus tende a admirar as conquistas
+e a imagem pública de quem recebe. A relação pode ter bom trânsito social e profissional. O
+desafio é que o vínculo não dependa da imagem que vocês mostram e tenha valor na intimidade.
+"""
+h11 = """
+Quando a Vênus de uma pessoa cai na casa 11 da outra, há amizade afetuosa e prazer em
+compartilhar grupos e projetos. O desafio é distinguir amizade de romance quando os dois se
+misturam e cuidar para que a vida social não ocupe todo o espaço do vínculo.
+"""
+h12 = """
+Quando a Vênus de uma pessoa cai na casa 12 da outra, há afeto sutil, compassivo e às vezes
+reservado. Pode haver um amor silencioso ou idealizado. O desafio é trazer o vínculo para a luz,
+expressar o que se sente e evitar relações escondidas ou baseadas em sacrifício.
+"""
+
+[mars]
+h1 = """
+Quando o Marte de uma pessoa cai na casa 1 da outra, há energia, estímulo e às vezes provocação.
+Quem tem Marte tende a despertar a coragem e a ação de quem recebe, e pode haver atração. O desafio
+é que a intensidade não vire impaciência ou disputa e que a iniciativa de um respeite o espaço do
+outro.
+"""
+h2 = """
+Quando o Marte de uma pessoa cai na casa 2 da outra, há energia ligada a dinheiro, posses e
+valores. Quem tem Marte pode incentivar quem recebe a buscar recursos com mais ousadia. O desafio é
+evitar disputas sobre gastos e respeitar o modo como cada pessoa cuida do que é seu.
+"""
+h3 = """
+Quando o Marte de uma pessoa cai na casa 3 da outra, as conversas são diretas, rápidas e às vezes
+acaloradas. Há estímulo intelectual e debates frequentes. O desafio é discordar sem ferir e
+lembrar que vencer uma discussão não é o mesmo que resolver um problema.
+"""
+h4 = """
+Quando o Marte de uma pessoa cai na casa 4 da outra, há energia na vida doméstica: reformas,
+mudanças e iniciativas em casa. Também pode haver atritos na convivência. O desafio é transformar a
+energia em cuidado com o lar e combinar regras claras para dividir o espaço.
+"""
+h5 = """
+Quando o Marte de uma pessoa cai na casa 5 da outra, há paixão, diversão e espírito de aventura.
+Pode haver atração forte e gosto por esportes ou jogos juntos. O desafio é que a competição
+continue saudável e que a intensidade não se perca quando a rotina chegar.
+"""
+h6 = """
+Quando o Marte de uma pessoa cai na casa 6 da outra, a energia se volta para o trabalho e a
+rotina. Quem tem Marte tende a estimular quem recebe a produzir mais e a cuidar do corpo. O
+desafio é que o incentivo não vire cobrança e que haja respeito pelo ritmo do outro.
+"""
+h7 = """
+Quando o Marte de uma pessoa cai na casa 7 da outra, há energia e iniciativa na parceria, com
+atração e também potencial de conflito. O desafio é transformar as disputas em parceria ativa,
+aprendendo a discordar com respeito e a dividir as decisões.
+"""
+h8 = """
+Quando o Marte de uma pessoa cai na casa 8 da outra, há desejo intenso, paixão e força de
+transformação. O desafio é evitar lutas de poder, especialmente sobre intimidade e recursos
+comuns, e canalizar a intensidade em confiança e entrega mútua.
+"""
+h9 = """
+Quando o Marte de uma pessoa cai na casa 9 da outra, há entusiasmo por aventuras, viagens e
+debates sobre crenças. Quem tem Marte tende a desafiar as ideias de quem recebe. O desafio é
+debater com respeito e não transformar diferenças de visão em batalhas.
+"""
+h10 = """
+Quando o Marte de uma pessoa cai na casa 10 da outra, quem tem Marte tende a impulsionar a
+carreira e as ambições de quem recebe. O desafio é evitar competição por status ou autoridade e
+reconhecer as conquistas de cada pessoa com generosidade.
+"""
+h11 = """
+Quando o Marte de uma pessoa cai na casa 11 da outra, há energia para projetos coletivos, causas e
+atividades em grupo. O desafio é que divergências sobre metas comuns não virem conflito e que a
+amizade se mantenha acima das disputas de opinião.
+"""
+h12 = """
+Quando o Marte de uma pessoa cai na casa 12 da outra, a energia de um pode tocar áreas sensíveis e
+pouco visíveis do outro. Pode haver raiva não expressa ou atração escondida. O desafio é falar
+abertamente sobre desejos e irritações antes que se acumulem em silêncio.
+"""
+
+[jupiter]
+h1 = """
+Quando o Júpiter de uma pessoa cai na casa 1 da outra, quem tem Júpiter tende a fazer quem recebe
+acreditar mais em si. Há incentivo, otimismo e generosidade na convivência. O desafio é não
+exagerar nos elogios nem nas promessas e manter o apoio também nos momentos difíceis.
+"""
+h2 = """
+Quando o Júpiter de uma pessoa cai na casa 2 da outra, a relação pode favorecer recursos e
+autoestima. Quem tem Júpiter tende a ajudar quem recebe a prosperar e a valorizar os próprios
+talentos. O desafio é evitar gastos excessivos e não criar dependência material.
+"""
+h3 = """
+Quando o Júpiter de uma pessoa cai na casa 3 da outra, há conversas inspiradoras e aprendizado
+mútuo. Quem tem Júpiter tende a ampliar as ideias de quem recebe. O desafio é verificar os detalhes
+dos planos e não ficar apenas no entusiasmo das conversas.
+"""
+h4 = """
+Quando o Júpiter de uma pessoa cai na casa 4 da outra, há generosidade e proteção ligadas ao lar
+e à família. A convivência doméstica tende a ser acolhedora e farta. O desafio é não assumir mais
+compromissos com a casa do que é possível sustentar.
+"""
+h5 = """
+Quando o Júpiter de uma pessoa cai na casa 5 da outra, há alegria, diversão e criatividade em
+abundância. Quem tem Júpiter tende a incentivar o lado expressivo de quem recebe. O desafio é
+equilibrar o prazer com responsabilidade e evitar excessos compartilhados.
+"""
+h6 = """
+Quando o Júpiter de uma pessoa cai na casa 6 da outra, há apoio na rotina, no trabalho e na
+saúde. Quem tem Júpiter tende a trazer otimismo para o dia a dia de quem recebe. O desafio é não
+prometer ajuda além do que pode oferecer e manter a constância no apoio.
+"""
+h7 = """
+Quando o Júpiter de uma pessoa cai na casa 7 da outra, há uma parceria generosa e otimista. Quem
+recebe tende a ver em quem tem Júpiter um apoio confiável. O desafio é não idealizar a relação e
+lidar com as questões práticas com a mesma disposição.
+"""
+h8 = """
+Quando o Júpiter de uma pessoa cai na casa 8 da outra, há potencial para crescimento por meio da
+intimidade e dos recursos compartilhados. Quem tem Júpiter pode ajudar quem recebe a atravessar
+crises. O desafio é manter transparência e cuidado nas finanças comuns.
+"""
+h9 = """
+Quando o Júpiter de uma pessoa cai na casa 9 da outra, há afinidade de crenças e vontade de
+explorar o mundo juntos. Estudos e viagens tendem a unir vocês. O desafio é transformar a
+inspiração em projetos reais e respeitar as convicções de cada pessoa.
+"""
+h10 = """
+Quando o Júpiter de uma pessoa cai na casa 10 da outra, quem tem Júpiter tende a abrir portas e
+apoiar a carreira de quem recebe. A relação pode trazer oportunidades e reconhecimento. O desafio
+é manter os pés no chão e não depender do outro para conquistar o próprio espaço.
+"""
+h11 = """
+Quando o Júpiter de uma pessoa cai na casa 11 da outra, há amizade generosa e projetos de futuro
+em comum. Quem tem Júpiter tende a ampliar a rede de contatos de quem recebe. O desafio é dar
+profundidade ao vínculo além da convivência social.
+"""
+h12 = """
+Quando o Júpiter de uma pessoa cai na casa 12 da outra, há uma proteção discreta e compassiva.
+Quem tem Júpiter pode ajudar quem recebe a lidar com medos e a encontrar fé. O desafio é que o
+apoio não se transforme em salvação e que cada pessoa assuma o próprio caminho.
+"""
+
+[saturn]
+h1 = """
+Quando o Saturno de uma pessoa cai na casa 1 da outra, há seriedade e responsabilidade. Quem tem
+Saturno tende a orientar ou limitar a forma de ser de quem recebe, que pode sentir apoio ou crítica.
+O desafio é que a orientação respeite a espontaneidade e venha acompanhada de reconhecimento.
+"""
+h2 = """
+Quando o Saturno de uma pessoa cai na casa 2 da outra, a relação toca segurança material e
+autoestima de forma séria. Quem tem Saturno pode ajudar quem recebe a organizar finanças, mas
+também soar como controle. O desafio é que a prudência não vire restrição ou cobrança.
+"""
+h3 = """
+Quando o Saturno de uma pessoa cai na casa 3 da outra, a comunicação tende a ser séria e
+cuidadosa. Quem tem Saturno pode ajudar a estruturar ideias, mas também inibir a expressão de quem
+recebe. O desafio é criar um espaço seguro para falar sem medo de julgamento.
+"""
+h4 = """
+Quando o Saturno de uma pessoa cai na casa 4 da outra, há responsabilidade ligada ao lar e à
+família. Quem tem Saturno pode trazer estrutura para a vida doméstica de quem recebe. O desafio é
+que a casa continue acolhedora e não se torne lugar de regras rígidas.
+"""
+h5 = """
+Quando o Saturno de uma pessoa cai na casa 5 da outra, a diversão e a criatividade encontram
+seriedade. Quem tem Saturno pode ajudar a dar forma aos projetos de quem recebe, mas também conter
+a espontaneidade. O desafio é preservar a alegria dentro do compromisso.
+"""
+h6 = """
+Quando o Saturno de uma pessoa cai na casa 6 da outra, há disciplina na rotina e no trabalho. Quem
+tem Saturno tende a ajudar quem recebe a organizar hábitos e responsabilidades. O desafio é que a
+exigência não pese demais e que haja reconhecimento pelo esforço.
+"""
+h7 = """
+Quando o Saturno de uma pessoa cai na casa 7 da outra, há compromisso sério e duradouro. A relação
+tende a ser testada pelo tempo e a se fortalecer com ele. O desafio é que a responsabilidade não
+apague o afeto e que os papéis na parceria sejam equilibrados.
+"""
+h8 = """
+Quando o Saturno de uma pessoa cai na casa 8 da outra, a intimidade e os recursos comuns pedem
+cautela e paciência. Pode haver medo de se entregar ou controle sobre o que é compartilhado. O
+desafio é construir confiança aos poucos, com acordos claros e respeito.
+"""
+h9 = """
+Quando o Saturno de uma pessoa cai na casa 9 da outra, crenças e planos de longo alcance passam
+por avaliação. Quem tem Saturno pode trazer realismo aos sonhos de quem recebe, mas também
+ceticismo. O desafio é apoiar a busca de sentido sem desanimar o outro.
+"""
+h10 = """
+Quando o Saturno de uma pessoa cai na casa 10 da outra, quem tem Saturno tende a orientar e cobrar
+a carreira de quem recebe, com tom de mentoria. O desafio é que a cobrança venha com incentivo e
+que as escolhas profissionais do outro sejam respeitadas.
+"""
+h11 = """
+Quando o Saturno de uma pessoa cai na casa 11 da outra, a amizade tende a ser leal e duradoura,
+mas pode ter um tom sério. Quem tem Saturno pode questionar os grupos e os sonhos de quem recebe.
+O desafio é apoiar os projetos de futuro sem limitar a liberdade.
+"""
+h12 = """
+Quando o Saturno de uma pessoa cai na casa 12 da outra, a relação pode tocar medos e
+inseguranças profundas. Quem tem Saturno pode ajudar quem recebe a enfrentá-los ou, sem
+perceber, reforçá-los. O desafio é cultivar paciência, compaixão e conversas abertas.
+"""
+
+[uranus]
+h1 = """
+Quando o Urano de uma pessoa cai na casa 1 da outra, quem tem Urano tende a despertar quem recebe
+para novas formas de ser. Há estímulo, surpresa e desejo de liberdade. O desafio é que a
+imprevisibilidade não gere insegurança e que as mudanças sejam bem-vindas, não impostas.
+"""
+h2 = """
+Quando o Urano de uma pessoa cai na casa 2 da outra, a relação pode trazer mudanças na forma de
+lidar com dinheiro e valores. Quem tem Urano tende a sugerir caminhos novos para quem recebe. O
+desafio é inovar sem colocar em risco a segurança material.
+"""
+h3 = """
+Quando o Urano de uma pessoa cai na casa 3 da outra, as conversas são estimulantes e cheias de
+ideias novas. Quem tem Urano tende a sacudir o modo de pensar de quem recebe. O desafio é dar
+continuidade às conversas e não interromper o raciocínio um do outro.
+"""
+h4 = """
+Quando o Urano de uma pessoa cai na casa 4 da outra, a vida doméstica pode ficar menos
+previsível. Mudanças de casa ou de rotina familiar podem surgir. O desafio é equilibrar a
+necessidade de novidade de um com a necessidade de estabilidade do outro.
+"""
+h5 = """
+Quando o Urano de uma pessoa cai na casa 5 da outra, há diversão inesperada, criatividade e romance
+diferente do habitual. O desafio é que a busca de novidade não impeça o vínculo de criar raízes e
+que haja constância além da empolgação.
+"""
+h6 = """
+Quando o Urano de uma pessoa cai na casa 6 da outra, a rotina tende a ser renovada. Quem tem Urano
+pode trazer métodos novos para o trabalho e os hábitos de quem recebe. O desafio é não desorganizar
+o dia a dia e respeitar a necessidade de previsibilidade.
+"""
+h7 = """
+Quando o Urano de uma pessoa cai na casa 7 da outra, a parceria tende a ser estimulante e pouco
+convencional. Há necessidade de liberdade dentro do vínculo. O desafio é conversar sobre espaço e
+compromisso e evitar rupturas repentinas.
+"""
+h8 = """
+Quando o Urano de uma pessoa cai na casa 8 da outra, a intimidade pode ter surpresas e mudanças
+bruscas. Quem tem Urano pode libertar quem recebe de padrões antigos. O desafio é cuidar da
+confiança e da estabilidade nas questões compartilhadas.
+"""
+h9 = """
+Quando o Urano de uma pessoa cai na casa 9 da outra, há estímulo a novas crenças, viagens
+inesperadas e ideias originais. Pode haver vontade de aprender juntos algo fora do comum. O desafio
+é respeitar a visão de mundo do outro enquanto se propõem novos caminhos de pensamento.
+"""
+h10 = """
+Quando o Urano de uma pessoa cai na casa 10 da outra, quem tem Urano tende a estimular mudanças na
+carreira de quem recebe. Caminhos menos convencionais podem ganhar força com esse estímulo. O
+desafio é avaliar com calma as viradas profissionais e não agir por impulso.
+"""
+h11 = """
+Quando o Urano de uma pessoa cai na casa 11 da outra, há amizade original e projetos inovadores em
+comum. Há liberdade, troca de ideias e um senso de futuro compartilhado. O desafio é manter a
+constância nos laços e não se afastar quando a novidade passar.
+"""
+h12 = """
+Quando o Urano de uma pessoa cai na casa 12 da outra, a relação pode trazer despertares inesperados
+no mundo interior de quem recebe. Intuições súbitas e sonhos marcantes podem surgir na convivência.
+O desafio é integrar essas percepções com calma e cuidar da estabilidade emocional.
+"""
+
+[neptune]
+h1 = """
+Quando o Netuno de uma pessoa cai na casa 1 da outra, quem tem Netuno tende a idealizar quem
+recebe, vendo ali algo especial ou mágico. Há encanto e sensibilidade. O desafio é enxergar a
+pessoa real e evitar que expectativas não ditas levem a decepções.
+"""
+h2 = """
+Quando o Netuno de uma pessoa cai na casa 2 da outra, a relação pode tornar menos nítidas as
+questões de dinheiro e valores. Pode haver generosidade e também confusão. O desafio é manter
+clareza nas finanças e não idealizar o que o outro pode oferecer.
+"""
+h3 = """
+Quando o Netuno de uma pessoa cai na casa 3 da outra, a comunicação tende a ser intuitiva e
+poética, mas às vezes imprecisa. O desafio é conferir o que foi combinado e falar com clareza,
+para que mal-entendidos não se acumulem.
+"""
+h4 = """
+Quando o Netuno de uma pessoa cai na casa 4 da outra, há sensibilidade ligada ao lar e à família.
+A convivência pode ter algo de refúgio. O desafio é manter limites claros em casa e não idealizar
+a vida doméstica.
+"""
+h5 = """
+Quando o Netuno de uma pessoa cai na casa 5 da outra, há romantismo, criatividade e encanto. Arte,
+música e brincadeiras podem unir vocês de forma especial. O desafio é que o romance não se baseie
+em ilusões e que a relação resista ao encontro com a realidade.
+"""
+h6 = """
+Quando o Netuno de uma pessoa cai na casa 6 da outra, a rotina pode ganhar sensibilidade e também
+desorganização. Quem tem Netuno tende a cuidar com compaixão. O desafio é manter a ordem prática e
+não se sacrificar demais.
+"""
+h7 = """
+Quando o Netuno de uma pessoa cai na casa 7 da outra, a parceria tende a ser idealizada e
+romântica. Há compaixão e um desejo sincero de cuidar um do outro. O desafio é enxergar o outro
+como é, construir acordos claros e não se anular pelo vínculo.
+"""
+h8 = """
+Quando o Netuno de uma pessoa cai na casa 8 da outra, a intimidade pode ser profunda e espiritual,
+mas também confusa. Sonhos, intuições e uma entrega profunda podem marcar a convivência, com
+sensação de fusão. O desafio é manter transparência nos recursos comuns e cuidar da confiança.
+"""
+h9 = """
+Quando o Netuno de uma pessoa cai na casa 9 da outra, há inspiração espiritual e sonhos
+compartilhados. Vocês podem compartilhar buscas espirituais, viagens inspiradoras e conversas sobre
+o sentido da vida. O desafio é manter o discernimento diante de crenças e não fugir da realidade.
+"""
+h10 = """
+Quando o Netuno de uma pessoa cai na casa 10 da outra, quem tem Netuno pode idealizar a carreira e
+a imagem de quem recebe. Há admiração sincera pelo que o outro faz e sonha. O desafio é apoiar com
+os pés no chão e evitar promessas vagas.
+"""
+h11 = """
+Quando o Netuno de uma pessoa cai na casa 11 da outra, há ideais e sonhos coletivos em comum.
+Causas humanitárias, arte ou espiritualidade podem aproximar vocês e dar sentido à amizade. O
+desafio é escolher bem as causas e não se perder em projetos sem forma.
+"""
+h12 = """
+Quando o Netuno de uma pessoa cai na casa 12 da outra, há ligação intuitiva e espiritual muito
+sutil. Há compaixão profunda e uma sensação de compreensão sem palavras entre as duas pessoas. O
+desafio é manter limites saudáveis e não fazer da relação um lugar de fuga.
+"""
+
+[pluto]
+h1 = """
+Quando o Plutão de uma pessoa cai na casa 1 da outra, quem tem Plutão tende a exercer forte
+influência sobre a identidade de quem recebe. Há intensidade e transformação. O desafio é que essa
+força fortaleça em vez de controlar e que a autonomia de cada pessoa seja respeitada.
+"""
+h2 = """
+Quando o Plutão de uma pessoa cai na casa 2 da outra, a relação pode transformar a forma de lidar
+com dinheiro e autoestima. Os valores de quem recebe podem mudar profundamente. O desafio é evitar
+controle sobre os recursos do outro e manter transparência nas finanças.
+"""
+h3 = """
+Quando o Plutão de uma pessoa cai na casa 3 da outra, as conversas tendem a ir fundo e a
+transformar ideias. Há fascínio por conversas sobre temas intensos e ocultos. O desafio é que a
+persuasão respeite a liberdade de pensamento e não vire pressão.
+"""
+h4 = """
+Quando o Plutão de uma pessoa cai na casa 4 da outra, a relação toca raízes profundas e pode
+transformar a vida familiar. Questões familiares antigas podem vir à tona para cura. O desafio é
+atravessar as mudanças com cuidado e evitar disputas de poder em casa.
+"""
+h5 = """
+Quando o Plutão de uma pessoa cai na casa 5 da outra, há paixão intensa e criatividade
+transformadora. Romances e projetos criativos podem ganhar uma força marcante e mudar a forma de
+buscar prazer. O desafio é evitar ciúme e possessividade e deixar que a alegria também seja leve.
+"""
+h6 = """
+Quando o Plutão de uma pessoa cai na casa 6 da outra, a rotina e os hábitos podem ser
+profundamente transformados. O desafio é que essa influência seja um apoio, e não controle sobre
+o dia a dia do outro.
+"""
+h7 = """
+Quando o Plutão de uma pessoa cai na casa 7 da outra, a parceria é intensa e transformadora. A
+relação pode mudar a forma como cada pessoa entende compromisso, e os vínculos tendem a ser
+profundos. O desafio é evitar lutas de poder, cultivar confiança e preservar a integridade de cada
+pessoa.
+"""
+h8 = """
+Quando o Plutão de uma pessoa cai na casa 8 da outra, há intensidade máxima na intimidade e nos
+recursos comuns. É comum sentir que o vínculo transforma algo essencial, com magnetismo e
+envolvimento muito fortes. O desafio é transformar a intensidade em confiança e evitar o controle.
+"""
+h9 = """
+Quando o Plutão de uma pessoa cai na casa 9 da outra, crenças e visões de mundo podem ser
+profundamente transformadas. Viagens, estudos ou experiências espirituais podem mudar a forma de
+ver a vida de quem recebe. O desafio é respeitar as convicções do outro e não impor verdades.
+"""
+h10 = """
+Quando o Plutão de uma pessoa cai na casa 10 da outra, quem tem Plutão pode influenciar fortemente
+a carreira de quem recebe. Pode haver crescimento profissional marcante e uma mudança de rumo de
+vida. O desafio é usar essa força com ética e evitar disputas de autoridade.
+"""
+h11 = """
+Quando o Plutão de uma pessoa cai na casa 11 da outra, amizades e projetos coletivos podem passar
+por transformação. Laços superficiais podem se desfazer e dar lugar a amizades profundas e metas
+coletivas renovadas. O desafio é lidar com dinâmicas de poder nos grupos com respeito.
+"""
+h12 = """
+Quando o Plutão de uma pessoa cai na casa 12 da outra, a relação pode trazer à tona medos e
+memórias escondidas. A relação pode ajudar a curar feridas antigas. O desafio é buscar apoio, falar
+sobre o que surge e não deixar que segredos pesem.
+"""

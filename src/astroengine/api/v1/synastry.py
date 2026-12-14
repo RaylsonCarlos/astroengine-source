@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from typing import Annotated, Any, Literal, Self
 
 from fastapi import APIRouter, Body, Request, Response
@@ -16,7 +17,9 @@ from astroengine.api.v1.common import (
     BodyOut,
     ChartOptions,
     HousesOut,
+    Located,
     LocationInfo,
+    Natal,
     NatalOut,
     OptionsOut,
     StaticAspectOut,
@@ -35,7 +38,7 @@ from astroengine.domain import synastry as syn
 
 router = APIRouter(tags=["synastry"])
 
-_PAIR = {
+PAIR = {
     "first": {"datetime": "1991-02-27T08:00:00", "location": {"city": "Recife", "country": "BR"}},
     "second": {"datetime": "1988-07-01T17:00:00", "location": {"lat": -23.5505, "lon": -46.6333}},
 }
@@ -78,7 +81,7 @@ def synastry(
     request: Request,
     response: Response,
     body: Annotated[
-        SynastryRequest, Body(openapi_examples={"pair": {"summary": "Two births", "value": _PAIR}})
+        SynastryRequest, Body(openapi_examples={"pair": {"summary": "Two births", "value": PAIR}})
     ],
 ) -> SynastryResponse:
     """Aspects between two charts and where each chart's points fall in the other's houses."""
@@ -137,6 +140,10 @@ class SubjectInfo(BaseModel):
     time: TimeInfo
     location: LocationInfo
 
+    @classmethod
+    def of(cls, n: Natal) -> SubjectInfo:
+        return cls(time=TimeInfo.of(n.resolved, n.chart.jd_ut), location=LocationInfo.of(n.located))
+
 
 class CompositeBodyOut(BaseModel):
     name: domain.ChartPoint
@@ -173,8 +180,8 @@ class CompositeResponse(BaseModel):
 
 
 COMPOSITE_EXAMPLES: dict[str, Any] = {
-    "midpoint": {"summary": "Midpoint composite", "value": _PAIR},
-    "davison": {"summary": "Davison chart", "value": {**_PAIR, "method": "davison"}},
+    "midpoint": {"summary": "Midpoint composite", "value": PAIR},
+    "davison": {"summary": "Davison chart", "value": {**PAIR, "method": "davison"}},
 }
 
 
@@ -186,55 +193,100 @@ def composite(
 ) -> CompositeResponse:
     """Midpoint composite (default) or Davison chart of two births."""
     response.headers["Cache-Control"] = "no-store"
-    config = body.aspect_config()
-    settings = body.chart_settings(config)
-    a, b = natal(request, body.first, settings), natal(request, body.second, settings)
-    houses_method = davison_location = None
+    c = calc_composite(request, body)
+    a, b = c.first, c.second
     out: MidpointCompositeOut | DavisonOut
-    if body.method is syn.CompositeMethod.MIDPOINT:
-        houses_method = body.composite_houses or syn.CompositeHouses.DERIVED
-        c = syn.calc_composite(
-            a.chart, a.located.point, b.chart, b.located.point, houses_method, settings
-        )
+    if c.midpoint is not None:
+        m = c.midpoint
         out = MidpointCompositeOut(
             bodies=[
                 CompositeBodyOut(
                     name=x.point, **ZodiacPoint.of(x.position).model_dump(), house=x.house
                 )
-                for x in c.bodies
+                for x in m.bodies
             ],
-            angles=Angles.of(c.angles),
-            houses=HousesOut.of(c.houses),
-            aspects=[StaticAspectOut.of(x) for x in c.aspects],
+            angles=Angles.of(m.angles),
+            houses=HousesOut.of(m.houses),
+            aspects=[StaticAspectOut.of(x) for x in m.aspects],
         )
-        extra = c.warnings
     else:
-        davison_location = body.davison_location or syn.DavisonLocation.GREAT_CIRCLE
-        jd, point, chart = syn.calc_davison(
-            a.chart, a.located.point, b.chart, b.located.point, davison_location, settings
-        )
-        place = located_at(point)
+        assert c.davison is not None and c.davison_place is not None
+        jd, chart = c.davison
         out = DavisonOut(
-            time=time_info_at(jd, place.zone),
-            location=LocationInfo.of(place),
+            time=time_info_at(jd, c.davison_place.zone),
+            location=LocationInfo.of(c.davison_place),
             bodies=[BodyOut.of(x) for x in chart.bodies],
             angles=Angles.of(chart.angles),
             houses=HousesOut.of(chart.houses),
             aspects=[AspectOut.of(x) for x in chart.aspects],
         )
-        extra = chart.warnings
     return CompositeResponse(
-        settings=CompositeSettings(
-            **options_fields(settings),
-            **aspect_settings_fields(config),
-            method=body.method,
-            composite_houses=houses_method,
-            davison_location=davison_location,
-        ),
-        first=SubjectInfo(time=a.out().time, location=a.out().location),
-        second=SubjectInfo(time=b.out().time, location=b.out().location),
+        settings=c.settings_out(),
+        first=SubjectInfo.of(a),
+        second=SubjectInfo.of(b),
         composite=out,
-        warnings=warnings_out(
-            (a.resolved, b.resolved), (*a.chart.warnings, *b.chart.warnings, *extra)
-        ),
+        warnings=c.warnings(),
+    )
+
+
+@dataclass(frozen=True, slots=True)
+class CompositeCalc:
+    """A composite request resolved and calculated, shared with its interpretation (ADR-0048)."""
+
+    body: CompositeRequest
+    config: domain.AspectConfig
+    settings: domain.ChartSettings
+    first: Natal
+    second: Natal
+    houses_method: syn.CompositeHouses | None
+    davison_location: syn.DavisonLocation | None
+    midpoint: syn.Composite | None = None
+    davison: tuple[float, domain.Chart] | None = None
+    davison_place: Located | None = None
+
+    def settings_out(self) -> CompositeSettings:
+        return CompositeSettings(
+            **options_fields(self.settings),
+            **aspect_settings_fields(self.config),
+            method=self.body.method,
+            composite_houses=self.houses_method,
+            davison_location=self.davison_location,
+        )
+
+    def warnings(self) -> list[WarningOut]:
+        if self.midpoint is not None:
+            extra = self.midpoint.warnings
+        else:
+            assert self.davison is not None
+            extra = self.davison[1].warnings
+        return warnings_out(
+            (self.first.resolved, self.second.resolved),
+            (*self.first.chart.warnings, *self.second.chart.warnings, *extra),
+        )
+
+
+def calc_composite(request: Request, body: CompositeRequest) -> CompositeCalc:
+    config = body.aspect_config()
+    settings = body.chart_settings(config)
+    a, b = natal(request, body.first, settings), natal(request, body.second, settings)
+    if body.method is syn.CompositeMethod.MIDPOINT:
+        houses_method = body.composite_houses or syn.CompositeHouses.DERIVED
+        m = syn.calc_composite(
+            a.chart, a.located.point, b.chart, b.located.point, houses_method, settings
+        )
+        return CompositeCalc(body, config, settings, a, b, houses_method, None, midpoint=m)
+    davison_location = body.davison_location or syn.DavisonLocation.GREAT_CIRCLE
+    jd, point, chart = syn.calc_davison(
+        a.chart, a.located.point, b.chart, b.located.point, davison_location, settings
+    )
+    return CompositeCalc(
+        body,
+        config,
+        settings,
+        a,
+        b,
+        None,
+        davison_location,
+        davison=(jd, chart),
+        davison_place=located_at(point),
     )

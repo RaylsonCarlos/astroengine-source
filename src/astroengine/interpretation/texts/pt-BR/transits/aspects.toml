@@ -1,0 +1,1073 @@
+# Júpiter a Plutão em trânsito em aspecto com Sol a Plutão, Ascendente e Meio do Céu natais, por
+# família (ADR-0048): conjunção; harmônicos (sextil, trígono); tensos (quadratura, oposição).
+# Textos originais; rascunho aguardando revisão. Descrevem um período, nunca um acontecimento
+# certo; tratamento por "você", sem palavras flexionadas pelo gênero de quem lê.
+
+[jupiter-sun]
+conjunction = """
+Com Júpiter em trânsito sobre o seu Sol, começa um período de expansão da confiança e da vontade
+de crescer. Enquanto durar este trânsito, que costuma levar algumas semanas, você tende a se
+sentir com mais ânimo para aparecer, estudar, viajar ou assumir projetos maiores. O desafio é não
+exagerar nas promessas nem subestimar o esforço que cada passo ainda exige.
+"""
+flowing = """
+Com Júpiter em trânsito em harmonia com o seu Sol, o período favorece a confiança e o
+reconhecimento do que você já construiu. Portas tendem a se abrir com menos resistência, e o
+otimismo ajuda a tomar iniciativas. O desafio é aproveitar ativamente essa fase em vez de apenas
+esperar que as coisas aconteçam sozinhas.
+"""
+tense = """
+Com Júpiter em trânsito em tensão com o seu Sol, a vontade de crescer pode ultrapassar os limites
+do que é sustentável. Enquanto durar este trânsito, há entusiasmo e oportunidades, mas também
+tendência a exageros, excesso de confiança ou compromissos demais. O desafio é escolher bem onde
+investir energia e manter o senso de medida.
+"""
+
+[jupiter-moon]
+conjunction = """
+Com Júpiter em trânsito sobre a sua Lua, as emoções tendem a ficar mais generosas e abertas. É um
+período propício para cuidar do lar, da família e do próprio bem-estar, e para sentir mais
+acolhimento nas relações. O desafio é não buscar conforto em excessos, como comida ou gastos, e
+não prometer mais apoio do que consegue oferecer.
+"""
+flowing = """
+Com Júpiter em trânsito em harmonia com a sua Lua, o clima emocional tende a ficar mais leve e
+otimista. Enquanto durar este trânsito, vínculos familiares e afetivos podem se fortalecer, e há
+facilidade para pedir e receber apoio. O desafio é usar essa fase para cultivar hábitos que façam
+bem também depois que ela passar.
+"""
+tense = """
+Com Júpiter em trânsito em tensão com a sua Lua, as emoções podem se amplificar. Há vontade de
+acolher e de receber acolhimento, mas também tendência a exagerar nas reações ou nas necessidades. Enquanto
+durar este trânsito, o desafio é perceber quando o desejo de conforto vira excesso e encontrar
+equilíbrio entre generosidade e limites.
+"""
+
+[jupiter-mercury]
+conjunction = """
+Com Júpiter em trânsito sobre o seu Mercúrio, a mente tende a se abrir para ideias amplas, estudos
+e conversas inspiradoras. É um período favorável para aprender, escrever, ensinar, negociar ou
+planejar viagens. O desafio é não se perder em planos grandes demais e verificar os detalhes
+antes de assumir compromissos.
+"""
+flowing = """
+Com Júpiter em trânsito em harmonia com o seu Mercúrio, a comunicação tende a fluir com
+otimismo. Enquanto durar este trânsito, há facilidade para estudar, apresentar ideias e fechar
+acordos. O desafio é transformar a boa disposição mental em projetos concretos, sem deixar que
+tudo fique apenas na conversa.
+"""
+tense = """
+Com Júpiter em trânsito em tensão com o seu Mercúrio, a mente pode se encher de ideias e
+promessas, nem todas realistas. Há tendência a falar demais, a se comprometer com muitas coisas
+ou a ignorar detalhes. Enquanto durar este trânsito, o desafio é revisar antes de assinar e
+escolher quais projetos realmente merecem atenção.
+"""
+
+[jupiter-venus]
+conjunction = """
+Com Júpiter em trânsito sobre a sua Vênus, o período tende a favorecer afetos, prazeres, arte e
+encontros agradáveis. Relações podem ganhar calor e generosidade, e há vontade de aproveitar a
+vida. O desafio é não exagerar nos gastos e nos prazeres, e lembrar que o bem-estar duradouro
+também precisa de cuidado.
+"""
+flowing = """
+Com Júpiter em trânsito em harmonia com a sua Vênus, o clima é de leveza nas relações e de
+abertura para o que traz alegria. Enquanto durar este trânsito, há facilidade em fazer as pazes,
+criar beleza e receber carinho. O desafio é não se acomodar e usar essa harmonia para fortalecer
+os vínculos que importam.
+"""
+tense = """
+Com Júpiter em trânsito em tensão com a sua Vênus, o desejo de prazer e conforto pode crescer
+além da medida. Há tendência a gastar, comer ou prometer demais em nome da harmonia. Enquanto
+durar este trânsito, o desafio é aproveitar o que é bom com moderação e distinguir generosidade de
+indulgência.
+"""
+
+[jupiter-mars]
+conjunction = """
+Com Júpiter em trânsito sobre o seu Marte, a energia e a coragem tendem a crescer. É um período
+favorável para iniciar projetos, praticar atividade física e defender o que acredita. O desafio é
+não assumir riscos desnecessários nem confundir confiança com imprudência, e respeitar os limites
+do corpo.
+"""
+flowing = """
+Com Júpiter em trânsito em harmonia com o seu Marte, a ação tende a encontrar apoio e bons
+resultados. Enquanto durar este trânsito, há entusiasmo para tirar planos do papel e disposição
+para competir de forma saudável. O desafio é manter o foco até o fim, em vez de abrir muitas
+frentes ao mesmo tempo.
+"""
+tense = """
+Com Júpiter em trânsito em tensão com o seu Marte, a energia pode vir em excesso. Há impulso para
+agir rápido, discutir ou se lançar em desafios maiores do que o momento permite. Enquanto durar
+este trânsito, o desafio é canalizar essa força com estratégia e evitar decisões precipitadas.
+"""
+
+[jupiter-jupiter]
+conjunction = """
+Com Júpiter voltando à posição que ocupava no seu nascimento, um ciclo de cerca de doze anos se
+renova. É um período para rever crenças, metas e o rumo do crescimento pessoal, e para semear
+novos projetos. O desafio é escolher com consciência o que vale a pena expandir nos próximos anos,
+em vez de dizer sim a tudo.
+"""
+flowing = """
+Com Júpiter em trânsito em harmonia com o seu Júpiter natal, o período favorece o crescimento
+de forma natural. Enquanto durar este trânsito, estudos, viagens e projetos ligados aos seus
+valores tendem a avançar com mais facilidade. O desafio é não deixar a oportunidade passar por
+excesso de conforto.
+"""
+tense = """
+Com Júpiter em trânsito em tensão com o seu Júpiter natal, é hora de ajustar o rumo do
+crescimento iniciado anos atrás. Pode haver insatisfação com planos que já não fazem sentido ou
+vontade de expandir rápido demais. Enquanto durar este trânsito, o desafio é rever as metas com
+honestidade e corrigir excessos.
+"""
+
+[jupiter-saturn]
+conjunction = """
+Com Júpiter em trânsito sobre o seu Saturno, há uma chance de ampliar estruturas e
+responsabilidades com bom senso. É um período favorável para dar passos concretos em projetos de
+longo prazo. O desafio é equilibrar otimismo e prudência, sem deixar que o medo impeça o
+crescimento nem que a pressa comprometa a base.
+"""
+flowing = """
+Com Júpiter em trânsito em harmonia com o seu Saturno, o esforço tende a ganhar reconhecimento e as
+estruturas se fortalecem. Enquanto durar este trânsito, planos de longo prazo ganham apoio e
+estabilidade. O desafio é aproveitar a fase para consolidar, sem cair na acomodação.
+"""
+tense = """
+Com Júpiter em trânsito em tensão com o seu Saturno, pode haver conflito entre a vontade de
+expandir e a necessidade de cautela. Enquanto durar este trânsito, decisões sobre carreira,
+compromissos e investimentos pedem equilíbrio. O desafio é não oscilar entre arriscar demais e
+recuar por medo.
+"""
+
+[jupiter-uranus]
+conjunction = """
+Com Júpiter em trânsito sobre o seu Urano, o desejo de liberdade e de novidade tende a crescer.
+É um período propício para mudanças, descobertas e oportunidades inesperadas. O desafio é avaliar
+com calma antes de romper com tudo, transformando o entusiasmo em escolhas que façam sentido a
+longo prazo.
+"""
+flowing = """
+Com Júpiter em trânsito em harmonia com o seu Urano, ideias originais encontram espaço para se
+desenvolver. Enquanto durar este trânsito, há abertura para experimentar e inovar com apoio. O
+desafio é dar continuidade às novidades, em vez de abandoná-las quando o encanto inicial passar.
+"""
+tense = """
+Com Júpiter em trânsito em tensão com o seu Urano, a inquietação e o desejo de mudança podem
+ganhar força. Enquanto durar este trânsito, há tendência a decisões repentinas e a ir contra
+regras. O desafio é perceber o que realmente precisa mudar e agir sem impulsividade.
+"""
+
+[jupiter-neptune]
+conjunction = """
+Com Júpiter em trânsito sobre o seu Netuno, a sensibilidade, a imaginação e a espiritualidade
+tendem a se ampliar. É um período inspirador para arte, meditação e gestos de compaixão. O desafio
+é manter o discernimento, evitando ilusões, promessas vagas ou confiança excessiva em pessoas e
+situações pouco claras.
+"""
+flowing = """
+Com Júpiter em trânsito em harmonia com o seu Netuno, a intuição e a criatividade fluem com
+facilidade. Enquanto durar este trânsito, há inspiração para projetos artísticos e espirituais e
+para ajudar quem precisa. O desafio é dar forma concreta às inspirações.
+"""
+tense = """
+Com Júpiter em trânsito em tensão com o seu Netuno, pode haver idealização excessiva e dificuldade
+em ver as coisas como são. Enquanto durar este trânsito, o desafio é conferir os fatos antes de
+grandes decisões, cuidar dos limites e não usar a fantasia para fugir das responsabilidades.
+"""
+
+[jupiter-pluto]
+conjunction = """
+Com Júpiter em trânsito sobre o seu Plutão, há uma força intensa disponível para transformar e
+crescer. É um período propício para mudanças profundas, investimentos de energia e conquistas que
+exigem coragem. O desafio é usar esse poder com ética, sem buscar controle sobre pessoas ou
+situações.
+"""
+flowing = """
+Com Júpiter em trânsito em harmonia com o seu Plutão, processos de transformação tendem a
+avançar com apoio. Enquanto durar este trânsito, há capacidade de regenerar áreas da vida e de
+influenciar de forma positiva. O desafio é aproveitar essa força para mudanças que façam sentido
+de verdade.
+"""
+tense = """
+Com Júpiter em trânsito em tensão com o seu Plutão, a ambição e o desejo de poder podem se
+intensificar. Enquanto durar este trânsito, podem surgir disputas ou pressões. O desafio é não
+entrar em lutas de força desnecessárias e reconhecer quando é preciso soltar o controle.
+"""
+
+[jupiter-ascendant]
+conjunction = """
+Com Júpiter em trânsito sobre o seu Ascendente, a presença pessoal tende a ganhar confiança e
+brilho. É um período favorável para começar algo novo, se apresentar ao mundo e ampliar
+horizontes. O desafio é não exagerar na autoimagem nem prometer além do possível, e cuidar do
+corpo, que pede moderação.
+"""
+flowing = """
+Com Júpiter em trânsito em harmonia com o seu Ascendente, as pessoas tendem a receber você com
+simpatia. Enquanto durar este trânsito, há facilidade para causar boa impressão e abrir caminhos.
+O desafio é usar esse bom momento para iniciativas concretas.
+"""
+tense = """
+Com Júpiter em trânsito em tensão com o seu Ascendente, a vontade de se mostrar e de crescer pode
+gerar excessos. Enquanto durar este trânsito, há tendência a assumir compromissos demais ou a
+superestimar a própria capacidade. O desafio é ajustar a imagem ao que é realista.
+"""
+
+[jupiter-mc]
+conjunction = """
+Com Júpiter em trânsito sobre o seu Meio do Céu, a vida profissional tende a ganhar visibilidade
+e oportunidades. É um período propício para buscar promoções, novos projetos e reconhecimento. O
+desafio é manter coerência entre o que você mostra e o que entrega, e não se acomodar no sucesso.
+"""
+flowing = """
+Com Júpiter em trânsito em harmonia com o seu Meio do Céu, a carreira tende a avançar com apoio.
+Enquanto durar este trânsito, há boa disposição de chefias e do público. O desafio é aproveitar o
+período para dar passos concretos rumo às metas de longo prazo.
+"""
+tense = """
+Com Júpiter em trânsito em tensão com o seu Meio do Céu, a ambição profissional pode crescer além
+do que o momento comporta. Enquanto durar este trânsito, há risco de excesso de compromissos ou
+de conflito entre carreira e vida pessoal. O desafio é escolher prioridades.
+"""
+
+[saturn-sun]
+conjunction = """
+Com Saturno em trânsito sobre o seu Sol, começa um período de maturidade, esforço e definição.
+Enquanto durar este trânsito, que costuma se estender por meses, você tende a sentir mais peso nas
+responsabilidades e a rever o que é essencial. A recompensa é uma identidade mais sólida. O
+desafio é não desanimar com a lentidão dos resultados.
+"""
+flowing = """
+Com Saturno em trânsito em harmonia com o seu Sol, o esforço disciplinado tende a dar frutos
+estáveis. Enquanto durar este trânsito, é um bom período para consolidar projetos, assumir
+responsabilidades e construir com paciência. O desafio é não se fechar em excesso de seriedade e
+reservar espaço para o prazer.
+"""
+tense = """
+Com Saturno em trânsito em tensão com o seu Sol, o período pode trazer obstáculos, cobranças e
+sensação de cansaço. Enquanto durar este trânsito, a vida pede ajustes e escolhas maduras. O
+desafio é encarar os limites como orientação, não como derrota, e cuidar da energia com atenção.
+"""
+
+[saturn-moon]
+conjunction = """
+Com Saturno em trânsito sobre a sua Lua, as emoções tendem a ficar mais sérias e introspectivas.
+Enquanto durar este trânsito, pode haver mais responsabilidade com a família ou com o lar, e
+necessidade de amadurecer afetivamente. O desafio é não se fechar e permitir-se pedir apoio
+quando o peso aumentar.
+"""
+flowing = """
+Com Saturno em trânsito em harmonia com a sua Lua, há estabilidade emocional e capacidade de
+organizar a vida doméstica. Enquanto durar este trânsito, compromissos familiares podem se
+fortalecer. O desafio é não deixar que a praticidade apague a ternura.
+"""
+tense = """
+Com Saturno em trânsito em tensão com a sua Lua, o período pode trazer sensação de solidão,
+cansaço emocional ou cobranças familiares. Enquanto durar este trânsito, o desafio é acolher os
+próprios sentimentos com paciência, cuidar do descanso e construir limites afetivos mais
+saudáveis.
+"""
+
+[saturn-mercury]
+conjunction = """
+Com Saturno em trânsito sobre o seu Mercúrio, a mente tende a ficar mais concentrada e crítica.
+Enquanto durar este trânsito, é um bom período para estudos sérios, contratos e planejamento. O
+desafio é não deixar que o pessimismo ou o excesso de cautela travem a comunicação e as decisões.
+"""
+flowing = """
+Com Saturno em trânsito em harmonia com o seu Mercúrio, o pensamento ganha método e clareza.
+Enquanto durar este trânsito, tarefas que exigem atenção e disciplina tendem a render bem. O
+desafio é manter a flexibilidade para ouvir outras ideias.
+"""
+tense = """
+Com Saturno em trânsito em tensão com o seu Mercúrio, podem surgir atrasos, burocracias ou
+dificuldades de comunicação. Enquanto durar este trânsito, o desafio é revisar com calma, ter
+paciência com processos lentos e não se deixar levar por pensamentos negativos.
+"""
+
+[saturn-venus]
+conjunction = """
+Com Saturno em trânsito sobre a sua Vênus, as relações e as finanças passam por um teste de
+realidade. Enquanto durar este trânsito, vínculos tendem a se definir: o que é sólido se fortalece
+e o que é frágil mostra os limites. O desafio é não confundir maturidade afetiva com frieza.
+"""
+flowing = """
+Com Saturno em trânsito em harmonia com a sua Vênus, há estabilidade nos afetos e bom senso nas
+finanças. Enquanto durar este trânsito, compromissos duradouros podem ganhar forma. O desafio é
+manter a leveza e o prazer dentro da seriedade.
+"""
+tense = """
+Com Saturno em trânsito em tensão com a sua Vênus, o período pode trazer frustrações nos afetos
+ou restrições financeiras. Enquanto durar este trânsito, o desafio é rever expectativas, cuidar do
+próprio valor e investir em relações que sustentem de verdade.
+"""
+
+[saturn-mars]
+conjunction = """
+Com Saturno em trânsito sobre o seu Marte, a energia precisa de direção e paciência. Enquanto
+durar este trânsito, ações exigem mais esforço, mas tendem a render resultados duradouros. O
+desafio é lidar com a frustração sem explodir e respeitar os limites do corpo.
+"""
+flowing = """
+Com Saturno em trânsito em harmonia com o seu Marte, a ação ganha disciplina e resistência.
+Enquanto durar este trânsito, é um período produtivo para trabalhos que exigem constância. O corpo
+responde bem a treinos regulares. O desafio é não se sobrecarregar por excesso de dedicação.
+"""
+tense = """
+Com Saturno em trânsito em tensão com o seu Marte, podem surgir bloqueios e sensação de que a
+energia não flui. Enquanto durar este trânsito, o desafio é agir com estratégia, evitar riscos
+físicos desnecessários e transformar a irritação em persistência.
+"""
+
+[saturn-jupiter]
+conjunction = """
+Com Saturno em trânsito sobre o seu Júpiter, os planos de crescimento passam por uma avaliação
+realista. Enquanto durar este trânsito, é hora de consolidar o que é viável e deixar de lado o que
+é apenas ilusão. O desafio é não perder a fé enquanto se ajustam as expectativas.
+"""
+flowing = """
+Com Saturno em trânsito em harmonia com o seu Júpiter, o crescimento ganha base sólida. Enquanto
+durar este trânsito, projetos de longo prazo tendem a avançar com segurança. A sabedoria vem da
+experiência acumulada. O desafio é manter a esperança viva dentro da prudência.
+"""
+tense = """
+Com Saturno em trânsito em tensão com o seu Júpiter, pode haver sensação de que as oportunidades
+estão travadas. Nem tudo precisa crescer agora. Enquanto durar este trânsito, o desafio é rever
+planos com honestidade, cortar excessos e confiar que a paciência abre caminhos.
+"""
+
+[saturn-saturn]
+conjunction = """
+Com Saturno voltando à posição do seu nascimento, um ciclo de cerca de vinte e nove anos se
+completa. Este período, que se estende por meses, costuma trazer balanço de vida, maturidade e
+escolhas sobre o que construir dali em diante. O desafio é assumir a própria autoridade sem se
+paralisar pelo peso das responsabilidades.
+"""
+flowing = """
+Com Saturno em trânsito em harmonia com o seu Saturno natal, as estruturas da vida tendem a se
+estabilizar. Enquanto durar este trânsito, esforços anteriores podem ser reconhecidos. O desafio é
+usar essa fase para consolidar sem cair na rotina rígida.
+"""
+tense = """
+Com Saturno em trânsito em tensão com o seu Saturno natal, chega um momento de revisão das
+estruturas construídas. Enquanto durar este trânsito, podem surgir cobranças e decisões difíceis.
+O desafio é ajustar o que não funciona mais com maturidade e paciência.
+"""
+
+[saturn-uranus]
+conjunction = """
+Com Saturno em trânsito sobre o seu Urano, a necessidade de liberdade encontra a necessidade de
+estrutura. Enquanto durar este trânsito, mudanças tendem a pedir planejamento. O desafio é dar
+forma concreta às ideias inovadoras, sem reprimir a originalidade nem romper sem preparo.
+"""
+flowing = """
+Com Saturno em trânsito em harmonia com o seu Urano, há uma chance de inovar com responsabilidade.
+Enquanto durar este trânsito, reformas e mudanças planejadas tendem a dar certo. O novo encontra
+apoio no que já existe. O desafio é não perder a ousadia ao buscar segurança.
+"""
+tense = """
+Com Saturno em trânsito em tensão com o seu Urano, pode haver tensão entre o desejo de mudança e
+as obrigações. Enquanto durar este trânsito, o desafio é encontrar espaço de liberdade dentro dos
+compromissos, sem rupturas impulsivas nem rigidez excessiva.
+"""
+
+[saturn-neptune]
+conjunction = """
+Com Saturno em trânsito sobre o seu Netuno, sonhos e ideais passam por um teste de realidade.
+Enquanto durar este trânsito, é possível dar forma concreta a aspirações antigas. O desafio é não
+se desiludir com o que não se realiza e distinguir inspiração de fantasia.
+"""
+flowing = """
+Com Saturno em trânsito em harmonia com o seu Netuno, a imaginação encontra estrutura. Enquanto
+durar este trânsito, projetos artísticos ou espirituais podem ganhar disciplina. Sonhos antigos
+podem virar planos com etapas claras. O desafio é manter a sensibilidade viva dentro da
+organização.
+"""
+tense = """
+Com Saturno em trânsito em tensão com o seu Netuno, pode haver desânimo ou confusão sobre metas. O
+cansaço pede descanso verdadeiro. Enquanto durar este trânsito, o desafio é encarar a realidade com
+compaixão, rever ilusões e cuidar da energia física e emocional.
+"""
+
+[saturn-pluto]
+conjunction = """
+Com Saturno em trânsito sobre o seu Plutão, processos profundos de transformação pedem disciplina.
+Enquanto durar este trânsito, podem surgir pressões que exigem coragem e persistência. A força
+nasce da persistência silenciosa. O desafio é não resistir às mudanças necessárias nem tentar
+controlar tudo.
+"""
+flowing = """
+Com Saturno em trânsito em harmonia com o seu Plutão, há força para reconstruir com solidez.
+Enquanto durar este trânsito, transformações tendem a ser duradouras. O que é reconstruído agora
+tende a permanecer por muito tempo. O desafio é usar essa determinação com equilíbrio, sem
+endurecer.
+"""
+tense = """
+Com Saturno em trânsito em tensão com o seu Plutão, o período pode trazer pressões intensas e
+lutas de poder. Enquanto durar este trânsito, o desafio é enfrentar as dificuldades com
+paciência, soltar o que precisa ir e reconstruir sobre bases mais verdadeiras.
+"""
+
+[saturn-ascendant]
+conjunction = """
+Com Saturno em trânsito sobre o seu Ascendente, o período pede seriedade, foco e cuidado com o
+corpo. Enquanto durar este trânsito, você tende a rever a forma como se apresenta e a assumir
+novas responsabilidades. O desafio é não se fechar e lembrar que maturidade não exige rigidez.
+"""
+flowing = """
+Com Saturno em trânsito em harmonia com o seu Ascendente, há estabilidade e credibilidade na sua
+presença. Enquanto durar este trânsito, as pessoas tendem a confiar no seu julgamento. O desafio é
+manter a leveza no contato com os outros.
+"""
+tense = """
+Com Saturno em trânsito em tensão com o seu Ascendente, as relações e a autoimagem podem passar
+por cobranças. Enquanto durar este trânsito, o desafio é ajustar compromissos com honestidade e
+cuidar da saúde, sem se deixar abater pelas dificuldades.
+"""
+
+[saturn-mc]
+conjunction = """
+Com Saturno em trânsito sobre o seu Meio do Céu, a carreira chega a um ponto de definição.
+Enquanto durar este trânsito, esforços de anos podem ser reconhecidos, ou podem ficar claros os
+limites de um caminho. O desafio é assumir responsabilidades com maturidade e escolher metas
+realistas.
+"""
+flowing = """
+Com Saturno em trânsito em harmonia com o seu Meio do Céu, a vida profissional tende a se
+estabilizar. Enquanto durar este trânsito, há chance de consolidar posições com esforço. A
+reputação cresce pela consistência. O desafio é não se acomodar nem se sobrecarregar.
+"""
+tense = """
+Com Saturno em trânsito em tensão com o seu Meio do Céu, o trabalho pode trazer pressões e
+cobranças. Enquanto durar este trânsito, o desafio é rever metas profissionais, equilibrar
+carreira e vida pessoal e ter paciência com os resultados.
+"""
+
+[uranus-sun]
+conjunction = """
+Com Urano em trânsito sobre o seu Sol, começa um período de despertar e de mudança na forma de
+viver a própria identidade. Enquanto durar este trânsito, que pode se estender por um ano ou mais,
+você tende a buscar mais liberdade e autenticidade. O desafio é transformar a inquietação em
+renovação consciente, sem romper com tudo por impulso.
+"""
+flowing = """
+Com Urano em trânsito em harmonia com o seu Sol, o período favorece mudanças que chegam com
+naturalidade. Enquanto durar este trânsito, há abertura para novas experiências, ideias e formas
+de se expressar. O desafio é aproveitar o estímulo para renovar a vida de maneira construtiva.
+"""
+tense = """
+Com Urano em trânsito em tensão com o seu Sol, a vida pode trazer surpresas que pedem
+flexibilidade. Enquanto durar este trânsito, há inquietação e vontade de se libertar do que
+limita. O desafio é distinguir mudança necessária de rebeldia impulsiva e cuidar da estabilidade
+enquanto se renova.
+"""
+
+[uranus-moon]
+conjunction = """
+Com Urano em trânsito sobre a sua Lua, a vida emocional e doméstica tende a passar por mudanças.
+Enquanto durar este trânsito, pode haver mudanças de casa, na família ou na forma de sentir. O
+desafio é acolher a necessidade de espaço sem se desligar dos vínculos que dão segurança.
+"""
+flowing = """
+Com Urano em trânsito em harmonia com a sua Lua, há liberdade emocional e abertura para novos
+hábitos. Enquanto durar este trânsito, mudanças no lar ou na rotina tendem a fazer bem. O desafio
+é dar continuidade às renovações que trazem bem-estar.
+"""
+tense = """
+Com Urano em trânsito em tensão com a sua Lua, as emoções podem ficar instáveis e imprevisíveis.
+Enquanto durar este trânsito, situações familiares ou domésticas podem mudar de repente. O desafio
+é cultivar centramento interno e aceitar que a segurança também pode ser flexível.
+"""
+
+[uranus-mercury]
+conjunction = """
+Com Urano em trânsito sobre o seu Mercúrio, a mente tende a se acelerar e a se abrir para ideias
+novas. Enquanto durar este trânsito, há estímulo para aprender tecnologias, mudar opiniões e
+comunicar de forma original. O desafio é organizar tantas ideias e não agir por impulso nas
+palavras.
+"""
+flowing = """
+Com Urano em trânsito em harmonia com o seu Mercúrio, a criatividade intelectual flui com
+facilidade. Enquanto durar este trânsito, há insights e soluções inovadoras. O desafio é registrar
+e aplicar o que surge, para que as ideias não se percam.
+"""
+tense = """
+Com Urano em trânsito em tensão com o seu Mercúrio, a mente pode ficar agitada e dispersa.
+Enquanto durar este trânsito, mudanças de plano e notícias inesperadas pedem flexibilidade. O
+desafio é pensar antes de falar e evitar decisões precipitadas.
+"""
+
+[uranus-venus]
+conjunction = """
+Com Urano em trânsito sobre a sua Vênus, os afetos e os gostos tendem a se renovar. Enquanto durar
+este trânsito, pode haver encontros inesperados, mudanças em relações ou vontade de mais liberdade
+no amor. O desafio é distinguir desejo de novidade de insatisfação real.
+"""
+flowing = """
+Com Urano em trânsito em harmonia com a sua Vênus, o período traz frescor às relações e à
+criatividade. Enquanto durar este trânsito, há abertura para experiências diferentes e prazeres
+novos. O desafio é integrar a novidade aos vínculos já existentes.
+"""
+tense = """
+Com Urano em trânsito em tensão com a sua Vênus, os afetos podem passar por instabilidade.
+Enquanto durar este trânsito, relações que limitam demais tendem a ser questionadas. O desafio é
+buscar liberdade com responsabilidade e conversar abertamente antes de romper.
+"""
+
+[uranus-mars]
+conjunction = """
+Com Urano em trânsito sobre o seu Marte, a energia tende a ficar elétrica e impaciente. Enquanto
+durar este trânsito, há coragem para mudanças e vontade de agir por conta própria. O desafio é
+canalizar essa força sem precipitação e redobrar o cuidado com acidentes e conflitos impulsivos.
+"""
+flowing = """
+Com Urano em trânsito em harmonia com o seu Marte, a ação ganha originalidade e agilidade. Enquanto
+durar este trânsito, iniciativas inovadoras tendem a render. Há coragem para experimentar métodos
+diferentes. O desafio é manter o foco e levar até o fim o que começar.
+"""
+tense = """
+Com Urano em trânsito em tensão com o seu Marte, a impaciência e a irritação podem aumentar.
+Enquanto durar este trânsito, há risco de reações bruscas e de choques com outras pessoas. O
+desafio é encontrar canais saudáveis para a energia e agir com prudência.
+"""
+
+[uranus-jupiter]
+conjunction = """
+Com Urano em trânsito sobre o seu Júpiter, as crenças e os planos de crescimento podem mudar de
+rumo de forma inesperada. Enquanto durar este trânsito, há oportunidades súbitas e vontade de
+explorar. O desafio é avaliar com calma antes de mudar tudo por entusiasmo.
+"""
+flowing = """
+Com Urano em trânsito em harmonia com o seu Júpiter, o período favorece descobertas e expansão
+por caminhos novos. Enquanto durar este trânsito, estudos, viagens e projetos originais tendem a
+prosperar. O desafio é dar estrutura ao que nasce com tanta empolgação.
+"""
+tense = """
+Com Urano em trânsito em tensão com o seu Júpiter, pode haver inquietação com as próprias crenças
+ou impulsos de arriscar. Enquanto durar este trânsito, o desafio é distinguir liberdade de
+imprudência e não apostar mais do que pode perder.
+"""
+
+[uranus-saturn]
+conjunction = """
+Com Urano em trânsito sobre o seu Saturno, estruturas antigas tendem a ser sacudidas. Enquanto
+durar este trânsito, regras, rotinas e compromissos que já não funcionam pedem revisão. O desafio
+é renovar sem destruir o que ainda sustenta a sua vida.
+"""
+flowing = """
+Com Urano em trânsito em harmonia com o seu Saturno, há chance de modernizar estruturas com
+segurança. Enquanto durar este trânsito, mudanças planejadas tendem a dar certo. Velhas regras
+podem ganhar versões mais leves e atuais. O desafio é equilibrar inovação e responsabilidade.
+"""
+tense = """
+Com Urano em trânsito em tensão com o seu Saturno, a tensão entre o velho e o novo se intensifica.
+Enquanto durar este trânsito, pode haver rupturas ou pressão para mudar. O desafio é não resistir
+por medo nem romper sem pensar, encontrando um caminho intermediário.
+"""
+
+[uranus-uranus]
+conjunction = """
+Com Urano voltando à posição do seu nascimento, algo que só acontece por volta dos oitenta e
+quatro anos, completa-se um ciclo inteiro de liberdade e renovação. Este período convida a um
+balanço da própria originalidade. O desafio é acolher as mudanças desta fase com abertura e
+leveza.
+"""
+flowing = """
+Com Urano em trânsito em harmonia com o seu Urano natal, o período favorece renovações graduais e
+expressão da singularidade. Enquanto durar este trânsito, há abertura para experimentar. O desafio
+é aproveitar a liberdade sem perder o compromisso com o que importa.
+"""
+tense = """
+Com Urano em trânsito em tensão com o seu Urano natal, chega uma fase de inquietação e de
+questionamento sobre o rumo da vida, como costuma acontecer por volta dos vinte e um e dos
+quarenta e dois anos. Enquanto durar este trânsito, o desafio é renovar escolhas com consciência,
+sem fugir de responsabilidades.
+"""
+
+[uranus-neptune]
+conjunction = """
+Com Urano em trânsito sobre o seu Netuno, a intuição e a imaginação podem receber estímulos
+súbitos. Enquanto durar este trânsito, há abertura para novas formas de espiritualidade e de
+criatividade. O desafio é manter os pés no chão diante de inspirações intensas.
+"""
+flowing = """
+Com Urano em trânsito em harmonia com o seu Netuno, ideais e intuições encontram caminhos
+originais. Enquanto durar este trânsito, há criatividade e sensibilidade para o coletivo. Sonhos
+coletivos e causas sociais podem despertar o seu interesse. O desafio é dar forma prática às
+inspirações.
+"""
+tense = """
+Com Urano em trânsito em tensão com o seu Netuno, pode haver confusão entre desejo de mudança e
+ilusões. A sensibilidade fica mais exposta a estímulos externos. Enquanto durar este trânsito, o
+desafio é conferir a realidade antes de agir e cuidar da estabilidade emocional.
+"""
+
+[uranus-pluto]
+conjunction = """
+Com Urano em trânsito sobre o seu Plutão, processos profundos de transformação podem ser
+acelerados. Enquanto durar este trânsito, mudanças radicais tendem a ganhar força. O desafio é
+atravessá-las com consciência, soltando o que precisa ir sem destruir o que tem valor.
+"""
+flowing = """
+Com Urano em trânsito em harmonia com o seu Plutão, há energia para renovar áreas da vida com
+coragem. Enquanto durar este trânsito, transformações tendem a acontecer de forma fluida. Há
+coragem para deixar o velho ir. O desafio é usar essa força com responsabilidade.
+"""
+tense = """
+Com Urano em trânsito em tensão com o seu Plutão, o período pode trazer rupturas intensas e
+pressão por mudança. Enquanto durar este trânsito, o desafio é não resistir ao inevitável nem
+provocar crises desnecessárias, e buscar apoio quando o peso aumentar.
+"""
+
+[uranus-ascendant]
+conjunction = """
+Com Urano em trânsito sobre o seu Ascendente, a forma de se apresentar ao mundo tende a mudar.
+Enquanto durar este trânsito, há vontade de renovar a imagem, o estilo de vida e as relações. O
+desafio é transformar a necessidade de liberdade em autenticidade, sem afastar quem importa.
+"""
+flowing = """
+Com Urano em trânsito em harmonia com o seu Ascendente, a sua presença ganha originalidade e
+frescor. Enquanto durar este trânsito, novas pessoas e experiências tendem a chegar. Mudar o visual
+ou o estilo de vida pode trazer leveza. O desafio é integrar as mudanças com equilíbrio.
+"""
+tense = """
+Com Urano em trânsito em tensão com o seu Ascendente, as relações e a autoimagem podem passar por
+instabilidade. Enquanto durar este trânsito, o desafio é renovar o que for preciso sem rupturas
+impulsivas e manter diálogo com as pessoas próximas.
+"""
+
+[uranus-mc]
+conjunction = """
+Com Urano em trânsito sobre o seu Meio do Céu, a carreira pode mudar de rumo. Enquanto durar este
+trânsito, há desejo de mais liberdade e originalidade no trabalho. O desafio é planejar as
+transições para que a busca de autonomia não comprometa a estabilidade.
+"""
+flowing = """
+Com Urano em trânsito em harmonia com o seu Meio do Céu, a vida profissional tende a se renovar com
+oportunidades inovadoras. Enquanto durar este trânsito, há abertura para caminhos diferentes.
+Trabalhos independentes ou ligados à tecnologia podem atrair você. O desafio é dar consistência às
+novidades.
+"""
+tense = """
+Com Urano em trânsito em tensão com o seu Meio do Céu, podem surgir mudanças inesperadas no
+trabalho ou no lar. A rotina pode parecer apertada demais. Enquanto durar este trânsito, o desafio
+é adaptar-se com flexibilidade e evitar decisões precipitadas sobre a carreira.
+"""
+
+[neptune-sun]
+conjunction = """
+Com Netuno em trânsito sobre o seu Sol, começa um período longo de sensibilidade, inspiração e
+revisão da identidade. Enquanto durar este trânsito, que pode se estender por mais de um ano, as
+metas podem parecer menos nítidas e a intuição, mais forte. O desafio é não se perder em ilusões e
+cuidar da energia física.
+"""
+flowing = """
+Com Netuno em trânsito em harmonia com o seu Sol, a criatividade e a compaixão tendem a florescer.
+Enquanto durar este trânsito, há inspiração para arte, espiritualidade e ajuda ao próximo. O
+desafio é dar forma concreta ao que inspira.
+"""
+tense = """
+Com Netuno em trânsito em tensão com o seu Sol, o período pode trazer confusão, desânimo ou
+dúvidas sobre o rumo. Enquanto durar este trânsito, o desafio é conferir fatos antes de decidir,
+evitar fugas e cultivar práticas que devolvam clareza e vitalidade.
+"""
+
+[neptune-moon]
+conjunction = """
+Com Netuno em trânsito sobre a sua Lua, a sensibilidade emocional tende a se intensificar.
+Enquanto durar este trânsito, há empatia, intuição e também vulnerabilidade a climas alheios. O
+desafio é proteger a própria energia e distinguir o que é seu do que é do ambiente.
+"""
+flowing = """
+Com Netuno em trânsito em harmonia com a sua Lua, a vida emocional ganha delicadeza e imaginação.
+Enquanto durar este trânsito, há facilidade para cuidar, consolar e criar. Sonhos e memórias podem
+trazer conforto. O desafio é manter a rotina e os limites saudáveis.
+"""
+tense = """
+Com Netuno em trânsito em tensão com a sua Lua, as emoções podem ficar confusas ou difusas.
+Enquanto durar este trânsito, questões familiares podem parecer pouco claras. O desafio é buscar
+clareza com calma, cuidar do sono e não se sacrificar além do necessário.
+"""
+
+[neptune-mercury]
+conjunction = """
+Com Netuno em trânsito sobre o seu Mercúrio, a mente tende a ficar mais intuitiva e imaginativa.
+Enquanto durar este trânsito, há inspiração para escrita, arte e reflexão. O desafio é redobrar a
+atenção com contratos, detalhes e informações, que podem chegar imprecisas.
+"""
+flowing = """
+Com Netuno em trânsito em harmonia com o seu Mercúrio, a comunicação ganha sensibilidade e poesia.
+Enquanto durar este trânsito, há facilidade para expressar sentimentos e captar o que não é dito.
+O desafio é manter a precisão nas tarefas práticas.
+"""
+tense = """
+Com Netuno em trânsito em tensão com o seu Mercúrio, podem surgir mal-entendidos e dispersão. A
+mente pode vagar mais do que o normal, e o cansaço mental pede pausas. Enquanto durar este
+trânsito, o desafio é conferir informações, evitar decisões sob confusão e cuidar da clareza ao se
+comunicar.
+"""
+
+[neptune-venus]
+conjunction = """
+Com Netuno em trânsito sobre a sua Vênus, os afetos tendem a ganhar romantismo e idealização.
+Enquanto durar este trânsito, há inspiração artística e desejo de amor profundo. O desafio é
+enxergar as pessoas como são e cuidar das finanças com atenção.
+"""
+flowing = """
+Com Netuno em trânsito em harmonia com a sua Vênus, a sensibilidade estética e afetiva floresce.
+Enquanto durar este trânsito, há ternura, compaixão e criatividade. A música, a arte e a natureza
+tendem a nutrir você. O desafio é dar forma concreta aos sonhos de amor e de beleza.
+"""
+tense = """
+Com Netuno em trânsito em tensão com a sua Vênus, pode haver ilusões ou decepções nos afetos. O
+desejo de um amor ideal pode turvar o olhar. Enquanto durar este trânsito, o desafio é rever
+expectativas com honestidade, cuidar do próprio valor e evitar gastos guiados por fantasia.
+"""
+
+[neptune-mars]
+conjunction = """
+Com Netuno em trânsito sobre o seu Marte, a energia pode oscilar e a direção ficar menos clara.
+Enquanto durar este trânsito, há vontade de agir por ideais e inspiração. O desafio é respeitar o
+cansaço, definir metas concretas e evitar agir sem informações completas.
+"""
+flowing = """
+Com Netuno em trânsito em harmonia com o seu Marte, a ação é guiada por inspiração e compaixão.
+Enquanto durar este trânsito, há disposição para causas e para atividades artísticas ou
+espirituais. A energia rende mais quando serve a algo maior. O desafio é manter o foco.
+"""
+tense = """
+Com Netuno em trânsito em tensão com o seu Marte, a motivação pode cair e a energia se dispersar.
+Enquanto durar este trânsito, o desafio é cuidar da saúde, evitar conflitos confusos e agir com
+clareza sobre o que realmente quer.
+"""
+
+[neptune-jupiter]
+conjunction = """
+Com Netuno em trânsito sobre o seu Júpiter, a fé, a imaginação e o idealismo tendem a se ampliar.
+Enquanto durar este trânsito, há inspiração espiritual e generosidade. A esperança pode crescer
+muito. O desafio é manter o discernimento diante de promessas grandes demais.
+"""
+flowing = """
+Com Netuno em trânsito em harmonia com o seu Júpiter, a busca de sentido ganha profundidade e
+compaixão. Enquanto durar este trânsito, há inspiração para estudar, viajar e ajudar. A compaixão
+tende a se ampliar. O desafio é dar forma prática às visões.
+"""
+tense = """
+Com Netuno em trânsito em tensão com o seu Júpiter, pode haver idealização excessiva ou confiança
+em caminhos pouco claros. O otimismo pode ultrapassar os fatos. Enquanto durar este trânsito, o
+desafio é conferir a realidade antes de investir tempo, dinheiro ou esperança.
+"""
+
+[neptune-saturn]
+conjunction = """
+Com Netuno em trânsito sobre o seu Saturno, estruturas sólidas podem parecer menos firmes.
+Enquanto durar este trânsito, há chance de flexibilizar regras rígidas e dar espaço à
+sensibilidade. O desafio é não perder a responsabilidade nem se deixar levar pelo desânimo.
+"""
+flowing = """
+Com Netuno em trânsito em harmonia com o seu Saturno, sonhos encontram forma concreta. Enquanto
+durar este trânsito, projetos que unem ideal e disciplina tendem a avançar. A paciência ajuda a dar
+corpo aos sonhos. O desafio é manter o equilíbrio entre inspiração e método.
+"""
+tense = """
+Com Netuno em trânsito em tensão com o seu Saturno, pode haver confusão sobre metas ou sensação de
+que as bases estão frágeis. Enquanto durar este trânsito, o desafio é rever compromissos com
+calma e evitar decisões baseadas em medo ou ilusão.
+"""
+
+[neptune-uranus]
+conjunction = """
+Com Netuno em trânsito sobre o seu Urano, a intuição e a originalidade se combinam. Enquanto durar
+este trânsito, há inspiração para mudanças guiadas por ideais. A intuição pode surpreender. O
+desafio é dar contornos claros às visões para que se tornem possíveis.
+"""
+flowing = """
+Com Netuno em trânsito em harmonia com o seu Urano, ideias visionárias tendem a fluir. Enquanto
+durar este trânsito, há abertura para novas formas de pensar e de criar. A mente fica mais
+receptiva ao que é sutil. O desafio é traduzir as inspirações em ações.
+"""
+tense = """
+Com Netuno em trânsito em tensão com o seu Urano, pode haver inquietação difusa e desejo de mudança
+sem direção clara. A pressa por mudar pode esconder cansaço. Enquanto durar este trânsito, o
+desafio é esperar a clareza antes de romper com o que existe.
+"""
+
+[neptune-neptune]
+conjunction = """
+Com Netuno de volta à posição do seu nascimento, o trânsito vai além de uma vida humana: Netuno
+leva cerca de 165 anos para completar a volta, e esta combinação só aparece quando se consulta uma
+data muito distante do nascimento. Simbolicamente, fala de um mergulho completo na espiritualidade
+e na memória. O desafio é acolher o mistério com serenidade.
+"""
+flowing = """
+Com Netuno em trânsito em harmonia com o seu Netuno natal, a sensibilidade e a espiritualidade
+tendem a se aprofundar com suavidade. Enquanto durar este trânsito, há inspiração para cultivar a
+vida interior. O desafio é integrar essas percepções à rotina.
+"""
+tense = """
+Com Netuno em trânsito em tensão com o seu Netuno natal, como costuma ocorrer por volta dos
+quarenta anos, pode haver dúvidas sobre ideais e sentido. Enquanto durar este trânsito, o desafio
+é rever sonhos com compaixão e encontrar novos significados sem se perder.
+"""
+
+[neptune-pluto]
+conjunction = """
+Com Netuno em trânsito sobre o seu Plutão, transformações profundas ganham um tom espiritual.
+Enquanto durar este trânsito, há chance de curar feridas antigas. Sonhos e intuições podem revelar
+o que estava escondido. O desafio é atravessar o processo com consciência, sem fugir das emoções
+intensas.
+"""
+flowing = """
+Com Netuno em trânsito em harmonia com o seu Plutão, há sensibilidade para perceber o que precisa
+ser transformado. Enquanto durar este trânsito, processos de cura tendem a fluir. A sensibilidade
+ajuda a soltar o que pesa. O desafio é manter os pés no chão.
+"""
+tense = """
+Com Netuno em trânsito em tensão com o seu Plutão, pode haver medos difusos ou crises pouco claras.
+O que é vago tende a assustar mais do que o real. Enquanto durar este trânsito, o desafio é buscar
+apoio, cuidar da saúde emocional e não se perder em suspeitas.
+"""
+
+[neptune-ascendant]
+conjunction = """
+Com Netuno em trânsito sobre o seu Ascendente, a forma de se apresentar tende a ficar mais
+sensível e difícil de definir. Enquanto durar este trânsito, há empatia e intuição em alta. O
+desafio é manter contornos claros e cuidar do corpo.
+"""
+flowing = """
+Com Netuno em trânsito em harmonia com o seu Ascendente, a sua presença ganha delicadeza e
+inspiração. Enquanto durar este trânsito, há facilidade para criar e acolher. A arte e o cuidado
+ganham espaço na sua forma de estar. O desafio é não se dissolver nas expectativas dos outros.
+"""
+tense = """
+Com Netuno em trânsito em tensão com o seu Ascendente, as relações podem trazer confusão ou
+idealização. Pode ficar difícil saber o que os outros esperam e o que você quer. Enquanto durar
+este trânsito, o desafio é enxergar as pessoas com clareza e proteger a própria energia.
+"""
+
+[neptune-mc]
+conjunction = """
+Com Netuno em trânsito sobre o seu Meio do Céu, a carreira pode ficar menos definida enquanto
+novos ideais surgem. Enquanto durar este trânsito, há inspiração para trabalhos com sentido. O
+desafio é não abandonar a estrutura antes de ter clareza sobre o novo rumo.
+"""
+flowing = """
+Com Netuno em trânsito em harmonia com o seu Meio do Céu, a vocação ganha sensibilidade e
+propósito. Enquanto durar este trânsito, há chance de unir trabalho e ideal. Trabalhos ligados à
+arte, ao cuidado ou à espiritualidade podem atrair você. O desafio é dar passos concretos.
+"""
+tense = """
+Com Netuno em trânsito em tensão com o seu Meio do Céu, pode haver incerteza profissional ou
+dúvidas sobre o caminho. Metas antigas podem perder o brilho. Enquanto durar este trânsito, o
+desafio é conferir propostas com atenção e não tomar decisões por desânimo.
+"""
+
+[pluto-sun]
+conjunction = """
+Com Plutão em trânsito sobre o seu Sol, começa um período longo e profundo de transformação da
+identidade. Enquanto durar este trânsito, que pode se estender por dois anos ou mais, você tende a
+deixar para trás formas de ser que já não servem e a descobrir uma força nova. O desafio é soltar
+o controle e confiar no processo.
+"""
+flowing = """
+Com Plutão em trânsito em harmonia com o seu Sol, há força para transformar a vida com
+consistência. Enquanto durar este trânsito, a determinação e a capacidade de regeneração crescem.
+O desafio é usar esse poder com ética e consciência.
+"""
+tense = """
+Com Plutão em trânsito em tensão com o seu Sol, o período pode trazer pressões intensas e
+confrontos com o próprio poder. Enquanto durar este trânsito, o desafio é enfrentar as crises com
+coragem, soltar o que precisa ir e evitar lutas de força desnecessárias.
+"""
+
+[pluto-moon]
+conjunction = """
+Com Plutão em trânsito sobre a sua Lua, as emoções tendem a ganhar intensidade e profundidade.
+Enquanto durar este trânsito, questões familiares e afetivas antigas podem vir à tona para serem
+transformadas. O desafio é acolher o que surge sem se deixar dominar pelo medo.
+"""
+flowing = """
+Com Plutão em trânsito em harmonia com a sua Lua, há chance de curar padrões emocionais profundos.
+Enquanto durar este trânsito, a vida afetiva pode se regenerar. Laços familiares podem ganhar
+profundidade e verdade. O desafio é se abrir ao processo com confiança.
+"""
+tense = """
+Com Plutão em trânsito em tensão com a sua Lua, o período pode trazer crises emocionais ou
+familiares. Enquanto durar este trânsito, o desafio é buscar apoio, lidar com o ciúme ou o
+controle e permitir que velhas feridas se transformem.
+"""
+
+[pluto-mercury]
+conjunction = """
+Com Plutão em trânsito sobre o seu Mercúrio, o pensamento tende a ficar mais profundo e
+investigativo. Enquanto durar este trânsito, há interesse por temas intensos e capacidade de ir
+ao fundo das questões. O desafio é não usar a palavra para controlar nem se tornar obsessivo em
+ideias.
+"""
+flowing = """
+Com Plutão em trânsito em harmonia com o seu Mercúrio, a mente ganha poder de concentração e
+persuasão. Enquanto durar este trânsito, pesquisas e estudos profundos tendem a render. Você tende
+a enxergar o que está por trás das aparências. O desafio é usar essa força com ética.
+"""
+tense = """
+Com Plutão em trânsito em tensão com o seu Mercúrio, conversas podem ficar tensas e pensamentos,
+obsessivos. Segredos e informações delicadas podem vir à tona. Enquanto durar este trânsito, o
+desafio é evitar disputas de palavras e buscar transformar a forma de pensar com consciência.
+"""
+
+[pluto-venus]
+conjunction = """
+Com Plutão em trânsito sobre a sua Vênus, os afetos tendem a se intensificar e a passar por
+transformação. Enquanto durar este trânsito, relações podem se aprofundar ou chegar ao fim. O
+desafio é viver a intensidade sem ciúme ou controle e cuidar das finanças com atenção.
+"""
+flowing = """
+Com Plutão em trânsito em harmonia com a sua Vênus, há chance de aprofundar vínculos e de
+renovar a relação com o prazer e o dinheiro. Enquanto durar este trânsito, o desafio é usar essa
+intensidade para construir laços verdadeiros.
+"""
+tense = """
+Com Plutão em trânsito em tensão com a sua Vênus, o período pode trazer crises afetivas ou lutas
+de poder nas relações. Enquanto durar este trânsito, o desafio é rever padrões de apego e escolher
+relações que respeitem a sua integridade.
+"""
+
+[pluto-mars]
+conjunction = """
+Com Plutão em trânsito sobre o seu Marte, a energia e a determinação tendem a se intensificar.
+Enquanto durar este trânsito, há força para enfrentar grandes desafios. O desafio é canalizar essa
+potência com consciência, evitando confrontos destrutivos e excesso de esforço físico.
+"""
+flowing = """
+Com Plutão em trânsito em harmonia com o seu Marte, a ação ganha profundidade e resistência.
+Enquanto durar este trânsito, projetos que exigem coragem tendem a avançar. A coragem cresce diante
+dos obstáculos, e a disciplina física rende bons frutos. O desafio é não abusar da própria força.
+"""
+tense = """
+Com Plutão em trânsito em tensão com o seu Marte, raiva e disputas de poder podem vir à tona.
+Enquanto durar este trânsito, o desafio é encontrar canais saudáveis para a energia, evitar
+riscos e transformar o impulso de luta em determinação construtiva.
+"""
+
+[pluto-jupiter]
+conjunction = """
+Com Plutão em trânsito sobre o seu Júpiter, crenças e ambições tendem a passar por transformação.
+Enquanto durar este trânsito, há chance de crescimento profundo e de influência. O desafio é usar
+o poder de expansão com ética e humildade.
+"""
+flowing = """
+Com Plutão em trânsito em harmonia com o seu Júpiter, a busca de sentido ganha força
+transformadora. Enquanto durar este trânsito, há oportunidades de crescimento consistente. A fé se
+fortalece por meio de experiências profundas e verdadeiras. O desafio é não buscar poder pelo
+poder.
+"""
+tense = """
+Com Plutão em trânsito em tensão com o seu Júpiter, ambições podem entrar em choque com limites
+éticos ou com outras pessoas. Pode surgir tentação de impor convicções ou de crescer a qualquer
+custo. Enquanto durar este trânsito, o desafio é rever crenças e metas com honestidade.
+"""
+
+[pluto-saturn]
+conjunction = """
+Com Plutão em trânsito sobre o seu Saturno, estruturas da vida passam por transformação profunda.
+Enquanto durar este trânsito, o que não se sustenta tende a ser reconstruído. O desafio é encarar
+as mudanças com paciência e persistência, sem rigidez.
+"""
+flowing = """
+Com Plutão em trânsito em harmonia com o seu Saturno, há força para reconstruir com solidez.
+Enquanto durar este trânsito, esforços de longo prazo tendem a se consolidar. A responsabilidade
+ganha um sentido mais profundo e pessoal. O desafio é não endurecer no processo.
+"""
+tense = """
+Com Plutão em trânsito em tensão com o seu Saturno, o período pode trazer pressões intensas sobre
+responsabilidades e estruturas. Antigas estruturas podem ruir para dar lugar a outras. Enquanto
+durar este trânsito, o desafio é soltar o que não se sustenta e reconstruir com maturidade.
+"""
+
+[pluto-uranus]
+conjunction = """
+Com Plutão em trânsito sobre o seu Urano, a necessidade de liberdade passa por transformação
+radical. Enquanto durar este trânsito, há força para romper com o que aprisiona. O desafio é
+agir com consciência, sem destruir o que ainda tem valor.
+"""
+flowing = """
+Com Plutão em trânsito em harmonia com o seu Urano, mudanças profundas tendem a fluir com mais
+facilidade. Enquanto durar este trânsito, há energia para renovar a vida. A liberdade conquistada
+agora tende a ser duradoura. O desafio é dar direção a essa força.
+"""
+tense = """
+Com Plutão em trânsito em tensão com o seu Urano, o período pode trazer rupturas intensas e
+inquietação. Mudanças bruscas podem parecer inevitáveis, e a inquietação cresce. Enquanto durar
+este trânsito, o desafio é transformar a urgência de mudança em ação planejada.
+"""
+
+[pluto-neptune]
+conjunction = """
+Com Plutão em trânsito sobre o seu Netuno, ideais e sonhos passam por transformação profunda.
+Enquanto durar este trânsito, há chance de renovação espiritual. Antigas ilusões tendem a se
+dissolver. O desafio é atravessar desilusões com compaixão e encontrar um sentido mais verdadeiro.
+"""
+flowing = """
+Com Plutão em trânsito em harmonia com o seu Netuno, a intuição e a espiritualidade ganham
+profundidade. Enquanto durar este trânsito, há chance de cura e de inspiração. Sonhos e práticas
+espirituais podem ajudar na regeneração. O desafio é manter os pés no chão.
+"""
+tense = """
+Com Plutão em trânsito em tensão com o seu Netuno, pode haver confusão profunda ou medos difusos.
+Antigos medos podem reaparecer sem motivo aparente. Enquanto durar este trânsito, o desafio é
+buscar apoio, cultivar práticas de equilíbrio e não se perder em ilusões.
+"""
+
+[pluto-pluto]
+conjunction = """
+Com Plutão de volta à posição do seu nascimento, o trânsito vai além de uma vida humana: Plutão
+leva cerca de 248 anos para completar a volta, e esta combinação só aparece quando se consulta uma
+data muito distante do nascimento. Simbolicamente, fala de uma renovação completa das forças mais
+profundas. O desafio é acolher o fim e o recomeço de um ciclo inteiro.
+"""
+flowing = """
+Com Plutão em trânsito em harmonia com o seu Plutão natal, há uma força tranquila de transformação
+disponível. Enquanto durar este trânsito, mudanças profundas tendem a acontecer sem grandes crises.
+A maturidade emocional se aprofunda. O desafio é aproveitar essa fase com consciência.
+"""
+tense = """
+Com Plutão em trânsito em tensão com o seu Plutão natal, como costuma ocorrer na meia-idade, pode
+haver crises que pedem reavaliação profunda. Antigas certezas podem ruir. Enquanto durar este
+trânsito, o desafio é soltar o controle e renovar o que perdeu sentido.
+"""
+
+[pluto-ascendant]
+conjunction = """
+Com Plutão em trânsito sobre o seu Ascendente, a forma de estar no mundo passa por transformação
+profunda. Enquanto durar este trânsito, você tende a se reinventar e a ganhar presença mais
+intensa. O desafio é não usar essa força para controlar e cuidar do corpo.
+"""
+flowing = """
+Com Plutão em trânsito em harmonia com o seu Ascendente, a presença ganha profundidade e
+magnetismo. Enquanto durar este trânsito, há força para mudanças pessoais. Você tende a inspirar
+confiança em momentos de crise e a renovar a própria imagem. O desafio é usar essa influência com
+ética.
+"""
+tense = """
+Com Plutão em trânsito em tensão com o seu Ascendente, as relações podem trazer lutas de poder ou
+crises. Antigos papéis podem se tornar insustentáveis, e o corpo pede atenção. Enquanto durar este
+trânsito, o desafio é transformar padrões de relacionamento e proteger a própria integridade.
+"""
+
+[pluto-mc]
+conjunction = """
+Com Plutão em trânsito sobre o seu Meio do Céu, a carreira e a imagem pública passam por
+transformação profunda. Enquanto durar este trânsito, há chance de assumir mais poder e
+responsabilidade. O desafio é lidar com mudanças de status com ética e equilíbrio.
+"""
+flowing = """
+Com Plutão em trânsito em harmonia com o seu Meio do Céu, a vocação ganha força e profundidade.
+Enquanto durar este trânsito, há chance de influência e de renovação profissional. A autoridade
+cresce pela competência. O desafio é não se deixar consumir pela ambição.
+"""
+tense = """
+Com Plutão em trânsito em tensão com o seu Meio do Céu, o trabalho pode trazer pressões, disputas
+ou mudanças forçadas. Enquanto durar este trânsito, o desafio é soltar o que não serve mais e
+reconstruir a carreira com propósito.
+"""

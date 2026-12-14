@@ -1,0 +1,644 @@
+# Mapa composto (ponto médio ou Davison): Sol a Plutão em cada signo (ADR-0048). Textos originais;
+# rascunho aguardando revisão. Falam da relação e do par por "vocês"; servem a qualquer tipo de
+# relação.
+
+[sun]
+aries = """
+Com o Sol do composto em Áries, a relação nasce da iniciativa e da coragem. Juntos, vocês tendem a
+começar coisas, enfrentar desafios e se sentir mais vivos quando há um objetivo à frente. O
+vínculo tem energia e franqueza. O desafio é a impaciência a dois: aprender a esperar o tempo de
+cada pessoa e terminar o que começam.
+"""
+taurus = """
+Com o Sol do composto em Touro, a relação busca estabilidade, conforto e constância. Vocês tendem
+a construir aos poucos, valorizando rotina, prazeres simples e segurança compartilhada. Há uma
+lealdade tranquila que resiste às pressões. O desafio é não deixar que o apego ao que é conhecido
+impeça mudanças que fariam bem às duas pessoas.
+"""
+gemini = """
+Com o Sol do composto em Gêmeos, a relação vive de conversa, curiosidade e movimento. Vocês tendem
+a trocar ideias, aprender juntos e circular por muitos ambientes, e a convivência raramente fica
+monótona. O desafio é aprofundar o vínculo além da troca leve e sustentar compromissos quando o
+interesse inicial diminuir.
+"""
+cancer = """
+Com o Sol do composto em Câncer, a relação gira em torno de cuidado, intimidade e sensação de lar.
+Vocês tendem a se proteger, criar memórias e construir um espaço seguro juntos. Há ternura e
+lealdade. O desafio é não se fechar para o mundo nem guardar mágoas, e permitir que cada pessoa
+cresça além do ninho comum.
+"""
+leo = """
+Com o Sol do composto em Leão, a relação tem brilho, calor e vontade de se expressar. Vocês tendem
+a celebrar juntos, criar projetos que tenham a cara do casal ou da dupla e chamar atenção por onde
+passam. Há generosidade e orgulho do vínculo. O desafio é não disputar o centro do palco entre
+vocês.
+"""
+virgo = """
+Com o Sol do composto em Virgem, a relação se fortalece no cuidado prático e na utilidade. Vocês
+tendem a se ajudar no dia a dia, organizar a vida juntos e aperfeiçoar aos poucos o que constroem.
+Há dedicação e atenção aos detalhes. O desafio é não transformar a convivência numa lista de
+críticas e correções.
+"""
+libra = """
+Com o Sol do composto em Libra, a relação busca harmonia, parceria e equilíbrio. Vocês tendem a
+valorizar a gentileza, a beleza e as decisões tomadas juntos. A convivência costuma ser agradável
+e diplomática. O desafio é não evitar conflitos para manter a paz e garantir que as duas vozes
+sejam ouvidas de verdade.
+"""
+scorpio = """
+Com o Sol do composto em Escorpião, a relação é intensa, profunda e transformadora. Vocês tendem a
+se envolver por inteiro, confiar com cuidado e atravessar crises que fortalecem o vínculo. Há
+lealdade e magnetismo. O desafio é não transformar a intensidade em controle ou ciúme e permitir
+que a confiança respire.
+"""
+sagittarius = """
+Com o Sol do composto em Sagitário, a relação vive de aventura, aprendizado e otimismo. Vocês
+tendem a viajar, estudar, sonhar alto e compartilhar uma visão de mundo. Há liberdade e bom humor
+na convivência. O desafio é sustentar o cotidiano e os compromissos práticos, sem fugir para a
+próxima novidade.
+"""
+capricorn = """
+Com o Sol do composto em Capricórnio, a relação é séria, responsável e voltada para metas de longo
+prazo. Vocês tendem a construir algo concreto juntos, com paciência e disciplina. Há confiança e
+solidez. O desafio é não deixar que a relação vire apenas dever e reservar espaço para a leveza e o
+prazer.
+"""
+aquarius = """
+Com o Sol do composto em Aquário, a relação valoriza liberdade, amizade e originalidade. Vocês
+tendem a respeitar a individualidade de cada um e a se unir em ideias e causas. O vínculo pode ser
+pouco convencional. O desafio é não usar a independência para evitar a intimidade e a
+vulnerabilidade.
+"""
+pisces = """
+Com o Sol do composto em Peixes, a relação tem sensibilidade, compaixão e um toque de sonho. Vocês
+tendem a se compreender sem muitas palavras e a compartilhar arte, espiritualidade ou ideais. Há
+ternura profunda. O desafio é manter limites saudáveis e trazer os sonhos para a vida prática.
+"""
+
+[moon]
+aries = """
+Com a Lua do composto em Áries, as emoções da relação são rápidas, diretas e intensas. Vocês tendem
+a reagir com franqueza e a resolver os sentimentos agindo. Há vitalidade e honestidade emocional.
+O desafio é não deixar que a impulsividade gere brigas desnecessárias e cultivar paciência nos
+momentos sensíveis.
+"""
+taurus = """
+Com a Lua do composto em Touro, a relação precisa de estabilidade emocional e conforto. Vocês
+tendem a se sentir bem com rotinas, comida gostosa, carinho físico e previsibilidade. Há calma e
+constância. O desafio é não resistir às mudanças necessárias nem confundir segurança com
+acomodação.
+"""
+gemini = """
+Com a Lua do composto em Gêmeos, a relação lida com as emoções conversando. Vocês tendem a precisar
+de troca, novidade e leveza para se sentirem bem juntos. Há bom humor e curiosidade. O desafio é
+não racionalizar demais os sentimentos e dar espaço também para o silêncio e a profundidade.
+"""
+cancer = """
+Com a Lua do composto em Câncer, a relação tem forte necessidade de aconchego e pertencimento.
+Vocês tendem a cuidar um do outro com ternura e a criar um lar emocional seguro. Há memória
+afetiva e proteção. O desafio é não se fechar demais nem se magoar com facilidade.
+"""
+leo = """
+Com a Lua do composto em Leão, a relação precisa de afeto expressivo, reconhecimento e alegria.
+Vocês tendem a demonstrar carinho com generosidade e a valorizar momentos especiais. Há calor e
+lealdade. O desafio é não depender de demonstrações constantes para sentir segurança no vínculo.
+"""
+virgo = """
+Com a Lua do composto em Virgem, a relação expressa afeto por meio de cuidados práticos. Vocês
+tendem a se sentir bem quando a vida está organizada e quando podem ajudar um ao outro. Há
+dedicação e atenção. O desafio é não transformar a preocupação em crítica e permitir-se relaxar
+juntos.
+"""
+libra = """
+Com a Lua do composto em Libra, a relação precisa de harmonia e equilíbrio emocional. Vocês tendem
+a buscar a paz, a gentileza e a beleza na convivência. Há delicadeza e consideração mútua. O
+desafio é não esconder incômodos para evitar conflitos e falar abertamente sobre o que sentem.
+"""
+scorpio = """
+Com a Lua do composto em Escorpião, as emoções da relação são profundas e intensas. Vocês tendem a
+se envolver com força, perceber o que não é dito e buscar intimidade verdadeira. Há lealdade e
+capacidade de regeneração. O desafio é evitar ciúme, desconfiança e jogos de poder emocional.
+"""
+sagittarius = """
+Com a Lua do composto em Sagitário, a relação precisa de liberdade, aventura e otimismo emocional.
+Vocês tendem a se sentir bem quando exploram o mundo juntos e mantêm o bom humor. Há leveza e
+generosidade. O desafio é não fugir das emoções difíceis e enfrentar as conversas sérias.
+"""
+capricorn = """
+Com a Lua do composto em Capricórnio, as emoções da relação são contidas e responsáveis. Vocês
+tendem a demonstrar afeto por meio de compromisso e atitudes concretas. Há estabilidade e
+confiança. O desafio é não reprimir os sentimentos e permitir momentos de vulnerabilidade e
+ternura.
+"""
+aquarius = """
+Com a Lua do composto em Aquário, a relação precisa de espaço, amizade e liberdade emocional. Vocês
+tendem a respeitar a independência um do outro e a se aproximar pelas ideias. Há abertura e
+tolerância. O desafio é não manter distância emocional demais e cultivar a intimidade.
+"""
+pisces = """
+Com a Lua do composto em Peixes, a relação tem grande sensibilidade e empatia. Vocês tendem a se
+compreender intuitivamente e a se acolher com compaixão. Há ternura e imaginação. O desafio é
+estabelecer limites, cuidar da realidade prática e não absorver demais o humor um do outro.
+"""
+
+[mercury]
+aries = """
+Com Mercúrio do composto em Áries, a comunicação da relação é rápida, direta e franca. Vocês tendem
+a decidir depressa e a dizer o que pensam sem rodeios. Há agilidade e honestidade. O desafio é não
+atropelar o outro nas conversas e ouvir até o fim antes de responder.
+"""
+taurus = """
+Com Mercúrio do composto em Touro, a comunicação da relação é calma, prática e ponderada. Vocês
+tendem a pensar com cuidado antes de decidir e a preferir conversas concretas. Há bom senso e
+constância. O desafio é não teimar nas próprias opiniões e manter a mente aberta a novas ideias.
+"""
+gemini = """
+Com Mercúrio do composto em Gêmeos, a relação conversa muito e sobre tudo. Vocês tendem a trocar
+informações, rir juntos e aprender com facilidade. Há curiosidade e versatilidade. O desafio é
+aprofundar os assuntos e não deixar as conversas importantes se perderem na dispersão.
+"""
+cancer = """
+Com Mercúrio do composto em Câncer, a comunicação da relação é sensível e afetiva. Vocês tendem a
+conversar sobre sentimentos, memórias e família, e a se lembrar dos detalhes um do outro. Há
+empatia. O desafio é não levar as palavras para o lado pessoal e manter a objetividade quando for
+preciso decidir.
+"""
+leo = """
+Com Mercúrio do composto em Leão, a comunicação da relação é expressiva e calorosa. Vocês tendem a
+falar com entusiasmo, contar histórias e defender as próprias ideias com convicção. Há
+criatividade. O desafio é não transformar as conversas em disputas de orgulho e ouvir com
+generosidade.
+"""
+virgo = """
+Com Mercúrio do composto em Virgem, a comunicação da relação é precisa, analítica e útil. Vocês
+tendem a planejar bem, resolver problemas e cuidar dos detalhes juntos. Há clareza e método. O
+desafio é não cair na crítica constante e dar espaço para conversas leves e afetuosas.
+"""
+libra = """
+Com Mercúrio do composto em Libra, a comunicação da relação é diplomática e equilibrada. Vocês
+tendem a negociar, considerar os dois lados e buscar acordos justos. Há gentileza nas palavras. O
+desafio é não adiar decisões por indecisão e dizer com sinceridade o que pensam.
+"""
+scorpio = """
+Com Mercúrio do composto em Escorpião, a comunicação da relação é profunda e investigativa. Vocês
+tendem a conversar sobre assuntos sérios e a perceber o que está por trás das palavras. Há
+intensidade e perspicácia. O desafio é não guardar segredos nem usar a palavra para controlar.
+"""
+sagittarius = """
+Com Mercúrio do composto em Sagitário, a comunicação da relação é otimista, ampla e filosófica.
+Vocês tendem a conversar sobre ideias, viagens, crenças e planos de futuro. Há entusiasmo e
+franqueza. O desafio é cuidar dos detalhes práticos e não prometer mais do que podem cumprir.
+"""
+capricorn = """
+Com Mercúrio do composto em Capricórnio, a comunicação da relação é séria, objetiva e voltada para
+resultados. Vocês tendem a planejar o futuro com responsabilidade. Há clareza e confiabilidade. O
+desafio é não deixar as conversas secas demais e encontrar espaço para o humor e o afeto.
+"""
+aquarius = """
+Com Mercúrio do composto em Aquário, a comunicação da relação é original, aberta e cheia de ideias
+novas. Vocês tendem a debater temas diferentes e a pensar fora do comum. Há liberdade intelectual.
+O desafio é não se distanciar das emoções nas conversas e ouvir o lado afetivo do outro.
+"""
+pisces = """
+Com Mercúrio do composto em Peixes, a comunicação da relação é intuitiva, poética e sensível. Vocês
+tendem a se entender sem precisar explicar tudo. Há imaginação e empatia. O desafio é conferir os
+combinados práticos e falar com clareza para evitar mal-entendidos.
+"""
+
+[venus]
+aries = """
+Com Vênus do composto em Áries, o afeto da relação é espontâneo, apaixonado e direto. Vocês tendem
+a demonstrar carinho com entusiasmo e a buscar novidade nos momentos juntos. Há vitalidade. O
+desafio é manter o afeto vivo quando a empolgação inicial diminuir e cultivar a paciência.
+"""
+taurus = """
+Com Vênus do composto em Touro, o afeto da relação é sensual, estável e generoso. Vocês tendem a
+valorizar o conforto, os prazeres compartilhados e a constância do carinho. Há lealdade e
+tranquilidade. O desafio é não cair na acomodação nem na possessividade.
+"""
+gemini = """
+Com Vênus do composto em Gêmeos, o afeto da relação se expressa por conversas, humor e leveza.
+Vocês tendem a se divertir juntos e a renovar o vínculo com novidades. Há charme e curiosidade. O
+desafio é dar profundidade ao afeto e não deixar o vínculo apenas na superfície.
+"""
+cancer = """
+Com Vênus do composto em Câncer, o afeto da relação é terno, protetor e acolhedor. Vocês tendem a
+demonstrar carinho cuidando um do outro e criando um ambiente seguro. Há doçura e lealdade. O
+desafio é não se tornar dependentes demais nem guardar mágoas silenciosas.
+"""
+leo = """
+Com Vênus do composto em Leão, o afeto da relação é caloroso, generoso e expressivo. Vocês tendem a
+celebrar o vínculo, fazer gestos marcantes e se orgulhar um do outro. Há romantismo. O desafio é
+não depender de admiração constante e cuidar também dos dias comuns.
+"""
+virgo = """
+Com Vênus do composto em Virgem, o afeto da relação aparece em gestos práticos e cuidado
+cotidiano. Vocês tendem a demonstrar amor ajudando, organizando e prestando atenção aos detalhes.
+Há dedicação. O desafio é não deixar que a exigência ou a crítica apaguem a ternura.
+"""
+libra = """
+Com Vênus do composto em Libra, o afeto da relação é harmonioso, gentil e elegante. Vocês tendem a
+valorizar a parceria, a beleza e a delicadeza nos gestos. Há romantismo e consideração. O desafio é
+não evitar conflitos necessários em nome da harmonia.
+"""
+scorpio = """
+Com Vênus do composto em Escorpião, o afeto da relação é intenso, profundo e magnético. Vocês
+tendem a se envolver por inteiro e a buscar intimidade verdadeira. Há paixão e lealdade. O desafio
+é evitar ciúme e possessividade, cultivando confiança e liberdade.
+"""
+sagittarius = """
+Com Vênus do composto em Sagitário, o afeto da relação é livre, alegre e aventureiro. Vocês tendem
+a demonstrar carinho compartilhando experiências, viagens e risadas. Há generosidade e otimismo.
+O desafio é cultivar também o compromisso e a atenção ao cotidiano.
+"""
+capricorn = """
+Com Vênus do composto em Capricórnio, o afeto da relação é sério, leal e duradouro. Vocês tendem a
+demonstrar amor por meio de compromisso e de planos para o futuro. Há confiança e estabilidade. O
+desafio é não economizar no carinho e reservar espaço para o romance.
+"""
+aquarius = """
+Com Vênus do composto em Aquário, o afeto da relação combina amizade e liberdade. Vocês tendem a
+valorizar o respeito à individualidade e as afinidades de ideias. Há originalidade. O desafio é
+não manter distância emocional demais e demonstrar o afeto com calor.
+"""
+pisces = """
+Com Vênus do composto em Peixes, o afeto da relação é romântico, compassivo e sensível. Vocês
+tendem a se encantar um com o outro e a viver o amor com devoção. Há ternura e imaginação. O
+desafio é não idealizar demais e manter os pés no chão nos assuntos práticos.
+"""
+
+[mars]
+aries = """
+Com Marte do composto em Áries, a relação age com energia, rapidez e coragem. Vocês tendem a tomar
+iniciativas juntos e a enfrentar desafios de frente. Há força e entusiasmo. O desafio é não deixar
+que a impulsividade gere brigas e aprender a parar para pensar antes de agir a dois.
+"""
+taurus = """
+Com Marte do composto em Touro, a relação age com persistência e paciência. Vocês tendem a avançar
+devagar, mas com firmeza, e a defender o que construíram. Há determinação e resistência. O desafio
+é não cair na teimosia mútua e aceitar mudanças de rumo quando necessárias.
+"""
+gemini = """
+Com Marte do composto em Gêmeos, a relação age por meio de ideias, conversas e muitas frentes ao
+mesmo tempo. Vocês tendem a se movimentar bastante e a debater com energia. Há agilidade e
+versatilidade. O desafio é concentrar esforços e evitar discussões que não levam a lugar nenhum.
+"""
+cancer = """
+Com Marte do composto em Câncer, a relação age para proteger o vínculo, o lar e as pessoas
+queridas. Vocês tendem a defender um ao outro com força. Há cuidado ativo. O desafio é lidar com a
+raiva de forma direta, sem mágoas guardadas nem reações indiretas.
+"""
+leo = """
+Com Marte do composto em Leão, a relação age com orgulho, criatividade e vontade de brilhar. Vocês
+tendem a assumir projetos ambiciosos e a se lançar com entusiasmo. Há coragem e generosidade. O
+desafio é não deixar que o orgulho transforme pequenas divergências em grandes disputas.
+"""
+virgo = """
+Com Marte do composto em Virgem, a relação age com método, eficiência e atenção aos detalhes. Vocês
+tendem a trabalhar bem juntos e a resolver problemas práticos. Há dedicação. O desafio é não
+canalizar a tensão em críticas e reservar energia para o descanso e o prazer.
+"""
+libra = """
+Com Marte do composto em Libra, a relação age buscando acordo e cooperação. Vocês tendem a decidir
+juntos e a evitar confrontos diretos. Há diplomacia e senso de justiça. O desafio é não adiar
+decisões por medo de conflito e enfrentar as divergências com honestidade.
+"""
+scorpio = """
+Com Marte do composto em Escorpião, a relação age com intensidade, estratégia e determinação. Vocês
+tendem a ir até o fim no que se propõem. Há paixão e força de transformação. O desafio é evitar
+lutas de poder e transformar a intensidade em parceria, não em disputa.
+"""
+sagittarius = """
+Com Marte do composto em Sagitário, a relação age com entusiasmo, ousadia e espírito de aventura.
+Vocês tendem a buscar experiências novas e a defender ideais juntos. Há otimismo e energia. O
+desafio é não se dispersar em muitos planos e manter o foco no que importa.
+"""
+capricorn = """
+Com Marte do composto em Capricórnio, a relação age com disciplina e ambição. Vocês tendem a
+trabalhar juntos por metas de longo prazo, com persistência e estratégia. Há solidez. O desafio é
+não transformar o vínculo em uma empresa e lembrar de celebrar as conquistas.
+"""
+aquarius = """
+Com Marte do composto em Aquário, a relação age de forma original e independente. Vocês tendem a
+buscar caminhos diferentes e a se engajar em causas. Há inovação e liberdade. O desafio é
+coordenar as ações e não deixar que cada pessoa siga sozinha a própria direção.
+"""
+pisces = """
+Com Marte do composto em Peixes, a relação age guiada pela intuição e pela compaixão. Vocês tendem
+a se mobilizar por ideais e a ajudar quem precisa. Há sensibilidade. O desafio é definir objetivos
+claros e enfrentar os conflitos em vez de evitá-los.
+"""
+
+[jupiter]
+aries = """
+Com Júpiter do composto em Áries, a relação cresce por meio da iniciativa e da coragem. Vocês
+tendem a se incentivar a começar projetos e a confiar nas próprias forças. Há entusiasmo e
+otimismo. O desafio é não exagerar na autoconfiança e avaliar os riscos antes de grandes passos.
+"""
+taurus = """
+Com Júpiter do composto em Touro, a relação cresce por meio da estabilidade e da prosperidade.
+Vocês tendem a construir conforto material e emocional juntos. Há generosidade e senso prático. O
+desafio é não exagerar nos prazeres e nos gastos e manter o equilíbrio.
+"""
+gemini = """
+Com Júpiter do composto em Gêmeos, a relação cresce por meio do aprendizado e da troca de ideias.
+Vocês tendem a estudar, conversar e conhecer pessoas juntos. Há curiosidade e bom humor. O desafio
+é aprofundar os conhecimentos e não se dispersar em muitos interesses.
+"""
+cancer = """
+Com Júpiter do composto em Câncer, a relação cresce por meio do cuidado e do acolhimento. Vocês
+tendem a construir um lar generoso e a apoiar a família. Há proteção e ternura. O desafio é não se
+fechar no círculo íntimo e abrir espaço para o mundo.
+"""
+leo = """
+Com Júpiter do composto em Leão, a relação cresce por meio da criatividade e da alegria. Vocês
+tendem a celebrar, criar e inspirar quem está por perto. Há generosidade e brilho. O desafio é não
+exagerar na busca de reconhecimento e manter a humildade.
+"""
+virgo = """
+Com Júpiter do composto em Virgem, a relação cresce por meio do trabalho e do serviço. Vocês tendem
+a se aperfeiçoar juntos e a ajudar os outros de forma prática. Há dedicação e competência. O
+desafio é não se perder nos detalhes e manter a visão do todo.
+"""
+libra = """
+Com Júpiter do composto em Libra, a relação cresce por meio da parceria e da harmonia. Vocês tendem
+a se beneficiar da cooperação e da vida social. Há gentileza e senso de justiça. O desafio é não
+depender da aprovação externa e decidir com autonomia.
+"""
+scorpio = """
+Com Júpiter do composto em Escorpião, a relação cresce por meio de transformações profundas. Vocês
+tendem a se fortalecer nas crises e a buscar intimidade verdadeira. Há poder de regeneração. O
+desafio é usar essa força com ética e não buscar controle.
+"""
+sagittarius = """
+Com Júpiter do composto em Sagitário, a relação cresce por meio de viagens, estudos e ideais. Vocês
+tendem a ampliar horizontes juntos e a compartilhar uma visão de mundo. Há otimismo e fé. O desafio
+é transformar a inspiração em realizações concretas.
+"""
+capricorn = """
+Com Júpiter do composto em Capricórnio, a relação cresce por meio da disciplina e do esforço
+conjunto. Vocês tendem a construir com paciência e a colher resultados duradouros. Há
+responsabilidade. O desafio é não deixar que a ambição apague a alegria.
+"""
+aquarius = """
+Com Júpiter do composto em Aquário, a relação cresce por meio da amizade, da inovação e das causas
+coletivas. Vocês tendem a se envolver em grupos e projetos de futuro. Há visão e tolerância. O
+desafio é cuidar também da intimidade a dois.
+"""
+pisces = """
+Com Júpiter do composto em Peixes, a relação cresce por meio da compaixão e da espiritualidade.
+Vocês tendem a ajudar quem precisa e a compartilhar fé e sensibilidade. Há generosidade e
+inspiração. O desafio é manter os pés no chão e não se sacrificar demais.
+"""
+
+[saturn]
+aries = """
+Com Saturno do composto em Áries, a relação aprende a dar forma à iniciativa. Vocês tendem a
+enfrentar desafios que exigem coragem e paciência ao mesmo tempo. Há responsabilidade sobre as
+escolhas. O desafio é equilibrar a vontade de agir com a necessidade de planejar e não se
+frustrar com a lentidão.
+"""
+taurus = """
+Com Saturno do composto em Touro, a relação constrói segurança material e emocional com esforço.
+Vocês tendem a ser prudentes com recursos e a valorizar a estabilidade. Há solidez. O desafio é não
+deixar que o medo da escassez limite o prazer de viver juntos.
+"""
+gemini = """
+Com Saturno do composto em Gêmeos, a relação aprende a se comunicar com responsabilidade. Vocês
+tendem a levar a sério as palavras e os acordos. Há clareza e cuidado. O desafio é não travar as
+conversas por medo de errar e manter a leveza no diálogo.
+"""
+cancer = """
+Com Saturno do composto em Câncer, a relação assume responsabilidades ligadas ao lar e à família.
+Vocês tendem a construir uma base sólida, às vezes com sacrifício. Há lealdade. O desafio é não
+deixar que o dever apague a ternura e expressar o afeto abertamente.
+"""
+leo = """
+Com Saturno do composto em Leão, a relação aprende a expressar-se com maturidade. Vocês tendem a
+levar a sério os projetos criativos e o compromisso afetivo. Há dignidade. O desafio é não conter a
+alegria por excesso de seriedade e permitir-se brincar juntos.
+"""
+virgo = """
+Com Saturno do composto em Virgem, a relação se estrutura no trabalho e no cuidado diário. Vocês
+tendem a ser responsáveis com tarefas e saúde. Há disciplina e eficiência. O desafio é não cair na
+autocrítica e na cobrança excessiva entre vocês.
+"""
+libra = """
+Com Saturno do composto em Libra, a relação valoriza o compromisso e a justiça. Vocês tendem a
+levar a parceria a sério e a construir acordos sólidos. Há lealdade e equilíbrio. O desafio é não
+transformar a relação em obrigação e manter o afeto vivo.
+"""
+scorpio = """
+Com Saturno do composto em Escorpião, a relação aprende a lidar com intimidade, confiança e poder.
+Vocês tendem a atravessar provas que fortalecem o vínculo. Há profundidade e resistência. O desafio
+é não deixar que o medo ou o controle bloqueiem a entrega.
+"""
+sagittarius = """
+Com Saturno do composto em Sagitário, a relação dá forma às crenças e aos planos de longo alcance.
+Vocês tendem a estruturar sonhos com realismo. Há sabedoria prática. O desafio é não perder o
+otimismo e a abertura ao novo.
+"""
+capricorn = """
+Com Saturno do composto em Capricórnio, a relação é muito séria e voltada para metas. Vocês tendem
+a construir algo duradouro com disciplina e responsabilidade. Há solidez. O desafio é não deixar
+que o trabalho e o dever ocupem todo o espaço do vínculo.
+"""
+aquarius = """
+Com Saturno do composto em Aquário, a relação aprende a equilibrar liberdade e compromisso. Vocês
+tendem a construir estruturas que respeitam a individualidade. Há maturidade. Amizade e lealdade
+costumam ser a base do vínculo. O desafio é não usar a independência como forma de evitar
+responsabilidades.
+"""
+pisces = """
+Com Saturno do composto em Peixes, a relação aprende a dar forma aos sonhos e à sensibilidade. Vocês
+tendem a assumir responsabilidades ligadas ao cuidado e à compaixão. Há dedicação. O desafio é não
+se sobrecarregar com sacrifícios e manter limites claros.
+"""
+
+[uranus]
+aries = """
+Com Urano do composto em Áries, a relação busca liberdade de ação e iniciativas originais. Como
+Urano fica anos em cada signo, este fator costuma repetir o dos mapas de pessoas da mesma geração.
+Vocês tendem a se estimular a ousar. O desafio é não romper por impulso o que vale a pena manter.
+"""
+taurus = """
+Com Urano do composto em Touro, a relação tende a renovar valores, hábitos e a relação com o
+conforto material. Este fator é compartilhado por pessoas da mesma geração. O desafio é inovar sem
+perder a estabilidade de que o vínculo precisa para crescer.
+"""
+gemini = """
+Com Urano do composto em Gêmeos, a relação é estimulada por ideias novas e formas diferentes de
+comunicação. Este traço costuma ser geracional. Vocês tendem a pensar juntos fora do comum. O
+desafio é organizar tantas ideias e manter o diálogo constante.
+"""
+cancer = """
+Com Urano do composto em Câncer, a relação pode viver o lar e a família de forma pouco
+convencional. Este fator é compartilhado por uma geração. O desafio é equilibrar a necessidade de
+liberdade com a necessidade de segurança emocional.
+"""
+leo = """
+Com Urano do composto em Leão, a relação expressa criatividade de forma original e ousada. Este
+traço tende a ser geracional. Vocês tendem a se divertir com novidades. Há gosto por surpreender e
+por celebrar de jeitos inesperados. O desafio é manter a constância no afeto além da empolgação.
+"""
+virgo = """
+Com Urano do composto em Virgem, a relação tende a renovar rotinas, hábitos e formas de trabalhar
+juntos. Este fator costuma ser geracional. Métodos novos podem facilitar a vida em comum. O desafio
+é inovar no dia a dia sem desorganizar o que dá estrutura ao vínculo.
+"""
+libra = """
+Com Urano do composto em Libra, a relação busca novas formas de parceria, com igualdade e
+liberdade. Este traço é compartilhado por uma geração. Papéis tradicionais tendem a ser
+questionados. O desafio é construir acordos que deem segurança sem aprisionar nenhuma das duas
+pessoas.
+"""
+scorpio = """
+Com Urano do composto em Escorpião, a relação pode passar por transformações súbitas na intimidade.
+Este fator tende a ser geracional. Há coragem para encarar verdades difíceis juntos. O desafio é
+atravessar as mudanças com confiança e não deixar que a imprevisibilidade gere desconfiança.
+"""
+sagittarius = """
+Com Urano do composto em Sagitário, a relação busca liberdade de pensamento, viagens e experiências
+diferentes. Este traço costuma ser geracional. Há gosto por mudar de cenário e aprender coisas
+novas. O desafio é sustentar o cotidiano e os compromissos em meio a tanta vontade de explorar.
+"""
+capricorn = """
+Com Urano do composto em Capricórnio, a relação renova estruturas e formas de construir o futuro.
+Este fator é compartilhado por uma geração. Metas antigas podem ganhar versões mais atuais e
+realistas. O desafio é equilibrar inovação e responsabilidade, sem rigidez nem rupturas
+precipitadas.
+"""
+aquarius = """
+Com Urano do composto em Aquário, a relação valoriza muito a liberdade, a amizade e as ideias
+coletivas. Este traço tende a ser geracional. Vocês tendem a defender juntos ideias de futuro. O
+desafio é não deixar que a independência impeça a intimidade e o compromisso.
+"""
+pisces = """
+Com Urano do composto em Peixes, a relação pode viver a espiritualidade e a imaginação de formas
+originais. Este fator costuma ser geracional. Intuições súbitas podem orientar escolhas do casal ou
+da dupla. O desafio é dar forma concreta às inspirações e manter os pés no chão.
+"""
+
+[neptune]
+aries = """
+Com Netuno do composto em Áries, a relação idealiza a ação e a coragem. Netuno fica muitos anos em
+cada signo, por isso este fator é geracional. Vocês tendem a se inspirar em causas. O desafio é
+agir com clareza e não se perder em ideais vagos.
+"""
+taurus = """
+Com Netuno do composto em Touro, a relação tende a idealizar o conforto, a natureza e a beleza.
+Este traço é geracional. Há sensibilidade estética. O desafio é manter clareza nas questões
+materiais e não se iludir com promessas de segurança.
+"""
+gemini = """
+Com Netuno do composto em Gêmeos, a relação vive a comunicação de forma intuitiva e imaginativa.
+Este fator é compartilhado por uma geração. Conversas podem ter um tom poético e cheio de
+imaginação. O desafio é conferir os combinados e falar com clareza para evitar confusões.
+"""
+cancer = """
+Com Netuno do composto em Câncer, a relação idealiza o lar e a família. Este traço é geracional. Há
+ternura e desejo de refúgio. A casa pode ser vivida como um santuário compartilhado. O desafio é
+não idealizar demais a convivência doméstica e manter limites saudáveis.
+"""
+leo = """
+Com Netuno do composto em Leão, a relação idealiza o romance e a criatividade. Este fator é
+geracional. Há encanto e inspiração artística. A arte e o lúdico podem unir vocês. O desafio é
+enxergar o outro como é e não viver a relação como um sonho.
+"""
+virgo = """
+Com Netuno do composto em Virgem, a relação busca sentido no cuidado e no serviço. Este traço é
+compartilhado por uma geração. Há desejo sincero de ser útil a quem precisa. O desafio é manter a
+organização prática e não se sacrificar demais pelo outro.
+"""
+libra = """
+Com Netuno do composto em Libra, a relação idealiza a harmonia e a parceria perfeita. Este fator é
+geracional. Há romantismo e delicadeza. A beleza e a gentileza ganham grande importância. O desafio
+é aceitar as imperfeições do vínculo e falar sobre os conflitos.
+"""
+scorpio = """
+Com Netuno do composto em Escorpião, a relação busca uma fusão emocional profunda. Este traço é
+geracional. Há intensidade e espiritualidade. Pode haver uma sensação de ligação quase mística
+entre as duas pessoas. O desafio é manter a individualidade e a clareza em meio à intensidade.
+"""
+sagittarius = """
+Com Netuno do composto em Sagitário, a relação idealiza a busca de sentido, as viagens e a fé. Este
+fator é geracional. Viagens e buscas espirituais podem marcar a relação. O desafio é manter o
+discernimento diante de crenças e transformar sonhos em planos possíveis.
+"""
+capricorn = """
+Com Netuno do composto em Capricórnio, a relação tende a idealizar a estrutura, o sucesso e a
+segurança. Este traço é geracional. Pode haver o sonho de construir algo grande e duradouro juntos.
+O desafio é distinguir metas reais de ilusões e cuidar da sensibilidade.
+"""
+aquarius = """
+Com Netuno do composto em Aquário, a relação idealiza a amizade, a liberdade e os ideais coletivos.
+Este fator é compartilhado por uma geração. Causas humanitárias podem dar sentido à convivência de
+vocês. O desafio é dar forma concreta aos sonhos de futuro.
+"""
+pisces = """
+Com Netuno do composto em Peixes, a relação tem sensibilidade espiritual e compaixão muito fortes.
+Este traço é geracional. Arte, música e silêncio compartilhado tendem a nutrir o vínculo. O desafio
+é proteger os limites e não usar a relação como fuga da realidade.
+"""
+
+[pluto]
+aries = """
+Com Plutão do composto em Áries, a relação transforma a forma de agir e de afirmar a vontade.
+Plutão passa muitos anos em cada signo, então este fator é geracional. O desafio é usar a força
+conjunta com consciência, sem disputas de poder.
+"""
+taurus = """
+Com Plutão do composto em Touro, a relação passa por transformações ligadas a recursos e valores.
+Este traço é geracional. Há resistência e força para reconstruir. O desafio é soltar apegos e não
+deixar que o medo de perder controle o vínculo.
+"""
+gemini = """
+Com Plutão do composto em Gêmeos, a relação transforma a forma de pensar e se comunicar. Este fator
+é geracional. Conversas podem mudar profundamente a forma como cada pessoa pensa. O desafio é usar
+a palavra para revelar e curar, não para manipular.
+"""
+cancer = """
+Com Plutão do composto em Câncer, a relação passa por transformações profundas ligadas ao lar e às
+raízes. Este traço é geracional. Memórias antigas podem vir à tona para serem acolhidas juntos. O
+desafio é curar padrões familiares e evitar controle emocional.
+"""
+leo = """
+Com Plutão do composto em Leão, a relação transforma a expressão pessoal e o orgulho. Este fator é
+geracional. A criatividade pode ser uma via de renovação conjunta. O desafio é não transformar a
+vontade de brilhar em disputa de poder entre vocês.
+"""
+virgo = """
+Com Plutão do composto em Virgem, a relação transforma rotinas, trabalho e cuidado. Este traço é
+geracional. Hábitos antigos tendem a ser substituídos por outros mais saudáveis com o tempo. O
+desafio é não usar o perfeccionismo como forma de controle sobre o outro.
+"""
+libra = """
+Com Plutão do composto em Libra, a relação transforma a forma de viver a parceria. Este fator é
+compartilhado por uma geração. Acordos tendem a ser revistos até ficarem justos para as duas
+pessoas. O desafio é construir igualdade verdadeira e evitar jogos de poder.
+"""
+scorpio = """
+Com Plutão do composto em Escorpião, a relação tem intensidade e poder de transformação muito
+fortes. Este traço é geracional. Crises tendem a aprofundar o vínculo, e a lealdade costuma ser
+intensa. O desafio é transformar a intensidade em confiança, não em controle.
+"""
+sagittarius = """
+Com Plutão do composto em Sagitário, a relação transforma crenças e visões de mundo. Este fator é
+geracional. Viagens, estudos e debates podem mudar a visão de vida das duas pessoas. O desafio é
+respeitar as convicções de cada pessoa e não impor verdades.
+"""
+capricorn = """
+Com Plutão do composto em Capricórnio, a relação transforma estruturas e ambições. Este traço é
+geracional. Há força conjunta para metas grandes e duradouras. O desafio é usar o poder conjunto com ética e não
+transformar o vínculo em luta por autoridade.
+"""
+aquarius = """
+Com Plutão do composto em Aquário, a relação transforma a forma de viver a liberdade e o coletivo.
+Este fator é geracional. Ideais compartilhados podem renovar o vínculo. O desafio é manter a
+intimidade em meio às causas e aos grupos.
+"""
+pisces = """
+Com Plutão do composto em Peixes, a relação transforma a sensibilidade e a espiritualidade. Este
+traço é geracional. A relação pode ter um papel de cura emocional para as duas pessoas. O desafio é
+atravessar as mudanças com compaixão, sem se perder em medos difusos.
+"""

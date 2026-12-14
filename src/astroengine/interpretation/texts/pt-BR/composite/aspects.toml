@@ -1,0 +1,787 @@
+# Mapa composto: aspecto entre dois de Sol a Plutão, por família (ADR-0048): conjunção;
+# harmônicos (sextil, trígono); tensos (quadratura, oposição). Textos originais; rascunho
+# aguardando revisão. Falam da relação e do par por "vocês".
+
+[sun-moon]
+conjunction = """
+Com o Sol e a Lua juntos no composto, o propósito da relação e as necessidades emocionais caminham
+na mesma direção. Vocês tendem a sentir que o vínculo faz sentido por inteiro, com coerência entre
+o que querem construir e o que precisam sentir. O desafio é não se fechar nessa unidade e manter a
+relação aberta ao mundo e às diferenças de cada pessoa.
+"""
+flowing = """
+Com o Sol e a Lua em harmonia no composto, vontade e emoção se apoiam na relação. Vocês tendem a
+encontrar equilíbrio entre fazer planos e cuidar um do outro, e a convivência costuma ser estável e
+confortável. O desafio é não se acomodar nessa facilidade e continuar investindo em crescimento
+conjunto.
+"""
+tense = """
+Com o Sol e a Lua em tensão no composto, o que a relação quer construir e o que ela precisa sentir
+podem puxar para lados diferentes. Metas e necessidades emocionais nem sempre se encaixam. O
+desafio é conversar com honestidade sobre essas diferenças, o que tende a amadurecer muito o
+vínculo com o tempo.
+"""
+
+[sun-mercury]
+conjunction = """
+Com o Sol e Mercúrio juntos no composto, a comunicação está no centro da relação. Vocês tendem a se
+definir pelo diálogo, pelas ideias e pelos projetos que planejam juntos. Há clareza e curiosidade
+compartilhada. O desafio é ouvir tanto quanto falar e não deixar que as opiniões de um ocupem todo
+o espaço da conversa.
+"""
+flowing = """
+Com o Sol e Mercúrio em harmonia no composto, a relação pensa e decide com facilidade. Vocês tendem
+a planejar bem, trocar ideias com leveza e resolver problemas juntos. O desafio é levar essa boa
+comunicação também para os assuntos emocionais, e não apenas para os práticos e intelectuais.
+"""
+tense = """
+Com o Sol e Mercúrio em tensão no composto, os objetivos da relação e a forma de falar sobre eles
+nem sempre combinam. Pode haver mal-entendidos ou discussões sobre planos. O desafio é ter
+paciência para explicar, confirmar o que foi entendido e transformar as divergências em decisões
+mais bem pensadas.
+"""
+
+[sun-venus]
+conjunction = """
+Com o Sol e Vênus juntos no composto, o afeto e a harmonia estão no coração da relação. Vocês
+tendem a valorizar a gentileza, o prazer da companhia e a beleza do que constroem juntos. O vínculo
+costuma ser carinhoso. O desafio é que a busca de harmonia não impeça as conversas difíceis que
+toda relação precisa ter.
+"""
+flowing = """
+Com o Sol e Vênus em harmonia no composto, a relação tende a ser agradável, afetuosa e equilibrada.
+Vocês costumam apreciar o tempo juntos e expressar carinho com naturalidade. O desafio é não deixar
+o vínculo se apoiar apenas no que é fácil e construir também compromisso e profundidade.
+"""
+tense = """
+Com o Sol e Vênus em tensão no composto, os objetivos da relação e o desejo de harmonia podem
+entrar em conflito. Pode haver diferenças de gosto ou de valores. O desafio é reconhecer essas
+diferenças sem tentar mudar o outro e encontrar formas de afeto que façam sentido para as duas
+pessoas.
+"""
+
+[sun-mars]
+conjunction = """
+Com o Sol e Marte juntos no composto, a relação tem muita energia, iniciativa e coragem. Vocês
+tendem a agir juntos, enfrentar desafios e se lançar em projetos com entusiasmo. Há atração e
+dinamismo. O desafio é que a intensidade não vire competição ou brigas por liderança dentro do
+próprio vínculo.
+"""
+flowing = """
+Com o Sol e Marte em harmonia no composto, a relação age com confiança e boa coordenação. Vocês
+tendem a se motivar mutuamente e a tirar planos do papel. O desafio é manter o equilíbrio entre
+agir e ouvir, para que o ritmo de uma pessoa não imponha a direção à outra.
+"""
+tense = """
+Com o Sol e Marte em tensão no composto, a relação pode viver atritos frequentes e disputas de
+vontade. Há energia de sobra, que pode virar discussão. Bem canalizada, essa força leva vocês a
+crescer. O desafio é aprender a discordar sem ferir e a dividir a liderança com justiça.
+"""
+
+[sun-jupiter]
+conjunction = """
+Com o Sol e Júpiter juntos no composto, a relação é otimista, generosa e voltada para o
+crescimento. Vocês tendem a ampliar os horizontes um do outro e a acreditar no futuro do vínculo.
+Há alegria e confiança. O desafio é não exagerar nas promessas nem nos planos, mantendo os pés no
+chão.
+"""
+flowing = """
+Com o Sol e Júpiter em harmonia no composto, a relação tende a prosperar com naturalidade. Vocês
+costumam apoiar os planos um do outro e encontrar oportunidades juntos. O desafio é não se acomodar
+na boa sorte e transformar o entusiasmo em realizações concretas e duradouras.
+"""
+tense = """
+Com o Sol e Júpiter em tensão no composto, a relação pode ter expectativas altas demais ou
+tendência a exageros. O entusiasmo é grande, mas nem sempre realista. O desafio é alinhar
+expectativas, manter o senso de medida e escolher bem onde investir a energia do casal ou da dupla.
+"""
+
+[sun-saturn]
+conjunction = """
+Com o Sol e Saturno juntos no composto, a relação é séria, responsável e voltada para o longo
+prazo. Vocês tendem a construir algo sólido com paciência e compromisso. O vínculo costuma resistir
+ao tempo. O desafio é não deixar que o dever apague a alegria e reservar espaço para a leveza.
+"""
+flowing = """
+Com o Sol e Saturno em harmonia no composto, a relação tem estabilidade e lealdade. Vocês tendem a
+assumir compromissos com maturidade e a construir passo a passo. O desafio é cultivar também a
+espontaneidade e o prazer, para que a relação não se torne apenas obrigação.
+"""
+tense = """
+Com o Sol e Saturno em tensão no composto, a relação pode sentir peso, cobranças ou obstáculos. Há
+momentos em que o vínculo parece exigir mais do que oferece. O desafio é encarar as dificuldades
+como amadurecimento, não como derrota, e reconhecer o esforço de cada pessoa.
+"""
+
+[sun-uranus]
+conjunction = """
+Com o Sol e Urano juntos no composto, a relação é original, livre e pouco previsível. Vocês tendem
+a fugir dos modelos prontos e a viver o vínculo do próprio jeito. Há estímulo e surpresa. O desafio
+é dar estabilidade suficiente à relação sem sufocar a liberdade que a torna especial.
+"""
+flowing = """
+Com o Sol e Urano em harmonia no composto, a relação respeita a individualidade e abraça a
+novidade. Vocês tendem a se renovar juntos com facilidade. O desafio é dar continuidade aos
+projetos em comum e não deixar que a busca de novidade enfraqueça a constância do vínculo.
+"""
+tense = """
+Com o Sol e Urano em tensão no composto, a relação pode viver instabilidade e mudanças bruscas. Há
+uma tensão entre compromisso e liberdade. O desafio é conversar sobre espaço e independência, sem
+rupturas impulsivas, e aceitar que o vínculo pode ser vivo sem ser previsível.
+"""
+
+[sun-neptune]
+conjunction = """
+Com o Sol e Netuno juntos no composto, a relação tem algo de sonho, inspiração e sensibilidade.
+Vocês tendem a idealizar o vínculo e a compartilhar arte, espiritualidade ou ideais. O desafio é
+manter clareza sobre a realidade da relação e evitar que expectativas não ditas levem a decepções.
+"""
+flowing = """
+Com o Sol e Netuno em harmonia no composto, a relação tem compaixão, imaginação e ternura. Vocês
+tendem a se inspirar mutuamente e a cuidar um do outro com delicadeza. O desafio é dar forma
+concreta aos sonhos compartilhados e manter a clareza nos acordos práticos.
+"""
+tense = """
+Com o Sol e Netuno em tensão no composto, a relação pode viver confusão, idealização ou falta de
+direção clara. O desafio é comunicar com honestidade, conferir expectativas e construir a confiança
+com base em atitudes concretas, não apenas em promessas.
+"""
+
+[sun-pluto]
+conjunction = """
+Com o Sol e Plutão juntos no composto, a relação é intensa e transformadora. Vocês tendem a mudar
+profundamente por meio do vínculo e a atravessar crises que o fortalecem. O desafio é usar essa
+força para crescer, não para controlar, e respeitar a autonomia de cada pessoa.
+"""
+flowing = """
+Com o Sol e Plutão em harmonia no composto, a relação tem profundidade e capacidade de regeneração.
+Vocês tendem a se fortalecer nos momentos difíceis. O desafio é manter a leveza no dia a dia e usar
+a intensidade como apoio, não como peso sobre a convivência.
+"""
+tense = """
+Com o Sol e Plutão em tensão no composto, a relação pode viver lutas de poder e sentimentos
+intensos. O desafio é reconhecer as dinâmicas de controle, falar sobre elas com honestidade e
+transformar a intensidade em crescimento conjunto, em vez de disputa.
+"""
+
+[moon-mercury]
+conjunction = """
+Com a Lua e Mercúrio juntos no composto, a relação fala com facilidade sobre sentimentos. Vocês
+tendem a compartilhar o que sentem e a se entender por meio do diálogo. Há empatia e
+proximidade. O desafio é não racionalizar demais as emoções nem levar as palavras para o lado
+pessoal.
+"""
+flowing = """
+Com a Lua e Mercúrio em harmonia no composto, emoção e razão se apoiam na relação. Vocês tendem a
+conversar com empatia e a resolver as questões do cotidiano sem drama. O desafio é aprofundar o
+diálogo nos temas delicados e não ficar apenas nas conversas práticas.
+"""
+tense = """
+Com a Lua e Mercúrio em tensão no composto, pode haver descompasso entre o que se sente e o que se
+diz. Conversas podem gerar mágoas sem querer. O desafio é escutar com paciência, escolher palavras
+com cuidado e dar tempo para que os sentimentos sejam nomeados.
+"""
+
+[moon-venus]
+conjunction = """
+Com a Lua e Vênus juntas no composto, a relação é terna, carinhosa e acolhedora. Vocês tendem a se
+cuidar com delicadeza e a criar um ambiente afetuoso. O desafio é que a busca de harmonia não
+impeça vocês de tratar dos conflitos e das diferenças que também existem.
+"""
+flowing = """
+Com a Lua e Vênus em harmonia no composto, afeto e conforto caminham juntos na relação. Vocês
+tendem a criar uma convivência agradável e a demonstrar carinho com facilidade. O desafio é não se
+acomodar na zona de conforto e continuar renovando o vínculo.
+"""
+tense = """
+Com a Lua e Vênus em tensão no composto, as necessidades emocionais e a forma de demonstrar afeto
+podem não combinar. O desafio é conversar sobre o que cada pessoa precisa para sentir carinho e
+encontrar um meio-termo que respeite as duas sensibilidades.
+"""
+
+[moon-mars]
+conjunction = """
+Com a Lua e Marte juntos no composto, as emoções da relação são intensas e reativas. Vocês tendem a
+sentir com força e a agir rápido a partir do que sentem. Há paixão e proteção. O desafio é evitar
+que a impulsividade fira a sensibilidade de alguém e transformar a intensidade em cuidado.
+"""
+flowing = """
+Com a Lua e Marte em harmonia no composto, emoção e ação se apoiam na relação. Vocês tendem a se
+proteger mutuamente e a agir juntos quando é preciso. O desafio é manter a gentileza mesmo quando a
+energia está alta e respeitar o tempo emocional de cada pessoa.
+"""
+tense = """
+Com a Lua e Marte em tensão no composto, a relação pode viver reações intensas e discussões
+frequentes. O desafio é esfriar a cabeça antes de reagir, falar das emoções sem acusação e
+encontrar formas saudáveis de liberar a energia acumulada.
+"""
+
+[moon-jupiter]
+conjunction = """
+Com a Lua e Júpiter juntos no composto, a relação é emocionalmente generosa e otimista. Vocês
+tendem a se apoiar com fé e bom humor e a fazer o outro sentir proteção. O desafio é não exagerar
+nas promessas de apoio nem buscar conforto em excessos compartilhados.
+"""
+flowing = """
+Com a Lua e Júpiter em harmonia no composto, a convivência tende a ser alegre e acolhedora. Vocês
+costumam celebrar juntos e confiar no futuro. O desafio é manter os pés no chão e transformar o bom
+humor em apoio concreto nos momentos difíceis.
+"""
+tense = """
+Com a Lua e Júpiter em tensão no composto, as expectativas emocionais da relação podem crescer
+demais. Promessas grandes podem pesar depois. O desafio é alinhar o que cada pessoa espera, evitar
+exageros nas reações e cuidar para que a generosidade tenha limites saudáveis.
+"""
+
+[moon-saturn]
+conjunction = """
+Com a Lua e Saturno juntos no composto, a relação tem lealdade e responsabilidade emocional, mas
+pode parecer contida. Vocês tendem a demonstrar afeto por meio de compromisso. O desafio é expressar
+os sentimentos de forma clara e não deixar que a cautela sufoque a ternura.
+"""
+flowing = """
+Com a Lua e Saturno em harmonia no composto, a relação tem estabilidade emocional e confiança.
+Vocês tendem a construir uma convivência segura. O desafio é cultivar a espontaneidade e o carinho,
+para que a relação não se torne apenas dever e rotina.
+"""
+tense = """
+Com a Lua e Saturno em tensão no composto, a relação pode viver frieza, cobranças ou distância
+emocional. O desafio é demonstrar cuidado de forma concreta, conversar sobre medos e necessidades e
+não deixar que o silêncio substitua o afeto.
+"""
+
+[moon-uranus]
+conjunction = """
+Com a Lua e Urano juntos no composto, as emoções da relação são imprevisíveis e estimulantes.
+Vocês tendem a precisar de espaço e de novidade para se sentir bem juntos. O desafio é equilibrar a
+necessidade de liberdade com a necessidade de segurança emocional.
+"""
+flowing = """
+Com a Lua e Urano em harmonia no composto, a relação tem liberdade emocional e abertura para o
+novo. Vocês tendem a respeitar o espaço um do outro. O desafio é cultivar também a proximidade e a
+constância, para que o vínculo tenha raízes.
+"""
+tense = """
+Com a Lua e Urano em tensão no composto, a relação pode ter altos e baixos emocionais e mudanças
+bruscas de humor. A convivência pede flexibilidade de lado a lado. O desafio é criar acordos que
+deem segurança sem aprisionar e acolher as oscilações com paciência.
+"""
+
+[moon-neptune]
+conjunction = """
+Com a Lua e Netuno juntos no composto, a relação é muito sensível e intuitiva. Vocês tendem a
+perceber os sentimentos um do outro sem palavras. O desafio é manter limites saudáveis, não
+idealizar o vínculo e cuidar da clareza nas necessidades de cada pessoa.
+"""
+flowing = """
+Com a Lua e Netuno em harmonia no composto, a relação tem compaixão, ternura e imaginação. O
+vínculo pode ser um refúgio para as duas pessoas. O desafio é não fugir juntos da realidade e
+trazer os sonhos para a vida prática.
+"""
+tense = """
+Com a Lua e Netuno em tensão no composto, pode haver confusão emocional ou expectativas não ditas
+na relação. Um clima vago pode esconder mágoas que ninguém nomeou ainda. O desafio é falar
+abertamente sobre necessidades, conferir o que foi entendido e evitar sacrifícios silenciosos.
+"""
+
+[moon-pluto]
+conjunction = """
+Com a Lua e Plutão juntos no composto, as emoções da relação são intensas e profundas. Vocês tendem
+a se envolver por inteiro. Há lealdade e magnetismo. O desafio é evitar controle e ciúme e
+transformar a intensidade em cuidado e confiança mútua.
+"""
+flowing = """
+Com a Lua e Plutão em harmonia no composto, a relação tem profundidade emocional e capacidade de
+cura. Vocês tendem a se apoiar nas crises. O desafio é manter a leveza no cotidiano e não
+transformar tudo em questão profunda.
+"""
+tense = """
+Com a Lua e Plutão em tensão no composto, a relação pode viver dinâmicas de controle ou crises
+emocionais. Velhas feridas podem ser tocadas pelo convívio. O desafio é reconhecer esses padrões,
+buscar diálogo honesto e respeitar a autonomia emocional de cada pessoa.
+"""
+
+[mercury-venus]
+conjunction = """
+Com Mercúrio e Vênus juntos no composto, a comunicação da relação é gentil, agradável e
+afetuosa. Vocês tendem a conversar com carinho, elogiar com facilidade e compartilhar gostos
+artísticos. O desafio é não evitar temas difíceis só para manter o clima leve e agradável entre
+vocês.
+"""
+flowing = """
+Com Mercúrio e Vênus em harmonia no composto, a relação negocia com diplomacia e conversa com
+doçura. Vocês tendem a encontrar soluções que agradam às duas pessoas. O desafio é manter a
+sinceridade mesmo quando a verdade é menos simpática e pode gerar desconforto.
+"""
+tense = """
+Com Mercúrio e Vênus em tensão no composto, pode haver diferença entre o que se diz e o que se
+sente na relação. Uma palavra mais seca pode magoar. O desafio é falar com franqueza e carinho ao
+mesmo tempo, sem esconder desacordos atrás da gentileza.
+"""
+
+[mercury-mars]
+conjunction = """
+Com Mercúrio e Marte juntos no composto, a comunicação da relação é rápida, direta e enérgica. Vocês
+tendem a decidir depressa e a debater com intensidade. O desafio é que os debates não virem brigas
+e que a franqueza não soe como ataque.
+"""
+flowing = """
+Com Mercúrio e Marte em harmonia no composto, ideias e ações se encaixam na relação. Vocês tendem a
+transformar planos em realidade com agilidade. O desafio é não atropelar etapas na pressa de
+concluir e reservar tempo para reflexão e escuta.
+"""
+tense = """
+Com Mercúrio e Marte em tensão no composto, as discussões da relação podem esquentar com
+facilidade. Palavras impulsivas tendem a gerar atritos. O desafio é esperar a raiva baixar antes de
+falar e lembrar que é possível discordar sem ferir.
+"""
+
+[mercury-jupiter]
+conjunction = """
+Com Mercúrio e Júpiter juntos no composto, as conversas da relação ampliam horizontes. Vocês tendem
+a planejar grande, aprender juntos e falar com otimismo do futuro. O desafio é não exagerar nas
+promessas e conferir os detalhes dos planos antes de agir.
+"""
+flowing = """
+Com Mercúrio e Júpiter em harmonia no composto, a relação tem facilidade para aprender, ensinar e
+planejar. Vocês tendem a se incentivar em estudos e viagens. O desafio é dar seguimento aos planos
+com disciplina, para que não fiquem apenas no entusiasmo.
+"""
+tense = """
+Com Mercúrio e Júpiter em tensão no composto, a relação pode oscilar entre detalhes e grandes
+ideias, ou entre opiniões e crenças. O desafio é respeitar as convicções de cada pessoa e equilibrar
+otimismo com senso crítico na hora de decidir.
+"""
+
+[mercury-saturn]
+conjunction = """
+Com Mercúrio e Saturno juntos no composto, a comunicação da relação é séria e responsável. Vocês
+tendem a planejar com cuidado e levar os acordos a sério. O desafio é não deixar que a cautela
+torne as conversas pesadas e criar espaço para falar sem medo de errar.
+"""
+flowing = """
+Com Mercúrio e Saturno em harmonia no composto, a relação pensa com método e cumpre o que combina.
+Vocês tendem a confiar na palavra dada. O desafio é não deixar que a praticidade torne o diálogo
+seco e encontrar espaço para o humor e a leveza.
+"""
+tense = """
+Com Mercúrio e Saturno em tensão no composto, pode haver bloqueios na comunicação ou sensação de
+crítica constante. O desafio é criar um ambiente seguro para o diálogo e oferecer apoio em vez de
+correção quando alguém compartilha uma ideia.
+"""
+
+[mercury-uranus]
+conjunction = """
+Com Mercúrio e Urano juntos no composto, as conversas da relação são estimulantes e cheias de
+ideias novas. Vocês tendem a pensar fora do comum juntos. O desafio é organizar tantas ideias e dar
+continuidade ao que começam a planejar.
+"""
+flowing = """
+Com Mercúrio e Urano em harmonia no composto, a relação tem criatividade intelectual e abertura
+para o diferente. Vocês tendem a inventar soluções juntos. A curiosidade costuma ser mútua. O
+desafio é levar as ideias até a prática, sem trocá-las pela próxima novidade.
+"""
+tense = """
+Com Mercúrio e Urano em tensão no composto, a relação pode ter impaciência e mudanças bruscas de
+opinião. Conversas podem acabar de repente. O desafio é ouvir até o fim e aceitar que as ideias de
+cada pessoa têm valor, mesmo quando parecem estranhas.
+"""
+
+[mercury-neptune]
+conjunction = """
+Com Mercúrio e Netuno juntos no composto, a comunicação da relação é intuitiva e poética. Vocês
+tendem a compartilhar sonhos e imaginação com facilidade. Há gosto por histórias e música. O
+desafio é conferir os combinados práticos, porque informações podem se perder no caminho.
+"""
+flowing = """
+Com Mercúrio e Netuno em harmonia no composto, a conversa da relação tem sensibilidade e
+inspiração. Vocês tendem a falar de sentimentos e arte com facilidade. A escuta costuma ser
+delicada. O desafio é manter a clareza quando é preciso decidir algo concreto.
+"""
+tense = """
+Com Mercúrio e Netuno em tensão no composto, podem surgir mal-entendidos, promessas vagas ou
+omissões na relação. Cada pessoa pode entender o que deseja ouvir, e não o que foi dito. O desafio
+é registrar os acordos, perguntar quando houver dúvida e cultivar a honestidade mesmo nos detalhes.
+"""
+
+[mercury-pluto]
+conjunction = """
+Com Mercúrio e Plutão juntos no composto, as conversas da relação são profundas e reveladoras.
+Vocês tendem a ir ao fundo das questões. O desafio é que a persuasão respeite a liberdade de
+opinião e que segredos não virem instrumento de poder.
+"""
+flowing = """
+Com Mercúrio e Plutão em harmonia no composto, a relação tem capacidade de investigar e transformar
+ideias juntos. Vocês tendem a resolver problemas complexos. A confiança cresce quando as conversas
+são honestas. O desafio é manter a leveza nas conversas do dia a dia.
+"""
+tense = """
+Com Mercúrio e Plutão em tensão no composto, as conversas da relação podem virar disputas de poder.
+Conversas sobre segredos ou dinheiro podem ficar tensas com facilidade. O desafio é debater com
+respeito e perceber quando a insistência em convencer o outro se torna pressão.
+"""
+
+[venus-mars]
+conjunction = """
+Com Vênus e Marte juntos no composto, afeto e desejo estão no centro da relação. Há atração,
+química e vontade de agir juntos, seja no romance, seja em projetos criativos. O desafio é
+equilibrar intensidade e delicadeza e respeitar o ritmo de cada pessoa.
+"""
+flowing = """
+Com Vênus e Marte em harmonia no composto, afeto e desejo se encontram com naturalidade. Há química
+e cooperação. O desafio é manter a atenção um ao outro com o passar do tempo, para que a chama não
+se apague por descuido ou rotina.
+"""
+tense = """
+Com Vênus e Marte em tensão no composto, há atração e também atrito na relação. Os ritmos de
+aproximação podem ser diferentes. O desafio é conversar sobre desejos e limites e transformar a
+tensão em criatividade, em vez de provocação.
+"""
+
+[venus-jupiter]
+conjunction = """
+Com Vênus e Júpiter juntos no composto, a relação é generosa, alegre e cheia de afeto. Vocês tendem
+a se fazer bem e a celebrar a vida juntos. O desafio é não exagerar nos prazeres e nos gastos
+compartilhados e manter o equilíbrio.
+"""
+flowing = """
+Com Vênus e Júpiter em harmonia no composto, a relação tende a ser leve, otimista e carinhosa. Há
+facilidade para perdoar e crescer juntos. A gratidão costuma ser mútua. O desafio é investir também
+nas responsabilidades do vínculo, e não apenas na diversão.
+"""
+tense = """
+Com Vênus e Júpiter em tensão no composto, pode haver excessos ou expectativas desencontradas sobre
+afeto e dinheiro na relação. A vontade de agradar pode passar do ponto sem que se perceba. O
+desafio é estabelecer acordos claros e manter o senso de medida, sem perder a generosidade.
+"""
+
+[venus-saturn]
+conjunction = """
+Com Vênus e Saturno juntos no composto, o afeto da relação é sério, leal e duradouro. Vocês tendem
+a demonstrar amor com compromisso. O desafio é que a responsabilidade não apague a ternura e que o
+carinho seja expresso com clareza.
+"""
+flowing = """
+Com Vênus e Saturno em harmonia no composto, o afeto encontra estrutura. Vocês tendem a construir
+uma relação estável e confiável ao longo do tempo. A fidelidade é um valor central. O desafio é
+cultivar a leveza e o romance dentro da seriedade.
+"""
+tense = """
+Com Vênus e Saturno em tensão no composto, a relação pode viver frieza, cobranças ou receio de
+rejeição no afeto. O desafio é expressar carinho de forma concreta, falar sobre os medos e
+reconhecer o valor do vínculo com generosidade.
+"""
+
+[venus-uranus]
+conjunction = """
+Com Vênus e Urano juntos no composto, o afeto da relação é estimulante e um pouco imprevisível.
+Vocês tendem a viver o vínculo de forma original. O desafio é dar estabilidade ao afeto sem sufocar
+a liberdade que o torna especial.
+"""
+flowing = """
+Com Vênus e Urano em harmonia no composto, a relação combina afeto e liberdade. Vocês tendem a
+renovar o vínculo com experiências novas. Há espaço para cada pessoa ser quem é. O desafio é
+cultivar também a constância e a presença no dia a dia.
+"""
+tense = """
+Com Vênus e Urano em tensão no composto, o afeto da relação pode oscilar entre aproximação e
+distância. O que encanta num dia pode incomodar no outro, e isso pede paciência. O desafio é
+conversar sobre liberdade e intimidade com honestidade e evitar rupturas repentinas por
+inquietação.
+"""
+
+[venus-neptune]
+conjunction = """
+Com Vênus e Netuno juntos no composto, a relação é romântica, sensível e encantadora. Vocês tendem
+a viver o afeto com devoção e imaginação. Há delicadeza e arte na convivência. O desafio é enxergar
+a relação como ela é, evitando idealizações que levem a decepções.
+"""
+flowing = """
+Com Vênus e Netuno em harmonia no composto, a relação tem ternura, compaixão e sensibilidade
+artística. Vocês tendem a criar momentos de beleza juntos. A gentileza costuma ser espontânea, e a
+música ou a natureza podem unir vocês. O desafio é manter os pés no chão nos assuntos práticos.
+"""
+tense = """
+Com Vênus e Netuno em tensão no composto, pode haver idealização, confusão ou promessas vagas no
+afeto. O encanto do começo pode esconder diferenças importantes que aparecem com o tempo. O desafio
+é conversar com clareza sobre expectativas e construir a confiança com base em atitudes concretas.
+"""
+
+[venus-pluto]
+conjunction = """
+Com Vênus e Plutão juntos no composto, o afeto da relação é intenso e magnético. O vínculo pode
+transformar profundamente as duas pessoas. Há uma lealdade profunda. O desafio é evitar ciúme e
+possessividade e permitir que o afeto respire com liberdade.
+"""
+flowing = """
+Com Vênus e Plutão em harmonia no composto, a relação tem profundidade afetiva e lealdade. Vocês
+tendem a fortalecer o vínculo nas dificuldades. A confiança cresce com cada crise atravessada
+junto, e o afeto se renova com o tempo. O desafio é não transformar a intensidade em dependência
+emocional.
+"""
+tense = """
+Com Vênus e Plutão em tensão no composto, a relação pode viver disputas de poder, ciúme ou controle
+no afeto. Nenhum dos lados gosta de se sentir em desvantagem. O desafio é reconhecer esses padrões,
+falar sobre eles e escolher o respeito mútuo acima da posse.
+"""
+
+[mars-jupiter]
+conjunction = """
+Com Marte e Júpiter juntos no composto, a relação tem entusiasmo e coragem para grandes projetos.
+Vocês tendem a se incentivar a ousar. O desafio é calibrar os riscos e não exagerar na confiança,
+avaliando com calma cada passo importante.
+"""
+flowing = """
+Com Marte e Júpiter em harmonia no composto, a energia da relação se expande com otimismo. Projetos
+em comum tendem a avançar com sucesso. O desafio é manter o foco até o fim, sem abrir frentes demais
+ao mesmo tempo.
+"""
+tense = """
+Com Marte e Júpiter em tensão no composto, a relação pode ter excesso de ímpeto ou discordâncias
+sobre princípios. A vontade de fazer tudo ao mesmo tempo pode cansar. O desafio é respeitar as
+crenças de cada pessoa e agir com senso de medida, sem precipitação.
+"""
+
+[mars-saturn]
+conjunction = """
+Com Marte e Saturno juntos no composto, a ação da relação encontra limites e disciplina. Pode haver
+frustração, mas também persistência e eficiência. Cada conquista tende a ser duradoura. O desafio é
+transformar a contenção em estratégia, sem que a prudência sufoque a iniciativa.
+"""
+flowing = """
+Com Marte e Saturno em harmonia no composto, energia e estrutura se apoiam na relação. Vocês tendem
+a trabalhar bem juntos em objetivos de longo prazo. Um dá o impulso e o outro dá a forma. O desafio
+é manter a motivação viva e celebrar as etapas vencidas.
+"""
+tense = """
+Com Marte e Saturno em tensão no composto, a relação pode viver bloqueios, críticas e frustração.
+Projetos podem parecer travados por um tempo. O desafio é negociar ritmos, reconhecer o valor tanto
+da ação quanto da prudência e evitar que a irritação se acumule.
+"""
+
+[mars-uranus]
+conjunction = """
+Com Marte e Urano juntos no composto, a relação tem energia elétrica e imprevisível. Vocês tendem a
+agir de forma ousada e original. O tédio raramente tem vez entre vocês. O desafio é evitar reações
+impulsivas e cuidar da segurança em atividades arriscadas.
+"""
+flowing = """
+Com Marte e Urano em harmonia no composto, a relação tem coragem para inovar e experimentar. Vocês
+tendem a se lançar juntos em caminhos novos. Há gosto pela aventura. O desafio é dar continuidade
+ao que começam e não abandonar projetos no meio.
+"""
+tense = """
+Com Marte e Urano em tensão no composto, a relação pode viver impaciência, rebeldia e explosões. A
+relação pode alternar entre aproximação e afastamento sem aviso. O desafio é respeitar a liberdade
+de cada pessoa, esfriar os ânimos antes de agir e evitar rupturas impulsivas.
+"""
+
+[mars-neptune]
+conjunction = """
+Com Marte e Netuno juntos no composto, a ação da relação é guiada por ideais e inspiração, mas pode
+perder direção. A energia rende mais quando serve a algo que vocês dois admiram. O desafio é agir
+com clareza, definir objetivos concretos e evitar mal-entendidos sobre intenções.
+"""
+flowing = """
+Com Marte e Netuno em harmonia no composto, a relação age com compaixão e inspiração. Vocês tendem
+a se unir por causas, arte ou espiritualidade. A gentileza suaviza a ação. O desafio é manter
+objetivos claros e um plano realista para alcançá-los.
+"""
+tense = """
+Com Marte e Netuno em tensão no composto, podem surgir confusões sobre desejos e intenções na
+relação. A energia pode se dispersar sem rumo claro. O desafio é ser direto com gentileza, evitar
+jogos e conferir o que cada pessoa realmente quer antes de agir.
+"""
+
+[mars-pluto]
+conjunction = """
+Com Marte e Plutão juntos no composto, a relação tem intensidade e poder. O vínculo pode mobilizar
+grandes forças, para o bem ou para o conflito. O desafio é canalizar essa energia em objetivos
+comuns e evitar lutas de poder.
+"""
+flowing = """
+Com Marte e Plutão em harmonia no composto, a relação tem determinação e capacidade de
+transformação. Vocês tendem a enfrentar desafios difíceis lado a lado. Há uma força conjunta
+difícil de abalar. O desafio é usar essa força com responsabilidade e sem excessos.
+"""
+tense = """
+Com Marte e Plutão em tensão no composto, a relação pode viver confrontos intensos e disputas de
+controle. Nenhum dos lados costuma ceder com facilidade. O desafio é reconhecer quando o vínculo
+vira campo de batalha e buscar formas respeitosas de resolver os conflitos.
+"""
+
+[jupiter-saturn]
+conjunction = """
+Com Júpiter e Saturno juntos no composto, a relação equilibra expansão e prudência. Vocês tendem a
+crescer de forma planejada, com metas de longo prazo. Projetos longos são o forte do par. O desafio
+é não oscilar entre otimismo e pessimismo e manter um ritmo constante.
+"""
+flowing = """
+Com Júpiter e Saturno em harmonia no composto, a relação constrói com visão e responsabilidade.
+Projetos ambiciosos ganham base sólida. Planos ousados ganham base segura e etapas claras. O
+desafio é manter a fé e a disciplina na mesma medida ao longo do tempo.
+"""
+tense = """
+Com Júpiter e Saturno em tensão no composto, a relação pode oscilar entre arriscar e conter. Um
+lado pode parecer pessimista e o outro, imprudente. O desafio é negociar metas com realismo,
+reconhecendo o valor do entusiasmo e da cautela, sem transformar a diferença em cobrança.
+"""
+
+[jupiter-uranus]
+conjunction = """
+Com Júpiter e Urano juntos no composto, a relação busca liberdade e descoberta. Oportunidades podem
+surgir de forma inesperada. Viagens e projetos inusitados podem marcar a relação de forma positiva.
+O desafio é dar estrutura às ideias e não mudar tudo por impulso ou entusiasmo passageiro.
+"""
+flowing = """
+Com Júpiter e Urano em harmonia no composto, a relação tem otimismo e inovação. Vocês tendem a se
+incentivar a experimentar caminhos novos. A relação tende a ser arejada. O desafio é manter os pés
+no chão e avaliar com cuidado as grandes mudanças.
+"""
+tense = """
+Com Júpiter e Urano em tensão no composto, a relação pode viver inquietação e decisões
+precipitadas. O entusiasmo de um pode acelerar o outro além da conta, e promessas grandes podem
+mudar de repente. O desafio é avaliar juntos os riscos antes de mudanças grandes e distinguir
+liberdade de imprudência.
+"""
+
+[jupiter-neptune]
+conjunction = """
+Com Júpiter e Netuno juntos no composto, a relação tem idealismo e inspiração. Vocês tendem a
+sonhar alto e a compartilhar espiritualidade ou causas. Há generosidade e compaixão de sobra,
+voltadas também para os outros. O desafio é manter o discernimento diante de promessas e ilusões.
+"""
+flowing = """
+Com Júpiter e Netuno em harmonia no composto, a relação tem compaixão e fé compartilhadas. Vocês
+podem se unir em projetos inspiradores. A relação pode ser fonte de esperança para as duas pessoas.
+O desafio é dar forma prática aos sonhos para que eles se tornem realidade.
+"""
+tense = """
+Com Júpiter e Netuno em tensão no composto, a relação pode idealizar demais ou ter planos pouco
+claros. A tendência a acreditar no melhor pode ignorar sinais de alerta. O desafio é conferir a
+realidade antes de investir tempo, dinheiro ou esperança e manter acordos concretos.
+"""
+
+[jupiter-pluto]
+conjunction = """
+Com Júpiter e Plutão juntos no composto, a relação tem ambição e força de transformação. Juntos,
+vocês podem realizar grandes mudanças. Há visão e determinação para metas ambiciosas e de longo
+alcance. O desafio é usar esse poder com ética e respeito mútuo, sem buscar controle.
+"""
+flowing = """
+Com Júpiter e Plutão em harmonia no composto, a relação cresce por meio de transformações
+profundas. Vocês tendem a se fortalecer em momentos decisivos. A relação pode ampliar a influência
+das duas pessoas no mundo e dar força a projetos de impacto. O desafio é não buscar poder pelo
+poder.
+"""
+tense = """
+Com Júpiter e Plutão em tensão no composto, a relação pode viver disputas sobre crenças, metas ou
+influência. A disputa por quem tem razão pode se prolongar. O desafio é respeitar a autonomia de
+cada pessoa e evitar imposições em nome de uma grande causa.
+"""
+
+[saturn-uranus]
+conjunction = """
+Com Saturno e Urano juntos no composto, a relação vive a tensão entre estabilidade e liberdade.
+Vocês podem se equilibrar se cada impulso encontrar espaço. Cada pessoa aprende com o impulso da
+outra. O desafio é transformar essa tensão em inovação responsável, sem rigidez nem rupturas.
+"""
+flowing = """
+Com Saturno e Urano em harmonia no composto, a relação inova com responsabilidade. Vocês tendem a
+renovar estruturas juntos, com planejamento. Mudanças planejadas tendem a dar certo, e o novo
+encontra apoio no que já existe entre vocês. O desafio é manter a ousadia ao buscar segurança.
+"""
+tense = """
+Com Saturno e Urano em tensão no composto, a relação pode viver conflito entre controle e
+liberdade. Um lado pode sentir que o outro prende demais; o outro, que falta compromisso. O desafio
+é negociar limites que respeitem a necessidade de cada pessoa e evitar decisões extremas.
+"""
+
+[saturn-neptune]
+conjunction = """
+Com Saturno e Netuno juntos no composto, a relação busca dar forma aos sonhos. Vocês podem
+concretizar ideais com paciência. Sonhos antigos podem ganhar plano e prazo. O desafio é não
+desanimar quando a realidade impõe limites e não fugir das responsabilidades.
+"""
+flowing = """
+Com Saturno e Netuno em harmonia no composto, a relação une disciplina e sensibilidade. Vocês podem
+transformar ideais em projetos possíveis. A confiança mútua ajuda a atravessar incertezas, e a
+paciência dá corpo aos sonhos de vocês. O desafio é manter a sensibilidade viva dentro da
+organização.
+"""
+tense = """
+Com Saturno e Netuno em tensão no composto, a relação pode viver desconfiança, desânimo ou
+desilusão. Expectativas não ditas podem pesar, e um lado pode parecer distante da realidade ao
+outro. O desafio é construir confiança com clareza e compaixão e rever expectativas com
+honestidade.
+"""
+
+[saturn-pluto]
+conjunction = """
+Com Saturno e Plutão juntos no composto, a relação tem força, resistência e seriedade. O vínculo
+pode atravessar grandes desafios. Há resistência para atravessar crises e reconstruir o que for
+preciso. O desafio é evitar o controle excessivo e permitir as transformações necessárias.
+"""
+flowing = """
+Com Saturno e Plutão em harmonia no composto, a relação tem resistência e capacidade de
+reconstrução. Vínculos assim costumam durar. O vínculo tende a se fortalecer mesmo diante de
+perdas, e as duas pessoas aprendem a confiar no tempo. O desafio é não endurecer diante das
+dificuldades.
+"""
+tense = """
+Com Saturno e Plutão em tensão no composto, a relação pode viver pressões intensas e disputas de
+poder. Questões de controle e de autoridade podem pesar no convívio diário. O desafio é transformar
+a rigidez em diálogo e a força em apoio mútuo.
+"""
+
+[uranus-neptune]
+conjunction = """
+Com Urano e Netuno juntos no composto, a relação carrega um traço geracional de idealismo e
+inovação. O efeito pessoal aparece quando outros planetas tocam esse ponto. Causas coletivas podem
+ganhar espaço no convívio. O desafio é transformar inspirações difusas em projetos concretos.
+"""
+flowing = """
+Com Urano e Netuno em harmonia no composto, a relação compartilha uma sensibilidade de época para
+mudanças e ideais. Arte, espiritualidade ou causas sociais podem aproximar vocês ainda mais. O
+desafio é dar forma prática às visões compartilhadas, sem ficar apenas no sonho.
+"""
+tense = """
+Com Urano e Netuno em tensão no composto, a relação pode viver confusão entre desejo de mudança e
+ilusões, um traço ligado às gerações de vocês. O que inspira um lado pode parecer instável ao
+outro. O desafio é buscar clareza antes de agir.
+"""
+
+[uranus-pluto]
+conjunction = """
+Com Urano e Plutão juntos no composto, a relação carrega um traço geracional de transformação
+radical. O efeito pessoal surge por meio de outros fatores do mapa. A relação pode provocar
+mudanças importantes na vida de cada um. O desafio é canalizar essa força para mudanças
+construtivas.
+"""
+flowing = """
+Com Urano e Plutão em harmonia no composto, a relação tem coragem para renovar a vida, num traço
+que reflete a época de vocês. Vocês podem apoiar as mudanças profundas um do outro, e a coragem
+cresce no convívio. O desafio é dar direção a essa energia.
+"""
+tense = """
+Com Urano e Plutão em tensão no composto, a relação pode viver rupturas intensas, num traço ligado
+às gerações de vocês. O ritmo de transformação de cada pessoa pode ser bem diferente. O desafio é
+dialogar sem impor e atravessar as mudanças com consciência.
+"""
+
+[neptune-pluto]
+conjunction = """
+Com Netuno e Plutão juntos no composto, a relação carrega um pano de fundo geracional de
+transformação espiritual. O efeito individual é sutil. Pode haver interesse comum por temas
+profundos. O desafio é perceber como esse movimento amplo aparece na história de vocês.
+"""
+flowing = """
+Com Netuno e Plutão em harmonia no composto, a relação compartilha um traço geracional de
+sensibilidade e regeneração. A relação pode ajudar a curar feridas antigas, e a intuição de um
+apoia a força do outro. O desafio é usar essa força silenciosa para cultivar a cura e a confiança.
+"""
+tense = """
+Com Netuno e Plutão em tensão no composto, a relação pode viver medos difusos ligados ao clima de
+uma época. Emoções intensas podem ficar sem nome por algum tempo. O desafio é buscar clareza e
+confiança e não se perder em suspeitas.
+"""

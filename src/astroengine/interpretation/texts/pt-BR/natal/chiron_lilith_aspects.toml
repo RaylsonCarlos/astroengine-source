@@ -1,0 +1,454 @@
+# Aspectos de Quíron e de Lilith com Sol a Plutão, Ascendente e Meio do Céu, por família
+# (ADR-0047): conjunção; harmônicos (sextil, trígono); tensos (quadratura, oposição).
+# Textos originais; rascunho aguardando revisão. Tratamento por "você", sem palavras flexionadas
+# pelo gênero de quem lê.
+
+[sun-chiron]
+conjunction = """
+Com o Sol junto de Quíron, a sua identidade e a sua ferida mais sensível caminham lado a lado.
+Pode haver dúvida sobre o próprio valor ou a sensação de precisar justificar a existência. Ao
+mesmo tempo, essa união costuma revelar uma vocação para curar, ensinar ou orientar. O desafio é
+brilhar sem esperar estar livre de cicatrizes.
+"""
+flowing = """
+Com o Sol em harmonia com Quíron, você tende a transformar as próprias dores em compreensão com
+certa naturalidade. Há facilidade em ajudar outras pessoas a se reconhecerem e uma autoridade
+serena que nasce da experiência. O desafio é não usar esse talento apenas para os outros e
+cuidar também das feridas que ainda doem em você.
+"""
+tense = """
+Com o Sol em tensão com Quíron, a afirmação pessoal pode esbarrar em inseguranças antigas. Há
+momentos em que você se sente menos capaz do que é, ou em que a vontade de brilhar reabre velhas
+dores. Esse atrito, quando encarado, dá profundidade e empatia. O desafio é aceitar a própria
+vulnerabilidade como parte da força.
+"""
+
+[sun-lilith]
+conjunction = """
+Com o Sol junto de Lilith, a sua identidade carrega uma força indomável e difícil de enquadrar.
+Você tende a afirmar quem é mesmo quando isso incomoda, e a recusar papéis que não escolheu. Há
+magnetismo e autenticidade intensos. O desafio é não se definir apenas pela oposição ao que
+esperam de você.
+"""
+flowing = """
+Com o Sol em harmonia com Lilith, você tende a integrar com mais facilidade o seu lado rebelde à
+forma como vive. A independência aparece sem tanto conflito, e há coragem para seguir caminhos
+próprios. O desafio é continuar ouvindo esse lado selvagem mesmo quando a vida está confortável.
+"""
+tense = """
+Com o Sol em tensão com Lilith, pode haver choque entre a imagem que você quer sustentar e
+desejos que ficam guardados. Às vezes surge uma revolta que parece vir de lugar nenhum. Esse
+atrito pede honestidade consigo. O desafio é acolher o que foi reprimido sem deixar que ele tome
+as decisões no seu lugar.
+"""
+
+[moon-chiron]
+conjunction = """
+Com a Lua junto de Quíron, as emoções e a ferida sensível estão muito ligadas. Pode haver
+lembranças de cuidado insuficiente ou a impressão de que as suas necessidades não cabiam. Essa
+união tende a gerar uma empatia rara e uma capacidade de acolher quem sofre. O desafio é
+permitir que alguém também cuide de você.
+"""
+flowing = """
+Com a Lua em harmonia com Quíron, você tende a lidar com dores emocionais com delicadeza e
+sabedoria. Há facilidade em consolar e em criar ambientes onde as pessoas se sentem à vontade
+para mostrar fragilidades. O desafio é não se esquecer de nutrir a si com a mesma ternura.
+"""
+tense = """
+Com a Lua em tensão com Quíron, as emoções podem reabrir feridas antigas com facilidade.
+Pequenos gestos às vezes despertam sentimentos de rejeição ou desamparo. Ao reconhecer esses
+gatilhos, você desenvolve sensibilidade e cuidado profundos. O desafio é separar o passado do
+presente para viver as relações atuais com mais leveza.
+"""
+
+[moon-lilith]
+conjunction = """
+Com a Lua junto de Lilith, as necessidades emocionais carregam algo de intenso e insubmisso. Você
+tende a recusar formas de cuidado que sufocam e a sentir com uma força que nem sempre cabe nas
+convenções. Há intuição e autenticidade emocional. O desafio é expressar o que sente sem se
+fechar por medo de parecer demais.
+"""
+flowing = """
+Com a Lua em harmonia com Lilith, você tende a acolher as próprias emoções mais selvagens sem
+tanta culpa. Há liberdade para sentir e uma relação honesta com os desejos. O desafio é usar
+essa naturalidade para criar vínculos verdadeiros, e não apenas para afirmar independência.
+"""
+tense = """
+Com a Lua em tensão com Lilith, pode haver conflito entre a necessidade de segurança e o desejo
+de liberdade. Sentimentos fortes, às vezes contraditórios, aparecem sem aviso. Esse atrito pede
+escuta interior. O desafio é não alternar entre dependência e rejeição, e encontrar um jeito de
+cuidar que respeite a sua autonomia.
+"""
+
+[mercury-chiron]
+conjunction = """
+Com Mercúrio junto de Quíron, a mente e a fala carregam uma sensibilidade especial. Pode ter
+havido insegurança sobre aprender ou se expressar. Com o tempo, isso tende a virar talento para
+encontrar palavras que curam, ensinar com paciência ou escrever sobre o que dói. O desafio é
+confiar no próprio raciocínio.
+"""
+flowing = """
+Com Mercúrio em harmonia com Quíron, você tende a falar de temas delicados com clareza e tato.
+Há facilidade em explicar, aconselhar e ajudar outras pessoas a nomear o que sentem. O desafio é
+não se esconder atrás das palavras certas e também mostrar as próprias dúvidas.
+"""
+tense = """
+Com Mercúrio em tensão com Quíron, a comunicação pode tocar feridas antigas, como o medo de que as
+suas ideias não sejam levadas a sério. Às vezes você se cala ou fala demais para se proteger. Ao perceber isso,
+desenvolve escuta e sensibilidade raras. O desafio é se expressar sem precisar provar
+inteligência o tempo todo.
+"""
+
+[mercury-lilith]
+conjunction = """
+Com Mercúrio junto de Lilith, o pensamento e a palavra são livres e provocadores. Você tende a
+dizer o que outros evitam e a questionar ideias aceitas. Há inteligência afiada e originalidade.
+O desafio é perceber quando a franqueza vira agressão e escolher o momento de cada verdade.
+"""
+flowing = """
+Com Mercúrio em harmonia com Lilith, você tende a expressar ideias ousadas com naturalidade e
+graça. Há criatividade intelectual e facilidade em tratar de assuntos considerados tabu. O
+desafio é não usar essa habilidade apenas para chocar e colocá-la a serviço de conversas que
+abram caminhos.
+"""
+tense = """
+Com Mercúrio em tensão com Lilith, pode haver choque entre o que você pensa e o que se permite
+dizer. Às vezes surgem palavras ásperas ou silêncios cheios de revolta. Esse atrito pede
+honestidade e cuidado. O desafio é encontrar uma forma de expressar o que incomoda sem ferir nem
+se calar.
+"""
+
+[venus-chiron]
+conjunction = """
+Com Vênus junto de Quíron, o amor e a autoestima estão ligados a uma ferida sensível. Pode haver
+receio de não merecer afeto ou atração por relações que reabrem dores. Essa união também traz
+uma delicadeza rara e a capacidade de amar com compaixão. O desafio é aprender a receber amor
+sem desconfiança.
+"""
+flowing = """
+Com Vênus em harmonia com Quíron, você tende a oferecer um afeto que acolhe e ajuda a curar. Há
+sensibilidade estética e facilidade em criar beleza a partir da dor. O desafio é não se
+colocar sempre como quem cuida nas relações e permitir que o carinho também chegue até você.
+"""
+tense = """
+Com Vênus em tensão com Quíron, as relações podem despertar inseguranças sobre o próprio valor.
+Às vezes você aceita menos do que merece ou teme rejeição. Ao encarar isso, desenvolve um amor
+mais consciente e generoso. O desafio é reconhecer o próprio valor sem depender da aprovação de
+quem ama.
+"""
+
+[venus-lilith]
+conjunction = """
+Com Vênus junto de Lilith, o desejo e o amor têm uma intensidade magnética. Você tende a recusar
+relações mornas e a viver o afeto do seu jeito, fora dos roteiros. Há charme e sensualidade
+autênticos. O desafio é não confundir intensidade com conflito e permitir que o prazer também
+traga paz.
+"""
+flowing = """
+Com Vênus em harmonia com Lilith, você tende a integrar desejo e afeto com naturalidade. Há
+liberdade para amar e aproveitar a vida sem tanta culpa, e um charme que desperta interesse. O
+desafio é usar essa leveza para construir vínculos profundos, e não apenas encontros passageiros.
+"""
+tense = """
+Com Vênus em tensão com Lilith, pode haver conflito entre o desejo de harmonia e impulsos mais
+intensos. Ciúme, atração pelo proibido ou culpa pelo prazer podem aparecer. Esse atrito pede
+autoconhecimento. O desafio é assumir os próprios desejos com responsabilidade, sem reprimir nem
+se deixar dominar por eles.
+"""
+
+[mars-chiron]
+conjunction = """
+Com Marte junto de Quíron, a ação e a assertividade estão ligadas a uma ferida sensível. Pode
+haver dificuldade em se defender ou reações intensas quando alguém toca o seu ponto
+fraco. Com o tempo, essa união dá coragem para lutar por quem é vulnerável. O desafio é agir sem
+medo da própria força.
+"""
+flowing = """
+Com Marte em harmonia com Quíron, você tende a usar a energia para proteger e curar. Há coragem
+para enfrentar dores, as suas e as dos outros, e disposição para agir quando alguém precisa. O
+desafio é respeitar os próprios limites de energia e não carregar todas as batalhas.
+"""
+tense = """
+Com Marte em tensão com Quíron, a forma de agir pode esbarrar em inseguranças antigas. Às vezes
+a raiva surge como defesa de uma ferida que ninguém vê. Ao entender esse mecanismo, você ganha
+uma força mais consciente. O desafio é afirmar a vontade sem agredir e sem se paralisar.
+"""
+
+[mars-lilith]
+conjunction = """
+Com Marte junto de Lilith, a energia e o desejo são fortes e difíceis de domar. Você tende a agir
+por conta própria e a recusar qualquer forma de submissão. Há coragem, intensidade e capacidade
+de romper limites. O desafio é dirigir essa força para o que importa, sem desperdiçá-la em
+confrontos desnecessários.
+"""
+flowing = """
+Com Marte em harmonia com Lilith, você tende a expressar a vontade e o desejo com naturalidade e
+confiança. Há iniciativa e ousadia para seguir caminhos próprios. O desafio é não subestimar o
+impacto dessa intensidade nas outras pessoas e usá-la com consciência.
+"""
+tense = """
+Com Marte em tensão com Lilith, pode haver choque entre impulsos e a forma como você se permite
+agir. Raiva contida ou explosões inesperadas tendem a aparecer quando a liberdade parece ameaçada.
+Esse atrito pede canais saudáveis para a energia. O desafio é transformar a revolta em ação
+construtiva.
+"""
+
+[jupiter-chiron]
+conjunction = """
+Com Júpiter junto de Quíron, a busca de sentido e a ferida sensível caminham juntas. Pode haver
+desilusões com crenças ou mestres, e também uma fé que nasce da experiência. Essa união tende a
+favorecer vocações ligadas a ensinar, orientar ou curar. O desafio é não prometer mais do que é
+possível entregar.
+"""
+flowing = """
+Com Júpiter em harmonia com Quíron, você tende a encontrar sentido nas próprias dores e a
+compartilhá-lo com generosidade. Há otimismo realista e talento para inspirar quem passa por
+dificuldades. O desafio é não usar a esperança para evitar olhar de perto o que ainda precisa de
+cuidado.
+"""
+tense = """
+Com Júpiter em tensão com Quíron, pode haver oscilação entre excesso de confiança e dúvidas
+profundas. Expectativas grandes demais às vezes reabrem feridas. Ao equilibrar isso, você
+desenvolve uma sabedoria humilde e acolhedora. O desafio é crescer no seu ritmo, sem exigir de si
+saltos impossíveis.
+"""
+
+[jupiter-lilith]
+conjunction = """
+Com Júpiter junto de Lilith, a busca de liberdade se amplia. Você tende a questionar crenças
+tradicionais e a defender uma visão de mundo própria, às vezes ousada. Há entusiasmo e coragem
+filosófica. O desafio é não exagerar na rebeldia e perceber quando a expansão vira excesso.
+"""
+flowing = """
+Com Júpiter em harmonia com Lilith, você tende a viver a independência com otimismo e generosidade.
+Há abertura para experiências diferentes e confiança nos próprios desejos. O desafio é não
+perder o senso de medida e lembrar que liberdade também envolve responsabilidade.
+"""
+tense = """
+Com Júpiter em tensão com Lilith, pode haver conflito entre o que você acredita e o que deseja.
+Às vezes surgem exageros ou cobranças morais sobre os próprios impulsos. Esse atrito pede uma
+ética pessoal, construída com honestidade. O desafio é não julgar a si nem aos outros com
+severidade excessiva.
+"""
+
+[saturn-chiron]
+conjunction = """
+Com Saturno junto de Quíron, a responsabilidade e a ferida sensível estão entrelaçadas. Pode ter
+havido cobranças cedo demais ou a sensação de nunca alcançar o suficiente. Com o tempo, essa união
+dá maturidade e capacidade de ajudar outras pessoas a atravessar dificuldades. O desafio é não
+endurecer diante da dor.
+"""
+flowing = """
+Com Saturno em harmonia com Quíron, você tende a transformar dificuldades em estrutura e
+aprendizado. Há paciência para curar aos poucos e disciplina para construir algo útil a partir da
+experiência. O desafio é não se cobrar a ponto de esquecer o descanso e a gentileza consigo.
+"""
+tense = """
+Com Saturno em tensão com Quíron, limites e inseguranças podem pesar juntos. Às vezes você sente
+que precisa se esforçar o dobro para ter o mesmo reconhecimento. Ao encarar esse peso, desenvolve
+resistência e compaixão. O desafio é aceitar que é possível pedir ajuda e ainda assim ser
+responsável.
+"""
+
+[saturn-lilith]
+conjunction = """
+Com Saturno junto de Lilith, há tensão entre controle e liberdade. Você tende a disciplinar os
+próprios desejos ou, ao contrário, a se rebelar contra qualquer regra. Essa união dá força para
+construir uma autonomia sólida. O desafio é não reprimir o que é vital nem rejeitar toda
+estrutura.
+"""
+flowing = """
+Com Saturno em harmonia com Lilith, você tende a dar forma concreta aos seus desejos de
+independência. Há maturidade para viver de modo próprio sem romper com tudo. O desafio é não
+deixar que a prudência apague a chama que torna a sua vida singular.
+"""
+tense = """
+Com Saturno em tensão com Lilith, pode haver choque entre o dever e o desejo. Às vezes a culpa
+pesa sobre impulsos legítimos, ou a rebeldia surge contra cobranças. Esse atrito pede uma
+negociação interna honesta. O desafio é criar limites que protejam sem aprisionar.
+"""
+
+[uranus-chiron]
+conjunction = """
+Com Urano junto de Quíron, a ferida sensível está ligada à originalidade e à sensação de ser
+diferente. Pode haver rupturas que marcaram cedo a sua vida. Com o tempo, essa união tende a
+trazer ideias novas para lidar com a dor, sua e coletiva. O desafio é não se isolar por medo de
+não caber.
+"""
+flowing = """
+Com Urano em harmonia com Quíron, você tende a encontrar soluções inovadoras para curar e
+ajudar. Há abertura para caminhos alternativos e facilidade em aceitar a diferença. O desafio é
+manter os pés no chão e transformar as boas ideias em ações consistentes.
+"""
+tense = """
+Com Urano em tensão com Quíron, mudanças bruscas podem tocar feridas antigas. Às vezes a
+necessidade de liberdade entra em conflito com a necessidade de cura. Ao integrar as duas coisas,
+você desenvolve uma sensibilidade original. O desafio é não fugir da dor por meio de rupturas
+repentinas.
+"""
+
+[uranus-lilith]
+conjunction = """
+Com Urano junto de Lilith, a necessidade de liberdade é intensa e pouco negociável. Você tende a
+romper com padrões e a viver de forma original, especialmente nos desejos. Há ousadia e visão. O
+desafio é não transformar toda relação ou compromisso em algo do qual precise escapar.
+"""
+flowing = """
+Com Urano em harmonia com Lilith, você tende a expressar a própria singularidade com
+naturalidade. Há criatividade e coragem para experimentar. O desafio é perceber que nem toda
+convenção é prisão e escolher com sabedoria o que vale a pena mudar.
+"""
+tense = """
+Com Urano em tensão com Lilith, pode haver impulsos repentinos de ruptura, sobretudo quando algo
+parece aprisionar você. Esse atrito traz inquietação e também força para se libertar de situações que
+limitam. O desafio é agir com consciência, sem destruir o que ainda tem valor.
+"""
+
+[neptune-chiron]
+conjunction = """
+Com Netuno junto de Quíron, a ferida sensível se mistura à espiritualidade e à imaginação. Pode
+haver tendência a absorver o sofrimento alheio ou a se perder em idealizações. Essa união também
+traz compaixão profunda e dons artísticos ou terapêuticos. O desafio é cuidar dos próprios
+limites.
+"""
+flowing = """
+Com Netuno em harmonia com Quíron, você tende a curar e a consolar por meio da sensibilidade, da
+arte ou da espiritualidade. Há empatia e intuição para perceber dores não ditas. O desafio é não
+se dissolver na dor dos outros e manter uma base concreta para o seu cuidado.
+"""
+tense = """
+Com Netuno em tensão com Quíron, pode haver confusão entre ajudar e se sacrificar, ou ilusões que
+reabrem feridas. Às vezes fica difícil perceber o que é seu e o que é do outro. Ao esclarecer
+isso, você desenvolve uma compaixão mais saudável. O desafio é buscar cura sem fugir da realidade.
+"""
+
+[neptune-lilith]
+conjunction = """
+Com Netuno junto de Lilith, os desejos têm algo de misterioso e sonhador. Você tende a idealizar
+o que está fora do alcance e a viver intensamente no mundo interior. Há imaginação e
+sensibilidade artística. O desafio é distinguir fantasia de realidade e não se perder em ilusões
+sobre si ou sobre o outro.
+"""
+flowing = """
+Com Netuno em harmonia com Lilith, você tende a expressar o lado selvagem por meio da arte, da
+intuição ou da espiritualidade. Há uma sensualidade sutil e uma criatividade fluida. O desafio é
+dar forma concreta a essas inspirações para que não fiquem apenas no sonho.
+"""
+tense = """
+Com Netuno em tensão com Lilith, pode haver confusão sobre os próprios desejos ou tendência a
+escapar quando eles parecem ameaçadores. Às vezes surgem fascínios difíceis de entender. Esse
+atrito pede clareza e cuidado. O desafio é olhar para o que deseja com honestidade, sem culpa e
+sem fantasia.
+"""
+
+[pluto-chiron]
+conjunction = """
+Com Plutão junto de Quíron, a ferida sensível tem uma profundidade transformadora. Pode haver
+experiências intensas de perda ou crise que marcaram a sua história. Essa união tende a dar uma
+força de regeneração notável e capacidade de acompanhar processos difíceis. O desafio é não se
+definir pelas dores vividas.
+"""
+flowing = """
+Com Plutão em harmonia com Quíron, você tende a atravessar crises e sair delas mais consciente.
+Há poder de cura e de transformação, e facilidade em ajudar outras pessoas em momentos de mudança
+radical. O desafio é usar essa força com humildade e respeitar o tempo de cada processo.
+"""
+tense = """
+Com Plutão em tensão com Quíron, feridas profundas podem voltar à tona em momentos de crise. Às
+vezes surgem medos intensos ou a sensação de perder o controle. Ao encarar isso, você conquista
+uma força rara. O desafio é permitir que a transformação aconteça sem resistir com toda a energia.
+"""
+
+[pluto-lilith]
+conjunction = """
+Com Plutão junto de Lilith, o desejo e o poder têm intensidade profunda. Você tende a perceber
+dinâmicas ocultas e a não aceitar relações superficiais. Há magnetismo e força de regeneração. O
+desafio é não usar essa intensidade para controlar e permitir que o desejo também seja leve.
+"""
+flowing = """
+Com Plutão em harmonia com Lilith, você tende a usar a própria intensidade para se transformar e
+se libertar. Há coragem para olhar o que é escondido e força para mudar. O desafio é não
+subestimar o poder que exerce sobre as outras pessoas e usá-lo com ética.
+"""
+tense = """
+Com Plutão em tensão com Lilith, pode haver lutas de poder, ciúme ou desejos obsessivos. Esse
+atrito traz à tona o que estava reprimido, às vezes com força. Ao encará-lo, você ganha
+profundidade e autoconhecimento. O desafio é soltar o controle e não transformar o desejo em
+campo de batalha.
+"""
+
+[ascendant-chiron]
+conjunction = """
+Com Quíron junto do Ascendente, a ferida sensível aparece no modo como você se mostra ao mundo.
+Pode haver insegurança sobre a própria presença ou a sensação de que os outros percebem as suas
+marcas. Essa posição tende a trazer autenticidade e uma presença que acolhe. O desafio é se
+mostrar sem esconder nem exibir as cicatrizes.
+"""
+flowing = """
+Com o Ascendente em harmonia com Quíron, você tende a transmitir uma presença que inspira
+confiança e cuidado. As pessoas costumam se sentir à vontade para falar das próprias dores com
+você. O desafio é não assumir sempre o papel de quem ajuda e mostrar também as suas necessidades.
+"""
+tense = """
+Com o Ascendente em tensão com Quíron, a forma como você se apresenta pode despertar
+inseguranças antigas. Às vezes você se protege por trás de uma imagem que não é a sua. Ao
+perceber isso, desenvolve uma presença mais verdadeira. O desafio é aceitar a sua forma de
+estar no mundo, com fragilidades e tudo.
+"""
+
+[ascendant-lilith]
+conjunction = """
+Com Lilith junto do Ascendente, a sua presença tem algo de intenso e difícil de enquadrar. Você
+tende a despertar fascínio ou estranhamento e a recusar a imagem que esperam. Há magnetismo e
+autenticidade. O desafio é não viver em reação ao olhar dos outros e assumir a própria forma de
+ser com serenidade.
+"""
+flowing = """
+Com o Ascendente em harmonia com Lilith, você tende a expressar a própria singularidade com
+naturalidade. Há charme e coragem para ser diferente sem precisar brigar por isso. O desafio é
+manter essa liberdade também quando o ambiente pede conformidade.
+"""
+tense = """
+Com o Ascendente em tensão com Lilith, pode haver conflito entre a imagem que você mostra e
+desejos que ficam guardados. Às vezes a rebeldia aparece de forma inesperada. Esse atrito pede
+integração. O desafio é deixar que o lado indomável faça parte da sua presença sem precisar
+explodir.
+"""
+
+[mc-chiron]
+conjunction = """
+Com Quíron junto do Meio do Céu, a ferida sensível está ligada à vocação e à imagem pública.
+Pode haver medo de falhar diante dos outros ou dúvidas sobre o próprio lugar no mundo. Essa
+posição tende a favorecer carreiras ligadas a curar, ensinar ou orientar. O desafio é aceitar
+que a sua história faz parte do seu valor profissional.
+"""
+flowing = """
+Com o Meio do Céu em harmonia com Quíron, você tende a encontrar na carreira um modo de
+transformar a experiência em ajuda. Há reconhecimento pela sensibilidade e pela capacidade de
+cuidar. O desafio é não deixar que o trabalho se torne a única forma de lidar com as próprias
+feridas.
+"""
+tense = """
+Com o Meio do Céu em tensão com Quíron, as metas profissionais podem tocar inseguranças antigas.
+Às vezes você duvida da própria competência mesmo diante de resultados. Ao trabalhar isso,
+desenvolve uma autoridade mais humana. O desafio é buscar reconhecimento sem depender dele para
+se sentir em paz.
+"""
+
+[mc-lilith]
+conjunction = """
+Com Lilith junto do Meio do Céu, a vocação e a imagem pública pedem autonomia. Você tende a
+seguir caminhos profissionais fora do comum e a recusar hierarquias sem sentido. Há ousadia e
+originalidade. O desafio é construir reconhecimento sem entrar em choque permanente com quem tem
+poder.
+"""
+flowing = """
+Com o Meio do Céu em harmonia com Lilith, você tende a expressar a própria independência na
+carreira com naturalidade. Há espaço para a originalidade ser reconhecida. O desafio é não se
+acomodar e continuar honrando o lado insubmisso que dá força à sua vocação.
+"""
+tense = """
+Com o Meio do Céu em tensão com Lilith, pode haver conflito entre ambição e liberdade. Às vezes
+você se rebela contra as próprias metas ou contra quem as cobra. Esse atrito pede clareza sobre
+o que você realmente quer. O desafio é encontrar uma vocação que respeite a sua autonomia.
+"""

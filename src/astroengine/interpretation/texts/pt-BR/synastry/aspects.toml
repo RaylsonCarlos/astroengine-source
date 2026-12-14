@@ -1,0 +1,968 @@
+# Sinastria: aspecto entre um planeta de cada pessoa, Sol a Plutão, pares sem ordem (o mesmo texto
+# serve para as duas pessoas sentidos), por família (ADR-0048): conjunção; harmônicos (sextil, trígono);
+# tensos (quadratura, oposição). Textos originais; rascunho aguardando revisão. Falam com o par
+# por "vocês" e servem a qualquer tipo de relação: amor, amizade, família, trabalho.
+
+[sun-sun]
+conjunction = """
+Com o Sol de cada um no mesmo ponto do zodíaco, vocês tendem a se reconhecer com facilidade: há
+objetivos parecidos e um jeito semelhante de buscar vitalidade. A sensação de afinidade costuma
+ser imediata. O desafio é dar espaço à individualidade de cada um, para que a semelhança não vire
+competição por quem brilha mais nem leve as duas pessoas a repetir os mesmos pontos cegos.
+"""
+flowing = """
+Com os Sóis de vocês em harmonia, as identidades tendem a se apoiar. Cada um costuma admirar o
+jeito do outro de viver e encontrar estímulo nele, sem precisar abrir mão do próprio caminho.
+Há cooperação natural e respeito pelas diferenças. O desafio é não se acomodar nessa facilidade e
+continuar investindo em projetos que façam a relação crescer.
+"""
+tense = """
+Com os Sóis de vocês em tensão, as vontades podem puxar para lados diferentes. Cada pessoa tende a
+ter metas e ritmos próprios, e o encontro pode gerar atrito ou disputa por espaço. Esse contraste
+também estimula: cada um aprende com a força do outro. O desafio é negociar prioridades e
+reconhecer que as duas formas de brilhar são legítimas.
+"""
+
+[sun-moon]
+conjunction = """
+Com o Sol de uma pessoa sobre a Lua da outra, há uma ligação clássica de complementaridade: quem
+tem o Sol tende a iluminar e incentivar, e quem tem a Lua tende a acolher e nutrir. Vocês costumam
+sentir que se entendem num nível profundo. O desafio é que os papéis não se cristalizem e que as
+duas pessoas possam cuidar e serem incentivadas em igual medida.
+"""
+flowing = """
+Com o Sol de uma pessoa em harmonia com a Lua da outra, a vontade de um e as emoções do outro
+tendem a se encaixar com naturalidade. Há conforto, apoio mútuo e uma sensação de lar na
+convivência. O desafio é não tomar essa harmonia como garantida e manter a atenção às mudanças de
+humor e de rumo de cada um.
+"""
+tense = """
+Com o Sol de uma pessoa em tensão com a Lua da outra, o que um quer e o que o outro precisa
+podem entrar em choque. Quem tem o Sol pode parecer pouco sensível; quem tem a Lua pode sentir falta
+de atenção. O desafio é transformar o atrito em conversa honesta sobre necessidades, o que tende
+a amadurecer muito o vínculo.
+"""
+
+[sun-mercury]
+conjunction = """
+Com o Sol de uma pessoa sobre o Mercúrio da outra, as conversas tendem a ser vivas e
+estimulantes. Quem tem Mercúrio costuma compreender e traduzir bem as ideias de quem tem o Sol,
+que por sua vez inspira o pensamento do outro. O desafio é ouvir de verdade, sem que um fale
+sempre e o outro apenas acompanhe.
+"""
+flowing = """
+Com o Sol de uma pessoa em harmonia com o Mercúrio da outra, há facilidade de diálogo e de troca
+de ideias. Vocês tendem a planejar bem juntos, aprender um com o outro e resolver problemas com
+clareza. O desafio é levar essa boa comunicação também para os assuntos emocionais, e não apenas
+para os práticos.
+"""
+tense = """
+Com o Sol de uma pessoa em tensão com o Mercúrio da outra, as conversas podem gerar
+mal-entendidos ou discordâncias frequentes. Um pode achar o outro crítico demais, ou pouco atento
+ao que diz. O desafio é ter paciência para explicar e confirmar o que foi entendido, transformando
+a diferença de pontos de vista em aprendizado.
+"""
+
+[sun-venus]
+conjunction = """
+Com o Sol de uma pessoa sobre a Vênus da outra, há simpatia, admiração e prazer na companhia. Quem
+tem Vênus tende a valorizar e embelezar a presença de quem tem o Sol, que sente apreço. Em
+relações amorosas é uma ligação de afeto; em outras, de afinidade. O desafio é que a gentileza não
+evite as conversas difíceis.
+"""
+flowing = """
+Com o Sol de uma pessoa em harmonia com a Vênus da outra, a convivência tende a ser agradável e
+afetuosa. Vocês costumam compartilhar gostos, apreciar momentos juntos e expressar carinho com
+facilidade. O desafio é não deixar a relação se apoiar apenas no prazer e construir também
+compromisso e profundidade.
+"""
+tense = """
+Com o Sol de uma pessoa em tensão com a Vênus da outra, há atração e também diferenças de gosto e
+de valores. Um pode querer mais atenção ou mais harmonia do que o outro oferece. O desafio é
+reconhecer as diferenças sem tentar mudar o outro e encontrar formas de afeto que façam sentido
+para as duas pessoas.
+"""
+
+[sun-mars]
+conjunction = """
+Com o Sol de uma pessoa sobre o Marte da outra, a energia entre vocês é intensa e estimulante. Há
+iniciativa, coragem e vontade de fazer coisas juntos, além de atração em relações amorosas. O
+desafio é que a intensidade não vire competição ou briga por liderança, e que a força de um não
+atropele a do outro.
+"""
+flowing = """
+Com o Sol de uma pessoa em harmonia com o Marte da outra, vocês tendem a se motivar mutuamente.
+Projetos em comum ganham energia, e há disposição para enfrentar desafios lado a lado. O desafio é
+manter o equilíbrio entre agir e ouvir, para que o ritmo de um não imponha a direção ao outro.
+"""
+tense = """
+Com o Sol de uma pessoa em tensão com o Marte da outra, a convivência pode gerar atritos e
+disputas. Há energia de sobra, que pode virar discussão ou impaciência. Bem canalizada, essa força
+leva vocês a crescer. O desafio é aprender a discordar sem ferir e a dividir a liderança.
+"""
+
+[sun-jupiter]
+conjunction = """
+Com o Sol de uma pessoa sobre o Júpiter da outra, há otimismo, generosidade e incentivo. Quem tem
+Júpiter tende a acreditar no potencial de quem tem o Sol, que encontra estímulo para crescer. Vocês
+costumam ampliar os horizontes um do outro. O desafio é não exagerar nas promessas nem nos
+excessos de confiança.
+"""
+flowing = """
+Com o Sol de uma pessoa em harmonia com o Júpiter da outra, a relação tende a ser leve, generosa e
+cheia de bom humor. Vocês costumam apoiar os planos um do outro, viajar, estudar ou sonhar juntos.
+O desafio é não se acomodar e transformar o entusiasmo em realizações concretas.
+"""
+tense = """
+Com o Sol de uma pessoa em tensão com o Júpiter da outra, há entusiasmo, mas também exageros e
+expectativas diferentes. Um pode prometer mais do que entrega, ou cobrar mais do que o outro pode
+dar. O desafio é alinhar expectativas, manter o senso de medida e respeitar as crenças de cada um.
+"""
+
+[sun-saturn]
+conjunction = """
+Com o Sol de uma pessoa sobre o Saturno da outra, há uma ligação séria e duradoura. Quem tem
+Saturno tende a oferecer estrutura e responsabilidade; quem tem o Sol pode sentir apoio ou, às
+vezes, limitação. É um vínculo que costuma resistir ao tempo. O desafio é que a orientação não
+vire cobrança e que haja espaço para leveza.
+"""
+flowing = """
+Com o Sol de uma pessoa em harmonia com o Saturno da outra, a relação tende a ter estabilidade e
+lealdade. Vocês podem construir juntos com paciência e confiança. O desafio é não deixar que a
+seriedade apague o prazer e reservar espaço para a espontaneidade e a diversão.
+"""
+tense = """
+Com o Sol de uma pessoa em tensão com o Saturno da outra, pode haver sensação de crítica,
+restrição ou peso. Quem tem o Sol pode sentir falta de
+reconhecimento; quem tem Saturno pode sentir
+que precisa controlar. O desafio é transformar a exigência em apoio e reconhecer o valor do outro
+com generosidade.
+"""
+
+[sun-uranus]
+conjunction = """
+Com o Sol de uma pessoa sobre o Urano da outra, há eletricidade, surpresa e estímulo à
+originalidade. Quem tem Urano tende a despertar quem tem o Sol para novas possibilidades. A
+relação costuma ser marcante. O desafio é lidar com a imprevisibilidade e equilibrar liberdade e
+compromisso.
+"""
+flowing = """
+Com o Sol de uma pessoa em harmonia com o Urano da outra, vocês tendem a estimular a
+autenticidade um do outro. Há espaço para ser quem é e liberdade dentro do vínculo. O desafio é
+dar continuidade aos projetos em comum, sem que a busca de novidade enfraqueça a constância.
+"""
+tense = """
+Com o Sol de uma pessoa em tensão com o Urano da outra, pode haver instabilidade e mudanças
+bruscas na relação. Um pode querer mais liberdade do que o outro aceita. O desafio é conversar
+sobre espaço e independência, sem rupturas impulsivas, e aceitar que o vínculo pode ser vivo sem
+ser previsível.
+"""
+
+[sun-neptune]
+conjunction = """
+Com o Sol de uma pessoa sobre o Netuno da outra, há encanto, inspiração e sensibilidade. Quem tem
+Netuno tende a idealizar quem tem o Sol, e a relação pode ter algo de mágico. O desafio é
+enxergar a pessoa real por trás da imagem, evitando decepções e promessas vagas.
+"""
+flowing = """
+Com o Sol de uma pessoa em harmonia com o Netuno da outra, a relação tende a ter compaixão,
+sensibilidade e inspiração mútua. Vocês podem compartilhar arte, espiritualidade ou sonhos. O
+desafio é dar forma concreta a esses sonhos e manter a clareza nos acordos práticos.
+"""
+tense = """
+Com o Sol de uma pessoa em tensão com o Netuno da outra, pode haver confusão, idealização ou
+mal-entendidos. Pode surgir a sensação de incompreensão ou de engano sem que haja má intenção. O
+desafio é comunicar com clareza, conferir expectativas e cultivar confiança sem ilusões.
+"""
+
+[sun-pluto]
+conjunction = """
+Com o Sol de uma pessoa sobre o Plutão da outra, a relação é intensa e transformadora. Quem tem
+Plutão tende a exercer forte influência sobre quem tem o Sol, despertando mudanças profundas. O
+desafio é que essa força seja usada para fortalecer, não para controlar, e que haja respeito pela
+autonomia de cada um.
+"""
+flowing = """
+Com o Sol de uma pessoa em harmonia com o Plutão da outra, há profundidade e capacidade de
+transformação mútua. Vocês tendem a se fortalecer em momentos difíceis. O desafio é manter a
+leveza no dia a dia e usar a intensidade como apoio, não como peso.
+"""
+tense = """
+Com o Sol de uma pessoa em tensão com o Plutão da outra, podem surgir lutas de poder e
+sentimentos intensos. Um pode sentir que o outro tenta controlar ou mudar a sua essência. O desafio é
+reconhecer as dinâmicas de poder, falar sobre elas e transformar a intensidade em crescimento.
+"""
+
+[moon-moon]
+conjunction = """
+Com as Luas de vocês juntas, as necessidades emocionais tendem a ser muito parecidas. Há
+compreensão instintiva, conforto e sensação de familiaridade. O desafio é que, nos momentos
+difíceis, as duas pessoas podem reagir da mesma forma e amplificar o humor um do outro; cultivar
+diferentes formas de apoio ajuda a manter o equilíbrio.
+"""
+flowing = """
+Com as Luas de vocês em harmonia, a convivência emocional tende a ser tranquila. Vocês costumam
+entender as necessidades um do outro e criar rotinas que fazem bem às duas pessoas. O desafio é não
+evitar conflitos para preservar o conforto e falar também do que incomoda.
+"""
+tense = """
+Com as Luas de vocês em tensão, as formas de sentir e de buscar conforto podem ser bem
+diferentes. O que acalma um pode incomodar o outro. O desafio é aprender a linguagem emocional de
+cada um, respeitar os ritmos diferentes e construir acordos para a convivência diária.
+"""
+
+[moon-mercury]
+conjunction = """
+Com a Lua de uma pessoa sobre o Mercúrio da outra, há facilidade para conversar sobre
+sentimentos. Quem tem Mercúrio tende a ajudar quem tem a Lua a nomear o que sente, e quem tem a
+Lua traz sensibilidade às ideias do outro. O desafio é não racionalizar demais as emoções nem
+levar as palavras para o lado pessoal.
+"""
+flowing = """
+Com a Lua de uma pessoa em harmonia com o Mercúrio da outra, vocês tendem a se comunicar com
+empatia. Há conversas confortáveis e facilidade para resolver questões do cotidiano. O desafio é
+aprofundar o diálogo também nos temas delicados, sem ficar apenas no superficial.
+"""
+tense = """
+Com a Lua de uma pessoa em tensão com o Mercúrio da outra, pode haver descompasso entre emoção e
+razão. Um lado pode parecer distante e o outro, sensível demais. O desafio é
+escutar com paciência e escolher palavras com cuidado.
+"""
+
+[moon-venus]
+conjunction = """
+Com a Lua de uma pessoa sobre a Vênus da outra, há ternura, carinho e uma sensação de acolhimento
+mútuo. A convivência tende a ser doce, e o afeto se expressa com facilidade. O desafio é que a
+busca de harmonia não impeça vocês de tratar dos conflitos e das diferenças que também existem.
+"""
+flowing = """
+Com a Lua de uma pessoa em harmonia com a Vênus da outra, o afeto e o conforto caminham juntos.
+Vocês tendem a criar um ambiente agradável e a cuidar um do outro com delicadeza. O desafio é não
+se acomodar na zona de conforto e continuar renovando o vínculo.
+"""
+tense = """
+Com a Lua de uma pessoa em tensão com a Vênus da outra, as formas de demonstrar e receber afeto
+podem ser diferentes. Um pode querer mais proximidade, o outro mais leveza. O desafio é conversar
+sobre o que cada um precisa para sentir carinho e encontrar um meio-termo.
+"""
+
+[moon-mars]
+conjunction = """
+Com a Lua de uma pessoa sobre o Marte da outra, há intensidade emocional e atração. Quem tem Marte
+tende a estimular as emoções de quem tem a Lua, às vezes com impulsividade. O desafio é cuidar
+para que a energia não fira a sensibilidade do outro e transformar a paixão em proteção.
+"""
+flowing = """
+Com a Lua de uma pessoa em harmonia com o Marte da outra, emoção e ação se apoiam. Vocês tendem a
+se proteger mutuamente e a agir juntos quando é preciso. O desafio é manter a gentileza mesmo
+quando a energia está alta e respeitar o tempo emocional de cada um.
+"""
+tense = """
+Com a Lua de uma pessoa em tensão com o Marte da outra, as reações podem ser intensas e gerar
+discussões. Quem tem a Lua pode sentir agressão; quem tem Marte pode sentir um freio. O
+desafio é esfriar a cabeça antes de reagir e falar das emoções sem acusação.
+"""
+
+[moon-jupiter]
+conjunction = """
+Com a Lua de uma pessoa sobre o Júpiter da outra, há generosidade emocional e otimismo. Quem tem
+Júpiter tende a fazer quem tem a Lua sentir proteção e encorajamento. O desafio é não exagerar
+nas promessas de apoio nem buscar conforto em excessos compartilhados.
+"""
+flowing = """
+Com a Lua de uma pessoa em harmonia com o Júpiter da outra, a convivência tende a ser alegre e
+acolhedora. Há fé mútua e facilidade em celebrar juntos. O desafio é manter os pés no chão e
+transformar o bom humor em apoio concreto nos momentos difíceis.
+"""
+tense = """
+Com a Lua de uma pessoa em tensão com o Júpiter da outra, as expectativas emocionais podem ser
+diferentes. Um pode querer mais do que o outro consegue oferecer, ou exagerar nas reações. O
+desafio é alinhar expectativas e cuidar para que a generosidade tenha limites saudáveis.
+"""
+
+[moon-saturn]
+conjunction = """
+Com a Lua de uma pessoa sobre o Saturno da outra, há um vínculo de lealdade e responsabilidade.
+Quem tem Saturno tende a oferecer segurança, mas pode parecer distante para quem tem a Lua. É uma
+ligação que costuma durar. O desafio é expressar afeto de forma clara e não deixar que a cautela
+sufoque a ternura.
+"""
+flowing = """
+Com a Lua de uma pessoa em harmonia com o Saturno da outra, há estabilidade emocional e
+compromisso. Vocês tendem a construir uma convivência segura e confiável. O desafio é cultivar
+também a espontaneidade e o carinho, para que a relação não se torne apenas dever.
+"""
+tense = """
+Com a Lua de uma pessoa em tensão com o Saturno da outra, pode haver sensação de frieza, crítica
+ou distância emocional. Quem tem a Lua pode sentir falta de acolhimento. O desafio é demonstrar
+cuidado de formas concretas e conversar sobre medos e necessidades com paciência.
+"""
+
+[moon-uranus]
+conjunction = """
+Com a Lua de uma pessoa sobre o Urano da outra, há surpresa e estímulo emocional. Quem tem Urano
+tende a trazer novidade à vida de quem tem a Lua, mas também instabilidade. O desafio é
+equilibrar a necessidade de segurança de um com a necessidade de liberdade do outro.
+"""
+flowing = """
+Com a Lua de uma pessoa em harmonia com o Urano da outra, há liberdade emocional e abertura para
+o novo. Vocês tendem a respeitar o espaço um do outro. O desafio é cultivar também a
+proximidade e a constância, para que o vínculo tenha raízes.
+"""
+tense = """
+Com a Lua de uma pessoa em tensão com o Urano da outra, a relação pode ter altos e baixos
+emocionais. Um pode precisar de previsibilidade enquanto o outro busca mudança. O desafio é criar
+acordos que deem segurança sem aprisionar.
+"""
+
+[moon-neptune]
+conjunction = """
+Com a Lua de uma pessoa sobre o Netuno da outra, há uma ligação emocional sensível e quase
+intuitiva. Vocês tendem a perceber os sentimentos um do outro sem palavras. O desafio é manter
+limites saudáveis e não idealizar o vínculo, cuidando da clareza nas necessidades de cada um.
+"""
+flowing = """
+Com a Lua de uma pessoa em harmonia com o Netuno da outra, há compaixão, ternura e imaginação
+compartilhada. A relação pode ser um refúgio para as duas pessoas. O desafio é não fugir juntos da
+realidade e trazer os sonhos para a vida prática.
+"""
+tense = """
+Com a Lua de uma pessoa em tensão com o Netuno da outra, pode haver confusão emocional ou
+expectativas não ditas. Pode surgir decepção sem que se saiba explicar por quê. O desafio é
+falar abertamente sobre necessidades e conferir o que foi entendido.
+"""
+
+[moon-pluto]
+conjunction = """
+Com a Lua de uma pessoa sobre o Plutão da outra, a ligação emocional é intensa e profunda. Quem
+tem Plutão tende a despertar emoções fortes em quem tem a Lua. O desafio é evitar o controle e o
+ciúme, transformando a intensidade em cuidado e confiança mútua.
+"""
+flowing = """
+Com a Lua de uma pessoa em harmonia com o Plutão da outra, há profundidade emocional e capacidade
+de cura mútua. Vocês tendem a se apoiar nas crises. O desafio é manter a leveza no cotidiano e
+não transformar tudo em questão profunda.
+"""
+tense = """
+Com a Lua de uma pessoa em tensão com o Plutão da outra, podem surgir dinâmicas de controle, ciúme
+ou manipulação emocional. As emoções podem ganhar um peso maior do que a situação pede. O desafio é
+reconhecer esses padrões, buscar diálogo honesto e respeitar a autonomia emocional de cada um.
+"""
+
+[mercury-mercury]
+conjunction = """
+Com os Mercúrios de vocês juntos, o jeito de pensar e de falar tende a ser muito parecido. As
+conversas fluem, as piadas são entendidas de primeira e há prazer em trocar ideias. O desafio é
+não se fechar num mesmo ponto de vista e buscar, de vez em quando, opiniões diferentes que
+enriqueçam o diálogo.
+"""
+flowing = """
+Com os Mercúrios de vocês em harmonia, a comunicação tende a ser fácil e produtiva. Vocês
+costumam se entender bem, planejar juntos e aprender um com o outro. O desafio é não ficar só nas
+palavras e levar as boas ideias para a prática, dividindo também as tarefas concretas.
+"""
+tense = """
+Com os Mercúrios de vocês em tensão, as formas de pensar e de se expressar podem ser bem
+diferentes. Discussões e mal-entendidos tendem a aparecer, mas também debates estimulantes. O
+desafio é ouvir antes de responder e aceitar que há mais de uma maneira de chegar a uma conclusão.
+"""
+
+[mercury-venus]
+conjunction = """
+Com o Mercúrio de uma pessoa sobre a Vênus da outra, há gentileza nas palavras e prazer em
+conversar. Elogios e gestos delicados aparecem com naturalidade, e vocês podem compartilhar
+interesses artísticos. O desafio é não evitar temas difíceis só para manter o clima agradável.
+"""
+flowing = """
+Com o Mercúrio de uma pessoa em harmonia com a Vênus da outra, a comunicação tende a ser
+afetuosa e diplomática. Vocês costumam negociar com facilidade e encontrar soluções que agradam
+às duas pessoas. O desafio é manter a sinceridade mesmo quando a verdade é menos simpática.
+"""
+tense = """
+Com o Mercúrio de uma pessoa em tensão com a Vênus da outra, pode haver diferenças entre o que se
+diz e o que se sente. Uma palavra mais seca pode magoar, ou a busca de harmonia pode esconder
+desacordos. O desafio é falar com franqueza e carinho ao mesmo tempo.
+"""
+
+[mercury-mars]
+conjunction = """
+Com o Mercúrio de uma pessoa sobre o Marte da outra, as conversas tendem a ser rápidas, diretas e
+estimulantes. Há energia para debater e decidir. O desafio é que os debates não virem brigas e
+que a franqueza de um não soe como ataque para o outro.
+"""
+flowing = """
+Com o Mercúrio de uma pessoa em harmonia com o Marte da outra, ideias e ações se encaixam. Vocês
+tendem a transformar planos em realidade com agilidade e a resolver problemas juntos. O desafio
+é não atropelar etapas na pressa de concluir e reservar tempo para reflexão.
+"""
+tense = """
+Com o Mercúrio de uma pessoa em tensão com o Marte da outra, as discussões podem esquentar com
+facilidade. Palavras impulsivas tendem a gerar atritos. O desafio é esperar a raiva baixar antes
+de falar e lembrar que é possível discordar sem ferir.
+"""
+
+[mercury-jupiter]
+conjunction = """
+Com o Mercúrio de uma pessoa sobre o Júpiter da outra, as conversas ampliam horizontes. Quem tem
+Júpiter tende a inspirar as ideias de quem tem Mercúrio, e o diálogo costuma ser otimista e
+educativo. O desafio é não exagerar nas promessas e conferir os detalhes dos planos.
+"""
+flowing = """
+Com o Mercúrio de uma pessoa em harmonia com o Júpiter da outra, há facilidade para aprender,
+ensinar e planejar juntos. Vocês tendem a se incentivar em estudos e viagens. O desafio é dar
+seguimento aos planos com disciplina, para que não fiquem apenas no entusiasmo.
+"""
+tense = """
+Com o Mercúrio de uma pessoa em tensão com o Júpiter da outra, pode haver choques entre detalhes e
+visão geral, ou entre opiniões e crenças. O desafio é respeitar as convicções de cada um e
+equilibrar o otimismo de um com o senso crítico do outro.
+"""
+
+[mercury-saturn]
+conjunction = """
+Com o Mercúrio de uma pessoa sobre o Saturno da outra, há seriedade e método na comunicação.
+Quem tem Saturno tende a dar estrutura às ideias de quem tem Mercúrio, mas pode soar crítico. O
+desafio é que a orientação seja construtiva e que haja espaço para pensar em voz alta sem medo de
+errar.
+"""
+flowing = """
+Com o Mercúrio de uma pessoa em harmonia com o Saturno da outra, vocês tendem a planejar com
+responsabilidade e a cumprir o que combinam. Há confiança na palavra dada. O desafio é não deixar
+que a praticidade torne as conversas secas e encontrar espaço para o humor.
+"""
+tense = """
+Com o Mercúrio de uma pessoa em tensão com o Saturno da outra, pode haver sensação de crítica ou
+de bloqueio na comunicação. Um pode se calar por medo do julgamento do outro. O desafio é criar um
+ambiente seguro para o diálogo e oferecer apoio em vez de correção.
+"""
+
+[mercury-uranus]
+conjunction = """
+Com o Mercúrio de uma pessoa sobre o Urano da outra, as conversas são estimulantes e cheias de
+ideias novas. Quem tem Urano tende a sacudir o pensamento de quem tem Mercúrio. O desafio é
+organizar tantas ideias e não interromper o raciocínio um do outro.
+"""
+flowing = """
+Com o Mercúrio de uma pessoa em harmonia com o Urano da outra, há criatividade intelectual e
+abertura para o diferente. Vocês tendem a inventar soluções e a aprender coisas novas juntos. O
+desafio é dar continuidade às ideias e levá-las até a prática.
+"""
+tense = """
+Com o Mercúrio de uma pessoa em tensão com o Urano da outra, pode haver impaciência e mudanças
+bruscas de opinião. Conversas podem acabar de repente. O desafio é ouvir até o fim e aceitar que
+as ideias de cada um têm valor, mesmo quando parecem estranhas.
+"""
+
+[mercury-neptune]
+conjunction = """
+Com o Mercúrio de uma pessoa sobre o Netuno da outra, há comunicação intuitiva e poética. Vocês
+podem compartilhar sonhos e imaginação com facilidade. A intuição costuma completar o que as
+palavras não dizem. O desafio é conferir combinados práticos, porque informações podem se perder ou
+ser mal interpretadas.
+"""
+flowing = """
+Com o Mercúrio de uma pessoa em harmonia com o Netuno da outra, a conversa tende a ter
+sensibilidade e inspiração. Há facilidade para falar de sentimentos, arte e espiritualidade. O
+desafio é manter a clareza quando é preciso decidir algo concreto.
+"""
+tense = """
+Com o Mercúrio de uma pessoa em tensão com o Netuno da outra, podem surgir mal-entendidos,
+promessas vagas ou omissões. Às vezes cada pessoa entende o que quer ouvir, e não o que foi dito. O
+desafio é registrar acordos, perguntar quando houver dúvida e cultivar a honestidade mesmo nos
+detalhes.
+"""
+
+[mercury-pluto]
+conjunction = """
+Com o Mercúrio de uma pessoa sobre o Plutão da outra, as conversas tendem a ser profundas e
+reveladoras. Quem tem Plutão pode influenciar fortemente o pensamento de quem tem Mercúrio. O
+desafio é que a persuasão respeite a liberdade de opinião e que segredos não virem instrumento de
+poder.
+"""
+flowing = """
+Com o Mercúrio de uma pessoa em harmonia com o Plutão da outra, vocês tendem a ir ao fundo das
+questões juntos. Há capacidade de investigar, pesquisar e transformar ideias. O desafio é manter a
+leveza nas conversas do dia a dia.
+"""
+tense = """
+Com o Mercúrio de uma pessoa em tensão com o Plutão da outra, as conversas podem virar disputas de
+poder. Um pode sentir que o outro quer controlar o que pensa. O desafio é debater com respeito e
+perceber quando a insistência se torna pressão.
+"""
+
+[venus-venus]
+conjunction = """
+Com as Vênus de vocês juntas, os gostos e as formas de demonstrar afeto tendem a ser parecidos.
+Há prazer em fazer as mesmas coisas e facilidade para agradar um ao outro. O desafio é que a
+afinidade não leve à acomodação e que haja espaço para novas experiências.
+"""
+flowing = """
+Com as Vênus de vocês em harmonia, a convivência tende a ser agradável e afetuosa. Vocês costumam
+valorizar coisas parecidas e expressar carinho de formas compatíveis. Vocês costumam saber o que
+faz o outro feliz. O desafio é manter o encanto vivo com pequenas surpresas e atenção cotidiana.
+"""
+tense = """
+Com as Vênus de vocês em tensão, os gostos e as formas de amar podem ser diferentes. O que agrada
+um pode não agradar o outro. O desafio é aprender a linguagem afetiva de cada um e encontrar
+prazeres em comum sem exigir que o outro mude.
+"""
+
+[venus-mars]
+conjunction = """
+Com a Vênus de uma pessoa sobre o Marte da outra, há uma atração clássica, que em relações
+amorosas costuma ser forte e, em outras, se traduz em parceria criativa. Quem tem Marte tende a
+tomar a iniciativa, e quem tem Vênus a acolhê-la. O desafio é equilibrar desejo e delicadeza,
+respeitando o ritmo de cada um.
+"""
+flowing = """
+Com a Vênus de uma pessoa em harmonia com o Marte da outra, afeto e desejo se encontram com
+naturalidade. Há química, cooperação e prazer em agir juntos. O desafio é manter a atenção um ao
+outro com o passar do tempo, para que a chama não se apague por descuido.
+"""
+tense = """
+Com a Vênus de uma pessoa em tensão com o Marte da outra, há atração e também atrito. Os ritmos
+de aproximação podem ser diferentes, gerando frustração ou provocações. O desafio é conversar
+sobre desejos e limites e transformar a tensão em criatividade.
+"""
+
+[venus-jupiter]
+conjunction = """
+Com a Vênus de uma pessoa sobre o Júpiter da outra, há generosidade, alegria e afeto abundante.
+Vocês tendem a se fazer bem e a celebrar a vida juntos. O desafio é não exagerar nos prazeres e
+nos gastos compartilhados.
+"""
+flowing = """
+Com a Vênus de uma pessoa em harmonia com o Júpiter da outra, a relação tende a ser leve, otimista
+e carinhosa. Há facilidade para perdoar e para crescer juntos. O desafio é investir também nas
+responsabilidades do vínculo, não apenas na diversão.
+"""
+tense = """
+Com a Vênus de uma pessoa em tensão com o Júpiter da outra, pode haver excessos ou expectativas
+desencontradas sobre afeto e dinheiro. A vontade de agradar pode passar do ponto. O desafio é
+estabelecer acordos claros e manter o senso de medida, sem perder a generosidade.
+"""
+
+[venus-saturn]
+conjunction = """
+Com a Vênus de uma pessoa sobre o Saturno da outra, há um vínculo sério, leal e duradouro. Quem
+tem Saturno oferece estabilidade, mas pode conter o carinho. O desafio é que o compromisso não
+apague a ternura e que o afeto seja expresso com clareza.
+"""
+flowing = """
+Com a Vênus de uma pessoa em harmonia com o Saturno da outra, o afeto encontra estrutura. Vocês
+tendem a construir uma relação estável e confiável ao longo do tempo. O desafio é cultivar a
+leveza e o romance dentro da seriedade.
+"""
+tense = """
+Com a Vênus de uma pessoa em tensão com o Saturno da outra, pode haver sensação de frieza,
+rejeição ou cobrança no afeto. O desafio é expressar carinho de forma concreta, falar sobre os
+medos e reconhecer o valor do outro com generosidade.
+"""
+
+[venus-uranus]
+conjunction = """
+Com a Vênus de uma pessoa sobre o Urano da outra, há encanto imediato e um toque de imprevisto. A
+relação tende a ser estimulante e diferente do habitual. O desafio é dar estabilidade ao vínculo
+sem sufocar a liberdade que o torna especial.
+"""
+flowing = """
+Com a Vênus de uma pessoa em harmonia com o Urano da outra, há afeto com liberdade. Vocês tendem a
+respeitar o espaço um do outro e a renovar a relação com experiências novas. O desafio é cultivar
+também a constância.
+"""
+tense = """
+Com a Vênus de uma pessoa em tensão com o Urano da outra, o afeto pode oscilar entre aproximação e
+distância. Um pode querer mais compromisso do que o outro aceita. O desafio é conversar sobre
+liberdade e intimidade com honestidade.
+"""
+
+[venus-neptune]
+conjunction = """
+Com a Vênus de uma pessoa sobre o Netuno da outra, há romantismo, sensibilidade e encanto. A
+relação pode parecer saída de um sonho. Há delicadeza, arte e muita ternura na convivência. O
+desafio é enxergar a pessoa real, evitando idealizações que levem a decepções.
+"""
+flowing = """
+Com a Vênus de uma pessoa em harmonia com o Netuno da outra, há ternura, compaixão e sensibilidade
+artística compartilhada. Vocês tendem a criar momentos de beleza juntos. A gentileza costuma ser
+mútua e espontânea. O desafio é manter os pés no chão nos assuntos práticos.
+"""
+tense = """
+Com a Vênus de uma pessoa em tensão com o Netuno da outra, pode haver idealização, confusão ou
+promessas vagas no afeto. O encanto inicial pode esconder diferenças importantes. O desafio é
+conversar com clareza sobre expectativas e construir a confiança com base em atitudes concretas.
+"""
+
+[venus-pluto]
+conjunction = """
+Com a Vênus de uma pessoa sobre o Plutão da outra, há atração intensa e magnética. O vínculo pode
+transformar profundamente as duas pessoas. É comum sentir que o encontro mudou algo por dentro. O
+desafio é evitar ciúme e possessividade e permitir que o afeto respire.
+"""
+flowing = """
+Com a Vênus de uma pessoa em harmonia com o Plutão da outra, há profundidade afetiva e lealdade.
+Vocês tendem a fortalecer o vínculo nas dificuldades. A confiança cresce com o tempo e com as
+crises atravessadas juntas. O desafio é não transformar a intensidade em dependência.
+"""
+tense = """
+Com a Vênus de uma pessoa em tensão com o Plutão da outra, podem surgir disputas de poder, ciúme ou
+controle no afeto. O desafio é reconhecer esses padrões, falar sobre eles e escolher o respeito
+mútuo acima da posse.
+"""
+
+[mars-mars]
+conjunction = """
+Com os Martes de vocês juntos, a energia e a forma de agir tendem a ser parecidas. Há disposição
+para fazer coisas juntos e competir de forma saudável. O desafio é que a semelhança não gere
+choques de vontade e que haja espaço para a iniciativa de cada um.
+"""
+flowing = """
+Com os Martes de vocês em harmonia, vocês tendem a agir bem juntos, com ritmos compatíveis. Há
+cooperação em projetos, esportes ou desafios. O desafio é não deixar que a facilidade torne a
+relação apenas prática, sem espaço para o afeto.
+"""
+tense = """
+Com os Martes de vocês em tensão, as formas de agir e de reagir podem se chocar. Discussões e
+disputas tendem a surgir. A competição pode surgir até em coisas pequenas. O desafio é canalizar
+essa energia para objetivos comuns e combinar regras para os conflitos.
+"""
+
+[mars-jupiter]
+conjunction = """
+Com o Marte de uma pessoa sobre o Júpiter da outra, há entusiasmo e coragem compartilhados. Vocês
+tendem a se incentivar a ousar e a crescer. Aventuras, esportes e projetos ousados tendem a unir
+vocês. O desafio é calibrar os riscos e não exagerar na confiança.
+"""
+flowing = """
+Com o Marte de uma pessoa em harmonia com o Júpiter da outra, a energia se expande com otimismo.
+Projetos em comum tendem a avançar com sucesso. O desafio é manter o foco até o fim, sem abrir
+frentes demais.
+"""
+tense = """
+Com o Marte de uma pessoa em tensão com o Júpiter da outra, pode haver excesso de ímpeto ou
+discordâncias sobre princípios. A vontade de fazer tudo ao mesmo tempo pode cansar. O desafio é
+respeitar as crenças de cada um e agir com senso de medida.
+"""
+
+[mars-saturn]
+conjunction = """
+Com o Marte de uma pessoa sobre o Saturno da outra, a ação de um encontra os limites do outro.
+Pode haver frustração, mas também disciplina e eficiência. O desafio é transformar a contenção em
+estratégia, sem que ninguém sufoque a iniciativa alheia.
+"""
+flowing = """
+Com o Marte de uma pessoa em harmonia com o Saturno da outra, energia e estrutura se apoiam. Vocês
+tendem a trabalhar bem juntos em objetivos de longo prazo. Um dá o impulso e o outro dá a forma, e
+essa divisão costuma funcionar. O desafio é manter a motivação viva.
+"""
+tense = """
+Com o Marte de uma pessoa em tensão com o Saturno da outra, pode haver bloqueios, críticas e
+frustração. Um pode sentir que o outro freia tudo. O desafio é negociar ritmos e reconhecer o
+valor tanto da ação quanto da prudência.
+"""
+
+[mars-uranus]
+conjunction = """
+Com o Marte de uma pessoa sobre o Urano da outra, há energia elétrica e imprevisível. A relação
+tende a ser estimulante e cheia de novidade. O tédio raramente tem vez entre vocês. O desafio é
+evitar reações impulsivas e cuidar da segurança em atividades arriscadas.
+"""
+flowing = """
+Com o Marte de uma pessoa em harmonia com o Urano da outra, há coragem para inovar juntos. Vocês
+tendem a experimentar caminhos novos com ousadia. Mudanças que assustariam outras pessoas podem
+animar vocês, e há gosto pela aventura. O desafio é dar continuidade ao que começam.
+"""
+tense = """
+Com o Marte de uma pessoa em tensão com o Urano da outra, pode haver impaciência, rebeldia e
+explosões. A relação pode alternar entre aproximação e afastamento. O desafio é respeitar a
+liberdade de cada um, esfriar os ânimos antes de agir e evitar rupturas impulsivas.
+"""
+
+[mars-neptune]
+conjunction = """
+Com o Marte de uma pessoa sobre o Netuno da outra, a energia de um encontra a sensibilidade do
+outro. Pode haver inspiração e também confusão sobre intenções. O desafio é agir com clareza e
+cuidado, sem manipulação nem passividade.
+"""
+flowing = """
+Com o Marte de uma pessoa em harmonia com o Netuno da outra, a ação ganha inspiração. Vocês tendem
+a se unir por causas, arte ou espiritualidade. A gentileza suaviza a ação, e a energia de um pode
+dar forma aos sonhos do outro. O desafio é manter objetivos claros.
+"""
+tense = """
+Com o Marte de uma pessoa em tensão com o Netuno da outra, podem surgir mal-entendidos sobre
+desejos e intenções. A energia de um pode parecer desorientada ao outro. O desafio é ser direto com
+gentileza, evitar jogos e conferir o que cada um realmente quer.
+"""
+
+[mars-pluto]
+conjunction = """
+Com o Marte de uma pessoa sobre o Plutão da outra, há intensidade e poder. A relação pode
+mobilizar grandes forças, para o bem ou para o conflito. O desafio é canalizar essa energia em
+objetivos comuns e evitar lutas de poder.
+"""
+flowing = """
+Com o Marte de uma pessoa em harmonia com o Plutão da outra, há determinação e capacidade de
+transformação conjunta. Vocês tendem a enfrentar desafios difíceis lado a lado. Há uma força
+conjunta difícil de abalar. O desafio é usar essa força com responsabilidade.
+"""
+tense = """
+Com o Marte de uma pessoa em tensão com o Plutão da outra, podem surgir confrontos intensos e
+disputas de controle. Nenhum dos lados gosta de ceder. O desafio é reconhecer quando a relação vira
+campo de batalha e buscar formas respeitosas de resolver conflitos.
+"""
+
+[jupiter-jupiter]
+conjunction = """
+Com os Júpiteres de vocês juntos, as crenças e a forma de buscar sentido tendem a ser parecidas.
+Há otimismo compartilhado e vontade de crescer juntos. O desafio é não reforçar os exageros um do
+outro e manter o senso crítico.
+"""
+flowing = """
+Com os Júpiteres de vocês em harmonia, há afinidade de valores e incentivo mútuo ao crescimento.
+Vocês tendem a se apoiar em estudos, viagens e projetos. Há sintonia sobre o que dá sentido à vida,
+e a esperança de um alimenta a do outro. O desafio é transformar planos em ação.
+"""
+tense = """
+Com os Júpiteres de vocês em tensão, as visões de mundo podem ser diferentes. Discussões sobre
+crenças ou valores tendem a surgir. O que é certo para uma pessoa pode não ser para a outra, e isso
+pede tolerância de lado a lado. O desafio é respeitar as diferenças e aprender com elas.
+"""
+
+[jupiter-saturn]
+conjunction = """
+Com o Júpiter de uma pessoa sobre o Saturno da outra, otimismo e prudência se encontram. Vocês
+podem se equilibrar: um amplia, o outro estrutura. Essa combinação costuma funcionar bem em
+projetos de longo prazo. O desafio é não transformar essa diferença em cobrança ou desânimo.
+"""
+flowing = """
+Com o Júpiter de uma pessoa em harmonia com o Saturno da outra, há equilíbrio entre expansão e
+responsabilidade. Vocês tendem a construir projetos sólidos juntos. Planos ousados ganham base
+segura. O desafio é manter a fé e a disciplina na mesma medida.
+"""
+tense = """
+Com o Júpiter de uma pessoa em tensão com o Saturno da outra, pode haver conflito entre arriscar e
+conter. Um pode achar o outro pessimista; o outro, imprudente demais. O desafio é negociar metas
+com realismo, reconhecendo o valor do entusiasmo e da cautela.
+"""
+
+[jupiter-uranus]
+conjunction = """
+Com o Júpiter de uma pessoa sobre o Urano da outra, há estímulo à liberdade e à descoberta. A
+relação tende a abrir horizontes inesperados. Viagens e projetos inusitados podem marcar a relação.
+O desafio é dar estrutura às ideias e não mudar tudo por impulso.
+"""
+flowing = """
+Com o Júpiter de uma pessoa em harmonia com o Urano da outra, há otimismo e inovação
+compartilhados. Vocês tendem a se incentivar a experimentar. Há gosto por aprender coisas novas
+juntos, e a relação tende a ser arejada e sem rotina pesada. O desafio é manter os pés no chão.
+"""
+tense = """
+Com o Júpiter de uma pessoa em tensão com o Urano da outra, pode haver inquietação e decisões
+precipitadas. O entusiasmo de um pode acelerar o outro além da conta, e promessas grandes podem
+mudar de repente. O desafio é avaliar juntos os riscos antes de mudanças grandes.
+"""
+
+[jupiter-neptune]
+conjunction = """
+Com o Júpiter de uma pessoa sobre o Netuno da outra, há idealismo e inspiração. Vocês tendem a
+sonhar alto juntos e a compartilhar espiritualidade. Há generosidade e compaixão de sobra. O
+desafio é manter o discernimento diante de promessas e ilusões.
+"""
+flowing = """
+Com o Júpiter de uma pessoa em harmonia com o Netuno da outra, há compaixão e fé compartilhadas.
+Vocês podem se unir em causas e projetos inspiradores. A relação pode ser fonte de esperança. O
+desafio é dar forma prática aos sonhos.
+"""
+tense = """
+Com o Júpiter de uma pessoa em tensão com o Netuno da outra, pode haver idealização exagerada ou
+falta de clareza nos planos. A tendência a acreditar no melhor pode ignorar sinais de alerta. O
+desafio é conferir a realidade e manter acordos concretos.
+"""
+
+[jupiter-pluto]
+conjunction = """
+Com o Júpiter de uma pessoa sobre o Plutão da outra, há ambição e força de transformação. Juntos,
+vocês podem realizar grandes mudanças. Há visão e determinação para metas ambiciosas. O desafio é
+usar esse poder com ética e respeito mútuo.
+"""
+flowing = """
+Com o Júpiter de uma pessoa em harmonia com o Plutão da outra, há capacidade de crescer por meio de
+transformações profundas. Vocês tendem a se fortalecer em momentos decisivos, e a relação pode
+ampliar a influência dos dois no mundo. O desafio é não buscar poder pelo poder.
+"""
+tense = """
+Com o Júpiter de uma pessoa em tensão com o Plutão da outra, podem surgir disputas sobre crenças ou
+influência. A ambição de um pode parecer ameaça ao outro, e a disputa por razão pode se prolongar.
+O desafio é respeitar a autonomia de cada um e evitar imposições.
+"""
+
+[saturn-saturn]
+conjunction = """
+Com os Saturnos de vocês juntos, a forma de lidar com responsabilidades e limites tende a ser
+parecida. Há compreensão sobre medos e metas de longo prazo, comum entre pessoas da mesma faixa
+de idade. O desafio é não reforçar o pessimismo um do outro.
+"""
+flowing = """
+Com os Saturnos de vocês em harmonia, há afinidade na forma de construir e assumir compromissos.
+Vocês tendem a se apoiar com responsabilidade. Há respeito pelos limites e pelo tempo de cada um, e
+compromissos assumidos juntos tendem a durar. O desafio é manter a leveza.
+"""
+tense = """
+Com os Saturnos de vocês em tensão, as formas de lidar com dever e autoridade podem se chocar. Pode
+haver cobranças sobre como cada pessoa conduz a própria vida, e diferenças de maturidade ficam
+visíveis. O desafio é respeitar o tempo e as prioridades de cada um.
+"""
+
+[saturn-uranus]
+conjunction = """
+Com o Saturno de uma pessoa sobre o Urano da outra, tradição e inovação se encontram. Um busca
+estabilidade, o outro liberdade. A relação pode alternar entre a segurança e a vontade de mudar, e
+cada pessoa aprende com a outra. O desafio é transformar a tensão em equilíbrio criativo.
+"""
+flowing = """
+Com o Saturno de uma pessoa em harmonia com o Urano da outra, há capacidade de inovar com
+responsabilidade. Vocês tendem a renovar estruturas juntos. Mudanças planejadas tendem a dar certo,
+e o novo encontra apoio no que já existe. O desafio é manter a ousadia.
+"""
+tense = """
+Com o Saturno de uma pessoa em tensão com o Urano da outra, pode haver conflito entre controle e
+liberdade. Um pode sentir que o outro prende; o outro, que falta compromisso, e esse jogo cansa. O
+desafio é negociar limites que respeitem a necessidade de cada um.
+"""
+
+[saturn-neptune]
+conjunction = """
+Com o Saturno de uma pessoa sobre o Netuno da outra, realidade e sonho se encontram. Um pode dar
+forma aos ideais do outro. O desafio é que a praticidade não desanime e que o sonho não fuja da
+realidade.
+"""
+flowing = """
+Com o Saturno de uma pessoa em harmonia com o Netuno da outra, há capacidade de concretizar ideais
+juntos. Sonhos antigos podem ganhar plano e prazo, e a confiança mútua ajuda a atravessar
+incertezas. O desafio é manter a sensibilidade dentro da organização.
+"""
+tense = """
+Com o Saturno de uma pessoa em tensão com o Netuno da outra, pode haver desconfiança ou desilusão.
+Um pode achar o outro frio; o outro, distante da realidade, e expectativas não ditas podem pesar. O
+desafio é construir confiança com clareza e compaixão.
+"""
+
+[saturn-pluto]
+conjunction = """
+Com o Saturno de uma pessoa sobre o Plutão da outra, há força e seriedade. A relação pode
+atravessar grandes desafios. Há resistência para atravessar crises e reconstruir o que for preciso.
+O desafio é evitar o controle excessivo e permitir transformações.
+"""
+flowing = """
+Com o Saturno de uma pessoa em harmonia com o Plutão da outra, há resistência e capacidade de
+reconstrução conjunta. Vínculos assim costumam durar e se fortalecer com o tempo, mesmo diante de
+perdas. O desafio é não endurecer diante das dificuldades.
+"""
+tense = """
+Com o Saturno de uma pessoa em tensão com o Plutão da outra, podem surgir pressões e disputas de
+poder. Questões de controle e de autoridade podem pesar no convívio. O desafio é transformar a
+rigidez em diálogo e a força em apoio.
+"""
+
+[uranus-uranus]
+conjunction = """
+Com os Uranos de vocês juntos, algo comum entre pessoas nascidas na mesma época, há afinidade na
+forma de buscar liberdade e mudança. O desafio é perceber como essa marca de geração se manifesta
+de forma pessoal em cada um.
+"""
+flowing = """
+Com os Uranos de vocês em harmonia, há compatibilidade na necessidade de independência e de
+novidade, um traço geracional. Vocês tendem a entender a inquietação um do outro e a aceitar
+mudanças com mais naturalidade. O desafio é usar essa abertura para renovar a relação.
+"""
+tense = """
+Com os Uranos de vocês em tensão, as gerações ou os ritmos de mudança podem ser diferentes. Isso
+costuma refletir diferenças de idade, e as formas de inovar podem parecer estranhas de lado a lado.
+O desafio é aceitar que cada um busca liberdade de um jeito.
+"""
+
+[uranus-neptune]
+conjunction = """
+Com o Urano de uma pessoa sobre o Netuno da outra, há encontro entre inovação e sensibilidade,
+geralmente ligado a diferenças de geração. Ideias novas e sensibilidade podem se completar no
+convívio. O desafio é transformar ideais em projetos possíveis.
+"""
+flowing = """
+Com o Urano de uma pessoa em harmonia com o Netuno da outra, há inspiração mútua para sonhos
+coletivos. Causas coletivas, arte ou espiritualidade podem aproximar vocês e dar sentido à
+convivência. O desafio é dar forma concreta às visões compartilhadas.
+"""
+tense = """
+Com o Urano de uma pessoa em tensão com o Netuno da outra, pode haver diferenças de visão de mundo
+entre gerações. O que é inspirador para um pode parecer confuso ou instável para o outro, e
+vice-versa. O desafio é buscar clareza e respeito.
+"""
+
+[uranus-pluto]
+conjunction = """
+Com o Urano de uma pessoa sobre o Plutão da outra, há potencial para transformações intensas,
+muitas vezes ligado a diferenças geracionais. A relação pode provocar mudanças importantes na vida
+de cada um. O desafio é canalizar essa força para mudanças construtivas.
+"""
+flowing = """
+Com o Urano de uma pessoa em harmonia com o Plutão da outra, há coragem para renovar a vida em
+conjunto. Vocês podem apoiar mudanças profundas um do outro, e a coragem cresce no convívio. O
+desafio é dar direção a essa energia.
+"""
+tense = """
+Com o Urano de uma pessoa em tensão com o Plutão da outra, pode haver rupturas ou choques de
+valores entre gerações. Visões sobre mudança e poder podem entrar em choque, e o ritmo de
+transformação de cada um difere. O desafio é dialogar sem impor.
+"""
+
+[neptune-neptune]
+conjunction = """
+Com os Netunos de vocês juntos, algo típico de quem nasceu na mesma geração, há sonhos e ideais
+coletivos parecidos. Músicas, causas e referências de época tendem a ser compartilhadas. O desafio
+é perceber o que é pessoal e o que é apenas marca de época.
+"""
+flowing = """
+Com os Netunos de vocês em harmonia, há afinidade espiritual ou de ideais entre gerações próximas.
+Há afinidade em sonhos, referências e valores, e a convivência pode ter um tom de compreensão
+silenciosa e mútua. O desafio é transformar essa sintonia em projetos reais.
+"""
+tense = """
+Com os Netunos de vocês em tensão, os ideais de cada geração podem ser diferentes. Isso costuma
+refletir diferenças de idade, e os sonhos de uma época podem parecer estranhos à outra. O desafio é
+respeitar os sonhos e as crenças de cada um.
+"""
+
+[neptune-pluto]
+conjunction = """
+Com o Netuno de uma pessoa sobre o Plutão da outra, há uma ligação profunda e geracional entre
+sensibilidade e transformação. Há sensibilidade para temas profundos, e a relação pode tocar
+camadas pouco visíveis. O desafio é perceber como isso aparece no vínculo pessoal.
+"""
+flowing = """
+Com o Netuno de uma pessoa em harmonia com o Plutão da outra, há potencial de cura e de
+transformação espiritual conjunta. A relação pode ajudar a curar feridas antigas, e a intuição de
+um apoia a força do outro. O desafio é manter os pés no chão.
+"""
+tense = """
+Com o Netuno de uma pessoa em tensão com o Plutão da outra, pode haver medos ou desconfianças
+difíceis de nomear. Esse tipo de contato costuma refletir diferenças de geração, e emoções intensas
+podem ficar sem nome. O desafio é buscar clareza e confiança.
+"""
+
+[pluto-pluto]
+conjunction = """
+Com os Plutões de vocês juntos, algo comum entre pessoas da mesma geração, há uma compreensão
+compartilhada sobre poder e transformação. Vocês tendem a entender as crises um do outro, com uma
+cumplicidade silenciosa. O desafio é perceber o que é pessoal no vínculo.
+"""
+flowing = """
+Com os Plutões de vocês em harmonia, há afinidade na forma de lidar com crises e mudanças
+profundas, um traço geracional. Há respeito pelos processos de mudança de cada um, e a confiança
+cresce nos momentos difíceis. O desafio é usar isso para fortalecer a relação.
+"""
+tense = """
+Com os Plutões de vocês em tensão, as gerações podem lidar com poder e mudança de formas muito
+diferentes. Isso costuma refletir diferenças de idade, e o modo de enfrentar perdas pode ser muito
+diferente. O desafio é respeitar as experiências de cada um.
+"""

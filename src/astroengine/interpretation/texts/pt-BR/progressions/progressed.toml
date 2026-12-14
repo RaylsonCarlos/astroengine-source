@@ -1,0 +1,208 @@
+# Progressão secundária: Lua progredida em cada signo e casa natal, Sol progredido em cada signo
+# (ADR-0048). Textos originais; rascunho aguardando revisão. Descrevem um período, nunca um
+# acontecimento certo; tratamento por "você", sem palavras flexionadas pelo gênero de quem lê.
+
+[moon]
+aries = """
+Com a Lua progredida em Áries, começa uma fase de cerca de dois anos e meio em que as emoções
+pedem movimento, iniciativa e recomeço. Você tende a sentir vontade de fazer as coisas do seu jeito
+e de largar o que ficou parado. Há coragem emocional e frescor. O desafio é não agir só por
+impaciência e cuidar de quem está ao seu lado enquanto abre caminhos.
+"""
+taurus = """
+Com a Lua progredida em Touro, começa uma fase de cerca de dois anos e meio em que as emoções
+buscam estabilidade, conforto e segurança. Você tende a querer desacelerar, cuidar do corpo, da
+casa e das finanças, e valorizar prazeres simples. O desafio é não se apegar demais ao que é
+conhecido e manter abertura a pequenas mudanças que renovam.
+"""
+gemini = """
+Com a Lua progredida em Gêmeos, começa uma fase de cerca de dois anos e meio de curiosidade,
+conversas e movimento. Você tende a sentir necessidade de aprender, circular, escrever e trocar
+ideias, e a vida emocional fica mais leve. O desafio é não se dispersar em muitas direções e dar
+atenção também aos sentimentos que pedem profundidade.
+"""
+cancer = """
+Com a Lua progredida em Câncer, começa uma fase de cerca de dois anos e meio voltada para o lar, a
+família e a vida emocional. Você tende a querer cuidar e receber cuidado, rever raízes e construir
+um espaço seguro. Há sensibilidade intensa. O desafio é não se fechar demais nem deixar que antigas
+mágoas definam o presente.
+"""
+leo = """
+Com a Lua progredida em Leão, começa uma fase de cerca de dois anos e meio em que as emoções pedem
+expressão, alegria e reconhecimento. Você tende a querer criar, se divertir, se mostrar e viver o
+afeto com mais calor. O desafio é não depender do aplauso dos outros para sentir o próprio valor e
+dividir o palco com generosidade.
+"""
+virgo = """
+Com a Lua progredida em Virgem, começa uma fase de cerca de dois anos e meio de organização,
+cuidado com a saúde e atenção à rotina. Você tende a querer pôr a vida em ordem e ser útil de forma
+prática. Há dedicação e senso de aperfeiçoamento. O desafio é não cair na autocrítica e lembrar que
+o descanso também faz parte do cuidado.
+"""
+libra = """
+Com a Lua progredida em Libra, começa uma fase de cerca de dois anos e meio voltada para as
+relações, a harmonia e a parceria. Você tende a buscar equilíbrio, beleza e convivência agradável,
+e acordos ganham importância. O desafio é não se anular para manter a paz e incluir as próprias
+necessidades nas decisões a dois.
+"""
+scorpio = """
+Com a Lua progredida em Escorpião, começa uma fase de cerca de dois anos e meio de emoções
+intensas e profundas. Você tende a encarar verdades difíceis, viver transformações e buscar
+intimidade real. O desafio é não se deixar dominar por ciúme ou desconfiança e permitir que o que
+precisa terminar termine, abrindo espaço para o novo.
+"""
+sagittarius = """
+Com a Lua progredida em Sagitário, começa uma fase de cerca de dois anos e meio de expansão,
+aventura e busca de sentido. Você tende a querer viajar, estudar, mudar de ares e rever crenças.
+Há otimismo e vontade de liberdade. O desafio é não fugir das responsabilidades emocionais em nome
+da novidade.
+"""
+capricorn = """
+Com a Lua progredida em Capricórnio, começa uma fase de cerca de dois anos e meio de seriedade,
+metas e responsabilidade. Você tende a querer construir algo sólido e a lidar com as emoções de
+forma mais contida. O desafio é não reprimir os sentimentos nem se cobrar demais, e aceitar apoio
+quando o peso aumentar.
+"""
+aquarius = """
+Com a Lua progredida em Aquário, começa uma fase de cerca de dois anos e meio de liberdade,
+amizades e ideias novas. Você tende a querer espaço, mudar hábitos e se aproximar de grupos e
+causas. O desafio é não se distanciar das próprias emoções e cultivar a intimidade com quem é
+importante para você.
+"""
+pisces = """
+Com a Lua progredida em Peixes, começa uma fase de cerca de dois anos e meio de sensibilidade,
+intuição e recolhimento. Você tende a sentir mais, sonhar mais e precisar de momentos de silêncio
+e espiritualidade. É também um período de encerramento de um ciclo. O desafio é cuidar dos limites
+e não fugir da realidade quando ela pesa.
+"""
+h1 = """
+Com a Lua progredida na sua casa 1, as emoções se voltam para você e para a forma como se
+apresenta ao mundo. Por cerca de dois anos e meio, você tende a querer recomeçar, cuidar da imagem
+e seguir as próprias necessidades. O desafio é não se fechar em si e manter a sensibilidade para o
+que os outros também precisam.
+"""
+h2 = """
+Com a Lua progredida na sua casa 2, as emoções se ligam à segurança material e à autoestima. Por
+cerca de dois anos e meio, você tende a querer organizar finanças, valorizar talentos e construir
+estabilidade. O desafio é não confundir valor pessoal com o que se possui e evitar gastos para
+compensar sentimentos.
+"""
+h3 = """
+Com a Lua progredida na sua casa 3, as emoções pedem conversa, estudo e movimento. Por cerca de
+dois anos e meio, você tende a se aproximar de irmãos, vizinhos e do ambiente próximo, e a escrever
+ou aprender algo novo. O desafio é aprofundar alguns interesses em vez de se espalhar por muitos.
+"""
+h4 = """
+Com a Lua progredida na sua casa 4, as emoções se voltam para o lar, a família e as raízes. Por
+cerca de dois anos e meio, você tende a querer cuidar da casa, rever memórias e fortalecer laços
+familiares. O desafio é acolher o passado sem se prender a ele e construir uma base para o próximo
+ciclo.
+"""
+h5 = """
+Com a Lua progredida na sua casa 5, as emoções pedem alegria, criatividade e afeto. Por cerca de
+dois anos e meio, você tende a buscar prazer, romance, projetos criativos e convívio com crianças.
+O desafio é aproveitar sem buscar na diversão uma fuga das responsabilidades.
+"""
+h6 = """
+Com a Lua progredida na sua casa 6, as emoções se voltam para o trabalho, a rotina e a saúde. Por
+cerca de dois anos e meio, você tende a querer reorganizar hábitos e cuidar do corpo. O desafio é
+não se sobrecarregar de tarefas e prestar atenção aos sinais de cansaço emocional.
+"""
+h7 = """
+Com a Lua progredida na sua casa 7, as emoções se voltam para as parcerias e os vínculos próximos.
+Por cerca de dois anos e meio, você tende a buscar companhia, firmar acordos e aprender com o outro.
+O desafio é não depender do outro para se sentir bem e manter a própria voz nas relações.
+"""
+h8 = """
+Com a Lua progredida na sua casa 8, as emoções ficam intensas e profundas. Por cerca de dois anos e
+meio, você tende a lidar com intimidade, recursos compartilhados e transformações internas. O
+desafio é atravessar as mudanças com coragem e buscar apoio, sem tentar controlar tudo.
+"""
+h9 = """
+Com a Lua progredida na sua casa 9, as emoções pedem horizontes amplos. Por cerca de dois anos e
+meio, você tende a querer viajar, estudar e buscar sentido para a vida. O desafio é transformar o
+que aprende em mudanças concretas e respeitar as crenças de quem pensa diferente.
+"""
+h10 = """
+Com a Lua progredida na sua casa 10, as emoções se voltam para a carreira e a vida pública. Por
+cerca de dois anos e meio, você tende a querer reconhecimento e a assumir responsabilidades
+maiores. O desafio é equilibrar trabalho e vida pessoal e não medir o seu valor apenas pelo
+sucesso.
+"""
+h11 = """
+Com a Lua progredida na sua casa 11, as emoções se voltam para as amizades, os grupos e os planos
+de futuro. Por cerca de dois anos e meio, você tende a buscar pertencimento e projetos coletivos.
+O desafio é escolher bem as companhias e não se perder nas demandas do grupo.
+"""
+h12 = """
+Com a Lua progredida na sua casa 12, as emoções pedem recolhimento e reflexão. Por cerca de dois
+anos e meio, você tende a revisar o ciclo que termina, encerrar pendências e cuidar do mundo
+interior. O desafio é não se isolar demais e preparar com calma o recomeço que vem a seguir.
+"""
+
+[sun]
+aries = """
+Com o Sol progredido em Áries, começa uma fase de cerca de três décadas marcada por iniciativa,
+coragem e vontade de recomeçar. A identidade tende a ficar mais assertiva e independente, e você
+pode sentir necessidade de seguir caminhos próprios. O desafio é desenvolver paciência e
+cooperação, para que a força pessoal não atropele os outros.
+"""
+taurus = """
+Com o Sol progredido em Touro, começa uma fase longa, de cerca de três décadas, voltada para a
+construção de estabilidade, segurança e prazer de viver. A identidade tende a se apoiar no que é
+concreto e duradouro. O desafio é não resistir às mudanças necessárias nem confundir segurança com
+acomodação.
+"""
+gemini = """
+Com o Sol progredido em Gêmeos, começa uma fase de cerca de três décadas de curiosidade,
+comunicação e versatilidade. A identidade tende a se expressar pelas ideias, pelos estudos e pelas
+trocas. O desafio é aprofundar os interesses e sustentar compromissos, sem se perder em dispersão.
+"""
+cancer = """
+Com o Sol progredido em Câncer, começa uma fase de cerca de três décadas em que a identidade se
+volta para o cuidado, a família e a vida emocional. Você tende a valorizar raízes, lar e vínculos
+de afeto. O desafio é não se fechar no conhecido e permitir que a sensibilidade seja uma força, não
+um refúgio.
+"""
+leo = """
+Com o Sol progredido em Leão, começa uma fase de cerca de três décadas de expressão pessoal,
+criatividade e confiança. A identidade tende a ganhar brilho e coragem para se mostrar. O desafio é
+não depender do reconhecimento externo e usar a própria luz para incentivar outras pessoas.
+"""
+virgo = """
+Com o Sol progredido em Virgem, começa uma fase de cerca de três décadas de aperfeiçoamento,
+serviço e cuidado prático. A identidade tende a se expressar pela competência e pela utilidade. O
+desafio é não cair na autocrítica excessiva e aceitar que o bom não precisa ser perfeito.
+"""
+libra = """
+Com o Sol progredido em Libra, começa uma fase de cerca de três décadas voltada para as relações,
+a harmonia e a justiça. A identidade tende a se desenvolver em diálogo com o outro. O desafio é não
+perder a própria referência ao buscar equilíbrio e aprender a decidir mesmo quando agradar a todos
+não é possível.
+"""
+scorpio = """
+Com o Sol progredido em Escorpião, começa uma fase de cerca de três décadas de profundidade,
+intensidade e transformação. A identidade tende a passar por mortes e renascimentos simbólicos. O
+desafio é soltar o controle, confiar mais e usar a força interior para curar, e não para dominar.
+"""
+sagittarius = """
+Com o Sol progredido em Sagitário, começa uma fase de cerca de três décadas de expansão, busca de
+sentido e liberdade. A identidade tende a se ampliar por meio de estudos, viagens e crenças. O
+desafio é transformar a visão em prática e não impor aos outros as próprias verdades.
+"""
+capricorn = """
+Com o Sol progredido em Capricórnio, começa uma fase de cerca de três décadas de maturidade,
+responsabilidade e construção. A identidade tende a se apoiar em metas de longo prazo e
+realizações concretas. O desafio é não endurecer e lembrar que a vida também precisa de leveza e
+afeto.
+"""
+aquarius = """
+Com o Sol progredido em Aquário, começa uma fase de cerca de três décadas de originalidade,
+liberdade e engajamento coletivo. A identidade tende a se afirmar pela diferença e pelas ideias de
+futuro. O desafio é não se distanciar das emoções e cultivar a proximidade com quem importa.
+"""
+pisces = """
+Com o Sol progredido em Peixes, começa uma fase de cerca de três décadas de sensibilidade,
+compaixão e espiritualidade. A identidade tende a se tornar mais fluida, intuitiva e voltada para
+o que é maior do que o eu. O desafio é manter os pés no chão e cuidar dos próprios limites.
+"""

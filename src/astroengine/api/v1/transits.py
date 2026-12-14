@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime as dt
+from dataclasses import dataclass
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Body, Request, Response
@@ -15,8 +16,10 @@ from astroengine.api.v1.common import (
     BodyName,
     ChartOptions,
     Instant,
+    Located,
     Location,
     LocationInfo,
+    Natal,
     NatalOut,
     OptionsOut,
     Subject,
@@ -141,7 +144,9 @@ def transit_aspect(a: domain.Aspect) -> TransitAspectOut:
 # --- search --------------------------------------------------------------------------------
 
 
-class SearchRequest(ChartOptions):
+class SearchBase(ChartOptions):
+    """Search fields shared with the search interpretation (ADR-0048)."""
+
     natal: Subject
     start: dt.datetime = Field(
         description="Naive: wall-clock time at `location` (default the birth place)",
@@ -157,19 +162,68 @@ class SearchRequest(ChartOptions):
     aspects: list[AspectType] | None = Field(
         default=None, description="Aspect types; default the five majors"
     )
-    events: list[tr.EventKind] | None = Field(
-        default=None, description="Event types; default aspect, station and ingress"
-    )
 
     @field_validator("start", "end")
     @classmethod
     def _supported_year(cls, value: dt.datetime) -> dt.datetime:
         return check_year(value)
 
-    @field_validator("bodies", "aspects", "events")
+    @field_validator("bodies", "aspects")
     @classmethod
     def _no_repeats(cls, value: list[Any] | None) -> list[Any] | None:
         return unique(value, "list items")
+
+
+class SearchRequest(SearchBase):
+    events: list[tr.EventKind] | None = Field(
+        default=None, description="Event types; default aspect, station and ingress"
+    )
+
+    @field_validator("events")
+    @classmethod
+    def _no_repeated_events(cls, value: list[Any] | None) -> list[Any] | None:
+        return unique(value, "list items")
+
+
+@dataclass(frozen=True, slots=True)
+class SearchCalc:
+    """A search resolved and run, shared with its interpretation (ADR-0048)."""
+
+    settings: domain.ChartSettings
+    natal: Natal
+    located: Located
+    times: tuple[geo.ResolvedTime, geo.ResolvedTime]
+    points: tuple[domain.ChartPoint, ...]
+    aspects: tuple[AspectType, ...]
+    events: tuple[tr.TransitEvent, ...]
+    warnings: tuple[domain.ChartWarning, ...]
+
+    def warnings_out(self) -> list[WarningOut]:
+        return warnings_out(
+            (self.natal.resolved, *self.times), (*self.natal.chart.warnings, *self.warnings)
+        )
+
+
+def run_search(request: Request, body: SearchBase, kinds: frozenset[tr.EventKind]) -> SearchCalc:
+    settings = body.chart_settings()
+    n = natal(request, body.natal, settings)
+    located = n.located if body.location is None else locate(request, body.location)
+    start_time = geo.resolve_local_time(body.start, located.zone)
+    end_time = geo.resolve_local_time(body.end, located.zone)
+    start = engine.julian_day_ut(start_time.utc)
+    end = engine.julian_day_ut(end_time.utc)
+    if end <= start:
+        raise engine.InvalidDateError("end must be after start")
+    points = (
+        tr.DEFAULT_SEARCH_POINTS if body.bodies is None else tuple(b.point for b in body.bodies)
+    )
+    aspects = domain.MAJOR_ASPECTS if body.aspects is None else tuple(body.aspects)
+    events, warnings = tr.search_transits(
+        n.chart, start, end, located.point, points, aspects, kinds
+    )
+    return SearchCalc(
+        settings, n, located, (start_time, end_time), points, aspects, events, warnings
+    )
 
 
 class SearchSettings(OptionsOut):
@@ -216,32 +270,17 @@ def search(
     A period over the bound answers 422 `range-too-large` (ADR-0035).
     """
     response.headers["Cache-Control"] = "no-store"
-    settings = body.chart_settings()
-    n = natal(request, body.natal, settings)
-    located = n.located if body.location is None else locate(request, body.location)
-    start_time = geo.resolve_local_time(body.start, located.zone)
-    end_time = geo.resolve_local_time(body.end, located.zone)
-    start = engine.julian_day_ut(start_time.utc)
-    end = engine.julian_day_ut(end_time.utc)
-    if end <= start:
-        raise engine.InvalidDateError("end must be after start")
-    points = (
-        tr.DEFAULT_SEARCH_POINTS if body.bodies is None else tuple(b.point for b in body.bodies)
-    )
-    aspects = domain.MAJOR_ASPECTS if body.aspects is None else tuple(body.aspects)
     kinds = tuple(tr.EventKind) if body.events is None else tuple(body.events)
-    events, warnings = tr.search_transits(
-        n.chart, start, end, located.point, points, aspects, frozenset(kinds)
-    )
-    zone = located.zone
+    c = run_search(request, body, frozenset(kinds))
+    zone = c.located.zone
     return SearchResponse(
         settings=SearchSettings(
-            **options_fields(settings),
-            bodies=list(points),
-            aspects=list(aspects),
+            **options_fields(c.settings),
+            bodies=list(c.points),
+            aspects=list(c.aspects),
             events=list(kinds),
         ),
-        natal=n.out(),
+        natal=c.natal.out(),
         events=[
             EventOut(
                 type=e.kind,
@@ -254,7 +293,7 @@ def search(
                 aspect=e.aspect,
                 station=e.station,
             )
-            for e in events
+            for e in c.events
         ],
-        warnings=warnings_out((n.resolved, start_time, end_time), (*n.chart.warnings, *warnings)),
+        warnings=c.warnings_out(),
     )

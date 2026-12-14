@@ -1,0 +1,306 @@
+# Quíron e Lilith em cada signo e casa (ADR-0047). Textos originais; rascunho aguardando revisão.
+# Tratamento por "você", sem palavras flexionadas pelo gênero de quem lê. Os textos de Lilith
+# servem à Lilith média e à osculadora. Quíron passa anos em cada signo: os textos de signo dizem
+# que o tema é compartilhado por quem nasceu na mesma época.
+
+[chiron]
+aries = """
+Com Quíron em Áries, um tema que você divide com quem nasceu na mesma época, a ferida costuma
+tocar o direito de existir e de agir por conta própria. Pode haver dúvida sobre a própria força
+ou receio de ocupar espaço. Com o tempo, essa experiência tende a virar coragem consciente e a
+capacidade de encorajar outras pessoas a se afirmarem. O desafio é não oscilar entre se apagar e
+provar valor o tempo todo.
+"""
+taurus = """
+Com Quíron em Touro, tema compartilhado por uma geração, a sensibilidade se concentra na
+segurança material, no corpo e no valor próprio. Pode existir a sensação de que nunca há o
+bastante, ou dificuldade em desfrutar do que já se tem. O caminho de cura passa por construir
+uma estabilidade que não dependa só de bens. O desafio é trocar a ansiedade pela confiança, e daí
+nasce um dom para ajudar outras pessoas a se sentirem merecedoras.
+"""
+gemini = """
+Com Quíron em Gêmeos, posição que marca quem nasceu na mesma época, a ferida tende a envolver a
+fala, o aprendizado e a sensação de compreensão. Talvez você tenha duvidado da própria
+inteligência ou temido não saber se expressar. Ao lidar com isso, você pode desenvolver um jeito
+raro de explicar, traduzir e ouvir. O desafio é parar de se comparar e confiar na sua forma de
+pensar.
+"""
+cancer = """
+Com Quíron em Câncer, tema que você compartilha com uma geração, a sensibilidade gira em torno
+de família, pertencimento e cuidado. Pode haver lembranças de acolhimento insuficiente ou a
+sensação de não ter um lugar seguro. Ao cuidar dessa ferida, você tende a se tornar uma presença
+que acolhe de verdade. O desafio é oferecer a si o mesmo cuidado que oferece aos outros, sem se
+fechar por medo de precisar.
+"""
+leo = """
+Com Quíron em Leão, posição de toda uma geração, a ferida costuma tocar a expressão pessoal, a
+criatividade e o desejo de receber atenção e carinho. Pode haver vergonha de brilhar ou medo de que
+o seu talento não baste. O caminho de cura é criar e se mostrar sem esperar aplausos. Daí vem a
+capacidade de incentivar a autoestima alheia, e o desafio é não depender do olhar dos outros.
+"""
+virgo = """
+Com Quíron em Virgem, tema que você divide com quem nasceu na mesma época, a sensibilidade se
+concentra na utilidade, na saúde do dia a dia e no medo de errar. Pode existir uma autocrítica
+dura, como se nada fosse bom o bastante. Ao trabalhar isso, você tende a desenvolver um cuidado
+prático e generoso com quem sofre. O desafio é aceitar a imperfeição como parte de qualquer
+trabalho bem feito.
+"""
+libra = """
+Com Quíron em Libra, posição compartilhada por uma geração, a ferida tende a envolver parcerias,
+justiça e equilíbrio entre dar e receber. Pode haver medo de rejeição ou o hábito de se ajustar
+demais para manter a paz. Com o tempo, você pode se tornar alguém que ajuda a mediar e a
+construir relações mais justas. O desafio é incluir as próprias necessidades na balança.
+"""
+scorpio = """
+Com Quíron em Escorpião, tema de quem nasceu na mesma época, a sensibilidade toca a confiança, a
+intimidade e as perdas. Pode haver experiências de traição, controle ou medo de se entregar. Ao
+encarar essas sombras, você tende a ganhar uma força profunda e a capacidade de acompanhar outras
+pessoas em momentos de crise. O desafio é soltar o controle e permitir que a vulnerabilidade
+também seja segura.
+"""
+sagittarius = """
+Com Quíron em Sagitário, posição de toda uma geração, a ferida costuma envolver crenças, sentido
+de vida e a busca por uma verdade em que confiar. Pode haver desilusões com mestres, religiões ou
+ideais. Ao atravessá-las, você tende a construir uma visão própria e a ajudar outras pessoas a
+encontrar sentido. O desafio é não trocar a dúvida por certezas rígidas nem perder a esperança.
+"""
+capricorn = """
+Com Quíron em Capricórnio, tema compartilhado com quem nasceu na mesma época, a sensibilidade se
+concentra em autoridade, responsabilidade e reconhecimento pelo esforço. Pode existir a sensação
+de carregar pesos cedo demais ou de nunca alcançar o suficiente. Ao cuidar disso, você tende a
+exercer uma liderança mais humana e a apoiar quem enfrenta cobranças. O desafio é não medir o
+próprio valor apenas pelas conquistas.
+"""
+aquarius = """
+Com Quíron em Aquário, posição de uma geração, a ferida tende a envolver a sensação de ser
+diferente, de não se encaixar no grupo. Pode haver solidão em meio a muitas pessoas ou receio de
+mostrar o que é singular. Ao aceitar a própria originalidade, você pode ajudar outros a se
+sentirem pertencentes sem deixar de ser quem são. O desafio é não se isolar como forma de
+proteção.
+"""
+pisces = """
+Com Quíron em Peixes, tema que você divide com quem nasceu na mesma época, a sensibilidade toca
+limites, espiritualidade e a dor do mundo. Pode haver tendência a absorver o sofrimento alheio ou
+a fugir da realidade quando ela pesa. Ao cuidar dessa ferida, você tende a desenvolver compaixão
+profunda e intuição para consolar. O desafio é cultivar fronteiras saudáveis sem endurecer o
+coração.
+"""
+h1 = """
+Com Quíron na casa 1, a ferida e o dom de cura aparecem no modo como você se apresenta ao mundo.
+Pode haver insegurança sobre a própria imagem, o corpo ou o direito de começar algo. Ao lidar com
+isso, você tende a transmitir autenticidade e a mostrar que é possível existir com as próprias
+marcas. O desafio é não se definir pelas fragilidades nem escondê-las atrás de uma armadura.
+"""
+h2 = """
+Com Quíron na casa 2, a sensibilidade se concentra em recursos, talentos e autoestima. Pode
+existir a impressão de que o seu valor depende do que você ganha ou possui. O caminho de cura é
+reconhecer as próprias capacidades e construir segurança com calma. Disso nasce um jeito sensível
+de ajudar outras pessoas a valorizarem o que têm. O desafio é não oscilar entre escassez e
+excesso.
+"""
+h3 = """
+Com Quíron na casa 3, a ferida tende a envolver comunicação, estudos e a convivência com irmãos,
+vizinhos ou o ambiente próximo. Talvez você tenha sentido que a sua voz não era ouvida ou que o seu
+modo de pensar destoava. Com o tempo, essa experiência pode se tornar talento para ensinar, escrever ou
+traduzir ideias difíceis. O desafio é confiar na sua voz mesmo quando ela soa insegura.
+"""
+h4 = """
+Com Quíron na casa 4, a sensibilidade toca as raízes, a família e o sentimento de lar. Pode
+haver memórias de instabilidade ou de cuidado que faltou. Ao trabalhar essas lembranças, você
+tende a construir um lar interior e a acolher quem procura abrigo. O desafio é não repetir
+padrões familiares sem perceber e permitir que o passado seja compreendido, não apenas carregado.
+"""
+h5 = """
+Com Quíron na casa 5, a ferida costuma envolver criatividade, alegria, romance ou a relação com
+crianças. Pode haver dificuldade em brincar, criar sem julgamento ou se permitir prazer. Ao curar
+isso, você tende a se tornar alguém que desperta a criatividade alheia e protege a espontaneidade.
+O desafio é não esperar perfeição daquilo que nasce de você.
+"""
+h6 = """
+Com Quíron na casa 6, a sensibilidade se concentra na rotina, no trabalho e no cuidado com o
+corpo. Pode existir cobrança excessiva por produtividade ou atenção constante a desconfortos.
+O caminho de cura está em criar hábitos que respeitem os seus limites. Disso surge um talento
+para servir e cuidar de forma prática. O desafio é não transformar o serviço em autoexigência sem
+fim.
+"""
+h7 = """
+Com Quíron na casa 7, a ferida tende a aparecer nas parcerias, no casamento e nos acordos com o
+outro. Pode haver medo de abandono ou atração por relações que reabrem velhas dores. Ao olhar
+para isso com cuidado, você pode desenvolver uma capacidade rara de apoiar e compreender quem
+está ao seu lado. O desafio é não procurar no outro a cura que precisa começar em você.
+"""
+h8 = """
+Com Quíron na casa 8, a sensibilidade toca intimidade, perdas, heranças e o que se compartilha
+com outras pessoas. Pode haver dificuldade em confiar ou em lidar com mudanças profundas. Ao
+atravessar essas experiências, você tende a ganhar força para acompanhar processos de luto e
+transformação. O desafio é permitir-se receber apoio sem sentir isso como perda de controle.
+"""
+h9 = """
+Com Quíron na casa 9, a ferida costuma envolver crenças, estudos superiores, viagens e a busca de
+sentido. Talvez você tenha sentido que a sua visão de mundo não era aceita, ou tenha se
+decepcionado com doutrinas. Ao construir a própria filosofia, você pode ajudar outras pessoas a
+pensar com liberdade. O desafio é manter a mente aberta sem cair no ceticismo amargo.
+"""
+h10 = """
+Com Quíron na casa 10, a sensibilidade se concentra na carreira, na reputação e na relação com
+figuras de autoridade. Pode existir medo de falhar publicamente ou a sensação de não estar à
+altura do que esperam. Ao cuidar disso, você tende a exercer uma vocação ligada a orientar, curar
+ou ensinar. O desafio é aceitar que o sucesso pode incluir as próprias cicatrizes.
+"""
+h11 = """
+Com Quíron na casa 11, a ferida tende a envolver amizades, grupos e projetos coletivos. Pode haver
+a sensação de não pertencer ou de ter aceitação apenas pela metade. Com o tempo, você pode se tornar
+alguém que acolhe quem está à margem e cria comunidades mais inclusivas. O desafio é se permitir
+fazer parte sem renunciar à própria diferença.
+"""
+h12 = """
+Com Quíron na casa 12, a sensibilidade toca o inconsciente, a solidão e as dores silenciosas.
+Pode haver feridas difíceis de nomear ou a tendência a carregar sofrimentos que nem são seus. Ao
+dar espaço para o recolhimento e o autoconhecimento, você tende a desenvolver compaixão e
+intuição para ajudar sem alarde. O desafio é não se perder no sacrifício nem se esconder da vida.
+"""
+
+[lilith]
+aries = """
+Com Lilith em Áries, o seu lado indomável se manifesta como recusa a receber ordens e desejo de
+agir sem pedir licença. Há uma força crua, que se rebela quando sente a própria vontade sufocada.
+Essa energia dá coragem para romper regras injustas. O desafio é perceber quando a rebeldia é
+reação automática e escolher batalhas que realmente importam.
+"""
+taurus = """
+Com Lilith em Touro, o que tende a ficar à margem é o prazer, o corpo e a relação com os
+desejos materiais. Pode haver culpa por desfrutar ou, ao contrário, apego intenso ao que dá
+segurança. Essa posição traz uma sensualidade autêntica e uma lealdade profunda aos próprios
+valores. O desafio é viver o prazer sem possessividade e sem vergonha.
+"""
+gemini = """
+Com Lilith em Gêmeos, a sua parte insubmissa aparece nas ideias e nas palavras. Você tende a
+questionar o que é dito como verdade e a falar o que outros preferem calar. Há inteligência
+provocadora e curiosidade sem limites. O desafio é não usar a palavra apenas para ferir ou
+escapar, e perceber quando a mente inquieta evita o que é sentido.
+"""
+cancer = """
+Com Lilith em Câncer, o tema delicado envolve cuidado, maternidade e dependência emocional. Pode
+haver recusa aos papéis esperados de quem cuida, ou mágoas antigas ligadas à família. Essa
+posição dá uma sensibilidade intensa e a capacidade de criar vínculos fora dos moldes. O desafio
+é acolher as próprias necessidades sem se fechar nem se sacrificar.
+"""
+leo = """
+Com Lilith em Leão, o seu lado indomável quer brilhar do próprio jeito, sem pedir aprovação. Pode
+haver conflito entre o desejo de admiração e o medo de soar como vaidade. Há magnetismo e uma
+criatividade que desafia convenções. O desafio é se expressar com autenticidade sem fazer da
+própria imagem um campo de batalha.
+"""
+virgo = """
+Com Lilith em Virgem, a recusa aparece diante de regras de perfeição e de serviço sem
+reconhecimento. Pode haver uma autocrítica que esconde desejos e necessidades do corpo. Essa
+posição traz senso crítico afiado e independência no modo de trabalhar. O desafio é libertar-se
+da exigência de ser impecável e cuidar de si com a mesma atenção que dá aos detalhes.
+"""
+libra = """
+Com Lilith em Libra, a tensão aparece nas relações e nos acordos sociais. Você tende a recusar
+parcerias em que precise se anular para agradar, e a questionar as regras do que é considerado
+justo ou belo. Há charme e um senso próprio de equilíbrio. O desafio é não evitar compromissos
+por medo de perder a liberdade.
+"""
+scorpio = """
+Com Lilith em Escorpião, o desejo, o poder e a intimidade são intensos e pouco domesticáveis.
+Você tende a perceber o que está escondido e a não aceitar relações superficiais. Há magnetismo e
+uma força de regeneração notável. O desafio é não transformar a intensidade em controle ou
+ciúme, e confiar sem precisar testar o outro o tempo todo.
+"""
+sagittarius = """
+Com Lilith em Sagitário, o seu lado insubmisso se volta contra dogmas e verdades impostas. Você
+tende a buscar uma liberdade de pensamento que incomoda instituições e tradições. Há visão,
+franqueza e espírito aventureiro. O desafio é não substituir uma doutrina por outra e respeitar
+que outras pessoas também têm o direito à própria fé.
+"""
+capricorn = """
+Com Lilith em Capricórnio, a recusa aparece diante de hierarquias e autoridades que exigem
+obediência sem sentido. Pode haver ambição forte e, ao mesmo tempo, desconfiança do poder. Essa
+posição dá determinação e capacidade de construir fora dos caminhos oficiais. O desafio é não
+endurecer demais nem reprimir a vulnerabilidade em nome do controle.
+"""
+aquarius = """
+Com Lilith em Aquário, a sua parte indomável se expressa como necessidade radical de liberdade e
+recusa a padrões coletivos. Você tende a defender quem é diferente e a questionar normas sociais.
+Há originalidade e visão de futuro. O desafio é não se distanciar das emoções nem usar a
+independência como escudo contra a intimidade.
+"""
+pisces = """
+Com Lilith em Peixes, o que fica à margem é a sensibilidade sem filtro, a espiritualidade e os
+sonhos. Pode haver dificuldade em pôr limites ou desejo de escapar de uma realidade que parece
+dura demais. Essa posição traz imaginação e empatia profundas. O desafio é honrar o mundo interior
+sem se perder nele nem se deixar levar pelas expectativas alheias.
+"""
+h1 = """
+Com Lilith na casa 1, a sua presença tende a ter algo de provocador ou difícil de enquadrar. Você
+recusa a imagem que esperam de você e afirma a própria forma de ser. Há magnetismo e
+autenticidade. O desafio é não viver em reação ao olhar dos outros, e escolher quando a
+rebeldia serve ao que você realmente quer.
+"""
+h2 = """
+Com Lilith na casa 2, o tema sensível envolve dinheiro, posses e autoestima. Pode haver relação
+ambígua com o conforto, entre o desejo intenso e a rejeição do material. Essa posição dá
+independência para construir valores próprios. O desafio é não deixar que culpa ou rebeldia
+decidam por você o quanto pode ter e desfrutar.
+"""
+h3 = """
+Com Lilith na casa 3, a palavra tende a ser instrumento de liberdade. Você costuma dizer o que
+pensa sem suavizar e questionar o que aprendeu cedo. Há inteligência inquieta e ousadia na
+comunicação. O desafio é escolher quando falar e quando ouvir, e perceber o impacto das próprias
+palavras nas relações próximas.
+"""
+h4 = """
+Com Lilith na casa 4, o lado indomável se relaciona com família, origens e vida privada. Pode
+haver ruptura com tradições familiares ou um lar construído fora dos padrões. Essa posição traz
+força para criar raízes do seu jeito. O desafio é reconhecer mágoas antigas sem deixar que elas
+determinem o modo como você cuida e recebe cuidado.
+"""
+h5 = """
+Com Lilith na casa 5, o desejo, o romance e a criatividade pedem liberdade. Você tende a amar e a
+criar fora das convenções, com intensidade. Há paixão e originalidade artística. O desafio é não
+transformar a busca de prazer em fuga, e permitir que a alegria conviva com compromisso.
+"""
+h6 = """
+Com Lilith na casa 6, a recusa aparece diante de rotinas impostas e trabalhos sem sentido. Você
+tende a precisar de autonomia no modo de trabalhar e de cuidar do corpo. Há senso crítico e
+independência. O desafio é criar hábitos que façam bem sem vivê-los como prisão, e não
+negligenciar a saúde por rebeldia.
+"""
+h7 = """
+Com Lilith na casa 7, as parcerias tendem a trazer o tema da liberdade dentro do vínculo. Você
+pode atrair ou procurar relações intensas e pouco convencionais, e recusar papéis fixos a dois.
+Há desejo de igualdade verdadeira. O desafio é não projetar no outro a própria sombra e construir
+acordos que respeitem as duas liberdades.
+"""
+h8 = """
+Com Lilith na casa 8, a intimidade, o desejo e o poder compartilhado são temas fortes. Você tende
+a buscar profundidade e a não temer o que outros evitam. Há intensidade e capacidade de
+transformação. O desafio é não usar a sedução ou o controle como defesa e permitir uma entrega
+que não ameace a sua autonomia.
+"""
+h9 = """
+Com Lilith na casa 9, o seu lado insubmisso se volta para crenças, estudos e visões de mundo.
+Você tende a questionar religiões e autoridades do saber e a buscar uma verdade própria. Há
+coragem intelectual e espírito explorador. O desafio é não transformar o questionamento em
+desprezo pelas convicções alheias.
+"""
+h10 = """
+Com Lilith na casa 10, a carreira e a imagem pública pedem autonomia. Você tende a recusar
+caminhos profissionais tradicionais e a desconfiar de chefias autoritárias. Há ambição e
+originalidade na vocação. O desafio é não entrar em choque permanente com quem tem poder e
+encontrar formas de construir reconhecimento sem perder a independência.
+"""
+h11 = """
+Com Lilith na casa 11, a liberdade aparece nas amizades, nos grupos e nos ideais. Você tende a se
+aproximar de movimentos fora do comum e a recusar pertencer só por conveniência. Há espírito
+crítico e visão social. O desafio é não se afastar de todo grupo que exige algum compromisso e
+permitir laços que acolham a sua diferença.
+"""
+h12 = """
+Com Lilith na casa 12, o lado indomável tende a ficar escondido, vivido em segredo ou na
+imaginação. Pode haver desejos e revoltas guardados por muito tempo. Essa posição traz uma vida
+interior rica e intuição aguçada. O desafio é dar nome e espaço ao que foi silenciado, sem deixar
+que se transforme em culpa ou autossabotagem.
+"""

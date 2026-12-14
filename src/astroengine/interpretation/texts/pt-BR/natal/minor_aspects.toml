@@ -1,0 +1,471 @@
+# Aspectos menores (quincúncio, semissextil, semiquadratura, sesquiquadratura, quintil,
+# biquintil) entre dois planetas ou entre um planeta e o Ascendente ou o Meio do Céu, um texto
+# por par (ADR-0047). O título nomeia o aspecto exato. Textos originais; rascunho aguardando
+# revisão. Tratamento por "você", sem palavras flexionadas pelo gênero de quem lê.
+
+[sun-moon]
+minor = """
+Com o Sol e a Lua ligados por um aspecto menor, vontade e emoção mantêm um diálogo discreto, que
+pede ajustes finos. Nem sempre o que você quer coincide de imediato com o que precisa, mas a
+diferença costuma ser sutil e negociável. Essa ligação favorece um autoconhecimento atento. O
+desafio é perceber os pequenos desconfortos antes que se acumulem.
+"""
+
+[sun-mercury]
+minor = """
+Com o Sol e Mercúrio ligados por um aspecto menor, a identidade e o pensamento trocam sinais
+sutis. Você tende a refinar a forma de se expressar ao longo do tempo, ajustando palavras ao que
+quer mostrar. Há talento para nuances. O desafio é confiar na própria voz sem revisar demais
+cada ideia antes de compartilhá-la.
+"""
+
+[sun-venus]
+minor = """
+Com o Sol e Vênus ligados por um aspecto menor, a identidade e o gosto pessoal se relacionam de
+forma delicada. Você tende a lapidar o próprio estilo e o jeito de se relacionar aos poucos. Há
+sensibilidade estética discreta. O desafio é não buscar harmonia a ponto de abrir mão do que
+realmente deseja.
+"""
+
+[sun-mars]
+minor = """
+Com o Sol e Marte ligados por um aspecto menor, a vontade e a ação precisam de calibragem. Às
+vezes a energia vem um pouco antes ou um pouco depois do momento certo. Ao perceber esse ritmo,
+você ganha precisão nas iniciativas. O desafio é ajustar a intensidade ao contexto, sem se conter
+nem exagerar.
+"""
+
+[sun-jupiter]
+minor = """
+Com o Sol e Júpiter ligados por um aspecto menor, a confiança e o desejo de crescer pedem
+equilíbrio fino. Você tende a encontrar oportunidades em detalhes que outras pessoas não notam. Há
+otimismo discreto. O desafio é medir com cuidado as expectativas, para que o entusiasmo não
+ultrapasse o que é possível.
+"""
+
+[sun-saturn]
+minor = """
+Com o Sol e Saturno ligados por um aspecto menor, a afirmação pessoal convive com uma cobrança
+sutil. Você tende a se aperfeiçoar com paciência e a construir aos poucos uma autoridade própria.
+O desafio é não deixar que pequenas autocríticas diminuam a confiança no que você já conquistou.
+"""
+
+[sun-uranus]
+minor = """
+Com o Sol e Urano ligados por um aspecto menor, a identidade tem um toque de originalidade que se
+revela aos poucos. Você tende a introduzir pequenas mudanças que fazem grande diferença. Há
+inventividade discreta. O desafio é não reprimir a vontade de inovar nem agir por inquietação
+sem rumo.
+"""
+
+[sun-neptune]
+minor = """
+Com o Sol e Netuno ligados por um aspecto menor, a identidade recebe uma influência sutil da
+imaginação e da sensibilidade. Você tende a perceber atmosferas e a se inspirar com facilidade.
+O desafio é manter clareza sobre os próprios objetivos quando os sonhos parecem mais atraentes
+que a realidade.
+"""
+
+[sun-pluto]
+minor = """
+Com o Sol e Plutão ligados por um aspecto menor, há uma intensidade discreta por trás da sua
+forma de ser. Você tende a passar por pequenas transformações contínuas, que somadas mudam muito.
+O desafio é não esconder a própria força nem usá-la para controlar situações em silêncio.
+"""
+
+[moon-mercury]
+minor = """
+Com a Lua e Mercúrio ligados por um aspecto menor, sentir e pensar precisam de tradução. Às vezes
+as palavras chegam um pouco depois das emoções, ou não as descrevem por inteiro. Esse ajuste
+desenvolve uma escuta sensível. O desafio é dar tempo para nomear o que sente antes de explicar.
+"""
+
+[moon-venus]
+minor = """
+Com a Lua e Vênus ligados por um aspecto menor, as necessidades emocionais e o afeto se combinam
+com delicadeza. Você tende a perceber pequenas gentilezas e a criar conforto nos detalhes. O
+desafio é expressar o que precisa em vez de esperar que os outros adivinhem.
+"""
+
+[moon-mars]
+minor = """
+Com a Lua e Marte ligados por um aspecto menor, emoção e reação nem sempre estão em sintonia.
+Pequenas irritações podem surgir antes que você perceba a origem. Ao reconhecer esse padrão, você
+transforma impulsos em cuidado ativo. O desafio é respirar antes de reagir ao que sente.
+"""
+
+[moon-jupiter]
+minor = """
+Com a Lua e Júpiter ligados por um aspecto menor, há generosidade emocional que se manifesta em
+gestos discretos. Você tende a encontrar conforto na fé e no humor. O desafio é não exagerar nas
+promessas afetivas nem buscar consolo em excessos quando algo incomoda.
+"""
+
+[moon-saturn]
+minor = """
+Com a Lua e Saturno ligados por um aspecto menor, as emoções convivem com uma reserva sutil.
+Você tende a amadurecer afetivamente com o tempo e a valorizar vínculos estáveis. O desafio é não
+conter demais os sentimentos por receio de parecer frágil.
+"""
+
+[moon-uranus]
+minor = """
+Com a Lua e Urano ligados por um aspecto menor, o humor pode mudar de forma inesperada, mas em
+pequena escala. Você tende a precisar de espaço emocional e de algum imprevisto para que a
+rotina pareça viva. O desafio é acolher as próprias oscilações sem se afastar de quem ama.
+"""
+
+[moon-neptune]
+minor = """
+Com a Lua e Netuno ligados por um aspecto menor, a sensibilidade emocional é fina e intuitiva.
+Você tende a captar o clima dos lugares e o estado das pessoas sem que nada seja dito. O desafio
+é distinguir o que é seu do que é do ambiente e proteger a própria energia.
+"""
+
+[moon-pluto]
+minor = """
+Com a Lua e Plutão ligados por um aspecto menor, as emoções têm uma profundidade que nem sempre
+aparece. Você tende a sentir com intensidade discreta e a perceber o que está oculto. O desafio é
+não guardar ressentimentos e permitir que os sentimentos se transformem com o tempo.
+"""
+
+[mercury-venus]
+minor = """
+Com Mercúrio e Vênus ligados por um aspecto menor, pensamento e gosto se encontram em nuances.
+Você tende a escolher palavras com cuidado estético e a perceber a beleza das ideias. O desafio é
+não suavizar demais as mensagens a ponto de perder a clareza.
+"""
+
+[mercury-mars]
+minor = """
+Com Mercúrio e Marte ligados por um aspecto menor, a mente e a ação pedem sincronia. Às vezes
+você fala antes de pensar, ou pensa tanto que adia a ação. Ajustar esse ritmo traz agilidade e
+precisão. O desafio é debater sem transformar cada conversa numa disputa.
+"""
+
+[mercury-jupiter]
+minor = """
+Com Mercúrio e Júpiter ligados por um aspecto menor, o pensamento busca conexões amplas a partir
+de detalhes. Você tende a aprender com curiosidade e a enxergar sentido em informações dispersas.
+O desafio é verificar os fatos antes de tirar conclusões grandes demais.
+"""
+
+[mercury-saturn]
+minor = """
+Com Mercúrio e Saturno ligados por um aspecto menor, a mente é cuidadosa e tende à revisão. Você
+costuma pensar com método e a desconfiar de respostas fáceis. O desafio é não deixar que a dúvida
+excessiva impeça você de falar ou de concluir o que começou.
+"""
+
+[mercury-uranus]
+minor = """
+Com Mercúrio e Urano ligados por um aspecto menor, há lampejos de originalidade no pensamento.
+Você tende a ter ideias inesperadas e soluções criativas para problemas comuns. O desafio é
+organizar essas intuições para que possam ser compreendidas e aproveitadas.
+"""
+
+[mercury-neptune]
+minor = """
+Com Mercúrio e Netuno ligados por um aspecto menor, a mente tem um lado poético e intuitivo. Você
+tende a pensar por imagens e a perceber o que está nas entrelinhas. O desafio é manter a precisão
+nos assuntos práticos e conferir os detalhes que a imaginação pode encobrir.
+"""
+
+[mercury-pluto]
+minor = """
+Com Mercúrio e Plutão ligados por um aspecto menor, o pensamento é investigativo e perspicaz em
+pequenas doses. Você tende a perceber motivações ocultas e a fazer perguntas certeiras. O desafio
+é usar essa percepção com delicadeza e não desconfiar de tudo.
+"""
+
+[venus-mars]
+minor = """
+Com Vênus e Marte ligados por um aspecto menor, desejo e afeto precisam de ajustes. Às vezes você
+quer aproximação e conquista em momentos diferentes. Essa tensão sutil pode virar charme e
+criatividade nas relações. O desafio é comunicar o que deseja com clareza.
+"""
+
+[venus-jupiter]
+minor = """
+Com Vênus e Júpiter ligados por um aspecto menor, há generosidade e prazer em gestos discretos.
+Você tende a encontrar alegria em pequenos luxos e em encontros agradáveis. O desafio é não exagerar
+nos gastos ou nas promessas afetivas por entusiasmo do momento.
+"""
+
+[venus-saturn]
+minor = """
+Com Vênus e Saturno ligados por um aspecto menor, o afeto convive com uma cautela sutil. Você
+tende a valorizar relações duradouras e a demonstrar amor por meio de compromisso. O desafio é não
+conter o carinho por receio de rejeição e permitir mais espontaneidade.
+"""
+
+[venus-uranus]
+minor = """
+Com Vênus e Urano ligados por um aspecto menor, o gosto e o afeto têm um toque de surpresa. Você
+tende a se interessar pelo diferente e a precisar de liberdade dentro dos vínculos. O desafio é
+equilibrar novidade e constância para que as relações possam crescer.
+"""
+
+[venus-neptune]
+minor = """
+Com Vênus e Netuno ligados por um aspecto menor, há sensibilidade artística e romântica sutil.
+Você tende a perceber beleza onde outros não veem. O desafio é não idealizar as pessoas que ama e
+enxergar também as qualidades reais, com suas imperfeições.
+"""
+
+[venus-pluto]
+minor = """
+Com Vênus e Plutão ligados por um aspecto menor, o afeto tem uma intensidade escondida. Você tende
+a se envolver profundamente, mesmo quando demonstra pouco. O desafio é não transformar o desejo
+de proximidade em controle e permitir que o vínculo respire.
+"""
+
+[mars-jupiter]
+minor = """
+Com Marte e Júpiter ligados por um aspecto menor, a energia busca expansão de forma pontual. Você
+tende a agir com entusiasmo quando vê sentido no que faz. O desafio é calibrar a ousadia, para
+não assumir riscos maiores do que pode sustentar.
+"""
+
+[mars-saturn]
+minor = """
+Com Marte e Saturno ligados por um aspecto menor, impulso e prudência negociam o tempo todo. Você
+tende a agir com cuidado e persistência, às vezes com freio demais. O desafio é reconhecer quando
+é hora de avançar sem esperar todas as garantias.
+"""
+
+[mars-uranus]
+minor = """
+Com Marte e Urano ligados por um aspecto menor, há impulsos inesperados e inventivos. Você tende a
+agir de forma original e a reagir rápido a mudanças. O desafio é canalizar essa energia elétrica
+sem precipitação e cuidar da segurança nas ações impulsivas.
+"""
+
+[mars-neptune]
+minor = """
+Com Marte e Netuno ligados por um aspecto menor, a ação é guiada por inspiração, mas pode perder
+direção. Você tende a lutar por ideais e a agir pela intuição. O desafio é dar contornos claros às
+metas para que a energia não se disperse.
+"""
+
+[mars-pluto]
+minor = """
+Com Marte e Plutão ligados por um aspecto menor, há uma força concentrada que aparece em momentos
+decisivos. Você tende a persistir com intensidade quando algo importa. O desafio é perceber a
+própria força e não usá-la para dominar ou para guardar raiva.
+"""
+
+[jupiter-saturn]
+minor = """
+Com Júpiter e Saturno ligados por um aspecto menor, expansão e cautela se ajustam continuamente.
+Você tende a crescer de forma planejada, ponderando riscos e oportunidades. O desafio é não
+oscilar entre otimismo e pessimismo e encontrar um ritmo constante de progresso.
+"""
+
+[jupiter-uranus]
+minor = """
+Com Júpiter e Urano ligados por um aspecto menor, há oportunidades que chegam por caminhos
+inesperados. Você tende a perceber possibilidades novas antes de muitas pessoas, com
+espírito aberto e curioso. O desafio é avaliar com
+calma antes de mudar tudo por entusiasmo.
+"""
+
+[jupiter-neptune]
+minor = """
+Com Júpiter e Netuno ligados por um aspecto menor, idealismo e fé se combinam de forma sutil.
+Você tende a sonhar alto e a acreditar no melhor das pessoas. O desafio é manter o discernimento
+para não confiar demais em promessas ou ilusões.
+"""
+
+[jupiter-pluto]
+minor = """
+Com Júpiter e Plutão ligados por um aspecto menor, há ambição discreta e desejo de transformar em
+grande escala. Você tende a perceber caminhos de crescimento ocultos. O desafio é usar essa
+influência com ética e não buscar poder pelo poder.
+"""
+
+[saturn-uranus]
+minor = """
+Com Saturno e Urano ligados por um aspecto menor, tradição e inovação negociam espaço. Você tende
+a introduzir mudanças com cuidado, dentro de estruturas existentes. O desafio é não travar entre o
+medo de perder a segurança e a vontade de se libertar.
+"""
+
+[saturn-neptune]
+minor = """
+Com Saturno e Netuno ligados por um aspecto menor, realidade e sonho buscam ponto de encontro.
+Você tende a dar forma prática a ideais, aos poucos. O desafio é não desanimar quando os sonhos
+encontram limites e não usar a fantasia para fugir das responsabilidades.
+"""
+
+[saturn-pluto]
+minor = """
+Com Saturno e Plutão ligados por um aspecto menor, há resistência e capacidade de reconstrução
+silenciosa. Você tende a enfrentar dificuldades com seriedade, profundidade e uma
+persistência que poucos notam. O desafio é não
+endurecer diante das perdas e permitir que a transformação aconteça.
+"""
+
+[uranus-neptune]
+minor = """
+Com Urano e Netuno ligados por um aspecto menor, posição compartilhada por toda uma geração, há
+uma sensibilidade sutil para ideias visionárias e mudanças coletivas. O efeito pessoal tende a
+aparecer quando outros planetas tocam esse par. O desafio é transformar inspirações difusas em
+contribuições concretas.
+"""
+
+[uranus-pluto]
+minor = """
+Com Urano e Plutão ligados por um aspecto menor, tema que marca toda uma geração, há um impulso
+discreto por transformações sociais. A influência pessoal tende a surgir por meio de outros
+fatores do mapa. O desafio é perceber como você participa das mudanças do seu tempo.
+"""
+
+[neptune-pluto]
+minor = """
+Com Netuno e Plutão ligados por um aspecto menor, posição comum a gerações inteiras, há um pano de
+fundo de transformação espiritual e coletiva. O efeito individual é sutil e aparece quando outros
+planetas o ativam. O desafio é reconhecer o lugar desse movimento amplo na sua história.
+"""
+
+[sun-ascendant]
+minor = """
+Com o Sol ligado ao Ascendente por um aspecto menor, a essência e a forma de se apresentar pedem
+ajustes. Nem sempre a primeira impressão que você causa mostra tudo o que é. O desafio é alinhar
+aos poucos o jeito de chegar com aquilo que realmente quer expressar.
+"""
+
+[sun-mc]
+minor = """
+Com o Sol ligado ao Meio do Céu por um aspecto menor, a identidade e a vocação se encontram por
+caminhos indiretos. Você tende a descobrir a carreira certa por tentativas e ajustes. O desafio é
+valorizar cada etapa e não esperar uma clareza total antes de começar.
+"""
+
+[moon-ascendant]
+minor = """
+Com a Lua ligada ao Ascendente por um aspecto menor, as emoções aparecem de forma sutil na sua
+presença. Você tende a se adaptar ao ambiente com sensibilidade. O desafio é não esconder o que
+sente nem se moldar ao clima dos lugares a ponto de perder a própria referência.
+"""
+
+[moon-mc]
+minor = """
+Com a Lua ligada ao Meio do Céu por um aspecto menor, as necessidades emocionais e a carreira
+pedem conciliação. Você tende a buscar um trabalho que faça sentido no plano afetivo. O desafio é
+equilibrar vida pública e privada sem sacrificar nenhuma das duas.
+"""
+
+[mercury-ascendant]
+minor = """
+Com Mercúrio ligado ao Ascendente por um aspecto menor, a comunicação tem papel discreto na sua
+presença. Você tende a observar antes de falar e a escolher bem o momento. O desafio é confiar
+que as suas ideias merecem espaço e expressá-las com segurança.
+"""
+
+[mercury-mc]
+minor = """
+Com Mercúrio ligado ao Meio do Céu por um aspecto menor, o pensamento contribui para a carreira
+de maneira indireta. Você tende a aprimorar habilidades de comunicação ao longo da trajetória. O
+desafio é reconhecer o valor profissional das suas ideias.
+"""
+
+[venus-ascendant]
+minor = """
+Com Vênus ligada ao Ascendente por um aspecto menor, o charme aparece em detalhes. Você tende a
+cativar de forma sutil, pela gentileza e pelo gosto. O desafio é não buscar agradar a todos e
+mostrar também as opiniões que podem gerar discordância.
+"""
+
+[venus-mc]
+minor = """
+Com Vênus ligada ao Meio do Céu por um aspecto menor, beleza e harmonia podem fazer parte da
+vocação de forma discreta. Você tende a criar boas relações no trabalho. O desafio é não evitar
+conflitos necessários em nome da boa convivência profissional.
+"""
+
+[mars-ascendant]
+minor = """
+Com Marte ligado ao Ascendente por um aspecto menor, a energia aparece na presença em momentos
+específicos. Você tende a reagir de forma assertiva quando algo realmente importa, com
+coragem pontual. O desafio é
+calibrar a intensidade ao chegar em novos ambientes.
+"""
+
+[mars-mc]
+minor = """
+Com Marte ligado ao Meio do Céu por um aspecto menor, a ambição precisa de ajustes de rota. Você
+tende a avançar na carreira por meio de iniciativas pontuais. O desafio é manter a constância e
+não desistir quando os resultados demoram.
+"""
+
+[jupiter-ascendant]
+minor = """
+Com Júpiter ligado ao Ascendente por um aspecto menor, há um otimismo sutil na sua presença.
+Você tende a inspirar confiança sem alarde. O desafio é não prometer mais do que pode cumprir e
+medir o entusiasmo nas primeiras impressões.
+"""
+
+[jupiter-mc]
+minor = """
+Com Júpiter ligado ao Meio do Céu por um aspecto menor, oportunidades profissionais surgem de
+modo indireto. Você tende a crescer na carreira ao ampliar conhecimentos e contatos com
+mente aberta. O desafio é aproveitar
+as chances sem dispersar a energia em muitas direções.
+"""
+
+[saturn-ascendant]
+minor = """
+Com Saturno ligado ao Ascendente por um aspecto menor, há uma seriedade discreta na sua
+presença. Você tende a se mostrar com cautela e a ganhar confiança com o tempo. O desafio é não
+se conter demais em situações novas por medo de errar.
+"""
+
+[saturn-mc]
+minor = """
+Com Saturno ligado ao Meio do Céu por um aspecto menor, a carreira pede paciência e ajustes
+constantes. Você tende a construir reputação passo a passo. O desafio é não se cobrar resultados
+rápidos e valorizar a solidez do caminho.
+"""
+
+[uranus-ascendant]
+minor = """
+Com Urano ligado ao Ascendente por um aspecto menor, a sua presença tem um toque de imprevisto.
+Você tende a surpreender com atitudes originais em momentos inesperados. O desafio é integrar essa
+espontaneidade sem parecer inconstante para quem convive com você.
+"""
+
+[uranus-mc]
+minor = """
+Com Urano ligado ao Meio do Céu por um aspecto menor, a carreira pode ter mudanças pontuais e
+inovadoras. Você tende a buscar liberdade no trabalho. O desafio é planejar as transições para
+que a inquietação não comprometa a estabilidade profissional.
+"""
+
+[neptune-ascendant]
+minor = """
+Com Netuno ligado ao Ascendente por um aspecto menor, há algo de sensível e difícil de definir na
+sua presença. Você tende a se adaptar ao ambiente com intuição. O desafio é manter contornos
+claros e deixar que conheçam quem você é de fato.
+"""
+
+[neptune-mc]
+minor = """
+Com Netuno ligado ao Meio do Céu por um aspecto menor, ideais e vocação se tocam sutilmente. Você
+tende a buscar sentido no trabalho. O desafio é dar forma prática às aspirações e não se perder em
+expectativas vagas sobre a carreira.
+"""
+
+[pluto-ascendant]
+minor = """
+Com Plutão ligado ao Ascendente por um aspecto menor, há intensidade discreta na sua presença.
+Você tende a perceber o que está por trás das aparências. O desafio é não se proteger demais e
+permitir que os outros conheçam também a sua vulnerabilidade.
+"""
+
+[pluto-mc]
+minor = """
+Com Plutão ligado ao Meio do Céu por um aspecto menor, a carreira pode passar por transformações
+silenciosas. Você tende a acumular influência com o tempo. O desafio é usar o poder com
+responsabilidade e aceitar mudanças de rota quando elas chegarem.
+"""

@@ -1,0 +1,372 @@
+# Sinastria: aspecto entre Sol a Plutão de uma pessoa e o Ascendente ou o Meio do Céu da outra, por
+# família (ADR-0048). Textos originais; rascunho aguardando revisão. Falam com o par por "vocês" e
+# servem a qualquer tipo de relação.
+
+[sun-ascendant]
+conjunction = """
+Com o Sol de uma pessoa sobre o Ascendente da outra, há reconhecimento imediato: quem tem o Sol
+tende a iluminar a forma de ser de quem tem o Ascendente, que por sua vez reflete e valoriza essa
+presença. A primeira impressão costuma ser forte e positiva. O desafio é que um não ofusque o
+outro e que a admiração se mantenha também na convivência cotidiana.
+"""
+flowing = """
+Com o Sol de uma pessoa em harmonia com o Ascendente da outra, há simpatia natural e conforto na
+presença um do outro. Vocês tendem a se apoiar nas iniciativas pessoais e a se sentir à vontade
+para ser como são. O desafio é não tomar essa facilidade como garantida e continuar cultivando o
+interesse mútuo com atenção e gestos concretos.
+"""
+tense = """
+Com o Sol de uma pessoa em tensão com o Ascendente da outra, há estímulo e também atrito no jeito
+de se apresentar e de agir. Um pode achar o comportamento do outro excessivo ou fora de sintonia
+com o próprio ritmo. O desafio é transformar esse contraste em aprendizado sobre outras formas de
+estar no mundo, sem tentar corrigir a maneira de ser do outro.
+"""
+
+[sun-mc]
+conjunction = """
+Com o Sol de uma pessoa sobre o Meio do Céu da outra, quem tem o Sol tende a apoiar e destacar a
+vocação e as metas de quem tem o Meio do Céu. A relação pode impulsionar carreiras e projetos
+públicos. O desafio é que esse incentivo não vire cobrança por resultados e que o vínculo tenha
+valor também longe das conquistas e da imagem pública.
+"""
+flowing = """
+Com o Sol de uma pessoa em harmonia com o Meio do Céu da outra, há apoio mútuo nas ambições e
+respeito pelos caminhos profissionais de cada um. Vocês tendem a se ajudar a crescer e a ganhar
+reconhecimento. O desafio é equilibrar o foco em metas com momentos de convivência sem objetivo,
+que também sustentam a relação.
+"""
+tense = """
+Com o Sol de uma pessoa em tensão com o Meio do Céu da outra, pode haver conflito entre os
+objetivos pessoais de um e a carreira ou a imagem pública do outro. Agendas e prioridades podem
+competir. O desafio é negociar tempo e espaço com clareza e reconhecer que cada pessoa precisa
+realizar a própria vocação.
+"""
+
+[moon-ascendant]
+conjunction = """
+Com a Lua de uma pessoa sobre o Ascendente da outra, há uma sensação de familiaridade e
+acolhimento. Quem tem a Lua tende a perceber e cuidar das necessidades de quem tem o Ascendente,
+e a convivência costuma ser confortável desde o início. O desafio é que o cuidado não se torne
+proteção excessiva e que as duas pessoas possam expressar o que sentem.
+"""
+flowing = """
+Com a Lua de uma pessoa em harmonia com o Ascendente da outra, a convivência tende a ser
+tranquila e afetuosa. Vocês costumam se entender sem muitas palavras e criar um clima emocional
+seguro no dia a dia. O desafio é não evitar conversas difíceis em nome da harmonia e falar também
+das insatisfações quando surgirem.
+"""
+tense = """
+Com a Lua de uma pessoa em tensão com o Ascendente da outra, as emoções de um podem reagir com
+sensibilidade ao jeito de agir do outro. Pequenos gestos podem ser mal interpretados. O desafio é
+conversar sobre o que cada um precisa para se sentir em paz na convivência e ter paciência com as
+diferenças de temperamento.
+"""
+
+[moon-mc]
+conjunction = """
+Com a Lua de uma pessoa sobre o Meio do Céu da outra, há apoio emocional às metas e à vida
+pública de quem tem o Meio do Céu. Quem tem a Lua tende a oferecer uma base segura para essas
+conquistas. O desafio é equilibrar vida privada e vida profissional e garantir que o cuidado seja
+recíproco, sem que um viva apenas em função do outro.
+"""
+flowing = """
+Com a Lua de uma pessoa em harmonia com o Meio do Céu da outra, a relação tende a unir afeto e
+projetos de vida. Vocês costumam se apoiar emocionalmente nas escolhas de carreira e nas fases de
+mudança. O desafio é preservar o espaço da intimidade, sem deixar que as demandas externas tomem
+todo o tempo juntos.
+"""
+tense = """
+Com a Lua de uma pessoa em tensão com o Meio do Céu da outra, pode haver conflito entre as
+necessidades emocionais de um e as ambições do outro. Um pode sentir que a carreira do outro ocupa
+espaço demais. O desafio é conversar sobre prioridades com carinho e criar acordos que respeitem
+casa e trabalho.
+"""
+
+[mercury-ascendant]
+conjunction = """
+Com o Mercúrio de uma pessoa sobre o Ascendente da outra, a comunicação tende a ser fácil desde o
+primeiro contato. Quem tem Mercúrio costuma entender e traduzir bem o jeito de ser de quem tem o
+Ascendente, e as conversas fluem. O desafio é aprofundar o diálogo além da troca leve de ideias e
+escutar com atenção o que não é dito.
+"""
+flowing = """
+Com o Mercúrio de uma pessoa em harmonia com o Ascendente da outra, há boa troca de ideias e
+facilidade para combinar planos. Vocês tendem a se entender com rapidez e a resolver juntos os
+assuntos práticos do cotidiano. O desafio é levar essa clareza também para conversas sobre
+sentimentos e expectativas.
+"""
+tense = """
+Com o Mercúrio de uma pessoa em tensão com o Ascendente da outra, palavras e atitudes podem gerar
+mal-entendidos. Um pode achar o outro crítico ou distraído demais. O desafio é confirmar o que foi
+entendido, escolher bem as palavras e lembrar que a forma de dizer pesa tanto quanto o conteúdo.
+"""
+
+[mercury-mc]
+conjunction = """
+Com o Mercúrio de uma pessoa sobre o Meio do Céu da outra, quem tem Mercúrio tende a contribuir
+com ideias, contatos e conselhos para a carreira de quem tem o Meio do Céu. A relação pode ser
+produtiva em projetos profissionais. O desafio é que a troca seja de mão dupla e que as opiniões
+sejam oferecidas com respeito às escolhas do outro.
+"""
+flowing = """
+Com o Mercúrio de uma pessoa em harmonia com o Meio do Céu da outra, há facilidade para planejar
+metas e conversar sobre o futuro profissional. Vocês tendem a ser bons conselheiros um do outro.
+O desafio é transformar essas conversas em passos concretos e não deixar que o trabalho domine
+todos os assuntos.
+"""
+tense = """
+Com o Mercúrio de uma pessoa em tensão com o Meio do Céu da outra, pode haver discordância sobre
+caminhos profissionais ou críticas às escolhas de carreira. O desafio é dar opinião apenas quando
+for pedida, ouvir as razões do outro e respeitar que cada pessoa decide o próprio rumo.
+"""
+
+[venus-ascendant]
+conjunction = """
+Com a Vênus de uma pessoa sobre o Ascendente da outra, há encanto, simpatia e atração. Quem tem
+Vênus tende a achar bonita a forma de ser de quem tem o Ascendente, que se sente bem na presença
+do outro. É uma ligação de afeto e de bom convívio. O desafio é que a gentileza não impeça a
+sinceridade quando ela for necessária.
+"""
+flowing = """
+Com a Vênus de uma pessoa em harmonia com o Ascendente da outra, a convivência tende a ser
+agradável e carinhosa. Vocês costumam compartilhar gostos e criar momentos de prazer juntos. O
+desafio é não se apoiar apenas no que é fácil e construir também compromisso e profundidade ao
+longo do tempo.
+"""
+tense = """
+Com a Vênus de uma pessoa em tensão com o Ascendente da outra, há atração e também diferenças de
+estilo, de gosto ou de forma de demonstrar afeto. O que encanta num dia pode irritar no outro. O
+desafio é aceitar o jeito de cada um e conversar sobre o que faz cada pessoa sentir carinho.
+"""
+
+[venus-mc]
+conjunction = """
+Com a Vênus de uma pessoa sobre o Meio do Céu da outra, quem tem Vênus tende a admirar e apoiar
+as metas e a imagem pública de quem tem o Meio do Céu. A relação pode favorecer projetos e
+contatos sociais. O desafio é que o vínculo não dependa da imagem que vocês mostram juntos e
+tenha valor também na intimidade.
+"""
+flowing = """
+Com a Vênus de uma pessoa em harmonia com o Meio do Céu da outra, há apoio carinhoso às
+ambições e boa convivência em ambientes sociais e profissionais. Vocês tendem a se valorizar
+publicamente. O desafio é manter o afeto vivo também longe dos olhares e das conquistas.
+"""
+tense = """
+Com a Vênus de uma pessoa em tensão com o Meio do Céu da outra, pode haver conflito entre afeto e
+carreira, ou entre o que cada um valoriza na vida pública. O desafio é equilibrar tempo para a
+relação e para o trabalho e reconhecer as escolhas do outro sem julgamento.
+"""
+
+[mars-ascendant]
+conjunction = """
+Com o Marte de uma pessoa sobre o Ascendente da outra, há energia, estímulo e às vezes
+provocação. Quem tem Marte tende a despertar a ação e a coragem de quem tem o Ascendente, e pode
+haver atração. O desafio é que a intensidade não vire impaciência ou discussão e que a iniciativa
+de um respeite o ritmo do outro.
+"""
+flowing = """
+Com o Marte de uma pessoa em harmonia com o Ascendente da outra, vocês tendem a se motivar e a
+agir bem juntos. Há disposição para atividades, projetos e desafios em comum. O desafio é manter o
+equilíbrio entre fazer e conversar, para que a relação não se resuma a tarefas e conquistas.
+"""
+tense = """
+Com o Marte de uma pessoa em tensão com o Ascendente da outra, podem surgir atritos e reações
+impulsivas. Um pode sentir que o outro invade o seu espaço ou impõe o próprio ritmo. O desafio é
+esfriar os ânimos antes de reagir e combinar limites claros para a convivência.
+"""
+
+[mars-mc]
+conjunction = """
+Com o Marte de uma pessoa sobre o Meio do Céu da outra, quem tem Marte tende a impulsionar as
+ambições e a carreira de quem tem o Meio do Céu. Há energia para conquistar metas juntos. O
+desafio é que o incentivo não vire pressão nem competição por reconhecimento, e que cada um
+respeite o tempo do outro.
+"""
+flowing = """
+Com o Marte de uma pessoa em harmonia com o Meio do Céu da outra, há cooperação em objetivos
+profissionais e coragem para avançar. Vocês tendem a formar uma boa dupla de trabalho. O desafio é
+lembrar que a relação também precisa de descanso e de momentos sem metas a cumprir.
+"""
+tense = """
+Com o Marte de uma pessoa em tensão com o Meio do Céu da outra, pode haver disputas sobre
+autoridade, carreira ou direção de vida. O desafio é evitar competir por espaço, reconhecer as
+conquistas de cada um e encontrar objetivos em que as duas forças somem.
+"""
+
+[jupiter-ascendant]
+conjunction = """
+Com o Júpiter de uma pessoa sobre o Ascendente da outra, há generosidade, otimismo e incentivo.
+Quem tem Júpiter tende a fazer quem tem o Ascendente acreditar mais em si e ampliar horizontes. A
+convivência costuma trazer bom humor. O desafio é não exagerar nas promessas nem nos excessos
+compartilhados.
+"""
+flowing = """
+Com o Júpiter de uma pessoa em harmonia com o Ascendente da outra, a relação tende a ser leve,
+alegre e encorajadora. Vocês costumam apoiar os planos um do outro e aprender juntos. O desafio é
+transformar o entusiasmo em realizações e não deixar os projetos apenas no campo das ideias.
+"""
+tense = """
+Com o Júpiter de uma pessoa em tensão com o Ascendente da outra, pode haver diferenças de
+crenças ou expectativas exageradas sobre o outro. Pode surgir pressão para crescer no ritmo alheio. O desafio é respeitar o caminho de cada pessoa e manter o senso de medida.
+"""
+
+[jupiter-mc]
+conjunction = """
+Com o Júpiter de uma pessoa sobre o Meio do Céu da outra, quem tem Júpiter tende a abrir portas e
+inspirar a carreira de quem tem o Meio do Céu. A relação pode trazer oportunidades e
+reconhecimento. O desafio é manter os pés no chão e não depender do outro para conquistar o
+próprio espaço profissional.
+"""
+flowing = """
+Com o Júpiter de uma pessoa em harmonia com o Meio do Céu da outra, há apoio generoso às metas e
+confiança no futuro de cada um. Vocês tendem a crescer juntos em projetos e estudos. O desafio é
+equilibrar ambição e vida pessoal, cuidando do vínculo além das conquistas.
+"""
+tense = """
+Com o Júpiter de uma pessoa em tensão com o Meio do Céu da outra, pode haver expectativas altas
+demais sobre a carreira ou visões diferentes sobre sucesso. O desafio é alinhar o que cada pessoa
+considera realização e evitar cobranças que nascem do excesso de otimismo.
+"""
+
+[saturn-ascendant]
+conjunction = """
+Com o Saturno de uma pessoa sobre o Ascendente da outra, há seriedade, responsabilidade e um
+vínculo que tende a durar. Quem tem Saturno pode oferecer estrutura, mas também parecer crítico ou
+contido para quem tem o Ascendente. O desafio é que a orientação não sufoque a espontaneidade e
+que haja espaço para leveza.
+"""
+flowing = """
+Com o Saturno de uma pessoa em harmonia com o Ascendente da outra, há confiança, lealdade e
+estabilidade. Vocês tendem a construir algo sólido ao longo do tempo. O desafio é não deixar que a
+seriedade apague o prazer e reservar momentos para diversão e espontaneidade.
+"""
+tense = """
+Com o Saturno de uma pessoa em tensão com o Ascendente da outra, pode haver sensação de crítica,
+limitação ou distância. Um pode sentir que o outro desaprova o seu jeito de ser. O desafio é
+transformar a exigência em apoio e demonstrar reconhecimento com palavras e atitudes.
+"""
+
+[saturn-mc]
+conjunction = """
+Com o Saturno de uma pessoa sobre o Meio do Céu da outra, quem tem Saturno tende a orientar e
+cobrar responsabilidade nas metas de quem tem o Meio do Céu. A relação pode ter um tom de
+mentoria. O desafio é que a orientação respeite as escolhas do outro e que a cobrança venha
+acompanhada de incentivo.
+"""
+flowing = """
+Com o Saturno de uma pessoa em harmonia com o Meio do Céu da outra, há apoio sólido às metas de
+longo prazo. Vocês tendem a planejar o futuro com responsabilidade e paciência. O desafio é manter
+a leveza e celebrar as conquistas, em vez de pensar apenas no próximo degrau.
+"""
+tense = """
+Com o Saturno de uma pessoa em tensão com o Meio do Céu da outra, pode haver sensação de
+bloqueio ou crítica em relação à carreira. O desafio é conversar abertamente sobre medos e
+expectativas, e oferecer estrutura sem limitar os sonhos profissionais do outro.
+"""
+
+[uranus-ascendant]
+conjunction = """
+Com o Urano de uma pessoa sobre o Ascendente da outra, há surpresa, estímulo e eletricidade. Quem
+tem Urano tende a despertar quem tem o Ascendente para novas formas de ser. A relação costuma ser
+marcante e pouco convencional. O desafio é lidar com a imprevisibilidade e encontrar equilíbrio
+entre liberdade e presença.
+"""
+flowing = """
+Com o Urano de uma pessoa em harmonia com o Ascendente da outra, há liberdade e originalidade na
+convivência. Vocês tendem a incentivar a autenticidade um do outro e a experimentar coisas novas.
+O desafio é cultivar também a constância, para que o vínculo tenha raízes além da novidade.
+"""
+tense = """
+Com o Urano de uma pessoa em tensão com o Ascendente da outra, a relação pode ter altos e baixos e
+mudanças repentinas. Um pode sentir que o outro é instável ou distante. O desafio é conversar sobre
+espaço e compromisso e criar acordos que deem segurança sem aprisionar ninguém.
+"""
+
+[uranus-mc]
+conjunction = """
+Com o Urano de uma pessoa sobre o Meio do Céu da outra, quem tem Urano tende a estimular mudanças
+e inovações na carreira de quem tem o Meio do Céu. A relação pode trazer viradas profissionais. O
+desafio é avaliar com calma antes de mudanças bruscas e garantir que a inspiração respeite a
+estabilidade necessária.
+"""
+flowing = """
+Com o Urano de uma pessoa em harmonia com o Meio do Céu da outra, há incentivo a caminhos
+originais e liberdade nas escolhas de vida. Vocês tendem a apoiar projetos inovadores um do
+outro. O desafio é dar consistência a essas ideias para que se tornem realizações duradouras.
+"""
+tense = """
+Com o Urano de uma pessoa em tensão com o Meio do Céu da outra, pode haver instabilidade nos
+planos de carreira ou de vida em comum. O desafio é planejar as mudanças juntos, com diálogo, e
+evitar decisões impulsivas que afetem o futuro dos dois.
+"""
+
+[neptune-ascendant]
+conjunction = """
+Com o Netuno de uma pessoa sobre o Ascendente da outra, há encanto, mistério e sensibilidade. Quem
+tem Netuno tende a idealizar quem tem o Ascendente, e a relação pode parecer quase mágica. O
+desafio é enxergar a pessoa real por trás da imagem e cuidar para que expectativas não ditas não
+levem a decepções.
+"""
+flowing = """
+Com o Netuno de uma pessoa em harmonia com o Ascendente da outra, há ternura, compaixão e
+inspiração na convivência. Vocês podem compartilhar arte, espiritualidade ou sonhos. O desafio é
+manter clareza nos combinados práticos e não fugir juntos das responsabilidades do dia a dia.
+"""
+tense = """
+Com o Netuno de uma pessoa em tensão com o Ascendente da outra, pode haver confusão,
+idealização ou mal-entendidos sobre quem o outro é. O desafio é falar com franqueza, conferir
+expectativas e construir a confiança com atitudes concretas, sem projetar no outro o que se deseja
+ver.
+"""
+
+[neptune-mc]
+conjunction = """
+Com o Netuno de uma pessoa sobre o Meio do Céu da outra, quem tem Netuno tende a inspirar sonhos e
+ideais ligados à vocação de quem tem o Meio do Céu. Pode haver muita admiração. O desafio é dar
+forma concreta a essas inspirações e evitar idealizar a carreira ou a imagem pública do outro.
+"""
+flowing = """
+Com o Netuno de uma pessoa em harmonia com o Meio do Céu da outra, há apoio sensível às metas e
+afinidade em ideais de vida. Vocês podem se unir em projetos com propósito. O desafio é manter os
+pés no chão e transformar o idealismo em passos possíveis.
+"""
+tense = """
+Com o Netuno de uma pessoa em tensão com o Meio do Céu da outra, pode haver falta de clareza
+sobre os rumos de vida ou promessas profissionais vagas. O desafio é conferir planos com
+realismo, registrar acordos e manter a honestidade sobre o que cada pessoa pode oferecer.
+"""
+
+[pluto-ascendant]
+conjunction = """
+Com o Plutão de uma pessoa sobre o Ascendente da outra, há intensidade, magnetismo e poder de
+transformação. Quem tem Plutão tende a provocar mudanças profundas em quem tem o Ascendente. O
+desafio é que essa influência fortaleça em vez de controlar, e que cada pessoa preserve a própria
+autonomia.
+"""
+flowing = """
+Com o Plutão de uma pessoa em harmonia com o Ascendente da outra, há profundidade e capacidade de
+transformação mútua. Vocês tendem a se fortalecer nas crises e a crescer juntos. O desafio é
+manter a leveza no cotidiano e não transformar cada conversa numa questão profunda.
+"""
+tense = """
+Com o Plutão de uma pessoa em tensão com o Ascendente da outra, podem surgir disputas de poder,
+ciúme ou sensação de pressão. O desafio é reconhecer essas dinâmicas, falar sobre elas com
+honestidade e escolher o respeito mútuo acima do controle.
+"""
+
+[pluto-mc]
+conjunction = """
+Com o Plutão de uma pessoa sobre o Meio do Céu da outra, quem tem Plutão tende a exercer forte
+influência sobre as metas e a carreira de quem tem o Meio do Céu. A relação pode transformar
+rumos de vida. O desafio é usar essa força com ética, sem impor caminhos nem disputar autoridade.
+"""
+flowing = """
+Com o Plutão de uma pessoa em harmonia com o Meio do Céu da outra, há apoio profundo a
+transformações profissionais e de vida. Vocês tendem a enfrentar juntos as mudanças importantes.
+O desafio é respeitar o tempo de cada processo e não acelerar decisões por intensidade.
+"""
+tense = """
+Com o Plutão de uma pessoa em tensão com o Meio do Céu da outra, podem surgir disputas sobre
+poder, status ou direção de vida. O desafio é perceber quando a relação vira luta de forças e
+buscar soluções que respeitem a autonomia e as ambições de cada pessoa.
+"""

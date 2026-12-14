@@ -1,0 +1,348 @@
+# Júpiter a Plutão em trânsito por cada casa natal (ADR-0048). Textos originais; rascunho
+# aguardando revisão. Descrevem um período, nunca um acontecimento certo; tratamento por "você",
+# sem palavras flexionadas pelo gênero de quem lê.
+
+[jupiter]
+h1 = """
+Com Júpiter em trânsito pela sua casa 1, começa um período de cerca de um ano em que a confiança
+e a vontade de se mostrar tendem a crescer. Há disposição para novos começos, para cuidar da
+imagem e para ampliar horizontes pessoais. O desafio é não exagerar na autoconfiança nem nos
+excessos com o corpo, mantendo a generosidade também com os outros.
+"""
+h2 = """
+Com Júpiter em trânsito pela sua casa 2, o período tende a favorecer recursos, talentos e
+autoestima. Há chance de ampliar a renda ou de valorizar melhor o que você sabe fazer. Enquanto
+durar este trânsito, que costuma levar cerca de um ano, o desafio é não gastar por otimismo e
+investir com critério no que é duradouro.
+"""
+h3 = """
+Com Júpiter em trânsito pela sua casa 3, a curiosidade, os estudos e as conversas ganham fôlego.
+Enquanto durar este trânsito, há facilidade para aprender, escrever, fazer contatos e viajar por
+perto, além de boas trocas com irmãos e vizinhos. O desafio é aprofundar alguns interesses em vez
+de se espalhar por todos eles ao mesmo tempo.
+"""
+h4 = """
+Com Júpiter em trânsito pela sua casa 4, o lar e a família ficam em evidência. Há vontade de
+ampliar a casa, mudar de endereço, reunir pessoas queridas ou cuidar das raízes. Enquanto durar
+este trânsito, o desafio é não assumir compromissos domésticos maiores do que o orçamento e a
+energia permitem, e cultivar também a paz interior.
+"""
+h5 = """
+Com Júpiter em trânsito pela sua casa 5, a criatividade, o prazer e o romance tendem a florescer.
+Enquanto durar este trânsito, há disposição para projetos artísticos, lazer, convívio com
+crianças e novos encontros. O desafio é aproveitar a alegria sem apostar demais nem buscar
+diversão como fuga das responsabilidades.
+"""
+h6 = """
+Com Júpiter em trânsito pela sua casa 6, o trabalho do dia a dia e a saúde pedem atenção e
+oferecem oportunidades. Enquanto durar este trânsito, há chance de melhorar a rotina, encontrar
+tarefas com mais sentido e adotar hábitos saudáveis. O desafio é não aceitar mais trabalho do que
+consegue sustentar e moderar os excessos à mesa.
+"""
+h7 = """
+Com Júpiter em trânsito pela sua casa 7, as parcerias e os acordos ganham destaque. Enquanto durar
+este trânsito, relações podem se fortalecer, novas associações podem surgir e há disposição para
+cooperar. O desafio é não idealizar o outro nem esperar que uma parceria resolva por si o que
+depende também de você.
+"""
+h8 = """
+Com Júpiter em trânsito pela sua casa 8, recursos compartilhados, intimidade e processos de
+transformação ficam em foco. Enquanto durar este trânsito, há chance de resolver questões
+financeiras com outras pessoas e de aprofundar vínculos. O desafio é cuidar das dívidas e não
+subestimar a seriedade das mudanças internas que este período pede.
+"""
+h9 = """
+Com Júpiter em trânsito pela sua casa 9, o desejo de expandir horizontes se intensifica. Enquanto
+durar este trânsito, viagens, estudos superiores, publicações e a busca de sentido tendem a ser
+favorecidos. O desafio é transformar o entusiasmo em aprendizado real, sem impor as próprias
+certezas aos outros.
+"""
+h10 = """
+Com Júpiter em trânsito pela sua casa 10, a carreira e a imagem pública ganham visibilidade.
+Enquanto durar este trânsito, há chance de reconhecimento, promoções e projetos maiores. O desafio
+é manter a coerência entre o que você promete e o que entrega, e não deixar que o sucesso
+profissional ocupe todo o espaço da vida.
+"""
+h11 = """
+Com Júpiter em trânsito pela sua casa 11, amizades, grupos e projetos coletivos tendem a crescer.
+Enquanto durar este trânsito, novas redes de apoio podem surgir e metas de futuro ganham força.
+O desafio é escolher bem as causas e as companhias, sem se comprometer com tudo o que aparece.
+"""
+h12 = """
+Com Júpiter em trânsito pela sua casa 12, o período convida ao recolhimento, à espiritualidade e
+à preparação de um novo ciclo. Enquanto durar este trânsito, há proteção discreta e chance de
+curar questões antigas. O desafio é não fugir do mundo nem se sacrificar demais, usando o tempo
+interior para se renovar.
+"""
+
+[saturn]
+h1 = """
+Com Saturno em trânsito pela sua casa 1, começa um período de cerca de dois anos e meio que pede
+seriedade, foco e cuidado com o corpo. Você tende a rever a forma como se apresenta e a assumir
+responsabilidades por si. O desafio é não se fechar em autocrítica e lembrar que amadurecer não
+exige perder a leveza.
+"""
+h2 = """
+Com Saturno em trânsito pela sua casa 2, as finanças e a autoestima passam por um teste de
+realidade. Enquanto durar este trânsito, há necessidade de organizar recursos, cortar excessos e
+construir segurança com paciência. O desafio é não confundir prudência com medo de escassez e
+reconhecer o próprio valor.
+"""
+h3 = """
+Com Saturno em trânsito pela sua casa 3, a comunicação e os estudos pedem disciplina. Enquanto
+durar este trânsito, há chance de aprofundar conhecimentos e de levar a sério contratos e
+compromissos do dia a dia. O desafio é não se calar por insegurança e ter paciência com
+burocracias e atrasos.
+"""
+h4 = """
+Com Saturno em trânsito pela sua casa 4, o lar e a família trazem responsabilidades. Enquanto
+durar este trânsito, pode haver reformas, cuidado com familiares ou revisão das raízes. O desafio
+é construir uma base emocional sólida sem carregar todos os pesos sem ajuda e permitir que a casa
+continue sendo refúgio.
+"""
+h5 = """
+Com Saturno em trânsito pela sua casa 5, a criatividade, o prazer e os afetos passam por
+amadurecimento. Enquanto durar este trânsito, projetos criativos pedem disciplina e as relações
+amorosas tendem a ser testadas. O desafio é não deixar que a seriedade apague a alegria e
+encontrar diversão também na constância.
+"""
+h6 = """
+Com Saturno em trânsito pela sua casa 6, o trabalho diário e a saúde pedem organização. Enquanto
+durar este trânsito, há necessidade de rever hábitos, cuidar do corpo com regularidade e
+estruturar a rotina. O desafio é não se sobrecarregar de tarefas e respeitar os sinais de cansaço
+antes que virem problema.
+"""
+h7 = """
+Com Saturno em trânsito pela sua casa 7, as parcerias passam por um período de definição.
+Enquanto durar este trânsito, compromissos podem se firmar ou mostrar os seus limites. O desafio
+é assumir responsabilidades nas relações com maturidade, sem se fechar por medo nem aceitar
+vínculos que pesam demais.
+"""
+h8 = """
+Com Saturno em trânsito pela sua casa 8, questões de recursos compartilhados, dívidas e
+intimidade pedem seriedade. Enquanto durar este trânsito, é hora de organizar finanças conjuntas e
+encarar transformações profundas com paciência. O desafio é não resistir às mudanças nem tentar
+controlar tudo.
+"""
+h9 = """
+Com Saturno em trânsito pela sua casa 9, crenças, estudos e planos de longo alcance passam por
+revisão. Enquanto durar este trânsito, há chance de estruturar uma formação, um projeto no
+exterior ou uma filosofia própria. O desafio é não endurecer nas opiniões e manter a mente
+aberta ao aprender.
+"""
+h10 = """
+Com Saturno em trânsito pela sua casa 10, a carreira chega a um período de cobranças e de
+colheita. Enquanto durar este trânsito, esforços de anos podem ser reconhecidos, e as
+responsabilidades tendem a aumentar. O desafio é sustentar o peso com maturidade e cuidar também
+da vida pessoal.
+"""
+h11 = """
+Com Saturno em trânsito pela sua casa 11, amizades e grupos passam por uma seleção natural.
+Enquanto durar este trânsito, você tende a valorizar laços verdadeiros e a assumir compromissos
+em projetos coletivos. O desafio é não se isolar e manter abertura para novas conexões que
+compartilhem os seus valores.
+"""
+h12 = """
+Com Saturno em trânsito pela sua casa 12, o período pede recolhimento, balanço e encerramento de
+ciclos. Enquanto durar este trânsito, questões antigas podem pedir solução, preparando um novo
+começo. O desafio é não se deixar levar pelo desânimo ou pela solidão e buscar apoio quando o peso
+aumentar.
+"""
+
+[uranus]
+h1 = """
+Com Urano em trânsito pela sua casa 1, começa um período longo, de cerca de sete anos, de
+renovação da identidade e da forma de estar no mundo. Você tende a buscar mais liberdade e
+autenticidade, talvez mudando o visual, o estilo de vida ou o rumo pessoal. O desafio é renovar
+sem romper com tudo por impulso.
+"""
+h2 = """
+Com Urano em trânsito pela sua casa 2, as finanças e os valores tendem a passar por mudanças.
+Enquanto durar este trânsito, pode haver oscilações de renda e novas formas de ganhar a vida. O
+desafio é inovar com prudência, manter alguma reserva e rever o que realmente tem valor para
+você.
+"""
+h3 = """
+Com Urano em trânsito pela sua casa 3, a mente tende a se abrir para ideias novas e formas
+diferentes de aprender e se comunicar. Enquanto durar este trânsito, pode haver mudanças no
+ambiente próximo ou nas relações com irmãos. O desafio é organizar a inquietação mental e pensar
+antes de falar.
+"""
+h4 = """
+Com Urano em trânsito pela sua casa 4, o lar e a família podem passar por mudanças inesperadas.
+Enquanto durar este trânsito, pode haver mudanças de casa, novas configurações familiares ou
+liberação de padrões antigos. O desafio é encontrar segurança interior mesmo quando a base
+externa se move.
+"""
+h5 = """
+Com Urano em trânsito pela sua casa 5, a criatividade e os afetos ganham surpresas. Enquanto durar
+este trânsito, há vontade de experimentar novas formas de expressão e de amor. O desafio é
+equilibrar o desejo de novidade com o cuidado pelos vínculos e pelas responsabilidades,
+inclusive com crianças.
+"""
+h6 = """
+Com Urano em trânsito pela sua casa 6, a rotina e o trabalho pedem renovação. Enquanto durar este
+trânsito, você tende a buscar mais liberdade no dia a dia, talvez mudando de função ou de método.
+O desafio é não abandonar hábitos saudáveis por inquietação e cuidar do sistema nervoso.
+"""
+h7 = """
+Com Urano em trânsito pela sua casa 7, as parcerias tendem a passar por mudanças. Enquanto durar
+este trânsito, relações que limitam demais podem ser questionadas, e encontros inesperados podem
+acontecer. O desafio é buscar liberdade dentro dos vínculos com diálogo, em vez de romper de
+repente.
+"""
+h8 = """
+Com Urano em trânsito pela sua casa 8, recursos compartilhados e intimidade podem sofrer
+reviravoltas. Enquanto durar este trânsito, há chance de libertação de padrões emocionais
+profundos. O desafio é cuidar das finanças conjuntas com atenção e atravessar as mudanças sem
+pânico.
+"""
+h9 = """
+Com Urano em trânsito pela sua casa 9, crenças e visões de mundo tendem a se renovar. Enquanto
+durar este trânsito, viagens, estudos e encontros com outras culturas podem trazer descobertas. O
+desafio é não trocar uma certeza rígida por outra e manter a curiosidade aberta.
+"""
+h10 = """
+Com Urano em trânsito pela sua casa 10, a carreira pode mudar de rumo. Enquanto durar este
+trânsito, há desejo de mais autonomia e originalidade no trabalho, e oportunidades inesperadas
+podem surgir. O desafio é planejar as transições para que a busca de liberdade não comprometa a
+estabilidade.
+"""
+h11 = """
+Com Urano em trânsito pela sua casa 11, amizades, grupos e metas de futuro tendem a se renovar.
+Enquanto durar este trânsito, novas redes e causas podem atrair você. O desafio é não descartar
+antigos laços só pela novidade e escolher projetos coletivos alinhados com os seus valores.
+"""
+h12 = """
+Com Urano em trânsito pela sua casa 12, o mundo interior pode passar por despertares
+inesperados. Enquanto durar este trânsito, intuições e percepções novas tendem a surgir, e
+padrões antigos podem se dissolver. O desafio é cuidar do descanso e integrar essas descobertas
+com calma.
+"""
+
+[neptune]
+h1 = """
+Com Netuno em trânsito pela sua casa 1, começa um período muito longo, de mais de uma década, em
+que a sensibilidade e a imaginação tendem a marcar a sua presença. A forma de se ver pode ficar
+menos definida enquanto novos ideais surgem. O desafio é manter contornos claros e cuidar do
+corpo com atenção.
+"""
+h2 = """
+Com Netuno em trânsito pela sua casa 2, as finanças e os valores pedem atenção redobrada.
+Enquanto durar este trânsito, há chance de ganhar com arte ou cuidado, mas também risco de
+confusão com dinheiro. O desafio é manter controle claro dos recursos e rever o que dá valor à sua
+vida.
+"""
+h3 = """
+Com Netuno em trânsito pela sua casa 3, a mente tende a ficar mais intuitiva e poética. Enquanto
+durar este trânsito, há inspiração para escrever e criar, mas também chance de mal-entendidos. O
+desafio é conferir informações com cuidado e comunicar com clareza.
+"""
+h4 = """
+Com Netuno em trânsito pela sua casa 4, o lar e a família ganham um tom sensível e, às vezes,
+confuso. Enquanto durar este trânsito, memórias e questões familiares podem vir à tona. O desafio
+é cuidar da casa como refúgio, estabelecer limites e não se sacrificar demais pela família.
+"""
+h5 = """
+Com Netuno em trânsito pela sua casa 5, a criatividade e o romance tendem a ganhar inspiração e
+idealização. Enquanto durar este trânsito, há sensibilidade artística em alta. O desafio é
+enxergar com clareza as pessoas por quem se apaixona e não buscar no prazer uma fuga.
+"""
+h6 = """
+Com Netuno em trânsito pela sua casa 6, a rotina e a saúde pedem cuidado sutil. Enquanto durar
+este trânsito, há vontade de trabalhar com algo que faça sentido, mas também risco de
+desorganização. O desafio é manter hábitos regulares e prestar atenção aos sinais do corpo.
+"""
+h7 = """
+Com Netuno em trânsito pela sua casa 7, as parcerias tendem a ganhar romantismo e idealização.
+Enquanto durar este trânsito, há compaixão e sensibilidade nas relações. O desafio é enxergar o
+outro como é, cuidar dos acordos com clareza e não se anular em nome do vínculo.
+"""
+h8 = """
+Com Netuno em trânsito pela sua casa 8, intimidade e recursos compartilhados podem ficar
+nebulosos. Enquanto durar este trânsito, há sensibilidade para temas profundos e espirituais. O
+desafio é manter clareza nas finanças conjuntas e não se perder em medos difusos.
+"""
+h9 = """
+Com Netuno em trânsito pela sua casa 9, a busca de sentido ganha profundidade espiritual.
+Enquanto durar este trânsito, viagens e estudos podem inspirar muito. O desafio é manter o
+discernimento diante de mestres e doutrinas, sem aceitar promessas fáceis de verdade absoluta.
+"""
+h10 = """
+Com Netuno em trânsito pela sua casa 10, a carreira pode ficar menos definida enquanto a vocação
+busca sentido. Enquanto durar este trânsito, há inspiração para trabalhos ligados a arte, cuidado
+ou espiritualidade. O desafio é não abandonar a estrutura antes de ter clareza sobre o novo
+caminho.
+"""
+h11 = """
+Com Netuno em trânsito pela sua casa 11, amizades e grupos tendem a ganhar idealismo. Enquanto
+durar este trânsito, causas humanitárias podem atrair você. O desafio é escolher bem em quem
+confiar, perceber quando um grupo exige sacrifício demais e não perder a própria voz.
+"""
+h12 = """
+Com Netuno em trânsito pela sua casa 12, o mundo interior e a espiritualidade se intensificam.
+Enquanto durar este trânsito, há sensibilidade, intuição e necessidade de recolhimento. O desafio
+é cultivar práticas que tragam equilíbrio e não fugir da realidade quando ela pesa.
+"""
+
+[pluto]
+h1 = """
+Com Plutão em trânsito pela sua casa 1, começa um período muito longo de transformação profunda
+da identidade, que pode durar mais de uma década. Você tende a se reinventar e a ganhar presença
+mais intensa. O desafio é soltar formas antigas de ser sem tentar controlar tudo ao redor.
+"""
+h2 = """
+Com Plutão em trânsito pela sua casa 2, as finanças e a autoestima passam por transformação.
+Enquanto durar este trânsito, há chance de reconstruir a relação com o dinheiro e com os próprios
+valores. O desafio é soltar apegos e não deixar que o medo de perder conduza as decisões.
+"""
+h3 = """
+Com Plutão em trânsito pela sua casa 3, a forma de pensar e de se comunicar tende a se aprofundar.
+Enquanto durar este trânsito, conversas e estudos podem transformar crenças antigas. O desafio é
+não usar a palavra como arma e cuidar das relações com irmãos e vizinhos.
+"""
+h4 = """
+Com Plutão em trânsito pela sua casa 4, o lar e a família passam por transformação profunda.
+Enquanto durar este trânsito, questões antigas das raízes podem vir à tona para serem curadas. O
+desafio é atravessar as mudanças domésticas com coragem e buscar apoio quando precisar.
+"""
+h5 = """
+Com Plutão em trânsito pela sua casa 5, a criatividade e os afetos ganham intensidade. Enquanto
+durar este trânsito, paixões e projetos podem transformar a sua vida. O desafio é viver a
+intensidade sem ciúme ou controle e deixar que a alegria também seja leve.
+"""
+h6 = """
+Com Plutão em trânsito pela sua casa 6, o trabalho e a saúde passam por uma reforma profunda.
+Enquanto durar este trânsito, hábitos antigos tendem a ser substituídos. O desafio é cuidar do
+corpo com atenção, evitar o excesso de trabalho e transformar a rotina com persistência.
+"""
+h7 = """
+Com Plutão em trânsito pela sua casa 7, as parcerias passam por transformação intensa. Enquanto
+durar este trânsito, relações podem se aprofundar ou chegar ao fim. O desafio é evitar lutas de
+poder, cultivar confiança e escolher vínculos que respeitem a sua integridade.
+"""
+h8 = """
+Com Plutão em trânsito pela sua casa 8, intimidade, recursos compartilhados e processos de
+transformação ganham força. Enquanto durar este trânsito, há chance de renascimento emocional. O
+desafio é atravessar crises com coragem e cuidar das finanças conjuntas com transparência.
+"""
+h9 = """
+Com Plutão em trânsito pela sua casa 9, crenças e visões de mundo passam por transformação
+profunda. Enquanto durar este trânsito, estudos e viagens podem mudar o seu jeito de ver a vida.
+O desafio é não trocar dogmas por outros e buscar uma verdade própria.
+"""
+h10 = """
+Com Plutão em trânsito pela sua casa 10, a carreira e a imagem pública passam por transformação.
+Enquanto durar este trânsito, há chance de assumir mais poder e responsabilidade. O desafio é usar
+a influência com ética e lidar com mudanças de status sem se perder.
+"""
+h11 = """
+Com Plutão em trânsito pela sua casa 11, amizades e grupos tendem a se transformar. Enquanto durar
+este trânsito, laços superficiais podem se desfazer e outros, mais profundos, surgir. O desafio é
+lidar com dinâmicas de poder nos grupos e manter projetos coletivos com ética.
+"""
+h12 = """
+Com Plutão em trânsito pela sua casa 12, o mundo interior passa por uma transformação silenciosa.
+Enquanto durar este trânsito, medos e memórias antigas podem vir à tona para serem curados. O
+desafio é buscar apoio e não guardar em silêncio o que pesa.
+"""
