@@ -11,22 +11,26 @@ from astroengine.domain.aspects import (
     Aspect,
     AspectConfig,
     DeclinationAspect,
-    find_aspects,
     find_cross_aspects,
     find_cross_declination_aspects,
 )
 from astroengine.domain.chart import (
+    DECLINATIONS_UNAVAILABLE,
     AngleResult,
     Chart,
     ChartPoint,
     ChartSettings,
     ChartWarning,
     HousesResult,
+    StarResult,
     aspect_point,
     aspect_points,
+    asteroid_rule,
     calc_chart_jd,
     calc_options,
+    chart_aspects,
     declination_points,
+    star_contacts,
 )
 from astroengine.domain.factors import Dignity, Factors, calc_factors, dignities
 from astroengine.domain.zodiac import ZodiacPosition, house_of, midpoint, zodiac_position
@@ -66,8 +70,10 @@ def calc_synastry(first: Chart, second: Chart, config: AspectConfig) -> Synastry
     """Cross aspects and overlays; declination aspects per the first chart's settings."""
     s = first.settings
     return Synastry(
-        aspects=find_cross_aspects(
-            aspect_points(first, fixed=True), aspect_points(second, fixed=True), config
+        aspects=asteroid_rule(
+            find_cross_aspects(
+                aspect_points(first, fixed=True), aspect_points(second, fixed=True), config
+            )
         ),
         first_in_second=_overlay(first, second),
         second_in_first=_overlay(second, first),
@@ -103,6 +109,7 @@ class Composite:
     aspects: tuple[Aspect, ...]  # motion is meaningless (ADR-0038)
     warnings: tuple[ChartWarning, ...]
     factors: Factors  # no illumination: not a real sky (ADR-0055)
+    fixed_stars: tuple[StarResult, ...] = ()  # ADR-0063, stars at the mean of the two births
 
 
 def geo_midpoint(a: GeoPoint, b: GeoPoint, method: DavisonLocation) -> GeoPoint:
@@ -150,7 +157,7 @@ def calc_composite(
     houses_method: CompositeHouses,
     settings: ChartSettings,
 ) -> Composite:
-    """Midpoint composite (ADR-0038)."""
+    """Midpoint composite (ADR-0038), with asteroids and stars as ``settings`` ask (ADR-0063)."""
     first_lon = {b.point: b.position.longitude for b in first.bodies}
     second_lon = {b.point: b.position.longitude for b in second.bodies}
     first_ang = {a.point: a.position.longitude for a in first.angles}
@@ -216,11 +223,25 @@ def calc_composite(
         for b in bodies
         if b.point is not ChartPoint.SOUTH_NODE
     ] + [aspect_point(a.point, a.position.longitude, 0.0) for a in angles[:2]]
+    stars: tuple[StarResult, ...] = ()
+    if settings.fixed_stars:
+        mean_jd = (first.jd_ut + second.jd_ut) / 2.0
+        middle = geo_midpoint(first_place, second_place, DavisonLocation.GREAT_CIRCLE)
+        points = [(b.point, b.position.longitude) for b in bodies] + [
+            (a.point, a.position.longitude) for a in angles
+        ]
+        stars, star_warnings = star_contacts(
+            mean_jd, calc_options(settings, middle), points, settings.star_orb
+        )
+        warnings += star_warnings
+    if settings.declination_aspects:
+        warnings += (DECLINATIONS_UNAVAILABLE,)
     return Composite(
         bodies=tuple(bodies),
         angles=angles,
         houses=houses,
-        aspects=find_aspects(aspect_input, settings.aspects),
+        aspects=chart_aspects(tuple(aspect_input), settings.aspects),
+        fixed_stars=stars,
         warnings=warnings,
         factors=calc_factors(
             {b.point.value: b.position.longitude for b in bodies},

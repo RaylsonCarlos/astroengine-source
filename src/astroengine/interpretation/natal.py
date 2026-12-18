@@ -73,6 +73,13 @@ class SectionKind(StrEnum):
     DECLINATION_ASPECT = "declination_aspect"
     PROFECTION_HOUSE = "profection_house"
     LORD_OF_YEAR = "lord_of_year"
+    # ADR-0062
+    TRANSIT_WINDOW = "transit_window"
+    # ADR-0065
+    FIRDARIA_PERIOD = "firdaria_period"
+    RELEASING_PERIOD = "releasing_period"
+    # ADR-0066
+    DIRECTION = "direction"
 
 
 class Owner(StrEnum):
@@ -114,6 +121,24 @@ class Section:
     phase: LunarPhaseName | LunationPhase | None = None  # lunar_phase or lunation_in_house
     declination_aspect: DeclinationType | None = None  # ADR-0059
     star: FixedStar | None = None  # ADR-0060
+    # ADR-0062, transit_window: entering and leaving orb (None: open at the search bounds),
+    # the exact hits inside, and whether some hit was retrograde.
+    start_jd: float | None = None
+    end_jd: float | None = None
+    exact_jd: tuple[float, ...] | None = None
+    retrograde_passes: bool | None = None
+    # ADR-0065: time lords (start_jd/end_jd give the period)
+    sub_lord: ChartPoint | None = None
+    level: int | None = None
+    lot: str | None = None
+    angle_from_fortune: int | None = None
+    loosing_of_bond: bool | None = None
+    # ADR-0066: primary directions (jd_ut gives the moment)
+    promissor: ChartPoint | None = None
+    significator: ChartPoint | None = None
+    direction_motion: str | None = None
+    arc: float | None = None
+    age: float | None = None
 
 
 ELEMENT_OF: dict[Sign, str] = {s: ELEMENTS[i % 4] for i, s in enumerate(Sign)}

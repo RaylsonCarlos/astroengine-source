@@ -17,14 +17,15 @@ from astroengine.api.v1.common import (
     BodyOut,
     ChartOptions,
     DeclinationAspectOut,
-    DeclinationOptions,
-    DeclinationSettingsOut,
+    FixedStarOut,
     HousesOut,
     Located,
     LocationInfo,
     LotOut,
     LunarPhaseOut,
     Natal,
+    NatalExtraOptions,
+    NatalExtraSettingsOut,
     NatalOut,
     OptionsOut,
     SectOut,
@@ -34,10 +35,10 @@ from astroengine.api.v1.common import (
     WarningOut,
     ZodiacPoint,
     aspect_settings_fields,
-    declination_settings_fields,
     factors_fields,
     located_at,
     natal,
+    natal_extra_settings_fields,
     options_fields,
     time_info_at,
     warnings_out,
@@ -52,13 +53,27 @@ PAIR = {
 }
 
 
-class SynastryRequest(DeclinationOptions, AspectOptions, ChartOptions):
+class SynastryRequest(NatalExtraOptions, AspectOptions, ChartOptions):
     first: Subject
     second: Subject
 
+    def settings(self, config: domain.AspectConfig) -> domain.ChartSettings:
+        """Both charts' settings, asteroids, stars and declination aspects included (ADR-0063)."""
+        return self.with_extras(self.chart_settings(config))
 
-class PairSettings(DeclinationSettingsOut, AspectSettingsOut, OptionsOut):
+
+class PairSettings(NatalExtraSettingsOut, AspectSettingsOut, OptionsOut):
     pass
+
+
+def pair_settings_fields(
+    settings: domain.ChartSettings, config: domain.AspectConfig
+) -> dict[str, Any]:
+    return {
+        **options_fields(settings),
+        **aspect_settings_fields(config),
+        **natal_extra_settings_fields(settings),
+    }
 
 
 class OverlayOut(BaseModel):
@@ -98,15 +113,11 @@ def synastry(
     """Aspects between two charts and where each chart's points fall in the other's houses."""
     response.headers["Cache-Control"] = "no-store"
     config = body.aspect_config()
-    settings = body.with_declinations(body.chart_settings(config))
+    settings = body.settings(config)
     a, b = natal(request, body.first, settings), natal(request, body.second, settings)
     result = syn.calc_synastry(a.chart, b.chart, config)
     return SynastryResponse(
-        settings=PairSettings(
-            **options_fields(settings),
-            **aspect_settings_fields(config),
-            **declination_settings_fields(settings),
-        ),
+        settings=PairSettings(**pair_settings_fields(settings, config)),
         first=a.out(),
         second=b.out(),
         aspects=[StaticAspectOut.of(x) for x in result.aspects],
@@ -126,7 +137,7 @@ def synastry(
 # --- composite -----------------------------------------------------------------------------
 
 
-class CompositeRequest(AspectOptions, ChartOptions):
+class CompositeRequest(NatalExtraOptions, AspectOptions, ChartOptions):
     first: Subject
     second: Subject
     method: syn.CompositeMethod = syn.CompositeMethod.MIDPOINT
@@ -146,7 +157,7 @@ class CompositeRequest(AspectOptions, ChartOptions):
         return self
 
 
-class CompositeSettings(AspectSettingsOut, OptionsOut):
+class CompositeSettings(NatalExtraSettingsOut, AspectSettingsOut, OptionsOut):
     method: syn.CompositeMethod
     composite_houses: syn.CompositeHouses | None
     davison_location: syn.DavisonLocation | None
@@ -179,6 +190,12 @@ class MidpointCompositeOut(BaseModel):
     lots: list[LotOut]
     lunar_phase: LunarPhaseOut
     aspects: list[StaticAspectOut]
+    fixed_stars: list[FixedStarOut] = Field(
+        description="Stars (at the mean of the two births) conjunct a composite point (ADR-0063)"
+    )
+    declination_aspects: list[DeclinationAspectOut] = Field(
+        description="Always empty: composite points have no declination (ADR-0063)"
+    )
 
 
 class DavisonOut(BaseModel):
@@ -192,6 +209,10 @@ class DavisonOut(BaseModel):
     lots: list[LotOut]
     lunar_phase: LunarPhaseOut
     aspects: list[AspectOut]
+    fixed_stars: list[FixedStarOut] = Field(description="As in /v1/chart (ADR-0063)")
+    declination_aspects: list[DeclinationAspectOut] = Field(
+        description="As in /v1/chart; empty unless requested (ADR-0063)"
+    )
 
 
 class CompositeResponse(BaseModel):
@@ -235,6 +256,8 @@ def composite(
             houses=HousesOut.of(m.houses),
             **factors_fields(m.factors),
             aspects=[StaticAspectOut.of(x) for x in m.aspects],
+            fixed_stars=[FixedStarOut.of(s) for s in m.fixed_stars],
+            declination_aspects=[],
         )
     else:
         assert c.davison is not None and c.davison_place is not None
@@ -247,6 +270,8 @@ def composite(
             houses=HousesOut.of(chart.houses),
             **factors_fields(chart.factors),
             aspects=[AspectOut.of(x) for x in chart.aspects],
+            fixed_stars=[FixedStarOut.of(s) for s in chart.fixed_stars],
+            declination_aspects=[DeclinationAspectOut.of(x) for x in chart.declination_aspects],
         )
     return CompositeResponse(
         settings=c.settings_out(),
@@ -274,8 +299,7 @@ class CompositeCalc:
 
     def settings_out(self) -> CompositeSettings:
         return CompositeSettings(
-            **options_fields(self.settings),
-            **aspect_settings_fields(self.config),
+            **pair_settings_fields(self.settings, self.config),
             method=self.body.method,
             composite_houses=self.houses_method,
             davison_location=self.davison_location,
@@ -295,7 +319,7 @@ class CompositeCalc:
 
 def calc_composite(request: Request, body: CompositeRequest) -> CompositeCalc:
     config = body.aspect_config()
-    settings = body.chart_settings(config)
+    settings = body.with_extras(body.chart_settings(config))
     a, b = natal(request, body.first, settings), natal(request, body.second, settings)
     if body.method is syn.CompositeMethod.MIDPOINT:
         houses_method = body.composite_houses or syn.CompositeHouses.DERIVED

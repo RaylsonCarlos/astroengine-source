@@ -192,6 +192,24 @@ def calc_longitude(
     return values[0] % 360.0, values[3], ephemeris_used(ret_flags)
 
 
+def calc_declination(
+    jd_ut: float, body: Body, options: CalcOptions | None = None
+) -> tuple[float, float, EphemerisMode]:
+    """Declination, its speed (degrees/day) and ephemeris used: declination searches (ADR-0063).
+
+    Raises ``BodyUnavailableError`` when the body cannot be computed.
+    """
+    options = options or CalcOptions()
+    with engine_lock():
+        flags = swe.FLG_SWIEPH | swe.FLG_SPEED | apply(options)
+        flags = (flags & ~swe.FLG_SIDEREAL) | swe.FLG_EQUATORIAL
+        try:
+            values, ret_flags = swe.calc_ut(jd_ut, body.se_id, flags)
+        except swe.Error as exc:
+            raise BodyUnavailableError(body, str(exc)) from exc
+    return values[1], values[4], ephemeris_used(ret_flags)
+
+
 def moon_illumination(jd_ut: float, options: CalcOptions | None = None) -> float:
     """Illuminated fraction (0-1) of the Moon's disc at ``jd_ut``, from ``swe_pheno_ut``.
 

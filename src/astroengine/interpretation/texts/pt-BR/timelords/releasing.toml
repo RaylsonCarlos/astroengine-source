@@ -1,0 +1,86 @@
+# Liberação zodiacal (ADR-0065): o signo do período em vigor, nos níveis 1 e 2. Cada texto
+# serve para o Lote do Espírito (ação, carreira, rumo) e para o da Fortuna (corpo,
+# circunstâncias, bem-estar); a seção diz qual lote e qual nível. Textos originais; rascunho
+# aguardando revisão. Tratamento por "você", sem palavras flexionadas pelo gênero de quem lê.
+# Falam de um período, nunca de eventos certos.
+
+[sign]
+aries = """
+Num período em Áries, regido por Marte, o tema do lote tende a ganhar um tom de iniciativa e de
+luta. É uma fase que pede coragem para começar, para se afirmar e para abrir caminho por conta
+própria, com energia para decisões rápidas. Enquanto durar este período, o desafio é não agir só
+por impulso: escolher bem as batalhas e cuidar para que a pressa não atropele o que precisa de
+tempo.
+"""
+taurus = """
+Num período em Touro, regido por Vênus, o tema do lote tende a ganhar um tom de estabilidade e de
+cultivo. É uma fase boa para construir com calma, cuidar dos recursos, do corpo e das relações, e
+aproveitar o que dá prazer e segurança. Enquanto durar este período, o desafio é não confundir
+firmeza com resistência a mudar, nem conforto com estagnação.
+"""
+gemini = """
+Num período em Gêmeos, regido por Mercúrio, o tema do lote tende a ganhar um tom de movimento, de
+troca e de aprendizado. É uma fase de conversas, contatos, estudos e várias frentes ao mesmo
+tempo, com espaço para a curiosidade e a adaptação. Enquanto durar este período, o desafio é não
+se espalhar demais: dar continuidade ao que começa e escolher onde concentrar a atenção.
+"""
+cancer = """
+Num período em Câncer, regido pela Lua, o tema do lote tende a ganhar um tom de cuidado, de
+pertencimento e de raízes. É uma fase em que a família, a casa, a memória e as necessidades
+emocionais pesam mais nas escolhas, e em que proteger o que é seu ganha importância. Enquanto
+durar este período, o desafio é cuidar sem se fechar e sem deixar que o medo de perder limite o
+que pode crescer.
+"""
+leo = """
+Num período em Leão, regido pelo Sol, o tema do lote tende a ganhar um tom de visibilidade, de
+criação e de expressão pessoal. É uma fase que favorece mostrar talentos, liderar e assumir o
+centro do que você faz, com mais calor e confiança. Enquanto durar este período, o desafio é
+brilhar com generosidade, sem precisar de aprovação constante e sem endurecer diante de críticas.
+"""
+virgo = """
+Num período em Virgem, regido por Mercúrio, o tema do lote tende a ganhar um tom de método, de
+aperfeiçoamento e de serviço. É uma fase boa para organizar, aprender técnicas, cuidar da saúde
+da rotina e melhorar o que já existe com atenção aos detalhes. Enquanto durar este período, o
+desafio é não transformar o cuidado em cobrança excessiva, consigo e com os outros.
+"""
+libra = """
+Num período em Libra, regido por Vênus, o tema do lote tende a ganhar um tom de parceria, de
+negociação e de equilíbrio. É uma fase em que acordos, alianças e a convivência com outras
+pessoas ganham peso, e em que a diplomacia abre portas. Enquanto durar este período, o desafio é
+buscar harmonia sem abrir mão do que você pensa e sem adiar decisões só para evitar desagrado.
+"""
+scorpio = """
+Num período em Escorpião, regido por Marte, o tema do lote tende a ganhar um tom de intensidade,
+de profundidade e de transformação. É uma fase que pede encarar o que está escondido, lidar com
+crises e recursos compartilhados e ir até o fundo das questões, com muita capacidade de
+regeneração. Enquanto durar este período, o desafio é não se prender ao controle nem a
+ressentimentos.
+"""
+sagittarius = """
+Num período em Sagitário, regido por Júpiter, o tema do lote tende a ganhar um tom de expansão,
+de busca de sentido e de horizontes mais amplos. É uma fase que favorece estudos, viagens,
+ensino, crenças e projetos que levam você mais longe, com otimismo e vontade de crescer.
+Enquanto durar este período, o desafio é sustentar a visão com os pés no chão, sem exagerar nas
+promessas.
+"""
+capricorn = """
+Num período em Capricórnio, regido por Saturno, o tema do lote tende a ganhar um tom de esforço
+persistente, de responsabilidade e de construção a longo prazo. É uma fase de trabalho sério,
+metas concretas e resultados que chegam com o tempo, muitas vezes com mais cobrança e mais
+autoridade. Enquanto durar este período, o desafio é não deixar que o peso das obrigações apague
+o sentido do que você constrói.
+"""
+aquarius = """
+Num período em Aquário, regido por Saturno, o tema do lote tende a ganhar um tom de grupos, de
+ideais e de estruturas coletivas. É uma fase que favorece redes, causas, amizades e projetos
+pensados para durar e para servir a mais gente, com espaço para ideias próprias. Enquanto durar
+este período, o desafio é conciliar a independência com os compromissos e não se distanciar das
+pessoas mais próximas.
+"""
+pisces = """
+Num período em Peixes, regido por Júpiter, o tema do lote tende a ganhar um tom de sensibilidade,
+de imaginação e de entrega. É uma fase que favorece a intuição, a arte, a espiritualidade e o
+cuidado com quem precisa, com fronteiras mais permeáveis. Enquanto durar este período, o
+desafio é manter limites claros e não se perder em promessas vagas ou em escolhas feitas só para
+fugir do que incomoda.
+"""

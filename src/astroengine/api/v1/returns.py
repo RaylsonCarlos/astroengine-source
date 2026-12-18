@@ -16,11 +16,15 @@ from astroengine.api.v1.common import (
     AspectSettingsOut,
     BodyOut,
     ChartOptions,
+    DeclinationAspectOut,
+    FixedStarOut,
     HousesOut,
     Location,
     LocationInfo,
     LotOut,
     LunarPhaseOut,
+    NatalExtraOptions,
+    NatalExtraSettingsOut,
     NatalOut,
     OptionsOut,
     SectOut,
@@ -32,6 +36,7 @@ from astroengine.api.v1.common import (
     factors_fields,
     locate,
     natal,
+    natal_extra_settings_fields,
     options_fields,
     time_info_at,
     warnings_out,
@@ -41,7 +46,7 @@ from astroengine.domain import returns as ret
 router = APIRouter(tags=["returns"])
 
 
-class ReturnsRequest(AspectOptions, ChartOptions):
+class ReturnsRequest(NatalExtraOptions, AspectOptions, ChartOptions):
     natal: Subject
     body: ret.ReturnBody = ret.ReturnBody.SUN
     after: dt.datetime = Field(
@@ -58,9 +63,24 @@ class ReturnsRequest(AspectOptions, ChartOptions):
     def _supported_year(cls, value: dt.datetime) -> dt.datetime:
         return check_year(value)
 
+    def settings(self, config: domain.AspectConfig) -> domain.ChartSettings:
+        """Chart settings with the asteroids, stars and declination aspects (ADR-0063)."""
+        return self.with_extras(self.chart_settings(config))
 
-class ReturnSettings(AspectSettingsOut, OptionsOut):
+
+class ReturnSettings(NatalExtraSettingsOut, AspectSettingsOut, OptionsOut):
     body: ret.ReturnBody
+
+
+def return_settings_fields(
+    settings: domain.ChartSettings, config: domain.AspectConfig, body: ret.ReturnBody
+) -> dict[str, Any]:
+    return {
+        **options_fields(settings),
+        **aspect_settings_fields(config),
+        **natal_extra_settings_fields(settings),
+        "body": body,
+    }
 
 
 class ReturnChartOut(BaseModel):
@@ -73,6 +93,10 @@ class ReturnChartOut(BaseModel):
     lots: list[LotOut]
     lunar_phase: LunarPhaseOut
     aspects: list[AspectOut]
+    fixed_stars: list[FixedStarOut] = Field(description="As in /v1/chart (ADR-0063)")
+    declination_aspects: list[DeclinationAspectOut] = Field(
+        description="As in /v1/chart; empty unless requested (ADR-0063)"
+    )
 
 
 class ReturnsResponse(BaseModel):
@@ -111,16 +135,14 @@ def returns(
     natal longitude, cast at the birth place or at `location`."""
     response.headers["Cache-Control"] = "no-store"
     config = body.aspect_config()
-    settings = body.chart_settings(config)
+    settings = body.settings(config)
     n = natal(request, body.natal, settings)
     located = n.located if body.location is None else locate(request, body.location)
     after = geo.resolve_local_time(body.after, located.zone)
     jd = ret.find_return(n.chart, body.body, engine.julian_day_ut(after.utc), located.point)
     chart = domain.calc_chart_jd(jd, located.point, settings)
     return ReturnsResponse(
-        settings=ReturnSettings(
-            **options_fields(settings), **aspect_settings_fields(config), body=body.body
-        ),
+        settings=ReturnSettings(**return_settings_fields(settings, config, body.body)),
         natal=n.out(),
         **{
             "return": ReturnChartOut(
@@ -131,6 +153,8 @@ def returns(
                 houses=HousesOut.of(chart.houses),
                 **factors_fields(chart.factors),
                 aspects=[AspectOut.of(a) for a in chart.aspects],
+                fixed_stars=[FixedStarOut.of(s) for s in chart.fixed_stars],
+                declination_aspects=[DeclinationAspectOut.of(x) for x in chart.declination_aspects],
             )
         },
         warnings=warnings_out((n.resolved, after), (*n.chart.warnings, *chart.warnings)),

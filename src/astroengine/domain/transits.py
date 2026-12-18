@@ -8,6 +8,7 @@ import math
 from collections.abc import Callable
 from dataclasses import dataclass, replace
 from enum import StrEnum
+from functools import partial
 from typing import Any
 
 from astroengine import engine
@@ -16,7 +17,11 @@ from astroengine.domain.aspects import (
     AspectConfig,
     AspectPoint,
     AspectType,
+    DeclinationAspect,
+    DeclinationPoint,
+    DeclinationType,
     find_cross_aspects,
+    find_cross_declination_aspects,
 )
 from astroengine.domain.chart import (
     BODY_POINTS,
@@ -24,11 +29,17 @@ from astroengine.domain.chart import (
     Chart,
     ChartPoint,
     ChartWarning,
+    StarResult,
     aspect_point,
     aspect_points,
+    asteroid_rule,
     body_of,
     calc_options,
     calc_points,
+    calc_star_positions,
+    chart_body_points,
+    declination_points,
+    stars_touching,
 )
 from astroengine.domain.errors import RangeTooLargeError
 from astroengine.domain.zodiac import (
@@ -72,16 +83,26 @@ class Transits:
     bodies: tuple[TransitBody, ...]
     aspects: tuple[Aspect, ...]  # first = transiting point, second = natal point
     warnings: tuple[ChartWarning, ...]
+    # ADR-0063, when requested: first = transiting body, second = natal body
+    declination_aspects: tuple[DeclinationAspect, ...] = ()
+    fixed_stars: tuple[StarResult, ...] = ()  # stars conjunct a transiting body
 
 
 def calc_transits(natal: Chart, jd_ut: float, place: GeoPoint, config: AspectConfig) -> Transits:
-    """Transiting bodies at ``jd_ut`` (observer at ``place``) and their aspects to ``natal``."""
+    """Transiting bodies at ``jd_ut`` (observer at ``place``) and their aspects to ``natal``.
+
+    The natal chart's settings say which asteroids, stars and declination aspects to add
+    (ADR-0063).
+    """
     settings = natal.settings
-    positions, warnings = calc_points(jd_ut, BODY_POINTS, calc_options(settings, place), settings)
+    options = calc_options(settings, place)
+    positions, warnings = calc_points(jd_ut, chart_body_points(settings), options, settings)
     cusps = tuple(c.longitude for c in natal.houses.cusps)
     bodies: list[TransitBody] = []
     moving: list[AspectPoint] = []
+    declinations: list[DeclinationPoint] = []
     for point, pos in positions:
+        declinations.append(DeclinationPoint(point.value, pos.declination))
         entries = [(point, pos.longitude, pos.latitude)]
         if point is ChartPoint.NORTH_NODE:
             entries.append((ChartPoint.SOUTH_NODE, pos.longitude + 180.0, -pos.latitude))
@@ -98,8 +119,25 @@ def calc_transits(natal: Chart, jd_ut: float, place: GeoPoint, config: AspectCon
                 )
             )
         moving.append(aspect_point(point, pos.longitude, pos.speed_longitude))
-    aspects = find_cross_aspects(moving, aspect_points(natal, fixed=True), config)
-    return Transits(jd_ut, tuple(bodies), aspects, warnings)
+    aspects = asteroid_rule(find_cross_aspects(moving, aspect_points(natal, fixed=True), config))
+    stars: tuple[StarResult, ...] = ()
+    if settings.fixed_stars:
+        found, star_warnings = calc_star_positions(jd_ut, options)
+        lons = [(b.point, b.position.longitude) for b in bodies]
+        stars, warnings = stars_touching(found, lons, settings.star_orb), warnings + star_warnings
+    return Transits(
+        jd_ut,
+        tuple(bodies),
+        aspects,
+        warnings,
+        declination_aspects=find_cross_declination_aspects(
+            declinations,
+            declination_points(natal),
+            settings.declination_aspects,
+            settings.declination_orb,
+        ),
+        fixed_stars=stars,
+    )
 
 
 # --- period search -------------------------------------------------------------------------
@@ -109,6 +147,21 @@ class EventKind(StrEnum):
     ASPECT = "aspect"
     STATION = "station"
     INGRESS = "ingress"
+    # ADR-0063: opt-in, never among the default kinds
+    STAR = "star"  # exact conjunction with one of the 22 stars of ADR-0060
+    PARALLEL = "parallel"  # transiting declination equal to a natal body's
+    CONTRAPARALLEL = "contraparallel"  # equal and opposite
+
+
+DEFAULT_EVENT_KINDS: tuple[EventKind, ...] = (
+    EventKind.ASPECT,
+    EventKind.STATION,
+    EventKind.INGRESS,
+)
+DECLINATION_EVENTS = {
+    EventKind.PARALLEL: DeclinationType.PARALLEL,
+    EventKind.CONTRAPARALLEL: DeclinationType.CONTRAPARALLEL,
+}
 
 
 class Station(StrEnum):
@@ -123,10 +176,11 @@ class TransitEvent:
     body: ChartPoint
     longitude: float
     retrograde: bool
-    natal_point: ChartPoint | None = None  # aspect
+    natal_point: ChartPoint | None = None  # aspect, parallel, contraparallel
     aspect: AspectType | None = None  # aspect
     station: Station | None = None  # station
     sign: Sign | None = None  # ingress: the sign entered
+    star: engine.FixedStar | None = None  # star
 
 
 @dataclass(frozen=True, slots=True)
@@ -196,11 +250,20 @@ class _Targets:
 
 
 class _Sampler:
-    """Longitude and speed of one body, one engine call (and lock) per sample (ADR-0035)."""
+    """Longitude and speed of one body, one engine call (and lock) per sample (ADR-0035); with
+    ``declination``, its declination and declination speed instead (ADR-0063)."""
 
-    def __init__(self, point: ChartPoint, options: engine.CalcOptions, chart: Chart) -> None:
+    def __init__(
+        self,
+        point: ChartPoint,
+        options: engine.CalcOptions,
+        chart: Chart,
+        *,
+        declination: bool = False,
+    ) -> None:
         self.body = body_of(point, chart.settings)
         self.options = options
+        self.calc = engine.calc_declination if declination else engine.calc_longitude
         self.warnings: dict[str, ChartWarning] = {}
         self._last: tuple[float, tuple[float, float]] | None = None
 
@@ -208,7 +271,7 @@ class _Sampler:
         if self._last is not None and self._last[0] == jd_ut:
             return self._last[1]
         try:
-            lon, speed, mode = engine.calc_longitude(jd_ut, self.body, self.options)
+            lon, speed, mode = self.calc(jd_ut, self.body, self.options)
         except engine.BodyUnavailableError as exc:
             if self.body not in OPTIONAL_BODIES:
                 raise
@@ -337,15 +400,29 @@ def _search(
     edges: _Windows | None = None
     if window_orb is not None:
         edges = _Windows(zones, window_orb)
+    warnings: dict[str, ChartWarning] = {}
+    stars: _Stars | None = None
+    if EventKind.STAR in kinds:
+        stars, star_warnings = _Stars.build(start_jd, end_jd, options)
+        for w in star_warnings:
+            warnings.setdefault(w.code, w)
+    levels = tuple(
+        _Level(sign * p.declination, ChartPoint(p.name), kind)
+        for kind, sign in ((EventKind.PARALLEL, 1.0), (EventKind.CONTRAPARALLEL, -1.0))
+        if kind in kinds
+        for p in declination_points(natal)
+    )
 
     events: list[TransitEvent] = []
     windows: list[TransitWindow] = []
-    warnings: dict[str, ChartWarning] = {}
     for point in points:
         sampler = _Sampler(point, options, natal)
         tracker = None if edges is None else edges.tracker(point, windows, events)
-        _search_body(point, sampler, start_jd, end_jd, targets, signs, kinds, events, tracker)
-        for code, w in sampler.warnings.items():
+        extra = _Extra(stars, levels, _Sampler(point, options, natal, declination=True))
+        _search_body(
+            point, sampler, start_jd, end_jd, targets, signs, kinds, events, tracker, extra
+        )
+        for code, w in (*sampler.warnings.items(), *extra.declination.warnings.items()):
             warnings.setdefault(code, w)
     events.sort(key=lambda e: e.jd_ut)
     order = {p: i for i, p in enumerate(points)}
@@ -437,6 +514,63 @@ class _Tracker:
             )
 
 
+@dataclass(frozen=True, slots=True)
+class _Stars:
+    """The stars as moving targets (ADR-0063).
+
+    Precession moves every star by about the same rate in longitude, so the scan watches the
+    body's longitude minus ``rate`` times the elapsed time against the stars at the search
+    start; each crossing is then solved against the star's exact position.
+    """
+
+    start: float
+    rate: float  # degrees/day, mean over the stars
+    targets: _Targets  # longitudes at ``start``, labelled by star
+    options: engine.CalcOptions
+
+    @classmethod
+    def build(
+        cls, start_jd: float, end_jd: float, options: engine.CalcOptions
+    ) -> tuple[_Stars | None, tuple[ChartWarning, ...]]:
+        first, warnings = calc_star_positions(start_jd, options)
+        if not first:
+            return None, warnings
+        last, warnings = calc_star_positions(end_jd, options)
+        if not last:
+            return None, warnings
+        drift = sum(
+            signed_delta(b.longitude, a.longitude) for a, b in zip(first, last, strict=True)
+        )
+        rate = drift / len(first) / (end_jd - start_jd)
+        return cls(
+            start_jd, rate, _Targets.build([(s.longitude, s.star) for s in first]), options
+        ), ()
+
+    def shifted(self, s: _Sample) -> float:
+        return normalize(s.lon - self.rate * (s.t - self.start))
+
+    def longitude(self, star: engine.FixedStar, t: float) -> float:
+        return engine.calc_fixed_stars(t, (star,), self.options)[0].longitude
+
+
+@dataclass(frozen=True, slots=True)
+class _Level:
+    """A declination a transiting body may reach: a natal body's, or its opposite (ADR-0063)."""
+
+    value: float
+    natal_point: ChartPoint
+    kind: EventKind
+
+
+@dataclass(frozen=True, slots=True)
+class _Extra:
+    """Star and declination events of one body (ADR-0063)."""
+
+    stars: _Stars | None
+    levels: tuple[_Level, ...]
+    declination: _Sampler
+
+
 def _search_body(
     point: ChartPoint,
     sample: _Sampler,
@@ -447,6 +581,7 @@ def _search_body(
     kinds: frozenset[EventKind],
     events: list[TransitEvent],
     tracker: _Tracker | None = None,
+    extra: _Extra | None = None,
 ) -> None:
     """Append ``point``'s events to ``events``; a body that cannot be computed is skipped.
 
@@ -475,11 +610,34 @@ def _search_body(
                 "aspects or event types"
             )
 
+    def dec_at(t: float) -> tuple[float, float]:
+        assert extra is not None
+        value = extra.declination(t)
+        if value is None:
+            raise engine.BodyUnavailableError(sample.body, "outside its ephemeris range")
+        return value
+
+    levels = () if extra is None else extra.levels
+    stars = None if extra is None else extra.stars
     a = _Sample(start_jd, *first)
+    da = _Sample(start_jd, *dec_at(start_jd)) if levels else None
     for i in range(1, count + 1):
         tb = min(start_jd + i * step, end_jd)
         b = _Sample(tb, *at(tb))
         arc = signed_delta(b.lon, a.lon)
+        if stars is not None:
+            sa, sb = stars.shifted(a), stars.shifted(b)
+            for index in stars.targets.crossed(sa, signed_delta(sb, sa)):
+                star = stars.targets.labels[index]
+                add(EventKind.STAR, _solve_star(at, a, b, star, stars), star=star)
+        if da is not None:
+            db = _Sample(tb, *dec_at(tb))
+            for level in levels:
+                fa, fb = da.lon - level.value, db.lon - level.value
+                if fa != 0.0 and (fb == 0.0 or (fa > 0.0) != (fb > 0.0)):
+                    t = solve_root(partial(_level_offset, dec_at, level.value), da.t, db.t, fa, fb)
+                    add(level.kind, t, natal_point=level.natal_point)
+            da = db
         if tracker is not None:
             edges = tracker.e.edges
             crossings = sorted(
@@ -527,6 +685,35 @@ def _solve_longitude(
         return signed_delta(lon, x), speed
 
     return solve_root(f, a.t, b.t, signed_delta(a.lon, x), signed_delta(b.lon, x))
+
+
+def _level_offset(
+    dec_at: Callable[[float], tuple[float, float]], level: float, t: float
+) -> tuple[float, float]:
+    """Declination minus ``level`` and its speed, at ``t``."""
+    value, speed = dec_at(t)
+    return value - level, speed
+
+
+def _solve_star(
+    at: Callable[[float], tuple[float, float]],
+    a: _Sample,
+    b: _Sample,
+    star: engine.FixedStar,
+    stars: _Stars,
+) -> float:
+    """Time between samples ``a`` and ``b`` when the body reaches ``star``'s longitude."""
+
+    def exact(t: float) -> tuple[float, float]:
+        lon, speed = at(t)
+        return signed_delta(lon, stars.longitude(star, t)), speed - stars.rate
+
+    fa, fb = exact(a.t)[0], exact(b.t)[0]
+    if fa != 0.0 and fb != 0.0 and (fa > 0.0) == (fb > 0.0):
+        # The shifted scan saw a crossing the exact positions do not bracket (a crossing
+        # within arcseconds of a sample): the nearer end is the answer to that precision.
+        return a.t if abs(fa) < abs(fb) else b.t
+    return solve_root(exact, a.t, b.t, fa, fb)
 
 
 def _speed_slope(at: Callable[[float], tuple[float, float]], t: float) -> tuple[float, float]:

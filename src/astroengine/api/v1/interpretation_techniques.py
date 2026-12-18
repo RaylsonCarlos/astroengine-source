@@ -6,34 +6,35 @@ majors; each calculation is the technique endpoint's own, so both can be shown s
 
 from __future__ import annotations
 
+import datetime as dt
 from typing import Annotated, Any, ClassVar, Self
 
 from fastapi import APIRouter, Body, Request, Response
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 from astroengine import domain, engine, geo, interpretation
+from astroengine.api.v1 import directions as directions_api
 from astroengine.api.v1 import lunations as lunations_api
 from astroengine.api.v1 import profections as profections_api
 from astroengine.api.v1 import progressions as progressions_api
 from astroengine.api.v1 import returns as returns_api
 from astroengine.api.v1 import synastry as synastry_api
+from astroengine.api.v1 import timelords as timelords_api
 from astroengine.api.v1 import transits as transits_api
 from astroengine.api.v1.common import (
     MAX_ORB,
     AspectOptions,
-    AspectSettingsOut,
-    DeclinationSettingsOut,
     LocationInfo,
+    NatalExtraSettingsOut,
     OptionsOut,
     Strict,
     Subject,
     TimeInfo,
     WarningOut,
-    aspect_settings_fields,
-    declination_settings_fields,
     locate,
     moment_at,
     natal,
+    natal_extra_settings_fields,
     options_fields,
     time_info_at,
     warnings_out,
@@ -105,7 +106,7 @@ class TransitsInterpretationRequest(_MajorsOnly, transits_api.TransitsRequest, _
     pass
 
 
-class TransitSettings(AspectSettingsOut, OptionsOut):
+class TransitSettings(transits_api.TransitSettings):
     language: interpretation.Language
 
 
@@ -135,13 +136,13 @@ def transits(
     """
     response.headers["Cache-Control"] = _NO_STORE
     config = body.aspect_config()
-    settings = body.chart_settings()
+    settings = body.settings()
     n = natal(request, body.natal, settings)
     located, resolved, jd = moment_at(request, body.transit, n.located)
     result = tr.calc_transits(n.chart, jd, located.point, config)
     return TransitsInterpretationResponse(
         settings=TransitSettings(
-            **options_fields(settings), **aspect_settings_fields(config), language=body.language
+            **transits_api.transit_settings(settings, config).model_dump(), language=body.language
         ),
         natal=SubjectInfo.of(n),
         transit=SubjectInfo(time=TimeInfo.of(resolved, jd), location=LocationInfo.of(located)),
@@ -153,6 +154,17 @@ def transits(
 
 
 class SearchInterpretationRequest(transits_api.SearchBase, _Language):
+    windows: bool = Field(
+        default=False,
+        description="One section per aspect window instead of per exact hit (ADR-0062)",
+    )
+    window_orb: float = Field(
+        default=1.0,
+        ge=tr.MIN_WINDOW_ORB,
+        le=tr.MAX_WINDOW_ORB,
+        description="Orb of the windows in degrees (ADR-0057)",
+    )
+
     @field_validator("aspects")
     @classmethod
     def _majors(cls, value: list[AspectType] | None) -> list[AspectType] | None:
@@ -160,9 +172,19 @@ class SearchInterpretationRequest(transits_api.SearchBase, _Language):
         return value
 
 
-class SearchSettings(OptionsOut):
+# The search examples without `events`: this route reads aspect events only.
+SEARCH_INTERPRETATION_EXAMPLES: dict[str, Any] = {
+    name: {**ex, "value": {k: v for k, v in ex["value"].items() if k != "events"}}
+    for name, ex in transits_api.SEARCH_EXAMPLES.items()
+}
+
+
+class SearchSettings(NatalExtraSettingsOut, OptionsOut):
     bodies: list[domain.ChartPoint]
     aspects: list[AspectType]
+    window_orb: float | None = Field(
+        default=None, description="Orb of the windows; absent when not requested"
+    )
     language: interpretation.Language
 
 
@@ -182,30 +204,39 @@ def transit_search(
     request: Request,
     response: Response,
     body: Annotated[
-        SearchInterpretationRequest, Body(openapi_examples=transits_api.SEARCH_EXAMPLES)
+        SearchInterpretationRequest, Body(openapi_examples=SEARCH_INTERPRETATION_EXAMPLES)
     ],
 ) -> SearchInterpretationResponse:
     """Texts for the exact aspects of transiting Jupiter to Pluto found over a period, in time
     order, each with its moment. Stations, ingresses and faster bodies have no text.
 
+    With `windows`, one text per aspect window instead (entering and leaving `window_orb`, the
+    exact hits inside; ADR-0062), in the order of /v1/transits/search windows.
     The search bounds of /v1/transits/search apply (422 `range-too-large`).
     """
     response.headers["Cache-Control"] = _NO_STORE
-    c = transits_api.run_search(request, body, frozenset({tr.EventKind.ASPECT}))
+    window_orb = body.window_orb if body.windows else None
+    kinds = {tr.EventKind.ASPECT}
+    if not body.windows:  # declination events are not windowed (ADR-0063)
+        kinds |= {k for k, d in tr.DECLINATION_EVENTS.items() if d in body.declination_aspects}
+    c = transits_api.run_search(request, body, frozenset(kinds), window_orb)
+    catalog = interpretation.catalog(body.language)
+    found = (
+        interpretation.interpret_transit_windows(c.windows, catalog)
+        if body.windows
+        else interpretation.interpret_transit_events(c.events, catalog)
+    )
     return SearchInterpretationResponse(
         settings=SearchSettings(
             **options_fields(c.settings),
+            **natal_extra_settings_fields(c.settings),
             bodies=list(c.points),
             aspects=list(c.aspects),
+            window_orb=window_orb,
             language=body.language,
         ),
         natal=SubjectInfo.of(c.natal),
-        sections=_sections(
-            interpretation.interpret_transit_events(
-                c.events, interpretation.catalog(body.language)
-            ),
-            c.located.zone,
-        ),
+        sections=_sections(found, c.located.zone),
         warnings=c.warnings_out(),
     )
 
@@ -217,7 +248,7 @@ class SynastryInterpretationRequest(_MajorAspectOptions, synastry_api.SynastryRe
     pass
 
 
-class PairSettings(DeclinationSettingsOut, AspectSettingsOut, OptionsOut):
+class PairSettings(synastry_api.PairSettings):
     language: interpretation.Language
 
 
@@ -249,15 +280,12 @@ def synastry(
     relationship."""
     response.headers["Cache-Control"] = _NO_STORE
     config = body.aspect_config()
-    settings = body.with_declinations(body.chart_settings(config))
+    settings = body.settings(config)
     a, b = natal(request, body.first, settings), natal(request, body.second, settings)
     result = syn.calc_synastry(a.chart, b.chart, config)
     return SynastryInterpretationResponse(
         settings=PairSettings(
-            **options_fields(settings),
-            **aspect_settings_fields(config),
-            **declination_settings_fields(settings),
-            language=body.language,
+            **synastry_api.pair_settings_fields(settings, config), language=body.language
         ),
         first=SubjectInfo.of(a),
         second=SubjectInfo.of(b),
@@ -314,7 +342,7 @@ def composite(
         assert c.davison is not None and c.davison_place is not None
         jd, chart = c.davison
         found = interpretation.interpret_composite(
-            chart.bodies, chart.angles, chart.aspects, catalog
+            chart.bodies, chart.angles, chart.aspects, catalog, chart.declination_aspects
         )
         davison = SubjectInfo(
             time=time_info_at(jd, c.davison_place.zone),
@@ -371,7 +399,7 @@ def progressions(
     progressed Sun's sign. Other methods answer 422."""
     response.headers["Cache-Control"] = _NO_STORE
     config = body.aspect_config()
-    settings = body.chart_settings()
+    settings = body.settings()
     n = natal(request, body.natal, settings)
     located = n.located if body.location is None else locate(request, body.location)
     resolved = geo.resolve_local_time(body.date, located.zone)
@@ -380,10 +408,7 @@ def progressions(
     p = prog.calc_progressions(n.chart, n.located.point, jd, body.method, angles, config)
     return ProgressionsInterpretationResponse(
         settings=ProgressionSettings(
-            **options_fields(settings),
-            **aspect_settings_fields(config),
-            method=body.method,
-            progressed_angles=p.angles_method,
+            **progressions_api.progression_settings_fields(settings, config, p),
             language=body.language,
         ),
         natal=SubjectInfo.of(n),
@@ -430,7 +455,7 @@ def returns(
     the return houses. Lunar returns answer 422."""
     response.headers["Cache-Control"] = _NO_STORE
     config = body.aspect_config()
-    settings = body.chart_settings(config)
+    settings = body.settings(config)
     n = natal(request, body.natal, settings)
     located = n.located if body.location is None else locate(request, body.location)
     after = geo.resolve_local_time(body.after, located.zone)
@@ -438,9 +463,7 @@ def returns(
     chart = domain.calc_chart_jd(jd, located.point, settings)
     return ReturnsInterpretationResponse(
         settings=ReturnSettings(
-            **options_fields(settings),
-            **aspect_settings_fields(config),
-            body=body.body,
+            **returns_api.return_settings_fields(settings, config, body.body),
             language=body.language,
         ),
         natal=SubjectInfo.of(n),
@@ -589,4 +612,167 @@ def profections(
             interpretation.interpret_profection(p, interpretation.catalog(body.language))
         ),
         warnings=warnings_out((c.natal.resolved, c.at), c.natal.chart.warnings),
+    )
+
+
+# --- time lords (ADR-0065) -----------------------------------------------------------------
+
+_AT_REQUIRED = "The moment to interpret; naive = wall-clock time at the birth place"
+
+
+class FirdariaInterpretationRequest(timelords_api.FirdariaRequest, _Language):
+    at: dt.datetime = Field(description=_AT_REQUIRED, examples=["2026-12-12T12:00:00"])
+
+
+class FirdariaInterpretationSettings(timelords_api.FirdariaSettings):
+    language: interpretation.Language
+
+
+class FirdariaInterpretationResponse(_Interpreted):
+    settings: FirdariaInterpretationSettings
+    natal: SubjectInfo
+    sect: domain.SectName
+    current: timelords_api.FirdariaCurrentOut
+
+
+@router.post(
+    "/firdaria",
+    response_model=FirdariaInterpretationResponse,
+    response_model_exclude_none=True,
+    summary="Firdaria interpretation",
+    responses=_ERRORS,
+)
+def firdaria(
+    request: Request,
+    response: Response,
+    body: Annotated[
+        FirdariaInterpretationRequest, Body(openapi_examples=timelords_api.FIRDARIA_EXAMPLES)
+    ],
+) -> FirdariaInterpretationResponse:
+    """One text for the firdaria period in force at `at` (`firdaria_period`); the sub-period's
+    lord is named in `sub_lord`, with no text of its own. A period of life, not events."""
+    response.headers["Cache-Control"] = _NO_STORE
+    c = timelords_api.calc_firdaria(request, body)
+    assert c.at is not None and c.result.current is not None
+    zone = c.natal.located.zone
+    lord, sub = c.result.current
+    return FirdariaInterpretationResponse(
+        settings=FirdariaInterpretationSettings(
+            **options_fields(c.natal.chart.settings),
+            year_start=body.year_start,
+            nocturnal_nodes=body.nocturnal_nodes,
+            language=body.language,
+        ),
+        natal=SubjectInfo.of(c.natal),
+        sect=c.result.sect,
+        current=timelords_api.FirdariaCurrentOut(lord=lord, sub_lord=sub),
+        sections=_sections(
+            interpretation.interpret_firdaria(
+                c.result, engine.julian_day_ut(c.at.utc), interpretation.catalog(body.language)
+            ),
+            zone,
+        ),
+        warnings=warnings_out((c.natal.resolved, c.at), c.natal.chart.warnings),
+    )
+
+
+class ReleasingInterpretationRequest(timelords_api.ReleasingRequest, _Language):
+    at: dt.datetime = Field(description=_AT_REQUIRED, examples=["2026-12-12T12:00:00"])
+
+
+class ReleasingInterpretationSettings(timelords_api.ReleasingSettings):
+    language: interpretation.Language
+
+
+class ReleasingInterpretationResponse(_Interpreted):
+    settings: ReleasingInterpretationSettings
+    natal: SubjectInfo
+    lot: timelords_api.LotPositionOut
+    current: list[timelords_api.ReleasingCurrentOut]
+
+
+@router.post(
+    "/releasing",
+    response_model=ReleasingInterpretationResponse,
+    response_model_exclude_none=True,
+    summary="Zodiacal releasing interpretation",
+    responses=_ERRORS,
+)
+def releasing(
+    request: Request,
+    response: Response,
+    body: Annotated[
+        ReleasingInterpretationRequest,
+        Body(openapi_examples={"spirit": timelords_api.RELEASING_EXAMPLES["spirit"]}),
+    ],
+) -> ReleasingInterpretationResponse:
+    """Texts for the level 1 and level 2 periods in force at `at` (`releasing_period`), one per
+    sign; each section names the lot and the level and flags peaks (`angle_from_fortune`) and
+    the loosing of the bond. `levels` only widens `current`; deeper levels have no text."""
+    response.headers["Cache-Control"] = _NO_STORE
+    c = timelords_api.calc_releasing(request, body)
+    return ReleasingInterpretationResponse(
+        settings=ReleasingInterpretationSettings(
+            **timelords_api.releasing_settings(c, body).model_dump(), language=body.language
+        ),
+        natal=SubjectInfo.of(c.natal),
+        lot=timelords_api.lot_out(c, body),
+        current=[timelords_api.ReleasingCurrentOut(level=p.level, sign=p.sign) for p in c.current],
+        sections=_sections(
+            interpretation.interpret_releasing(
+                c.current, body.lot, interpretation.catalog(body.language)
+            ),
+            c.natal.located.zone,
+        ),
+        warnings=warnings_out(c.times, c.natal.chart.warnings),
+    )
+
+
+# --- primary directions (ADR-0066) ---------------------------------------------------------
+
+
+class DirectionsInterpretationRequest(directions_api.DirectionsRequest, _Language):
+    pass
+
+
+class DirectionsInterpretationSettings(directions_api.DirectionSettings):
+    language: interpretation.Language
+
+
+class DirectionsInterpretationResponse(_Interpreted):
+    settings: DirectionsInterpretationSettings
+    natal: SubjectInfo
+
+
+@router.post(
+    "/directions",
+    response_model=DirectionsInterpretationResponse,
+    response_model_exclude_none=True,
+    summary="Primary directions interpretation",
+    responses=_ERRORS,
+)
+def directions(
+    request: Request,
+    response: Response,
+    body: Annotated[
+        DirectionsInterpretationRequest, Body(openapi_examples=directions_api.EXAMPLES)
+    ],
+) -> DirectionsInterpretationResponse:
+    """One text per direction of a planet (Sun to Pluto) to the Ascendant or the MC, by arc
+    (`direction`, with `time`, `arc` and `age`); other significators have no text. A phase of
+    life the direction marks, not an event."""
+    response.headers["Cache-Control"] = _NO_STORE
+    c = directions_api.calc(request, body)
+    return DirectionsInterpretationResponse(
+        settings=DirectionsInterpretationSettings(
+            **directions_api.direction_settings(c, body).model_dump(), language=body.language
+        ),
+        natal=SubjectInfo.of(c.natal),
+        sections=_sections(
+            interpretation.interpret_directions(
+                c.directions, interpretation.catalog(body.language)
+            ),
+            c.natal.located.zone,
+        ),
+        warnings=warnings_out((c.natal.resolved,), (*c.natal.chart.warnings, *c.warnings)),
     )

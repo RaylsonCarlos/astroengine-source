@@ -23,7 +23,6 @@ from astroengine.api.v1.common import (
     Strict,
     WarningOut,
     aspect_settings_fields,
-    declination_settings_fields,
     locate,
     moment_at,
     natal,
@@ -192,7 +191,7 @@ def returns(
 ) -> DrawingResponse:
     """The solar (default) or lunar return chart of /v1/returns as a wheel."""
     config = body.aspect_config()
-    settings = body.chart_settings(config)
+    settings = body.settings(config)
     n = natal(request, body.natal, settings)
     located = n.located if body.location is None else locate(request, body.location)
     after = geo.resolve_local_time(body.after, located.zone)
@@ -203,7 +202,7 @@ def returns(
         response,
         body,
         returns_api.ReturnSettings(
-            **options_fields(settings), **aspect_settings_fields(config), body=body.body
+            **returns_api.return_settings_fields(settings, config, body.body)
         ),
         drawing.single(
             title, c.bodies, c.angles, c.houses, c.aspects, body.draw_aspects, factors=c.factors
@@ -230,7 +229,7 @@ def transits(
     """The natal chart inside, the transiting bodies of /v1/transits outside, and the aspects
     between them."""
     config = body.aspect_config()
-    settings = body.chart_settings()
+    settings = body.settings()
     n = natal(request, body.natal, settings)
     located, resolved, jd = moment_at(request, body.transit, n.located)
     result = tr.calc_transits(n.chart, jd, located.point, config)
@@ -250,7 +249,7 @@ def transits(
     return _respond(
         response,
         body,
-        transits_api.TransitSettings(**options_fields(settings), **aspect_settings_fields(config)),
+        transits_api.transit_settings(settings, config),
         wheel,
         warnings_out((n.resolved, resolved), (*c.warnings, *result.warnings)),
     )
@@ -274,7 +273,7 @@ def progressions(
     """The natal chart inside, the progressed (or solar-arc directed) chart of /v1/progressions
     outside, and the aspects between them."""
     config = body.aspect_config()
-    settings = body.chart_settings()
+    settings = body.settings()
     n = natal(request, body.natal, settings)
     located = n.located if body.location is None else locate(request, body.location)
     resolved = geo.resolve_local_time(body.date, located.zone)
@@ -300,10 +299,7 @@ def progressions(
         response,
         body,
         progressions_api.ProgressionSettings(
-            **options_fields(settings),
-            **aspect_settings_fields(config),
-            method=body.method,
-            progressed_angles=p.angles_method,
+            **progressions_api.progression_settings_fields(settings, config, p)
         ),
         wheel,
         warnings_out((n.resolved, resolved), (*c.warnings, *p.warnings)),
@@ -328,7 +324,7 @@ def synastry(
     """The first person's chart inside, the second person's points outside (in the first
     person's houses), and the aspects of /v1/synastry between them."""
     config = body.aspect_config()
-    settings = body.with_declinations(body.chart_settings(config))
+    settings = body.settings(config)
     a, b = natal(request, body.first, settings), natal(request, body.second, settings)
     result = syn.calc_synastry(a.chart, b.chart, config)
     wheel = drawing.biwheel(
@@ -352,11 +348,7 @@ def synastry(
     return _respond(
         response,
         body,
-        synastry_api.PairSettings(
-            **options_fields(settings),
-            **aspect_settings_fields(config),
-            **declination_settings_fields(settings),
-        ),
+        synastry_api.PairSettings(**synastry_api.pair_settings_fields(settings, config)),
         wheel,
         warnings_out((a.resolved, b.resolved), (*a.chart.warnings, *b.chart.warnings)),
     )

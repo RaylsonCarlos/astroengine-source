@@ -22,6 +22,7 @@ from astroengine.api.v1.common import (
     TimeInfo,
     WarningOut,
     aspect_settings_fields,
+    instant,
     natal,
     natal_extra_settings_fields,
     options_fields,
@@ -121,6 +122,42 @@ class SectionOut(BaseModel):
     star: domain.FixedStar | None = Field(
         default=None, description="fixed_star: the star conjunct `name` (ADR-0060)"
     )
+    start: Instant | None = Field(
+        default=None,
+        description="transit_window: entering orb, absent if already in orb at the search "
+        "start; firdaria_period, releasing_period: when the period starts",
+    )
+    end: Instant | None = Field(
+        default=None,
+        description="transit_window: leaving orb, absent if still in orb at the search end; "
+        "firdaria_period, releasing_period: when the period ends",
+    )
+    exact: list[Instant] | None = Field(
+        default=None, description="transit_window: exact hits inside the window, possibly none"
+    )
+    retrograde_passes: bool | None = Field(
+        default=None, description="transit_window: some exact hit with the body retrograde"
+    )
+    sub_lord: domain.ChartPoint | None = Field(
+        default=None, description="firdaria_period: the sub-period's lord (ADR-0065)"
+    )
+    level: int | None = Field(default=None, description="releasing_period: 1 or 2")
+    lot: str | None = Field(default=None, description="releasing_period: spirit or fortune")
+    angle_from_fortune: int | None = Field(
+        default=None, description="releasing_period: 1, 4, 7 or 10 for a peak"
+    )
+    loosing_of_bond: bool | None = Field(
+        default=None, description="releasing_period: jumped to the opposite sign"
+    )
+    promissor: domain.ChartPoint | None = Field(
+        default=None, description="direction: the point directed (ADR-0066)"
+    )
+    significator: domain.ChartPoint | None = Field(
+        default=None, description="direction: ascendant or mc"
+    )
+    direction_motion: str | None = Field(default=None, description="direction: direct or converse")
+    arc: float | None = Field(default=None, description="direction: degrees of right ascension")
+    age: float | None = Field(default=None, description="direction: years after birth")
 
     @classmethod
     def of(cls, s: interpretation.Section, zone: str | None = None) -> SectionOut:
@@ -152,6 +189,20 @@ class SectionOut(BaseModel):
             phase=s.phase,
             declination_aspect=s.declination_aspect,
             star=s.star,
+            start=instant(s.start_jd, zone),
+            end=instant(s.end_jd, zone),
+            exact=None if s.exact_jd is None else [Instant.of(t, zone) for t in s.exact_jd],
+            retrograde_passes=s.retrograde_passes,
+            sub_lord=s.sub_lord,
+            level=s.level,
+            lot=s.lot,
+            angle_from_fortune=s.angle_from_fortune,
+            loosing_of_bond=s.loosing_of_bond,
+            promissor=s.promissor,
+            significator=s.significator,
+            direction_motion=s.direction_motion,
+            arc=s.arc,
+            age=s.age,
         )
 
 

@@ -109,6 +109,13 @@ SCHEMA: dict[str, dict[str, tuple[str, ...]]] = {
     "natal/out_of_bounds": {"out_of_bounds": tuple(p.value for p in PLANETS[1:])},
     "natal/asteroids": {a.value: SIGNS + H_HOUSES for a in ASTEROIDS},
     "natal/fixed_stars": {"star": tuple(s.value for s in FixedStar)},
+    # ADR-0065: time lords
+    "timelords/firdaria": {
+        "lord": tuple(p.value for p in (*PLANETS[:7], ChartPoint.NORTH_NODE, ChartPoint.SOUTH_NODE))
+    },
+    "timelords/releasing": {"sign": SIGNS},
+    # ADR-0066: primary directions to the angles
+    "directions/angles": {f"{p.value}-{a.value}": FAMILIES for p in PLANETS for a in ANGLES},
 }
 
 

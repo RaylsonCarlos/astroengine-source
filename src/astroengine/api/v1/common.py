@@ -789,6 +789,9 @@ class NatalOut(BaseModel):
     sect: SectOut
     lots: list[LotOut]
     lunar_phase: LunarPhaseOut
+    fixed_stars: list[FixedStarOut] = Field(
+        description="Stars conjunct a natal point; empty unless requested (ADR-0060, ADR-0063)"
+    )
 
     @classmethod
     def of(cls, chart: domain.Chart, resolved: geo.ResolvedTime, located: Located) -> NatalOut:
@@ -799,6 +802,7 @@ class NatalOut(BaseModel):
             angles=Angles.of(chart.angles, chart.factors),
             houses=HousesOut.of(chart.houses),
             **factors_fields(chart.factors),
+            fixed_stars=[FixedStarOut.of(s) for s in chart.fixed_stars],
         )
 
 
@@ -867,6 +871,10 @@ class BodyName(StrEnum):
     NORTH_NODE = "north_node"
     CHIRON = "chiron"
     LILITH = "lilith"
+    CERES = "ceres"  # ADR-0063: the four asteroids of ADR-0060
+    PALLAS = "pallas"
+    JUNO = "juno"
+    VESTA = "vesta"
 
     @property
     def point(self) -> domain.ChartPoint:

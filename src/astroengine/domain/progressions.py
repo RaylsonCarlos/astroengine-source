@@ -6,20 +6,33 @@ from dataclasses import dataclass
 from enum import StrEnum
 
 from astroengine import engine
-from astroengine.domain.aspects import Aspect, AspectConfig, find_cross_aspects
+from astroengine.domain.aspects import (
+    Aspect,
+    AspectConfig,
+    DeclinationAspect,
+    find_cross_aspects,
+    find_cross_declination_aspects,
+)
 from astroengine.domain.chart import (
-    BODY_POINTS,
+    DECLINATIONS_UNAVAILABLE,
     AngleResult,
     BodyResult,
     Chart,
     ChartPoint,
     ChartWarning,
     HousesResult,
+    StarResult,
     aspect_points,
+    asteroid_rule,
     calc_options,
-    calc_points,
+    calc_points_obliquity,
+    calc_star_positions,
+    chart_body_points,
     chart_factors,
+    chart_longitudes,
+    declination_points,
     dignified,
+    stars_touching,
 )
 from astroengine.domain.factors import Factors
 from astroengine.domain.zodiac import house_of, normalize, zodiac_position
@@ -57,6 +70,10 @@ class Progression:
     aspects: tuple[Aspect, ...]  # first = progressed point, second = natal point
     warnings: tuple[ChartWarning, ...]
     factors: Factors  # lots and Vertex in natal houses, like the bodies (ADR-0055)
+    # ADR-0063, when requested: progressed body to natal body (not for solar arc), and the stars
+    # (at their natal positions) conjunct a progressed point.
+    declination_aspects: tuple[DeclinationAspect, ...] = ()
+    star_contacts: tuple[StarResult, ...] = ()
 
 
 def progressed_jd(method: ProgressionMethod, natal_jd: float, target_jd: float) -> float:
@@ -96,16 +113,19 @@ def calc_progressions(
     arc = normalize(sun_lon - natal_sun.position.longitude)
 
     if method is ProgressionMethod.SOLAR_ARC:
-        return _directed(natal, years, arc, sun_speed, natal_cusps, config)
+        return _directed(natal, years, arc, sun_speed, natal_cusps, config, options)
 
     jd_p = progressed_jd(method, natal.jd_ut, target_jd)
-    positions, warnings = calc_points(jd_p, BODY_POINTS, options, settings)
+    positions, warnings, obliquity = calc_points_obliquity(
+        jd_p, chart_body_points(settings), options, settings
+    )
     bodies: list[BodyResult] = []
     for point, pos in positions:
-        bodies.append(_body(point, pos.longitude, pos.latitude, pos, natal_cusps))
+        bodies.append(_body(point, pos.longitude, pos.latitude, pos, natal_cusps, obliquity))
         if point is ChartPoint.NORTH_NODE:
+            south = pos.longitude + 180.0
             bodies.append(
-                _body(ChartPoint.SOUTH_NODE, pos.longitude + 180.0, -pos.latitude, pos, natal_cusps)
+                _body(ChartPoint.SOUTH_NODE, south, -pos.latitude, pos, natal_cusps, obliquity)
             )
 
     if angles_method is ProgressedAngles.QUOTIDIAN:
@@ -149,6 +169,7 @@ def calc_progressions(
         warnings,
         config,
         factors,
+        options,
     )
 
 
@@ -163,6 +184,7 @@ def _directed(
     sun_speed: float,
     natal_cusps: tuple[float, ...],
     config: AspectConfig,
+    options: engine.CalcOptions,
 ) -> Progression:
     """Solar arc directions: every natal point advanced by ``arc`` (ADR-0036)."""
     bodies = dignified(
@@ -210,6 +232,7 @@ def _directed(
         (),
         config,
         factors,
+        options,
     )
 
 
@@ -219,7 +242,10 @@ def _body(
     latitude: float,
     pos: engine.BodyPosition,
     natal_cusps: tuple[float, ...],
+    obliquity: float,
 ) -> BodyResult:
+    """A progressed body: a real sky, so with its declination (ADR-0063)."""
+    declination = -pos.declination if point is ChartPoint.SOUTH_NODE else pos.declination
     return BodyResult(
         point=point,
         position=zodiac_position(longitude),
@@ -228,6 +254,8 @@ def _body(
         speed_longitude=pos.speed_longitude,
         retrograde=pos.retrograde,
         house=house_of(longitude, natal_cusps),
+        declination=declination,
+        out_of_bounds=abs(declination) > obliquity,
     )
 
 
@@ -253,10 +281,12 @@ def _result(
     warnings: tuple[ChartWarning, ...],
     config: AspectConfig,
     factors: Factors,
+    star_options: engine.CalcOptions,
 ) -> Progression:
+    settings = natal.settings
     progressed = Chart(
         jd_ut=jd_p if jd_p is not None else natal.jd_ut,
-        settings=natal.settings,
+        settings=settings,
         bodies=bodies,
         angles=angles,
         houses=houses,
@@ -264,9 +294,26 @@ def _result(
         warnings=warnings,
         factors=factors,
     )
-    aspects = find_cross_aspects(
-        aspect_points(progressed), aspect_points(natal, fixed=True), config
+    aspects = asteroid_rule(
+        find_cross_aspects(aspect_points(progressed), aspect_points(natal, fixed=True), config)
     )
+    declination_aspects: tuple[DeclinationAspect, ...] = ()
+    if settings.declination_aspects:
+        if jd_p is None:
+            warnings += (DECLINATIONS_UNAVAILABLE,)
+        else:
+            declination_aspects = find_cross_declination_aspects(
+                declination_points(progressed),
+                declination_points(natal),
+                settings.declination_aspects,
+                settings.declination_orb,
+            )
+    stars: tuple[StarResult, ...] = ()
+    if settings.fixed_stars:
+        # The stars where they were at birth: progressed points meet the natal sky.
+        found, star_warnings = calc_star_positions(natal.jd_ut, star_options)
+        stars = stars_touching(found, chart_longitudes(progressed), settings.star_orb)
+        warnings += star_warnings
     return Progression(
         method=method,
         angles_method=angles_method,
@@ -279,4 +326,6 @@ def _result(
         aspects=aspects,
         warnings=warnings,
         factors=factors,
+        declination_aspects=declination_aspects,
+        star_contacts=stars,
     )

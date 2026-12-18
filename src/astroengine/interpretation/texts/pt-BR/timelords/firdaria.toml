@@ -1,0 +1,66 @@
+# Firdária (ADR-0065): o senhor do período maior em vigor. Textos originais; rascunho
+# aguardando revisão. Tratamento por "você", sem palavras flexionadas pelo gênero de quem lê.
+# Falam de uma fase de vários anos ("enquanto durar este período"), nunca de eventos certos.
+
+[lord]
+sun = """
+Durante o período do Sol na firdária, a vida tende a pedir que você apareça e assuma o lugar que
+é seu. São anos ligados à identidade, à vontade própria e ao reconhecimento do que você faz. Há
+energia para liderar projetos e para dar forma ao que deseja construir. Enquanto durar este
+período, o desafio é brilhar sem depender do aplauso alheio e sem ocupar todo o espaço ao redor.
+"""
+moon = """
+Durante o período da Lua na firdária, o cuidado, o corpo e a vida emocional ganham peso. São
+anos em que a casa, a família e as necessidades do dia a dia tendem a pedir atenção, e em que
+você pode ter mais sensibilidade ao clima ao redor. É uma fase boa para nutrir vínculos e
+rotinas. Enquanto durar este período, o desafio é acolher as oscilações sem deixar que elas
+decidam tudo por você.
+"""
+mercury = """
+Durante o período de Mercúrio na firdária, a mente, a palavra e as trocas ocupam o centro. São
+anos propícios para estudar, escrever, negociar, aprender um ofício e circular entre pessoas e
+ideias. A curiosidade tende a abrir caminhos variados. Enquanto durar este período, o desafio é
+não se perder na dispersão: escolher o que aprofundar e transformar tanta informação em algo
+útil e duradouro.
+"""
+venus = """
+Durante o período de Vênus na firdária, os afetos, a beleza e o prazer de viver tendem a ganhar
+espaço. São anos que favorecem as parcerias, a arte, a convivência e a busca por harmonia no que
+você faz e com quem você está. Enquanto durar este período, o desafio é não confundir paz com
+acomodação: manter o encanto pelas coisas boas sem fugir dos conflitos que precisam ser
+encarados.
+"""
+mars = """
+Durante o período de Marte na firdária, a vida tende a pedir ação, coragem e iniciativa. São anos
+de energia para enfrentar obstáculos, defender o que importa e conquistar espaço por esforço
+próprio. A competição e a pressa podem aparecer com mais força. Enquanto durar este período, o
+desafio é usar essa força com direção, sem transformar cada dificuldade numa batalha e sem
+desgastar o corpo além da conta.
+"""
+jupiter = """
+Durante o período de Júpiter na firdária, a vida tende a se expandir: estudos, viagens, crenças,
+oportunidades e a vontade de enxergar mais longe. São anos que favorecem a generosidade, o
+ensino e a confiança no futuro, com mais apoio de pessoas e de instituições. Enquanto durar este
+período, o desafio é crescer com medida, sem prometer além do que se pode cumprir nem acreditar
+que tudo virá sem esforço.
+"""
+saturn = """
+Durante o período de Saturno na firdária, a vida tende a pedir estrutura, paciência e
+responsabilidade. São anos de construção lenta e sólida, em que o trabalho persistente e os
+compromissos assumidos ganham peso e mostram resultados com o tempo. Enquanto durar este período,
+o desafio é aceitar os limites sem endurecer: tratar as dificuldades como lições de maturidade e
+não deixar que o dever apague a alegria.
+"""
+north_node = """
+Durante o período do Nodo Norte na firdária, uma fase curta e intensa, a vida tende a apontar para
+a frente: crescimento, novas direções e situações que pedem que você saia do conhecido. São
+anos de apetite por experiências e de portas que se abrem para o que ainda está por
+desenvolver. Enquanto durar este período, o desafio é avançar sem se deixar levar por excessos e
+sem perder o contato com o que já sabe fazer bem.
+"""
+south_node = """
+Durante o período do Nodo Sul na firdária, uma fase curta que fecha o ciclo de setenta e cinco
+anos, a vida tende a pedir revisão, desapego e simplificação. São anos bons para soltar o que já
+cumpriu seu papel e para reconhecer o que foi aprendido. Enquanto durar este período, o desafio é
+viver essas despedidas com serenidade, sem confundir recolhimento com perda de sentido.
+"""

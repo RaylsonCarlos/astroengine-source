@@ -134,6 +134,8 @@ def _with_article(point: ChartPoint, preposition: str) -> str:
         return f"{preposition} {name}"
     if preposition == "a":  # crase: a + a = à, a + o = ao
         return f"{'à' if article == 'a' else 'ao'} {name}"
+    if preposition == "de":  # de + a = da, de + o = do
+        return f"d{article} {name}"
     return f"{preposition} {article} {name}"
 
 
@@ -201,6 +203,25 @@ def lord_of_year(point: ChartPoint) -> str:
     return f"{POINT_NAMES[point]} como regente do ano"
 
 
+def firdaria_period(lord: ChartPoint) -> str:
+    """'Período do Sol na firdária' (ADR-0065)."""
+    return f"Período {_with_article(lord, 'de')} na firdária"
+
+
+_RELEASING_LOTS = {"spirit": "do Espírito", "fortune": "da Fortuna"}
+
+
+def releasing_period(lot: str, level: int, sign: Sign) -> str:
+    """'Liberação zodiacal do Espírito, nível 1: Capricórnio' (ADR-0065)."""
+    return f"Liberação zodiacal {_RELEASING_LOTS[lot]}, nível {level}: {SIGN_NAMES[sign]}"
+
+
+def direction(promissor: ChartPoint, kind: AspectType, angle: ChartPoint, converse: bool) -> str:
+    """'Saturno dirigido em quadratura com o Ascendente (conversa)' (ADR-0066)."""
+    title = f"{POINT_NAMES[promissor]} dirigido {_aspect_phrase(kind, angle)}"
+    return f"{title} (conversa)" if converse else title
+
+
 def element_emphasis(element: str) -> str:
     return f"Ênfase no elemento {ELEMENT_NAMES[element]}"
 
@@ -262,6 +283,21 @@ def composite_in_house(point: ChartPoint, house: int) -> str:
 
 def composite_aspect(first: ChartPoint, kind: AspectType, second: ChartPoint) -> str:
     return f"{POINT_NAMES[first]} do composto {_aspect_phrase(kind, second)}"
+
+
+def transit_declination(transiting: ChartPoint, kind: DeclinationType, natal: ChartPoint) -> str:
+    """'Saturno em trânsito paralelo ao Sol natal' (ADR-0063)."""
+    return (
+        f"{POINT_NAMES[transiting]} em trânsito {DECLINATION_NAMES[kind]} "
+        f"{_with_article(natal, 'a')} natal"
+    )
+
+
+def composite_declination(first: ChartPoint, kind: DeclinationType, second: ChartPoint) -> str:
+    """'Vênus do composto paralelo a Marte' (ADR-0063)."""
+    return (
+        f"{POINT_NAMES[first]} do composto {DECLINATION_NAMES[kind]} {_with_article(second, 'a')}"
+    )
 
 
 def _progressed(point: ChartPoint) -> str:

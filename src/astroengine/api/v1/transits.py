@@ -15,11 +15,14 @@ from astroengine.api.v1.common import (
     BodyInNatalOut,
     BodyName,
     ChartOptions,
+    FixedStarOut,
     Instant,
     Located,
     Location,
     LocationInfo,
     Natal,
+    NatalExtraOptions,
+    NatalExtraSettingsOut,
     NatalOut,
     OptionsOut,
     Subject,
@@ -32,6 +35,7 @@ from astroengine.api.v1.common import (
     locate,
     moment_at,
     natal,
+    natal_extra_settings_fields,
     options_fields,
     unique,
     warnings_out,
@@ -45,13 +49,27 @@ router = APIRouter(prefix="/transits", tags=["transits"])
 _BIRTH = {"datetime": "1991-02-27T08:00:00", "location": {"city": "Recife", "country": "BR"}}
 
 
-class TransitsRequest(TightAspectOptions, ChartOptions):
+class TransitsRequest(NatalExtraOptions, TightAspectOptions, ChartOptions):
     natal: Subject
     transit: TransitMoment = Field(description="When (and where) to look at the sky")
 
+    def settings(self) -> domain.ChartSettings:
+        """Chart settings with the asteroids, stars and declination aspects (ADR-0063)."""
+        return self.with_extras(self.chart_settings())
 
-class TransitSettings(AspectSettingsOut, OptionsOut):
+
+class TransitSettings(NatalExtraSettingsOut, AspectSettingsOut, OptionsOut):
     pass
+
+
+def transit_settings(
+    settings: domain.ChartSettings, config: domain.AspectConfig
+) -> TransitSettings:
+    return TransitSettings(
+        **options_fields(settings),
+        **aspect_settings_fields(config),
+        **natal_extra_settings_fields(settings),
+    )
 
 
 class TransitAspectOut(BaseModel):
@@ -69,6 +87,16 @@ class TransitOut(BaseModel):
     time: TimeInfo
     location: LocationInfo
     bodies: list[BodyInNatalOut]
+    fixed_stars: list[FixedStarOut] = Field(
+        description="Stars conjunct a transiting body; empty unless requested (ADR-0063)"
+    )
+
+
+class TransitDeclinationAspectOut(BaseModel):
+    transiting: domain.ChartPoint
+    natal: domain.ChartPoint
+    type: domain.DeclinationType
+    orb: float = Field(description="|d1 - d2| for a parallel, |d1 + d2| for a contraparallel")
 
 
 class TransitsResponse(BaseModel):
@@ -76,6 +104,9 @@ class TransitsResponse(BaseModel):
     natal: NatalOut
     transit: TransitOut
     aspects: list[TransitAspectOut]
+    declination_aspects: list[TransitDeclinationAspectOut] = Field(
+        description="Transiting body to natal body; empty unless requested (ADR-0063)"
+    )
     warnings: list[WarningOut]
 
 
@@ -99,12 +130,12 @@ def transits(
     """
     response.headers["Cache-Control"] = "no-store"  # birth data (ADR-0022)
     config = body.aspect_config()
-    settings = body.chart_settings()
+    settings = body.settings()
     n = natal(request, body.natal, settings)
     located, resolved, jd = moment_at(request, body.transit, n.located)
     result = tr.calc_transits(n.chart, jd, located.point, config)
     return TransitsResponse(
-        settings=TransitSettings(**options_fields(settings), **aspect_settings_fields(config)),
+        settings=transit_settings(settings, config),
         natal=n.out(),
         transit=TransitOut(
             time=TimeInfo.of(resolved, jd),
@@ -123,8 +154,18 @@ def transits(
                 )
                 for b in result.bodies
             ],
+            fixed_stars=[FixedStarOut.of(s) for s in result.fixed_stars],
         ),
         aspects=[transit_aspect(a) for a in result.aspects],
+        declination_aspects=[
+            TransitDeclinationAspectOut(
+                transiting=domain.ChartPoint(a.first),
+                natal=domain.ChartPoint(a.second),
+                type=a.type,
+                orb=a.orb,
+            )
+            for a in result.declination_aspects
+        ],
         warnings=warnings_out((n.resolved, resolved), (*n.chart.warnings, *result.warnings)),
     )
 
@@ -145,7 +186,7 @@ def transit_aspect(a: domain.Aspect) -> TransitAspectOut:
 # --- search --------------------------------------------------------------------------------
 
 
-class SearchBase(ChartOptions):
+class SearchBase(NatalExtraOptions, ChartOptions):
     """Search fields shared with the search interpretation (ADR-0048)."""
 
     natal: Subject
@@ -158,7 +199,8 @@ class SearchBase(ChartOptions):
         default=None, description="Time zone of naive start/end and of the local times returned"
     )
     bodies: list[BodyName] | None = Field(
-        default=None, description="Transiting bodies; default all but the Moon and Lilith"
+        default=None,
+        description="Transiting bodies; default all but the Moon, Lilith and the asteroids",
     )
     aspects: list[AspectType] | None = Field(
         default=None, description="Aspect types; default the five majors"
@@ -177,7 +219,9 @@ class SearchBase(ChartOptions):
 
 class SearchRequest(SearchBase):
     events: list[tr.EventKind] | None = Field(
-        default=None, description="Event types; default aspect, station and ingress"
+        default=None,
+        description="Event types; default aspect, station and ingress. star needs fixed_stars, "
+        "parallel and contraparallel need the same type in declination_aspects (ADR-0063)",
     )
     windows: bool = Field(
         default=False,
@@ -199,7 +243,16 @@ class SearchRequest(SearchBase):
     def _windows_need_aspects(self) -> Self:
         if self.windows and self.events is not None and tr.EventKind.ASPECT not in self.events:
             raise ValueError("windows require 'aspect' among events")
+        events = self.events or ()
+        if tr.EventKind.STAR in events and not self.fixed_stars:
+            raise ValueError("'star' events require fixed_stars: true")
+        for kind, declination in tr.DECLINATION_EVENTS.items():
+            if kind in events and declination not in self.declination_aspects:
+                raise ValueError(f"'{kind.value}' events require it in declination_aspects")
         return self
+
+    def event_kinds(self) -> tuple[tr.EventKind, ...]:
+        return tr.DEFAULT_EVENT_KINDS if self.events is None else tuple(self.events)
 
 
 @dataclass(frozen=True, slots=True)
@@ -228,7 +281,7 @@ def run_search(
     kinds: frozenset[tr.EventKind],
     window_orb: float | None = None,
 ) -> SearchCalc:
-    settings = body.chart_settings()
+    settings = body.with_extras(body.chart_settings())
     n = natal(request, body.natal, settings)
     located = n.located if body.location is None else locate(request, body.location)
     start_time = geo.resolve_local_time(body.start, located.zone)
@@ -255,7 +308,7 @@ def run_search(
     )
 
 
-class SearchSettings(OptionsOut):
+class SearchSettings(NatalExtraSettingsOut, OptionsOut):
     bodies: list[domain.ChartPoint]
     aspects: list[AspectType]
     events: list[tr.EventKind]
@@ -269,9 +322,12 @@ class EventOut(BaseModel):
     longitude: float
     sign: domain.Sign = Field(description="Sign of the body; for an ingress, the sign entered")
     retrograde: bool
-    natal_point: domain.ChartPoint | None = Field(default=None, description="aspect events")
+    natal_point: domain.ChartPoint | None = Field(
+        default=None, description="aspect, parallel and contraparallel events"
+    )
     aspect: AspectType | None = Field(default=None, description="aspect events")
     station: tr.Station | None = Field(default=None, description="station events")
+    star: engine.FixedStar | None = Field(default=None, description="star events (ADR-0063)")
 
 
 class WindowOut(BaseModel):
@@ -323,12 +379,13 @@ def search(
     A period over the bound answers 422 `range-too-large` (ADR-0035).
     """
     response.headers["Cache-Control"] = "no-store"
-    kinds = tuple(tr.EventKind) if body.events is None else tuple(body.events)
+    kinds = body.event_kinds()
     c = run_search(request, body, frozenset(kinds), body.window_orb if body.windows else None)
     zone = c.located.zone
     return SearchResponse(
         settings=SearchSettings(
             **options_fields(c.settings),
+            **natal_extra_settings_fields(c.settings),
             bodies=list(c.points),
             aspects=list(c.aspects),
             events=list(kinds),
@@ -346,6 +403,7 @@ def search(
                 natal_point=e.natal_point,
                 aspect=e.aspect,
                 station=e.station,
+                star=e.star,
             )
             for e in c.events
         ],

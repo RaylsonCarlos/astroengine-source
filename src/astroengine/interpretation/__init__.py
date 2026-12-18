@@ -19,12 +19,16 @@ from astroengine.interpretation.natal import (
 )
 from astroengine.interpretation.techniques import (
     interpret_composite,
+    interpret_directions,
+    interpret_firdaria,
     interpret_lunations,
     interpret_profection,
     interpret_progressions,
+    interpret_releasing,
     interpret_solar_return,
     interpret_synastry,
     interpret_transit_events,
+    interpret_transit_windows,
     interpret_transits,
 )
 
@@ -42,12 +46,16 @@ __all__ = [
     "catalog",
     "interpret",
     "interpret_composite",
+    "interpret_directions",
+    "interpret_firdaria",
     "interpret_lunations",
     "interpret_profection",
     "interpret_progressions",
+    "interpret_releasing",
     "interpret_solar_return",
     "interpret_synastry",
     "interpret_transit_events",
+    "interpret_transit_windows",
     "interpret_transits",
     "load_catalog",
 ]

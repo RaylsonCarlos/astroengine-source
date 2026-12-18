@@ -1,0 +1,405 @@
+# Direções primárias (ADR-0066): um planeta (Sol a Plutão) dirigido ao Ascendente ou ao Meio do
+# Céu, por família de aspecto. Textos originais; rascunho aguardando revisão. Tratamento por
+# "você", sem palavras flexionadas pelo gênero de quem lê. Falam de uma fase da vida que a
+# direção marca, nunca de uma data ou de um acontecimento certo.
+
+["sun-ascendant"]
+conjunction = """
+Quando o Sol chega ao Ascendente por direção primária, começa uma fase em que a sua identidade
+tende a ficar mais visível. É um tempo de vitalidade e de vontade de se mostrar como você é, bom
+para assumir iniciativas pessoais e cuidar da saúde com mais atenção. O desafio desta fase é
+afirmar a própria presença sem esperar que tudo gire ao seu redor.
+"""
+flowing = """
+Com o Sol em aspecto harmônico ao Ascendente por direção primária, a fase tende a favorecer a
+confiança em si e a facilidade de se colocar no mundo. A energia física e o ânimo costumam
+acompanhar os seus planos, e as pessoas tendem a reconhecer o seu jeito com naturalidade. O
+desafio é aproveitar esse bom momento para firmar escolhas, e não apenas para descansar nele.
+"""
+tense = """
+Com o Sol em aspecto tenso ao Ascendente por direção primária, a fase tende a trazer atrito entre
+o que você quer ser e a forma como se apresenta. Pode haver mais desgaste, disputas de espaço ou
+a sensação de precisar provar o seu valor. O desafio deste período é dosar a energia, cuidar do
+corpo e usar a pressão para entender melhor o que de fato importa para você.
+"""
+
+["sun-mc"]
+conjunction = """
+Quando o Sol chega ao Meio do Céu por direção primária, abre-se uma fase de destaque na vida
+profissional e pública. É um tempo propício para assumir responsabilidades maiores, receber
+reconhecimento e tornar mais clara a sua vocação. O desafio desta fase é lidar com a
+visibilidade sem confundir o papel que você ocupa com quem você é.
+"""
+flowing = """
+Com o Sol em aspecto harmônico ao Meio do Céu por direção primária, a fase tende a favorecer a
+carreira e a relação com pessoas de autoridade. Os esforços costumam ser vistos, e os objetivos
+ganham mais nitidez e apoio. O desafio é usar esse período favorável para construir algo
+duradouro, em vez de contar apenas com a boa impressão do momento.
+"""
+tense = """
+Com o Sol em aspecto tenso ao Meio do Céu por direção primária, a fase tende a trazer pressão no
+trabalho ou conflitos com quem tem autoridade. Ambições e deveres podem entrar em choque, e o
+reconhecimento pode exigir mais esforço. O desafio deste período é rever metas com honestidade e
+escolher as batalhas que valem a pena, sem perder a dignidade nem a saúde no caminho.
+"""
+
+["moon-ascendant"]
+conjunction = """
+Quando a Lua chega ao Ascendente por direção primária, começa uma fase em que as emoções ficam
+mais à flor da pele. A casa, a família, o corpo e as necessidades de cuidado tendem a pedir mais
+atenção, e você pode ter mais sensibilidade ao ambiente. O desafio desta fase é acolher o que
+sente sem deixar que cada mudança de humor decida o seu rumo.
+"""
+flowing = """
+Com a Lua em aspecto harmônico ao Ascendente por direção primária, a fase tende a trazer mais
+conforto emocional e boa convivência com as pessoas próximas. É um tempo bom para cuidar de si,
+da casa e dos vínculos, com mais facilidade de se adaptar. O desafio é não se acomodar no que é
+familiar a ponto de deixar de lado o que pede crescimento.
+"""
+tense = """
+Com a Lua em aspecto tenso ao Ascendente por direção primária, a fase tende a trazer oscilações
+emocionais, cansaço ou tensões em casa e com a família. Necessidades suas e dos outros podem
+disputar espaço. O desafio deste período é reconhecer os próprios limites, pedir apoio quando
+for preciso e cuidar do corpo com o mesmo carinho que você oferece a quem ama.
+"""
+
+["moon-mc"]
+conjunction = """
+Quando a Lua chega ao Meio do Céu por direção primária, abre-se uma fase em que a vida pública e
+a vida pessoal se aproximam. O trabalho pode envolver cuidado, contato com o público ou mudanças
+de posição, e a imagem que você passa tende a ganhar destaque. O desafio desta fase é equilibrar
+as exigências da carreira com as da casa, sem se esquecer de nenhuma das duas.
+"""
+flowing = """
+Com a Lua em aspecto harmônico ao Meio do Céu por direção primária, a fase tende a favorecer a
+aceitação do seu trabalho pelas pessoas e uma boa integração entre carreira e família. É um tempo
+de sensibilidade útil para lidar com o público e com equipes. O desafio é não depender demais da
+aprovação alheia para sentir que está no caminho certo.
+"""
+tense = """
+Com a Lua em aspecto tenso ao Meio do Céu por direção primária, a fase tende a trazer conflito
+entre o que a carreira pede e o que a vida pessoal precisa. Mudanças no trabalho ou na casa podem
+gerar insegurança. O desafio deste período é ouvir as próprias necessidades emocionais e fazer
+ajustes de rota com calma, sem decisões tomadas só no calor do momento.
+"""
+
+["mercury-ascendant"]
+conjunction = """
+Quando Mercúrio chega ao Ascendente por direção primária, começa uma fase de mente ativa e de
+muita troca. Estudos, conversas, escrita, viagens curtas e novos contatos tendem a ocupar o
+centro, e a forma como você se expressa ganha peso. O desafio desta fase é transformar tanta
+informação em escolhas claras, sem se espalhar em muitas direções ao mesmo tempo.
+"""
+flowing = """
+Com Mercúrio em aspecto harmônico ao Ascendente por direção primária, a fase tende a favorecer o
+aprendizado, as negociações e a clareza na comunicação. As ideias costumam fluir, e é mais fácil
+se fazer entender. O desafio é aproveitar esse período para aprofundar um conhecimento ou um
+projeto, em vez de apenas acumular informações interessantes.
+"""
+tense = """
+Com Mercúrio em aspecto tenso ao Ascendente por direção primária, a fase tende a trazer
+mal-entendidos, excesso de preocupações ou agitação mental. Discussões e decisões apressadas podem
+cobrar o seu preço. O desafio deste período é falar com cuidado, conferir os detalhes antes de
+assinar ou decidir, e reservar momentos de silêncio para a mente descansar.
+"""
+
+["mercury-mc"]
+conjunction = """
+Quando Mercúrio chega ao Meio do Céu por direção primária, abre-se uma fase em que a carreira
+tende a girar em torno de ideias, palavras e conexões. Ensinar, escrever, vender, negociar ou
+aprender um ofício novo pode ganhar destaque. O desafio desta fase é escolher bem o que comunicar
+e manter a coerência entre o que você diz e o que você faz.
+"""
+flowing = """
+Com Mercúrio em aspecto harmônico ao Meio do Céu por direção primária, a fase tende a favorecer
+acordos, estudos ligados ao trabalho e a capacidade de apresentar bem os seus projetos. Contatos
+profissionais costumam render. O desafio é transformar a facilidade de comunicação em resultados
+concretos, e não só em boas conversas.
+"""
+tense = """
+Com Mercúrio em aspecto tenso ao Meio do Céu por direção primária, a fase tende a trazer ruídos na
+vida profissional: informações truncadas, contratos complicados ou críticas ao seu trabalho. O
+desafio deste período é revisar com atenção o que assina e o que divulga, buscar diálogo franco e
+aprender com as falhas de comunicação, em vez de se defender delas.
+"""
+
+["venus-ascendant"]
+conjunction = """
+Quando Vênus chega ao Ascendente por direção primária, começa uma fase em que os afetos, a beleza
+e o prazer de conviver ganham espaço. Relações tendem a se aproximar, e a sua presença costuma
+transmitir mais charme e leveza. O desafio desta fase é cultivar o que traz harmonia sem fugir
+dos conflitos que precisam ser enfrentados.
+"""
+flowing = """
+Com Vênus em aspecto harmônico ao Ascendente por direção primária, a fase tende a favorecer o
+amor, as amizades, a arte e o bem-estar. É um tempo de mais gentileza nas trocas e de prazer nas
+coisas simples. O desafio é aproveitar esse período agradável sem se acomodar nem gastar além do
+que faz sentido, de dinheiro ou de energia.
+"""
+tense = """
+Com Vênus em aspecto tenso ao Ascendente por direção primária, a fase tende a trazer
+desencontros afetivos, expectativas frustradas ou excessos ligados ao prazer. A busca por
+aprovação pode pesar mais do que o normal. O desafio deste período é perceber o que você
+realmente valoriza nas relações e cuidar de si sem depender do olhar dos outros.
+"""
+
+["venus-mc"]
+conjunction = """
+Quando Vênus chega ao Meio do Céu por direção primária, abre-se uma fase em que a carreira tende a
+se beneficiar da simpatia, da diplomacia e do senso estético. Parcerias de trabalho, atividades
+artísticas e reconhecimento público podem ganhar destaque. O desafio desta fase é manter a
+autenticidade enquanto você cuida da própria imagem.
+"""
+flowing = """
+Com Vênus em aspecto harmônico ao Meio do Céu por direção primária, a fase tende a favorecer
+acordos, apoios e um clima mais agradável no trabalho. Os seus talentos costumam ser apreciados,
+e os ganhos podem vir com menos atrito. O desafio é usar esse período favorável para firmar
+compromissos, em vez de apenas desfrutar do bom momento.
+"""
+tense = """
+Com Vênus em aspecto tenso ao Meio do Céu por direção primária, a fase tende a trazer tensões
+entre afetos e carreira, ou entre o que você gosta de fazer e o que precisa fazer. Questões de
+dinheiro e de valor profissional podem pedir revisão. O desafio deste período é negociar com
+clareza e não abrir mão do que é justo só para manter a paz.
+"""
+
+["mars-ascendant"]
+conjunction = """
+Quando Marte chega ao Ascendente por direção primária, começa uma fase de muita energia, coragem e
+vontade de agir. É um tempo de iniciativas, de competição e de defesa do que é seu, com mais
+disposição física. O desafio desta fase é canalizar essa força para objetivos claros, cuidando
+para que a pressa e a irritação não provoquem atritos ou acidentes evitáveis.
+"""
+flowing = """
+Com Marte em aspecto harmônico ao Ascendente por direção primária, a fase tende a favorecer a ação
+decidida, os esportes, os projetos que pedem esforço e a capacidade de enfrentar obstáculos. A
+energia costuma estar a seu favor. O desafio é usar esse impulso com constância, terminando o que
+começa em vez de se lançar em muitas frentes ao mesmo tempo.
+"""
+tense = """
+Com Marte em aspecto tenso ao Ascendente por direção primária, a fase tende a trazer conflitos,
+impaciência e desgaste físico. Situações podem exigir reação rápida, e o risco de agir por
+impulso aumenta. O desafio deste período é escolher bem as batalhas, cuidar do corpo, evitar
+riscos desnecessários e transformar a raiva em energia para resolver o que precisa mudar.
+"""
+
+["mars-mc"]
+conjunction = """
+Quando Marte chega ao Meio do Céu por direção primária, abre-se uma fase de ambição e de esforço
+intenso na carreira. É um tempo de disputar espaço, liderar iniciativas e enfrentar desafios
+profissionais de frente. O desafio desta fase é avançar com firmeza sem atropelar pessoas nem
+transformar o trabalho num campo de batalha permanente.
+"""
+flowing = """
+Com Marte em aspecto harmônico ao Meio do Céu por direção primária, a fase tende a favorecer
+conquistas profissionais que dependem de iniciativa e de coragem. Projetos ganham impulso, e a
+sua capacidade de agir costuma ser reconhecida. O desafio é manter o ritmo de maneira sustentável,
+sem esgotar as próprias forças na corrida por resultados.
+"""
+tense = """
+Com Marte em aspecto tenso ao Meio do Céu por direção primária, a fase tende a trazer disputas no
+trabalho, conflitos com autoridades ou pressão excessiva por resultados. Decisões tomadas com
+raiva podem ter consequências duradouras. O desafio deste período é agir com estratégia, medir as
+palavras e saber a hora de recuar para preservar o que você construiu.
+"""
+
+["jupiter-ascendant"]
+conjunction = """
+Quando Júpiter chega ao Ascendente por direção primária, começa uma fase de expansão pessoal, de
+otimismo e de abertura para o novo. Estudos, viagens, crenças e oportunidades tendem a ampliar os
+seus horizontes, e a confiança em si cresce. O desafio desta fase é crescer com medida, sem
+exagerar nas promessas, nos gastos ou no cuidado com o corpo.
+"""
+flowing = """
+Com Júpiter em aspecto harmônico ao Ascendente por direção primária, a fase tende a trazer apoio,
+boa vontade das pessoas e uma sensação de que as coisas fluem. É um tempo propício para aprender,
+ensinar e aproveitar oportunidades que surgem. O desafio é não contar apenas com a sorte e
+dedicar esforço ao que essas portas abertas oferecem.
+"""
+tense = """
+Com Júpiter em aspecto tenso ao Ascendente por direção primária, a fase tende a trazer excessos:
+planos grandes demais, confiança além da conta ou dificuldade de dizer não. Crenças podem ser
+postas à prova. O desafio deste período é manter a generosidade e o entusiasmo com os pés no
+chão, avaliando o que é possível de verdade antes de assumir compromissos.
+"""
+
+["jupiter-mc"]
+conjunction = """
+Quando Júpiter chega ao Meio do Céu por direção primária, abre-se uma fase de crescimento na vida
+profissional e pública. Promoções, novas responsabilidades, estudos ligados à carreira ou maior
+reconhecimento podem fazer parte desse período. O desafio desta fase é crescer com ética e senso
+de proporção, sem assumir mais do que você consegue sustentar.
+"""
+flowing = """
+Com Júpiter em aspecto harmônico ao Meio do Céu por direção primária, a fase tende a favorecer
+oportunidades de trabalho, apoio de pessoas influentes e um bom nome na sua área. É um tempo de
+planos de longo alcance. O desafio é transformar essas facilidades em conquistas sólidas, em vez
+de deixá-las passar por excesso de confiança.
+"""
+tense = """
+Com Júpiter em aspecto tenso ao Meio do Céu por direção primária, a fase tende a trazer ambições
+maiores do que os recursos, ou promessas profissionais que não se cumprem como esperado. O
+desafio deste período é ajustar as expectativas, ler as letras miúdas dos acordos e lembrar que
+crescer também significa escolher o que deixar de lado.
+"""
+
+["saturn-ascendant"]
+conjunction = """
+Quando Saturno chega ao Ascendente por direção primária, começa uma fase de amadurecimento, de
+responsabilidade e de limites mais nítidos. A vida pode pedir mais disciplina, mais cuidado com
+a saúde e mais seriedade nas escolhas. O desafio desta fase é aceitar o ritmo mais lento sem
+endurecer, tratando as dificuldades como lições que fortalecem.
+"""
+flowing = """
+Com Saturno em aspecto harmônico ao Ascendente por direção primária, a fase tende a favorecer a
+estabilidade, a paciência e a construção de bases firmes. O esforço persistente costuma dar
+resultado, e a sua maturidade tende a ser reconhecida. O desafio é manter a firmeza sem deixar
+que o dever ocupe todo o espaço da alegria.
+"""
+tense = """
+Com Saturno em aspecto tenso ao Ascendente por direção primária, a fase tende a trazer peso,
+obstáculos, cansaço ou a sensação de carregar mais do que o justo. Limites do corpo e das
+circunstâncias podem ficar evidentes. O desafio deste período é aceitar o que não pode ser
+apressado, cuidar da saúde, pedir ajuda quando necessário e construir aos poucos uma base mais
+sólida.
+"""
+
+["saturn-mc"]
+conjunction = """
+Quando Saturno chega ao Meio do Céu por direção primária, abre-se uma fase decisiva na carreira.
+Responsabilidades maiores, cobranças e a colheita do que foi construído antes tendem a vir à tona.
+É um tempo de provar competência e de assumir autoridade. O desafio desta fase é sustentar os
+compromissos com integridade, aceitando que o reconhecimento vem do trabalho persistente.
+"""
+flowing = """
+Com Saturno em aspecto harmônico ao Meio do Céu por direção primária, a fase tende a favorecer a
+consolidação profissional: estruturas firmes, metas de longo prazo e a confiança de pessoas
+experientes. O desafio é aproveitar esse período de construção sólida sem se fechar a novidades
+nem confundir estabilidade com rigidez.
+"""
+tense = """
+Com Saturno em aspecto tenso ao Meio do Céu por direção primária, a fase tende a trazer pressões
+na carreira: atrasos, cobranças de autoridades ou a necessidade de reestruturar os seus objetivos.
+O desafio deste período é encarar os limites com realismo, corrigir o que estava frágil e seguir
+construindo com paciência, sem desistir do que é importante.
+"""
+
+["uranus-ascendant"]
+conjunction = """
+Quando Urano chega ao Ascendente por direção primária, começa uma fase de mudanças, de desejo de
+liberdade e de rupturas com o que já não combina com você. Novidades podem chegar de forma
+inesperada, e a sua maneira de se apresentar tende a se renovar. O desafio desta fase é acolher a
+mudança sem romper com tudo de uma vez nem agir só pelo impulso de ser diferente.
+"""
+flowing = """
+Com Urano em aspecto harmônico ao Ascendente por direção primária, a fase tende a favorecer a
+originalidade, as descobertas e as mudanças que trazem mais autenticidade. Ideias novas e pessoas
+diferentes podem abrir caminhos. O desafio é dar alguma continuidade às inovações, para que não
+se percam logo depois do entusiasmo inicial.
+"""
+tense = """
+Com Urano em aspecto tenso ao Ascendente por direção primária, a fase tende a trazer
+instabilidade, imprevistos e uma inquietação difícil de conter. Planos podem mudar de repente, e
+a vontade de se libertar pode gerar atritos. O desafio deste período é manter alguma estabilidade
+interna, cuidar da segurança física e escolher conscientemente o que mudar.
+"""
+
+["uranus-mc"]
+conjunction = """
+Quando Urano chega ao Meio do Céu por direção primária, abre-se uma fase de viradas na carreira e
+no rumo de vida. Novos caminhos profissionais, a vontade de trabalhar com mais autonomia ou
+mudanças repentinas de posição podem fazer parte desse período. O desafio desta fase é inovar com
+responsabilidade, sem queimar pontes que ainda podem ser úteis.
+"""
+flowing = """
+Com Urano em aspecto harmônico ao Meio do Céu por direção primária, a fase tende a favorecer
+projetos inovadores, o uso de tecnologia e mudanças profissionais que ampliam a sua liberdade. O
+desafio é planejar as transformações para que a novidade se torne uma conquista estável, e não
+apenas uma mudança passageira.
+"""
+tense = """
+Com Urano em aspecto tenso ao Meio do Céu por direção primária, a fase tende a trazer
+instabilidade profissional, choques com autoridades ou mudanças que fogem do seu controle. O
+desafio deste período é manter a flexibilidade, ter um plano alternativo e usar a turbulência
+para descobrir que direção você realmente quer dar à sua vida.
+"""
+
+["neptune-ascendant"]
+conjunction = """
+Quando Netuno chega ao Ascendente por direção primária, começa uma fase de sensibilidade aguçada,
+de imaginação e de busca por sentido. A intuição, a arte e a espiritualidade tendem a ganhar
+espaço, e as fronteiras entre você e os outros podem ficar mais tênues. O desafio desta fase é
+cuidar do corpo e manter os pés no chão enquanto se abre para o que é sutil.
+"""
+flowing = """
+Com Netuno em aspecto harmônico ao Ascendente por direção primária, a fase tende a favorecer a
+criatividade, a compaixão e a inspiração. É um tempo bom para a arte, para práticas espirituais e
+para ajudar quem precisa. O desafio é dar forma concreta aos sonhos, para que a inspiração não
+fique apenas no plano das ideias.
+"""
+tense = """
+Com Netuno em aspecto tenso ao Ascendente por direção primária, a fase tende a trazer confusão,
+desânimo ou dificuldade de enxergar com clareza as pessoas e as situações. Ilusões e cansaço
+podem pesar. O desafio deste período é buscar informações confiáveis, cuidar da saúde, evitar
+fugas e manter limites claros com quem pede demais de você.
+"""
+
+["neptune-mc"]
+conjunction = """
+Quando Netuno chega ao Meio do Céu por direção primária, abre-se uma fase em que a carreira pode
+ganhar um sentido mais amplo, ligado à arte, ao cuidado ou a um ideal. Ao mesmo tempo, os
+objetivos podem ficar menos nítidos. O desafio desta fase é seguir o que inspira você sem perder
+a clareza sobre os compromissos e as condições reais do trabalho.
+"""
+flowing = """
+Com Netuno em aspecto harmônico ao Meio do Céu por direção primária, a fase tende a favorecer
+trabalhos criativos, de cuidado ou de serviço, e uma imagem pública associada à sensibilidade. O
+desafio é transformar a inspiração em projetos concretos, com prazos e estrutura, para que os
+ideais encontrem um lugar no mundo.
+"""
+tense = """
+Com Netuno em aspecto tenso ao Meio do Céu por direção primária, a fase tende a trazer incertezas
+na carreira, mal-entendidos sobre o seu papel ou desilusões com instituições e lideranças. O
+desafio deste período é verificar acordos com atenção, não se deixar levar por promessas vagas e
+reencontrar, com paciência, o que dá sentido ao seu trabalho.
+"""
+
+["pluto-ascendant"]
+conjunction = """
+Quando Plutão chega ao Ascendente por direção primária, começa uma fase de transformação profunda
+na forma como você vive e se apresenta. Questões de poder, de controle e de renovação pessoal
+tendem a vir à tona, com grande capacidade de regeneração. O desafio desta fase é soltar o que já
+terminou e usar a própria força sem querer controlar tudo ao redor.
+"""
+flowing = """
+Com Plutão em aspecto harmônico ao Ascendente por direção primária, a fase tende a favorecer
+mudanças profundas feitas com determinação. É um tempo de autoconhecimento, de recuperar energia
+e de assumir o próprio poder com mais consciência. O desafio é usar essa intensidade a favor do
+crescimento, sem cair na obsessão por resultados.
+"""
+tense = """
+Com Plutão em aspecto tenso ao Ascendente por direção primária, a fase tende a trazer crises,
+disputas de poder ou situações que exigem mudanças que você não escolheu. Medos antigos podem
+aparecer. O desafio deste período é atravessar as perdas com coragem, buscar apoio, não se prender
+ao controle e deixar que a crise abra espaço para algo novo.
+"""
+
+["pluto-mc"]
+conjunction = """
+Quando Plutão chega ao Meio do Céu por direção primária, abre-se uma fase de transformação na
+carreira e no lugar que você ocupa no mundo. Mudanças de rumo, aumento de influência ou o fim de
+um ciclo profissional podem marcar esse período. O desafio desta fase é usar o poder com ética e
+aceitar que algumas estruturas precisam terminar para outras nascerem.
+"""
+flowing = """
+Com Plutão em aspecto harmônico ao Meio do Céu por direção primária, a fase tende a favorecer
+mudanças profissionais profundas e bem conduzidas, com mais influência e capacidade de
+realização. Projetos ambiciosos podem ganhar força. O desafio é aplicar essa intensidade com
+estratégia e respeito, sem cair na tentação de controlar pessoas e situações.
+"""
+tense = """
+Com Plutão em aspecto tenso ao Meio do Céu por direção primária, a fase tende a trazer disputas de
+poder no trabalho, pressões de autoridades ou o desmoronamento de estruturas profissionais. O
+desafio deste período é agir com integridade, não alimentar lutas de controle e encarar o fim de
+algumas situações como espaço para reconstruir a carreira em bases mais verdadeiras.
+"""

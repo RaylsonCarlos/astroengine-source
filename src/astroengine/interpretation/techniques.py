@@ -6,11 +6,21 @@ from __future__ import annotations
 from collections.abc import Iterable, Sequence
 from typing import Protocol
 
-from astroengine.domain import AngleResult, Aspect, ChartPoint, ZodiacPosition
+from astroengine.domain import (
+    AngleResult,
+    Aspect,
+    AspectType,
+    ChartPoint,
+    DeclinationAspect,
+    DeclinationType,
+    ZodiacPosition,
+)
+from astroengine.domain import directions as pd
 from astroengine.domain import lunations as lun
 from astroengine.domain import profections as prof
 from astroengine.domain import progressions as prog
 from astroengine.domain import synastry as syn
+from astroengine.domain import timelords as tl
 from astroengine.domain import transits as tr
 from astroengine.interpretation import vocabulary as v
 from astroengine.interpretation.catalog import ANGLES, PLANETS, SLOW, Catalog, Family
@@ -69,33 +79,70 @@ def interpret_transits(result: tr.Transits, catalog: Catalog) -> tuple[Section, 
             motion=a.motion,
         )
         aspects.append((a.orb, _ORDER[transiting], _ORDER[natal], section))
-    return tuple(out + _by_orb(aspects))
+    parallels: list[tuple[float, int, int, Section]] = []
+    for d in result.declination_aspects:
+        transiting, natal = ChartPoint(d.first), ChartPoint(d.second)
+        text = _transit_declination_text(transiting, d.type, natal, catalog)
+        if text is None:
+            continue
+        section = Section(
+            SectionKind.TRANSIT_ASPECT,
+            v.transit_declination(transiting, d.type, natal),
+            text,
+            transiting=transiting,
+            natal=natal,
+            declination_aspect=d.type,
+            orb=d.orb,
+        )
+        parallels.append((d.orb, _ORDER[transiting], _ORDER[natal], section))
+    return tuple(out + _by_orb(aspects) + _by_orb(parallels))
+
+
+def _transit_declination_text(
+    transiting: ChartPoint, kind: DeclinationType, natal: ChartPoint, catalog: Catalog
+) -> str | None:
+    """A transit parallel reads the pair's conjunction text, a contraparallel its tense text
+    (as ADR-0059 for the natal chart; ADR-0063). Only planets have declination aspects."""
+    if transiting not in SLOW or natal not in PLANETS:
+        return None
+    family = DECLINATION_FAMILY[kind]
+    return catalog.text("transits/aspects", f"{transiting.value}-{natal.value}", family.value)
 
 
 def interpret_transit_events(
     events: Sequence[tr.TransitEvent], catalog: Catalog
 ) -> tuple[Section, ...]:
-    """Texts for the exact aspects of transiting Jupiter to Pluto, in time order. Stations,
-    ingresses and faster bodies have no text."""
+    """Texts for the exact aspects of transiting Jupiter to Pluto, and their exact parallels and
+    contraparallels to natal planets (ADR-0063), in time order. Stations, ingresses, star
+    conjunctions and faster bodies have no text."""
     out: list[Section] = []
     for e in events:
+        declination = tr.DECLINATION_EVENTS.get(e.kind)
+        if declination is not None and e.natal_point is not None:
+            text = _transit_declination_text(e.body, declination, e.natal_point, catalog)
+            if text is not None:
+                out.append(
+                    Section(
+                        SectionKind.TRANSIT_ASPECT,
+                        v.transit_declination(e.body, declination, e.natal_point),
+                        text,
+                        transiting=e.body,
+                        natal=e.natal_point,
+                        declination_aspect=declination,
+                        jd_ut=e.jd_ut,
+                    )
+                )
+            continue
         if e.kind is not tr.EventKind.ASPECT or e.aspect is None or e.natal_point is None:
             continue
-        family = FAMILY_OF.get(e.aspect)
-        if (
-            family is None
-            or family is Family.MINOR
-            or e.body not in SLOW
-            or e.natal_point not in _NATAL_TARGETS
-        ):
+        text = _transit_text(e.body, e.aspect, e.natal_point, catalog)
+        if text is None:
             continue
         out.append(
             Section(
                 SectionKind.TRANSIT_ASPECT,
                 v.transit_aspect(e.body, e.aspect, e.natal_point),
-                catalog.text(
-                    "transits/aspects", f"{e.body.value}-{e.natal_point.value}", family.value
-                ),
+                text,
                 transiting=e.body,
                 natal=e.natal_point,
                 aspect=e.aspect,
@@ -103,6 +150,43 @@ def interpret_transit_events(
             )
         )
     return tuple(out)
+
+
+def interpret_transit_windows(
+    windows: Sequence[tr.TransitWindow], catalog: Catalog
+) -> tuple[Section, ...]:
+    """One text per window of transiting Jupiter to Pluto, in the windows' order (ADR-0062):
+    the pair's transit aspect text, once per window instead of once per exact hit."""
+    out: list[Section] = []
+    for w in windows:
+        text = _transit_text(w.body, w.aspect, w.natal_point, catalog)
+        if text is None:
+            continue
+        out.append(
+            Section(
+                SectionKind.TRANSIT_WINDOW,
+                v.transit_aspect(w.body, w.aspect, w.natal_point),
+                text,
+                transiting=w.body,
+                natal=w.natal_point,
+                aspect=w.aspect,
+                start_jd=w.start,
+                end_jd=w.end,
+                exact_jd=w.exact,
+                retrograde_passes=w.retrograde_passes,
+            )
+        )
+    return tuple(out)
+
+
+def _transit_text(
+    body: ChartPoint, aspect: AspectType, natal: ChartPoint, catalog: Catalog
+) -> str | None:
+    """The transit aspect text of a pair (ADR-0048), None when the catalog has none."""
+    family = FAMILY_OF.get(aspect)
+    if family is None or family is Family.MINOR or body not in SLOW or natal not in _NATAL_TARGETS:
+        return None
+    return catalog.text("transits/aspects", f"{body.value}-{natal.value}", family.value)
 
 
 # --- lunations (ADR-0053) ------------------------------------------------------------------
@@ -218,9 +302,12 @@ def interpret_composite(
     angles: Sequence[AngleResult],
     aspects: Sequence[Aspect],
     catalog: Catalog,
+    declination_aspects: Sequence[DeclinationAspect] = (),
 ) -> tuple[Section, ...]:
     """Midpoint composite or Davison chart, in natal order without balance and node:
-    Ascendant and MC signs, each planet in sign then house, aspects between planets by orb."""
+    Ascendant and MC signs, each planet in sign then house, aspects between planets by orb,
+    then (Davison, when requested) parallels and contraparallels between planets by orb, read
+    through the pair's conjunction or tense text (ADR-0063)."""
     signs = {a.point: a.position.sign for a in angles}
     signs |= {b.point: b.position.sign for b in bodies}
     houses = {b.point: b.house for b in bodies}
@@ -270,7 +357,27 @@ def interpret_composite(
             orb=a.orb,
         )
         found.append((a.orb, _ORDER[first], _ORDER[second], section))
-    return tuple(out + _by_orb(found))
+    parallels: list[tuple[float, int, int, Section]] = []
+    for d in declination_aspects:
+        first, second = ChartPoint(d.first), ChartPoint(d.second)
+        if first not in PLANETS or second not in PLANETS:
+            continue
+        first, second = sorted((first, second), key=_ORDER.__getitem__)
+        section = Section(
+            SectionKind.DECLINATION_ASPECT,
+            v.composite_declination(first, d.type, second),
+            catalog.text(
+                "composite/aspects",
+                f"{first.value}-{second.value}",
+                DECLINATION_FAMILY[d.type].value,
+            ),
+            first=first,
+            second=second,
+            declination_aspect=d.type,
+            orb=d.orb,
+        )
+        parallels.append((d.orb, _ORDER[first], _ORDER[second], section))
+    return tuple(out + _by_orb(found) + _by_orb(parallels))
 
 
 # --- progressions and returns --------------------------------------------------------------
@@ -355,3 +462,81 @@ def interpret_profection(p: prof.Profection, catalog: Catalog) -> tuple[Section,
             house=p.lord_body.house,
         ),
     )
+
+
+# --- time lords (ADR-0065) -----------------------------------------------------------------
+
+
+def interpret_firdaria(f: tl.Firdaria, at_jd: float, catalog: Catalog) -> tuple[Section, ...]:
+    """The major period in force at ``at_jd``; its sub-lord is named, with no text of its own."""
+    for p in f.periods:
+        if p.start_jd <= at_jd < p.end_jd:
+            sub = next((s.lord for s in p.sub_periods if s.start_jd <= at_jd < s.end_jd), None)
+            return (
+                Section(
+                    SectionKind.FIRDARIA_PERIOD,
+                    v.firdaria_period(p.lord),
+                    catalog.text("timelords/firdaria", "lord", p.lord.value),
+                    point=p.lord,
+                    sub_lord=sub,
+                    start_jd=p.start_jd,
+                    end_jd=p.end_jd,
+                ),
+            )
+    return ()
+
+
+def interpret_releasing(
+    current: Sequence[tl.ReleasingPeriod], lot: tl.ReleasingLot, catalog: Catalog
+) -> tuple[Section, ...]:
+    """The level 1 and level 2 periods in force, in that order (deeper levels have no text)."""
+    return tuple(
+        Section(
+            SectionKind.RELEASING_PERIOD,
+            v.releasing_period(lot.value, p.level, p.sign),
+            catalog.text("timelords/releasing", "sign", p.sign.value),
+            sign=p.sign,
+            level=p.level,
+            lot=lot.value,
+            angle_from_fortune=p.angle_from_fortune,
+            loosing_of_bond=p.loosing_of_bond,
+            start_jd=p.start_jd,
+            end_jd=p.end_jd,
+        )
+        for p in sorted(current, key=lambda p: p.level)
+        if p.level <= 2
+    )
+
+
+# --- primary directions (ADR-0066) ---------------------------------------------------------
+
+
+def interpret_directions(found: Sequence[pd.Direction], catalog: Catalog) -> tuple[Section, ...]:
+    """One text per direction of Sun..Pluto to the Ascendant or the MC, by arc; directions to
+    other significators have no text."""
+    out: list[Section] = []
+    for d in found:
+        family = FAMILY_OF.get(d.aspect)
+        angle = ChartPoint(d.significator) if d.significator in _ANGLE_VALUES else None
+        if angle is None or d.promissor not in PLANETS or family in (None, Family.MINOR):
+            continue
+        out.append(
+            Section(
+                SectionKind.DIRECTION,
+                v.direction(d.promissor, d.aspect, angle, d.motion is pd.Motion.CONVERSE),
+                catalog.text(
+                    "directions/angles", f"{d.promissor.value}-{angle.value}", family.value
+                ),
+                aspect=d.aspect,
+                promissor=d.promissor,
+                significator=angle,
+                direction_motion=d.motion.value,
+                arc=d.arc,
+                age=d.age,
+                jd_ut=d.jd,
+            )
+        )
+    return tuple(out)
+
+
+_ANGLE_VALUES = frozenset(a.value for a in ANGLES)

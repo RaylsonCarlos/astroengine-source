@@ -6,6 +6,7 @@ caller's job (``astroengine.geo``), so this module stays independent of the plac
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass, field, replace
 from datetime import datetime
 from enum import StrEnum
@@ -207,6 +208,7 @@ class Chart:
     factors: Factors  # sect, lots, Vertex, lunar phase (ADR-0051)
     declination_aspects: tuple[DeclinationAspect, ...] = ()  # ADR-0059, when requested
     fixed_stars: tuple[StarResult, ...] = ()  # ADR-0060: stars conjunct some point, if requested
+    obliquity: float = 0.0  # true obliquity of the date (ADR-0066); 0 in derived charts
 
 
 def dignified(bodies: tuple[BodyResult, ...], rulership: Rulership) -> tuple[BodyResult, ...]:
@@ -282,11 +284,16 @@ def calc_points(
     settings: ChartSettings,
 ) -> tuple[tuple[tuple[ChartPoint, engine.BodyPosition], ...], tuple[ChartWarning, ...]]:
     """Positions of chart ``points`` (bodies only), in the order given; Chiron optional."""
-    found, warnings, _ = _calc_points(jd_ut, points, options, settings)
+    found, warnings, _ = calc_points_obliquity(jd_ut, points, options, settings)
     return found, warnings
 
 
-def _calc_points(
+def chart_body_points(settings: ChartSettings) -> tuple[ChartPoint, ...]:
+    """The bodies a chart computes: ``BODY_POINTS`` and the requested asteroids (ADR-0060)."""
+    return BODY_POINTS + tuple(a for a in ASTEROIDS if a in settings.asteroids)
+
+
+def calc_points_obliquity(
     jd_ut: float,
     points: tuple[ChartPoint, ...],
     options: engine.CalcOptions,
@@ -307,8 +314,9 @@ def calc_chart_jd(jd_ut: float, place: GeoPoint, settings: ChartSettings | None 
     """Natal chart for a Julian Day (UT) at ``place``; see ``calc_chart``."""
     settings = settings or ChartSettings()
     options = calc_options(settings, place)
-    points = BODY_POINTS + tuple(a for a in ASTEROIDS if a in settings.asteroids)
-    positions, body_warnings, obliquity = _calc_points(jd_ut, points, options, settings)
+    positions, body_warnings, obliquity = calc_points_obliquity(
+        jd_ut, chart_body_points(settings), options, settings
+    )
     houses = engine.calc_houses(jd_ut, place, settings.house_system, options)
     cusps = houses.cusps
 
@@ -343,8 +351,13 @@ def calc_chart_jd(jd_ut: float, place: GeoPoint, settings: ChartSettings | None 
         aspects=(),
         warnings=(*body_warnings, *(ChartWarning(w.code, w.message) for w in houses.warnings)),
         factors=chart_factors(rated, asc, houses.vertex, cusps, settings, illumination),
+        obliquity=obliquity,
     )
-    stars, star_warnings = _fixed_stars(chart, options) if settings.fixed_stars else ((), ())
+    stars, star_warnings = (
+        star_contacts(jd_ut, options, chart_longitudes(chart), settings.star_orb)
+        if settings.fixed_stars
+        else ((), ())
+    )
     return replace(
         chart,
         aspects=chart_aspects(aspect_points(chart), settings.aspects),
@@ -361,32 +374,69 @@ def chart_aspects(points: tuple[AspectPoint, ...], config: AspectConfig) -> tupl
 
     Asteroids aspect only the other points, and only within 3 degrees (ADR-0060).
     """
-    asteroids = {a.value for a in ASTEROIDS}
+    return asteroid_rule(find_aspects(points, config))
+
+
+_ASTEROID_NAMES = frozenset(a.value for a in ASTEROIDS)
+
+
+def asteroid_rule(aspects: Iterable[Aspect]) -> tuple[Aspect, ...]:
+    """ADR-0060 for any aspect list (ADR-0063): no asteroid pair, asteroid orbs at most 3°."""
+    names = _ASTEROID_NAMES
     return tuple(
         a
-        for a in find_aspects(points, config)
-        if not (a.first in asteroids and a.second in asteroids)
-        and (a.orb <= ASTEROID_MAX_ORB or not (a.first in asteroids or a.second in asteroids))
+        for a in aspects
+        if not (a.first in names and a.second in names)
+        and (a.orb <= ASTEROID_MAX_ORB or not (a.first in names or a.second in names))
     )
 
 
-def _fixed_stars(
-    chart: Chart, options: engine.CalcOptions
-) -> tuple[tuple[StarResult, ...], tuple[ChartWarning, ...]]:
-    """Stars of ADR-0060 conjunct a body or angle within ``star_orb``, in star order."""
-    try:
-        positions = engine.calc_fixed_stars(chart.jd_ut, tuple(engine.FixedStar), options)
-    except engine.StarsUnavailableError:
-        return (), (
-            ChartWarning(
-                "fixed_stars_unavailable",
-                "The fixed-star data file is unavailable; fixed stars were left out.",
-            ),
-        )
-    points = [(b.point, b.position.longitude) for b in chart.bodies] + [
+def chart_longitudes(chart: Chart) -> tuple[tuple[ChartPoint, float], ...]:
+    """Bodies and angles of a chart with their longitudes (star contacts, ADR-0060)."""
+    return tuple((b.point, b.position.longitude) for b in chart.bodies) + tuple(
         (a.point, a.position.longitude) for a in chart.angles
-    ]
-    orb = chart.settings.star_orb
+    )
+
+
+DECLINATIONS_UNAVAILABLE = ChartWarning(
+    "declinations_unavailable",
+    "Derived points (midpoint composite, solar arc) have no declination; declination aspects "
+    "were left out.",
+)
+STARS_UNAVAILABLE = ChartWarning(
+    "fixed_stars_unavailable",
+    "The fixed-star data file is unavailable; fixed stars were left out.",
+)
+
+
+def calc_star_positions(
+    jd_ut: float, options: engine.CalcOptions
+) -> tuple[tuple[engine.StarPosition, ...], tuple[ChartWarning, ...]]:
+    """The 22 stars of ADR-0060 at ``jd_ut``; none, with a warning, without the data file."""
+    try:
+        return engine.calc_fixed_stars(jd_ut, tuple(engine.FixedStar), options), ()
+    except engine.StarsUnavailableError:
+        return (), (STARS_UNAVAILABLE,)
+
+
+def star_contacts(
+    jd_ut: float,
+    options: engine.CalcOptions,
+    points: Iterable[tuple[ChartPoint, float]],
+    orb: float,
+) -> tuple[tuple[StarResult, ...], tuple[ChartWarning, ...]]:
+    """Stars of ADR-0060 at ``jd_ut`` conjunct one of ``points`` within ``orb``, in star order."""
+    positions, warnings = calc_star_positions(jd_ut, options)
+    return stars_touching(positions, points, orb), warnings
+
+
+def stars_touching(
+    positions: Iterable[engine.StarPosition],
+    points: Iterable[tuple[ChartPoint, float]],
+    orb: float,
+) -> tuple[StarResult, ...]:
+    """Stars conjunct one of ``points`` within ``orb`` (by longitude), in star order."""
+    points = tuple(points)
     out: list[StarResult] = []
     for star in positions:
         contacts = tuple(
@@ -398,7 +448,7 @@ def _fixed_stars(
             out.append(
                 StarResult(star.star, zodiac_position(star.longitude), star.magnitude, contacts)
             )
-    return tuple(out), ()
+    return tuple(out)
 
 
 def declination_points(chart: Chart) -> tuple[DeclinationPoint, ...]:

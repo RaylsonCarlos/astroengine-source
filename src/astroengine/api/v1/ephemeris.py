@@ -83,6 +83,7 @@ class EphemerisBodyOut(BaseModel):
     distance_au: float
     speed_longitude: float
     retrograde: bool
+    declination: float = Field(description="Degrees from the celestial equator (ADR-0063)")
 
 
 class EphemerisRowOut(BaseModel):
@@ -132,6 +133,7 @@ def ephemeris(
                         distance_au=pos.distance_au,
                         speed_longitude=pos.speed_longitude,
                         retrograde=pos.retrograde,
+                        declination=pos.declination,
                     )
                     for point, pos in row.positions
                 ],
