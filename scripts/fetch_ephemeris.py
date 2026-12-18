@@ -1,4 +1,4 @@
-"""Download the Swiss Ephemeris data files (*.se1) into the ephemeris directory.
+"""Download the Swiss Ephemeris data files (*.se1, sefstars.txt) into the ephemeris directory.
 
 Files are pinned to a specific commit of the official repository and verified by SHA-256,
 so builds are reproducible. See docs/llm/references/swiss-ephemeris.md.
@@ -24,6 +24,8 @@ FILES: dict[str, str] = {
     "semo_18.se1": "1ca07bd67c24374d77226180c20a4f9996cba013697894810518e7eb582ca4f7",
     # main asteroids incl. Chiron
     "seas_18.se1": "911a60ed2d706049dab426c03ebc58978fbef20ffd22f9ad957daa2a721e7d89",
+    # fixed stars (optional at runtime)
+    "sefstars.txt": "a9e3fbc1ac121f36458e2829848b41913d5d13b90c2b8c905bfb3811cea55599",
 }
 
 

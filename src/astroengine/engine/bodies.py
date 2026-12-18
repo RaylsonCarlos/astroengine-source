@@ -33,6 +33,10 @@ class Body(StrEnum):
     CHIRON = "chiron"
     MEAN_LILITH = "mean_lilith"  # Mean Black Moon, SE_MEAN_APOG
     OSCULATING_LILITH = "osculating_lilith"  # SE_OSCU_APOG
+    CERES = "ceres"  # ADR-0060; in seas_18.se1, like Chiron
+    PALLAS = "pallas"
+    JUNO = "juno"
+    VESTA = "vesta"
 
     @property
     def se_id(self) -> int:
@@ -55,6 +59,10 @@ _SE_IDS: dict[Body, int] = {
     Body.CHIRON: swe.CHIRON,
     Body.MEAN_LILITH: swe.MEAN_APOG,
     Body.OSCULATING_LILITH: swe.OSCU_APOG,
+    Body.CERES: swe.CERES,
+    Body.PALLAS: swe.PALLAS,
+    Body.JUNO: swe.JUNO,
+    Body.VESTA: swe.VESTA,
 }
 
 
@@ -79,6 +87,7 @@ class BodyPosition:
     speed_latitude: float
     speed_distance_au: float
     ephemeris: EphemerisMode  # source actually used, from the returned flags
+    declination: float = 0.0  # true equator of date, north positive (ADR-0059)
 
     @property
     def retrograde(self) -> bool:
@@ -89,6 +98,7 @@ class BodyPosition:
 class Positions:
     bodies: tuple[BodyPosition, ...]
     warnings: tuple[EngineWarning, ...]
+    obliquity: float = 0.0  # true obliquity of the ecliptic at the date (ADR-0059)
 
 
 def calc_positions(
@@ -109,6 +119,9 @@ def calc_positions(
     unavailable: list[EngineWarning] = []
     with engine_lock():
         flags = swe.FLG_SWIEPH | swe.FLG_SPEED | apply(options)
+        # Declination does not depend on the zodiac; topocentric stays (ADR-0059).
+        eq_flags = (flags & ~swe.FLG_SIDEREAL & ~swe.FLG_SPEED) | swe.FLG_EQUATORIAL
+        obliquity = swe.calc_ut(jd_ut, swe.ECL_NUT, 0)[0][0]
         for body in bodies:
             try:
                 values, ret_flags = swe.calc_ut(jd_ut, body.se_id, flags)
@@ -126,6 +139,7 @@ def calc_positions(
                 )
                 continue
             lon, lat, dist, slon, slat, sdist = values
+            declination = swe.calc_ut(jd_ut, body.se_id, eq_flags)[0][1]
             results.append(
                 BodyPosition(
                     body=body,
@@ -136,9 +150,14 @@ def calc_positions(
                     speed_latitude=slat,
                     speed_distance_au=sdist,
                     ephemeris=ephemeris_used(ret_flags),
+                    declination=declination,
                 )
             )
-    return Positions(bodies=tuple(results), warnings=_warnings(results) + tuple(unavailable))
+    return Positions(
+        bodies=tuple(results),
+        warnings=_warnings(results) + tuple(unavailable),
+        obliquity=obliquity,
+    )
 
 
 def _warnings(results: list[BodyPosition]) -> tuple[EngineWarning, ...]:

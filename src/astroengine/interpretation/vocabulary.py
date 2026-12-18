@@ -2,7 +2,16 @@
 
 from __future__ import annotations
 
-from astroengine.domain import AspectType, ChartPoint, Dignity, LunarPhaseName, SectName, Sign
+from astroengine.domain import (
+    AspectType,
+    ChartPoint,
+    DeclinationType,
+    Dignity,
+    FixedStar,
+    LunarPhaseName,
+    SectName,
+    Sign,
+)
 
 POINT_NAMES: dict[ChartPoint, str] = {
     ChartPoint.SUN: "Sol",
@@ -16,18 +25,57 @@ POINT_NAMES: dict[ChartPoint, str] = {
     ChartPoint.NEPTUNE: "Netuno",
     ChartPoint.PLUTO: "Plutão",
     ChartPoint.NORTH_NODE: "Nodo Norte",
+    ChartPoint.SOUTH_NODE: "Nodo Sul",
     ChartPoint.CHIRON: "Quíron",
     ChartPoint.LILITH: "Lilith",
+    ChartPoint.CERES: "Ceres",
+    ChartPoint.PALLAS: "Palas",
+    ChartPoint.JUNO: "Juno",
+    ChartPoint.VESTA: "Vesta",
     ChartPoint.ASCENDANT: "Ascendente",
     ChartPoint.MC: "Meio do Céu",
+    ChartPoint.DESCENDANT: "Descendente",
+    ChartPoint.IC: "Fundo do Céu",
 }
 # Article used before the name after a preposition ("com a Lua", "com Marte").
 _ARTICLES: dict[ChartPoint, str] = {
     ChartPoint.SUN: "o",
     ChartPoint.MOON: "a",
     ChartPoint.NORTH_NODE: "o",
+    ChartPoint.SOUTH_NODE: "o",
     ChartPoint.ASCENDANT: "o",
     ChartPoint.MC: "o",
+    ChartPoint.DESCENDANT: "o",
+    ChartPoint.IC: "o",
+}
+# Fixed stars by their usual names (ADR-0060).
+STAR_NAMES: dict[FixedStar, str] = {
+    FixedStar.ALGOL: "Algol",
+    FixedStar.ALCYONE: "Alcyone",
+    FixedStar.ALDEBARAN: "Aldebaran",
+    FixedStar.RIGEL: "Rigel",
+    FixedStar.CAPELLA: "Capella",
+    FixedStar.BETELGEUSE: "Betelgeuse",
+    FixedStar.SIRIUS: "Sirius",
+    FixedStar.CANOPUS: "Canopus",
+    FixedStar.CASTOR: "Castor",
+    FixedStar.POLLUX: "Pollux",
+    FixedStar.PROCYON: "Procyon",
+    FixedStar.REGULUS: "Regulus",
+    FixedStar.SPICA: "Spica",
+    FixedStar.ARCTURUS: "Arcturus",
+    FixedStar.ZUBENELGENUBI: "Zubenelgenubi",
+    FixedStar.ZUBENESCHAMALI: "Zubeneschamali",
+    FixedStar.ANTARES: "Antares",
+    FixedStar.VEGA: "Vega",
+    FixedStar.ALTAIR: "Altair",
+    FixedStar.DENEB_ALGEDI: "Deneb Algedi",
+    FixedStar.FOMALHAUT: "Fomalhaut",
+    FixedStar.ACHERNAR: "Achernar",
+}
+DECLINATION_NAMES: dict[DeclinationType, str] = {
+    DeclinationType.PARALLEL: "paralelo",
+    DeclinationType.CONTRAPARALLEL: "contraparalelo",
 }
 SIGN_NAMES: dict[Sign, str] = {
     Sign.ARIES: "Áries",
@@ -132,6 +180,27 @@ def lunation(phase: str, sign: Sign, house: int) -> str:
     return f"{LUNATION_NAMES[phase]} em {SIGN_NAMES[sign]} na casa {house}"
 
 
+def out_of_bounds(point: ChartPoint) -> str:
+    return f"{POINT_NAMES[point]} fora dos limites"
+
+
+def declination_aspect(first: ChartPoint, kind: DeclinationType, second: ChartPoint) -> str:
+    """'Sol paralelo à Lua' (ADR-0059)."""
+    return f"{POINT_NAMES[first]} {DECLINATION_NAMES[kind]} {_with_article(second, 'a')}"
+
+
+def fixed_star(point: ChartPoint, star: FixedStar) -> str:
+    return f"{POINT_NAMES[point]} em conjunção com {STAR_NAMES[star]}"
+
+
+def profection_house(house: int, sign: Sign) -> str:
+    return f"Ano de profecção da casa {house}, em {SIGN_NAMES[sign]}"
+
+
+def lord_of_year(point: ChartPoint) -> str:
+    return f"{POINT_NAMES[point]} como regente do ano"
+
+
 def element_emphasis(element: str) -> str:
     return f"Ênfase no elemento {ELEMENT_NAMES[element]}"
 
@@ -168,6 +237,14 @@ def synastry_aspect(first: ChartPoint, kind: AspectType, second: ChartPoint) -> 
     return (
         f"{POINT_NAMES[first]} {_PEOPLE['first']} {_aspect_phrase(kind, second)} "
         f"{_PEOPLE['second']}"
+    )
+
+
+def synastry_declination(first: ChartPoint, kind: DeclinationType, second: ChartPoint) -> str:
+    """``first`` belongs to the first person, ``second`` to the second (ADR-0059)."""
+    return (
+        f"{POINT_NAMES[first]} {_PEOPLE['first']} {DECLINATION_NAMES[kind]} "
+        f"{_with_article(second, 'a')} {_PEOPLE['second']}"
     )
 
 

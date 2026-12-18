@@ -23,9 +23,11 @@ from astroengine.api.v1.common import (
     Strict,
     WarningOut,
     aspect_settings_fields,
+    declination_settings_fields,
     locate,
     moment_at,
     natal,
+    natal_extra_settings_fields,
     options_fields,
     warnings_out,
 )
@@ -109,7 +111,7 @@ def chart(
 ) -> DrawingResponse:
     """The natal chart of /v1/chart as a wheel: Ascendant at 9 o'clock, houses, points with
     degree and minute, aspect lines colored by family (minor aspects dashed)."""
-    settings = body.chart_settings(body.aspect_config())
+    settings = body.natal_settings()
     n = natal(request, body, settings)
     c = n.chart
     wheel = drawing.single(
@@ -124,7 +126,11 @@ def chart(
     return _respond(
         response,
         body,
-        chart_api.Settings(**options_fields(settings), **aspect_settings_fields(settings.aspects)),
+        chart_api.Settings(
+            **options_fields(settings),
+            **aspect_settings_fields(settings.aspects),
+            **natal_extra_settings_fields(settings),
+        ),
         wheel,
         warnings_out((n.resolved,), c.warnings),
     )
@@ -322,7 +328,7 @@ def synastry(
     """The first person's chart inside, the second person's points outside (in the first
     person's houses), and the aspects of /v1/synastry between them."""
     config = body.aspect_config()
-    settings = body.chart_settings(config)
+    settings = body.with_declinations(body.chart_settings(config))
     a, b = natal(request, body.first, settings), natal(request, body.second, settings)
     result = syn.calc_synastry(a.chart, b.chart, config)
     wheel = drawing.biwheel(
@@ -346,7 +352,11 @@ def synastry(
     return _respond(
         response,
         body,
-        synastry_api.PairSettings(**options_fields(settings), **aspect_settings_fields(config)),
+        synastry_api.PairSettings(
+            **options_fields(settings),
+            **aspect_settings_fields(config),
+            **declination_settings_fields(settings),
+        ),
         wheel,
         warnings_out((a.resolved, b.resolved), (*a.chart.warnings, *b.chart.warnings)),
     )

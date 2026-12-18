@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 
 from astroengine import domain, engine, geo, interpretation
 from astroengine.api.v1 import lunations as lunations_api
+from astroengine.api.v1 import profections as profections_api
 from astroengine.api.v1 import progressions as progressions_api
 from astroengine.api.v1 import returns as returns_api
 from astroengine.api.v1 import synastry as synastry_api
@@ -21,6 +22,7 @@ from astroengine.api.v1.common import (
     MAX_ORB,
     AspectOptions,
     AspectSettingsOut,
+    DeclinationSettingsOut,
     LocationInfo,
     OptionsOut,
     Strict,
@@ -28,6 +30,7 @@ from astroengine.api.v1.common import (
     TimeInfo,
     WarningOut,
     aspect_settings_fields,
+    declination_settings_fields,
     locate,
     moment_at,
     natal,
@@ -214,7 +217,7 @@ class SynastryInterpretationRequest(_MajorAspectOptions, synastry_api.SynastryRe
     pass
 
 
-class PairSettings(AspectSettingsOut, OptionsOut):
+class PairSettings(DeclinationSettingsOut, AspectSettingsOut, OptionsOut):
     language: interpretation.Language
 
 
@@ -241,15 +244,20 @@ def synastry(
 ) -> SynastryInterpretationResponse:
     """Texts for the aspects between the two charts (planets, Ascendant and Midheaven) by
     increasing orb, then each person's planets in the other's houses: first in second, then
-    second in first. Texts fit any kind of relationship."""
+    second in first. Requested parallels and contraparallels between planets come after the
+    aspects, read through the pair's conjunction or tense text (ADR-0059). Texts fit any kind of
+    relationship."""
     response.headers["Cache-Control"] = _NO_STORE
     config = body.aspect_config()
-    settings = body.chart_settings(config)
+    settings = body.with_declinations(body.chart_settings(config))
     a, b = natal(request, body.first, settings), natal(request, body.second, settings)
     result = syn.calc_synastry(a.chart, b.chart, config)
     return SynastryInterpretationResponse(
         settings=PairSettings(
-            **options_fields(settings), **aspect_settings_fields(config), language=body.language
+            **options_fields(settings),
+            **aspect_settings_fields(config),
+            **declination_settings_fields(settings),
+            language=body.language,
         ),
         first=SubjectInfo.of(a),
         second=SubjectInfo.of(b),
@@ -524,4 +532,61 @@ def lunations(
             c.zone,
         ),
         warnings=c.warnings_out(),
+    )
+
+
+# --- profections (ADR-0058) ----------------------------------------------------------------
+
+
+class ProfectionsInterpretationRequest(profections_api.ProfectionsRequest, _Language):
+    pass
+
+
+class ProfectionsInterpretationSettings(profections_api.ProfectionSettings):
+    language: interpretation.Language
+
+
+class ProfectionsInterpretationResponse(_Interpreted):
+    settings: ProfectionsInterpretationSettings
+    natal: SubjectInfo
+    age: int = Field(description="Completed years of life at `at`")
+    profected_sign: domain.Sign
+    house: int
+    lord: domain.ChartPoint
+
+
+@router.post(
+    "/profections",
+    response_model=ProfectionsInterpretationResponse,
+    response_model_exclude_none=True,
+    summary="Profection interpretation",
+    responses=_ERRORS,
+)
+def profections(
+    request: Request,
+    response: Response,
+    body: Annotated[
+        ProfectionsInterpretationRequest, Body(openapi_examples=profections_api.EXAMPLES)
+    ],
+) -> ProfectionsInterpretationResponse:
+    """Two texts for the year of life `at` falls in: the activated house (whole signs from the
+    Ascendant), then the lord of the year. Both describe the year as a period, not events."""
+    response.headers["Cache-Control"] = _NO_STORE
+    c = profections_api.calc(request, body)
+    p = c.profection
+    return ProfectionsInterpretationResponse(
+        settings=ProfectionsInterpretationSettings(
+            **options_fields(c.natal.chart.settings),
+            year_start=body.year_start,
+            language=body.language,
+        ),
+        natal=SubjectInfo.of(c.natal),
+        age=p.age,
+        profected_sign=p.sign,
+        house=p.house,
+        lord=p.lord,
+        sections=_sections(
+            interpretation.interpret_profection(p, interpretation.catalog(body.language))
+        ),
+        warnings=warnings_out((c.natal.resolved, c.at), c.natal.chart.warnings),
     )

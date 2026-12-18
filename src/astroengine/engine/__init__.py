@@ -54,6 +54,12 @@ from astroengine.engine.riseset import (
     apparent_altitude,
     next_horizon_event,
 )
+from astroengine.engine.stars import (
+    FixedStar,
+    StarPosition,
+    StarsUnavailableError,
+    calc_fixed_stars,
+)
 
 __all__ = [
     "FALLBACK_SYSTEM",
@@ -69,6 +75,7 @@ __all__ = [
     "EngineInfo",
     "EngineWarning",
     "EphemerisMode",
+    "FixedStar",
     "GeoPoint",
     "HorizonEvent",
     "HouseCalculationError",
@@ -82,10 +89,13 @@ __all__ = [
     "RiseSetError",
     "Saros",
     "SolarEclipse",
+    "StarPosition",
+    "StarsUnavailableError",
     "Twilight",
     "Zodiac",
     "apparent_altitude",
     "armc_of_mc",
+    "calc_fixed_stars",
     "calc_houses",
     "calc_houses_armc",
     "calc_longitude",

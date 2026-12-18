@@ -12,10 +12,16 @@ from astroengine.domain.aspects import (
     AspectMotion,
     AspectPoint,
     AspectType,
+    DeclinationAspect,
+    DeclinationPoint,
+    DeclinationType,
     find_aspects,
     find_cross_aspects,
+    find_cross_declination_aspects,
+    find_declination_aspects,
 )
 from astroengine.domain.chart import (
+    ASTEROIDS,
     BODY_POINTS,
     RULERS,
     AngleResult,
@@ -28,10 +34,13 @@ from astroengine.domain.chart import (
     LilithType,
     NodeType,
     Observer,
+    StarContact,
+    StarResult,
     aspect_points,
     body_of,
     calc_chart,
     calc_chart_jd,
+    declination_points,
 )
 from astroengine.domain.errors import DomainError, RangeTooLargeError
 from astroengine.domain.factors import (
@@ -49,8 +58,10 @@ from astroengine.domain.factors import (
     SectTest,
 )
 from astroengine.domain.zodiac import Sign, ZodiacPosition, house_of, zodiac_position
+from astroengine.engine import FixedStar  # star names in chart results (ADR-0060)
 
 __all__ = [
+    "ASTEROIDS",
     "BODY_POINTS",
     "DEFAULT_ORBS",
     "MAJOR_ASPECTS",
@@ -67,9 +78,13 @@ __all__ = [
     "ChartPoint",
     "ChartSettings",
     "ChartWarning",
+    "DeclinationAspect",
+    "DeclinationPoint",
+    "DeclinationType",
     "Dignity",
     "DomainError",
     "Factors",
+    "FixedStar",
     "FortuneFormula",
     "HousesResult",
     "LilithType",
@@ -86,13 +101,18 @@ __all__ = [
     "SectName",
     "SectTest",
     "Sign",
+    "StarContact",
+    "StarResult",
     "ZodiacPosition",
     "aspect_points",
     "body_of",
     "calc_chart",
     "calc_chart_jd",
+    "declination_points",
     "find_aspects",
     "find_cross_aspects",
+    "find_cross_declination_aspects",
+    "find_declination_aspects",
     "house_of",
     "zodiac_position",
 ]

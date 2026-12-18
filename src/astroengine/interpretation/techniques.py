@@ -8,12 +8,19 @@ from typing import Protocol
 
 from astroengine.domain import AngleResult, Aspect, ChartPoint, ZodiacPosition
 from astroengine.domain import lunations as lun
+from astroengine.domain import profections as prof
 from astroengine.domain import progressions as prog
 from astroengine.domain import synastry as syn
 from astroengine.domain import transits as tr
 from astroengine.interpretation import vocabulary as v
 from astroengine.interpretation.catalog import ANGLES, PLANETS, SLOW, Catalog, Family
-from astroengine.interpretation.natal import FAMILY_OF, Owner, Section, SectionKind
+from astroengine.interpretation.natal import (
+    DECLINATION_FAMILY,
+    FAMILY_OF,
+    Owner,
+    Section,
+    SectionKind,
+)
 
 _ORDER = {p: i for i, p in enumerate(PLANETS + ANGLES)}
 _NATAL_TARGETS = frozenset(PLANETS + ANGLES)
@@ -125,8 +132,9 @@ def interpret_lunations(events: Sequence[lun.Lunation], catalog: Catalog) -> tup
 
 
 def interpret_synastry(result: syn.Synastry, catalog: Catalog) -> tuple[Section, ...]:
-    """Aspects by increasing orb, then the first person's planets in the second's houses, then
-    the second's in the first's."""
+    """Aspects by increasing orb, then parallels and contraparallels between planets by orb
+    (when requested, ADR-0059), then the first person's planets in the second's houses, then the
+    second's in the first's."""
     aspects: list[tuple[float, int, int, Section]] = []
     for a in result.aspects:
         family = _major(a)
@@ -154,6 +162,25 @@ def interpret_synastry(result: syn.Synastry, catalog: Catalog) -> tuple[Section,
         )
         aspects.append((a.orb, _ORDER[first], _ORDER[second], section))
     out = _by_orb(aspects)
+    parallels: list[tuple[float, int, int, Section]] = []
+    for d in result.declination_aspects:
+        first, second = ChartPoint(d.first), ChartPoint(d.second)
+        if first not in PLANETS or second not in PLANETS:
+            continue  # the synastry catalog has planet pairs only
+        low, high = sorted((first, second), key=_ORDER.__getitem__)
+        section = Section(
+            SectionKind.DECLINATION_ASPECT,
+            v.synastry_declination(first, d.type, second),
+            catalog.text(
+                "synastry/aspects", f"{low.value}-{high.value}", DECLINATION_FAMILY[d.type].value
+            ),
+            first=first,
+            second=second,
+            declination_aspect=d.type,
+            orb=d.orb,
+        )
+        parallels.append((d.orb, _ORDER[first], _ORDER[second], section))
+    out += _by_orb(parallels)
     for owner, overlays in (
         (Owner.FIRST, result.first_in_second),
         (Owner.SECOND, result.second_in_first),
@@ -304,3 +331,27 @@ def interpret_solar_return(
         for p in (ChartPoint.SUN, ChartPoint.MOON)
     )
     return tuple(out)
+
+
+# --- profections (ADR-0058) ----------------------------------------------------------------
+
+
+def interpret_profection(p: prof.Profection, catalog: Catalog) -> tuple[Section, ...]:
+    """The activated house of the year, then the lord of the year."""
+    return (
+        Section(
+            SectionKind.PROFECTION_HOUSE,
+            v.profection_house(p.house, p.sign),
+            catalog.text("profections/year", "house", f"h{p.house}"),
+            sign=p.sign,
+            house=p.house,
+        ),
+        Section(
+            SectionKind.LORD_OF_YEAR,
+            v.lord_of_year(p.lord),
+            catalog.text("profections/year", "lord", p.lord.value),
+            point=p.lord,
+            sign=p.lord_body.position.sign,
+            house=p.lord_body.house,
+        ),
+    )

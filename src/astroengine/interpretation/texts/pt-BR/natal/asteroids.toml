@@ -1,0 +1,552 @@
+# Asteroides Ceres, Palas, Juno e Vesta em cada signo e casa (ADR-0060). Textos originais;
+# rascunho aguardando revisão. Tratamento por "você", sem palavras flexionadas pelo gênero de
+# quem lê. Ceres: cuidado e nutrição; Palas: inteligência estratégica e criativa; Juno:
+# compromisso e parceria; Vesta: devoção e foco.
+
+[ceres]
+aries = """
+Com Ceres em Áries, o seu jeito de cuidar e de receber cuidado tende a passar pela independência
+e pela ação. Você costuma demonstrar afeto incentivando as pessoas a tomarem iniciativa, e sente
+amparo quando tem espaço para agir. Há energia para proteger quem precisa. O desafio é lembrar
+que acolher também pede pausa e escuta, e não só impulso.
+"""
+taurus = """
+Com Ceres em Touro, o cuidado tende a se expressar pelo conforto, pelo toque, pela comida e pela
+presença constante. Você costuma nutrir com paciência e se sente em casa quando há estabilidade e
+prazeres simples. Há uma capacidade generosa de sustentar. O desafio é não confundir afeto com
+posse e aceitar que as necessidades das pessoas mudam.
+"""
+gemini = """
+Com Ceres em Gêmeos, você tende a cuidar conversando, explicando, ensinando e mantendo contato. O
+que nutre você é a troca de ideias e a curiosidade compartilhada. Há leveza e um dom para acalmar
+com palavras. O desafio é perceber quando alguém precisa de presença silenciosa mais do que de
+conselhos.
+"""
+cancer = """
+Com Ceres em Câncer, o impulso de cuidar tende a ser forte e muito ligado à família, ao lar e às
+memórias. Você costuma acolher com ternura e percebe rápido quando alguém precisa de proteção. Há
+um talento natural para criar ambientes seguros. O desafio é não se esgotar cuidando de todos e
+permitir que cuidem de você também.
+"""
+leo = """
+Com Ceres em Leão, o cuidado tende a vir com calor, generosidade e incentivo para que cada pessoa
+mostre o seu brilho. Você nutre elogiando, celebrando e dando atenção, e floresce quando recebe
+apreço sincero. Há alegria em ver os outros crescerem. O desafio é cuidar sem esperar aplausos em
+troca.
+"""
+virgo = """
+Com Ceres em Virgem, você tende a cuidar de forma prática: organizando, resolvendo problemas e
+ajudando nos detalhes da rotina. O afeto aparece no gesto útil, feito no momento certo. Há
+dedicação e um olhar atento para o que falta. O desafio é não transformar o cuidado em crítica e
+lembrar que o carinho também está nos gestos imperfeitos.
+"""
+libra = """
+Com Ceres em Libra, o cuidado tende a se expressar pela parceria, pela gentileza e pela busca de
+equilíbrio nas relações. Você nutre criando harmonia e encontra amparo quando há reciprocidade.
+Há delicadeza e senso de justiça no modo de acolher. O desafio é não abrir mão das próprias
+necessidades para manter a paz.
+"""
+scorpio = """
+Com Ceres em Escorpião, o cuidado tende a ser intenso, leal e capaz de acompanhar as pessoas nos
+momentos mais difíceis. Você nutre com profundidade e percebe o que não é dito. Há força para
+sustentar crises e transformações. O desafio é não usar o cuidado como forma de controle e
+confiar que o vínculo resiste à liberdade.
+"""
+sagittarius = """
+Com Ceres em Sagitário, o cuidado tende a vir pelo incentivo à liberdade, à aventura e à busca
+de sentido. Você nutre abrindo horizontes, compartilhando ideias e mostrando possibilidades. Há
+otimismo e generosidade. O desafio é estar presente também nas necessidades miúdas do dia a dia,
+e não só nos grandes planos.
+"""
+capricorn = """
+Com Ceres em Capricórnio, o cuidado tende a se expressar pela responsabilidade, pela estrutura e
+pelo apoio concreto para que as pessoas ganhem autonomia. Você nutre oferecendo segurança e
+orientação. Há firmeza e constância. O desafio é demonstrar ternura de forma aberta, sem esconder
+o afeto atrás das obrigações.
+"""
+aquarius = """
+Com Ceres em Aquário, você tende a cuidar respeitando a individualidade de cada pessoa e
+incentivando a autonomia. O cuidado pode se estender a amigos, grupos e causas coletivas. Há
+originalidade no modo de acolher. O desafio é não manter distância emocional demais e aceitar
+que você também precisa de colo de vez em quando.
+"""
+pisces = """
+Com Ceres em Peixes, o cuidado tende a ser compassivo, intuitivo e quase sem limites. Você
+percebe a dor alheia com facilidade e oferece conforto com delicadeza. Há um dom para acolher
+quem sofre. O desafio é proteger a própria energia, distinguir ajuda de sacrifício e lembrar que
+cuidar de si faz parte do cuidado.
+"""
+h1 = """
+Com Ceres na casa 1, o cuidado faz parte da sua forma de se apresentar. As pessoas tendem a ver
+em você uma presença que acolhe e sustenta. Há calor e prontidão para ajudar. O desafio é não
+definir a própria identidade só pelo quanto cuida dos outros, e reservar espaço para as suas
+necessidades.
+"""
+h2 = """
+Com Ceres na casa 2, a segurança material e a emocional tendem a andar juntas. Você pode cuidar
+oferecendo recursos, comida, conforto e estabilidade, e sentir amparo quando a base está firme.
+Há talento para nutrir com o que é concreto. O desafio é não medir o afeto pelo que se dá ou se
+recebe materialmente.
+"""
+h3 = """
+Com Ceres na casa 3, o cuidado tende a aparecer nas conversas, no ensino e na relação com irmãos,
+vizinhos e colegas. Você nutre com palavras, mensagens e explicações pacientes. Há facilidade
+para acolher pelo diálogo. O desafio é escutar tanto quanto fala e perceber o que fica por trás
+das palavras.
+"""
+h4 = """
+Com Ceres na casa 4, a casa e a família tendem a ser o centro do seu jeito de cuidar. Pode haver
+forte ligação com quem cuidou de você na infância e desejo de criar um lar acolhedor. Há raízes
+profundas. O desafio é honrar as memórias familiares sem repetir automaticamente padrões que já
+não servem.
+"""
+h5 = """
+Com Ceres na casa 5, o cuidado tende a passar pela criatividade, pelo brincar, pelos filhos e
+pelos projetos que nascem de você. Você nutre com alegria e incentivo. Há prazer em ver as coisas
+crescerem. O desafio é deixar que aquilo que você cria siga o próprio caminho, sem querer
+controlar cada passo.
+"""
+h6 = """
+Com Ceres na casa 6, o cuidado tende a aparecer na rotina, no trabalho e nos hábitos do dia a
+dia. Você nutre resolvendo questões práticas e servindo com dedicação. Há competência para
+organizar o bem-estar coletivo. O desafio é incluir a si nessa atenção e não fazer da utilidade a
+única medida do seu valor.
+"""
+h7 = """
+Com Ceres na casa 7, as parcerias tendem a ser o espaço principal de cuidado e de troca. Você
+pode buscar relações em que haja nutrição mútua e apoio constante. Há generosidade com o outro. O
+desafio é equilibrar os papéis, sem assumir sempre a função de quem cuida nem esperar que o outro
+supra todas as faltas.
+"""
+h8 = """
+Com Ceres na casa 8, o cuidado tende a surgir nos momentos de crise, perda e transformação. Você
+pode acompanhar outras pessoas em travessias difíceis com coragem e profundidade. Há força
+regeneradora. O desafio é permitir que os ciclos se fechem, aceitando que soltar também é uma
+forma de amor.
+"""
+h9 = """
+Com Ceres na casa 9, o cuidado tende a se expressar pelo ensino, pela orientação e pela partilha
+de conhecimento e de fé. Você nutre ampliando a visão de quem está ao redor. Há generosidade de
+espírito. O desafio é respeitar crenças diferentes das suas e não impor o próprio caminho como o
+único.
+"""
+h10 = """
+Com Ceres na casa 10, o cuidado tende a ter dimensão pública e a aparecer na carreira ou no papel
+que você ocupa na comunidade. Profissões ligadas a ensinar, alimentar, proteger ou orientar podem
+atrair. Há responsabilidade e firmeza. O desafio é equilibrar a dedicação profissional e a vida
+íntima.
+"""
+h11 = """
+Com Ceres na casa 11, o cuidado tende a se estender às amizades, aos grupos e às causas
+coletivas. Você nutre redes de apoio e gosta de ver a comunidade se fortalecer. Há senso de
+solidariedade. O desafio é cuidar também dos vínculos mais próximos, sem se dispersar em tantas
+frentes.
+"""
+h12 = """
+Com Ceres na casa 12, o cuidado tende a ser silencioso, discreto e muitas vezes invisível. Você
+pode ajudar sem buscar reconhecimento e acolher quem está à margem. Há compaixão profunda. O
+desafio é perceber as próprias necessidades, que às vezes ficam escondidas, e pedir ajuda quando
+precisar.
+"""
+
+[pallas]
+aries = """
+Com Palas em Áries, a sua inteligência estratégica tende a ser rápida, direta e voltada para a
+ação. Você enxerga soluções no calor do momento e gosta de abrir caminhos. Há coragem intelectual
+e espírito pioneiro. O desafio é planejar um pouco antes de agir e ouvir outras visões antes de
+definir a estratégia.
+"""
+taurus = """
+Com Palas em Touro, você tende a pensar de forma prática, paciente e ligada ao concreto. A
+criatividade aparece em trabalhos manuais, no cuidado com recursos e na construção gradual. Há
+senso de valor e de beleza. O desafio é abrir espaço para ideias novas, mesmo quando o método
+conhecido parece mais seguro.
+"""
+gemini = """
+Com Palas em Gêmeos, a inteligência tende a ser ágil, versátil e muito verbal. Você percebe
+conexões entre ideias diferentes e argumenta com facilidade. Há talento para comunicar e
+negociar. O desafio é aprofundar em vez de apenas circular entre assuntos, transformando a
+agilidade em sabedoria.
+"""
+cancer = """
+Com Palas em Câncer, a sua sabedoria tende a nascer da intuição, da memória e da sensibilidade às
+necessidades emocionais. Você encontra soluções pensando em quem será afetado por elas. Há uma
+inteligência protetora. O desafio é separar a análise das emoções quando a situação pede
+objetividade.
+"""
+leo = """
+Com Palas em Leão, a inteligência criativa tende a ser expressiva, cheia de confiança e de
+vontade de impressionar. Você pensa grande e gosta de liderar projetos que deixem marca. Há
+talento para inspirar com ideias. O desafio é aceitar contribuições alheias e não transformar
+cada debate numa questão de orgulho.
+"""
+virgo = """
+Com Palas em Virgem, a sua inteligência tende a ser analítica, precisa e voltada para resolver
+problemas concretos. Você percebe padrões nos detalhes e aprimora processos. Há habilidade
+técnica e senso de serviço. O desafio é não se prender ao perfeccionismo e enxergar o todo além
+das partes.
+"""
+libra = """
+Com Palas em Libra, a inteligência tende a se voltar para a justiça, a diplomacia e a estética.
+Você enxerga os dois lados de uma questão e busca soluções equilibradas. Há talento para mediar
+conflitos e criar harmonia. O desafio é tomar posição quando necessário, sem ficar
+indefinidamente em cima do muro.
+"""
+scorpio = """
+Com Palas em Escorpião, a sua inteligência tende a ser investigativa, perspicaz e capaz de
+enxergar o que está oculto. Você entende motivações profundas e pensa estrategicamente sob
+pressão. Há poder de análise. O desafio é usar essa percepção para esclarecer e curar, e não
+para manipular situações.
+"""
+sagittarius = """
+Com Palas em Sagitário, a inteligência tende a buscar visões amplas, filosofias e princípios que
+deem sentido às coisas. Você conecta conhecimentos de áreas diferentes e pensa no longo prazo. Há
+sabedoria e entusiasmo. O desafio é testar as grandes ideias na prática e evitar generalizações
+apressadas.
+"""
+capricorn = """
+Com Palas em Capricórnio, a sua inteligência estratégica tende a ser estruturada, realista e
+orientada a objetivos de longo prazo. Você planeja com método e sabe usar o tempo a seu favor. Há
+talento para organizar e administrar. O desafio é abrir espaço para a criatividade fora das
+regras quando a situação pede.
+"""
+aquarius = """
+Com Palas em Aquário, a inteligência tende a ser original, inventiva e voltada para o coletivo.
+Você enxerga soluções que ninguém tinha considerado e se interessa por inovação e justiça
+social. Há visão de futuro. O desafio é traduzir ideias brilhantes em passos que as pessoas
+consigam acompanhar.
+"""
+pisces = """
+Com Palas em Peixes, a sabedoria tende a nascer da intuição, da imaginação e da percepção do
+todo. Você compreende situações por imagens e sensações antes de conseguir explicá-las. Há
+criatividade artística e compaixão. O desafio é dar forma clara ao que percebe, para que as
+intuições se tornem decisões.
+"""
+h1 = """
+Com Palas na casa 1, a inteligência estratégica tende a fazer parte da sua imagem. As pessoas
+percebem em você uma presença que pensa com clareza e enfrenta problemas de frente. Há
+perspicácia. O desafio é lembrar que nem toda situação pede uma solução, e que às vezes acolher
+vale mais do que resolver.
+"""
+h2 = """
+Com Palas na casa 2, a inteligência tende a se aplicar aos recursos, ao dinheiro e ao uso de
+talentos práticos. Você pode ter habilidade para planejar finanças ou transformar uma ideia em
+fonte de renda. Há senso de valor. O desafio é não reduzir a criatividade ao que é imediatamente
+lucrativo.
+"""
+h3 = """
+Com Palas na casa 3, a inteligência tende a brilhar na comunicação, nos estudos e na
+argumentação. Você aprende rápido, escreve com estratégia e encontra palavras certeiras. Há
+talento para ensinar e debater. O desafio é usar a habilidade de convencer com honestidade e
+abertura ao diálogo.
+"""
+h4 = """
+Com Palas na casa 4, a inteligência tende a se voltar para a família, o lar e a compreensão das
+próprias origens. Pode haver uma herança de sabedoria familiar ou talento para organizar a vida
+doméstica. Há uma base interior sólida. O desafio é não racionalizar demais as emoções ligadas ao
+passado.
+"""
+h5 = """
+Com Palas na casa 5, a inteligência criativa tende a se expressar na arte, nos jogos, nos
+projetos pessoais e na relação com crianças. Você cria com estratégia e gosta de desafios que
+envolvem talento. Há brilho criativo. O desafio é se permitir brincar sem transformar tudo em
+competição.
+"""
+h6 = """
+Com Palas na casa 6, a inteligência tende a aparecer no trabalho diário, nos processos e nas
+soluções práticas para a rotina. Você aprimora métodos e enxerga como tornar as coisas mais
+eficientes. Há habilidade técnica. O desafio é respeitar os próprios limites e não carregar todas
+as tarefas.
+"""
+h7 = """
+Com Palas na casa 7, a inteligência tende a se manifestar nas parcerias, nas negociações e na
+busca de justiça nas relações. Você pode atrair pessoas perspicazes ou ter talento para mediar
+conflitos alheios. Há senso de equilíbrio. O desafio é não transformar a relação num tabuleiro
+de estratégias.
+"""
+h8 = """
+Com Palas na casa 8, a inteligência tende a se voltar para o que está oculto: pesquisa,
+psicologia, recursos compartilhados e transformações profundas. Você enxerga padrões em
+situações de crise. Há perspicácia investigativa. O desafio é usar esse conhecimento com ética e
+cuidado.
+"""
+h9 = """
+Com Palas na casa 9, a inteligência tende a buscar sabedoria em estudos superiores, filosofia,
+direito e culturas diferentes. Você constrói visões amplas e argumentos sólidos. Há vocação para
+ensinar e orientar. O desafio é manter a mente aberta e não transformar convicções em dogmas.
+"""
+h10 = """
+Com Palas na casa 10, a inteligência estratégica tende a se destacar na carreira e na vida
+pública. Você pode ganhar reputação pela capacidade de planejar, liderar e resolver problemas
+complexos. Há ambição lúcida. O desafio é equilibrar a busca de realização profissional com a
+vida afetiva.
+"""
+h11 = """
+Com Palas na casa 11, a inteligência tende a florescer em grupos, redes e projetos coletivos.
+Você contribui com ideias estratégicas para causas e visões de futuro. Há talento para organizar
+movimentos. O desafio é ouvir as pessoas do grupo e não impor o próprio plano como o único
+possível.
+"""
+h12 = """
+Com Palas na casa 12, a sabedoria tende a operar nos bastidores, pela intuição e pela reflexão
+silenciosa. Você pode encontrar respostas em sonhos, na meditação ou em momentos de recolhimento.
+Há percepção sutil. O desafio é confiar no que percebe e trazer essa inteligência para a luz
+quando ela for necessária.
+"""
+
+[juno]
+aries = """
+Com Juno em Áries, você tende a buscar parcerias com espaço para independência, franqueza e
+iniciativa. O compromisso funciona melhor quando há desafio e movimento. Há lealdade ardente. O
+desafio é aprender a negociar com o outro, sem tratar cada diferença como uma disputa a vencer.
+"""
+taurus = """
+Com Juno em Touro, você tende a valorizar parcerias estáveis, leais e com prazer compartilhado.
+Segurança, fidelidade e constância pesam muito nos seus vínculos. Há dedicação de longo prazo. O
+desafio é não confundir compromisso com posse e deixar a relação crescer e mudar com o tempo.
+"""
+gemini = """
+Com Juno em Gêmeos, você tende a buscar parcerias com diálogo, curiosidade e amizade. O vínculo se
+fortalece pela conversa e pelas ideias compartilhadas. Há leveza e companheirismo. O desafio é
+aprofundar a relação além das palavras e sustentar o compromisso quando a novidade passa.
+"""
+cancer = """
+Com Juno em Câncer, você tende a buscar parcerias acolhedoras, que tragam sensação de lar e de
+família. O cuidado mútuo é central nos seus compromissos. Há lealdade afetiva. O desafio é não se
+apegar ao passado da relação nem exigir proteção constante, permitindo que cada pessoa amadureça.
+"""
+leo = """
+Com Juno em Leão, você tende a buscar parcerias com admiração mútua, calor e lealdade. É
+importante sentir que a relação brilha e que há reconhecimento recíproco. Há generosidade e
+entrega. O desafio é dividir o palco e não depender da aprovação do outro para perceber o
+próprio valor.
+"""
+virgo = """
+Com Juno em Virgem, você tende a demonstrar compromisso pelo cuidado prático, pela ajuda no
+cotidiano e pelo desejo de aprimorar a parceria. Há dedicação e senso de serviço no modo de
+amar. O desafio é não transformar o zelo em crítica constante e aceitar as imperfeições do outro e
+da própria relação.
+"""
+libra = """
+Com Juno em Libra, o compromisso tende a ter um papel central na sua vida. Você valoriza
+parcerias equilibradas, justas e elegantes, em que as decisões sejam compartilhadas. Há talento
+para a convivência. O desafio é não perder a própria identidade em nome da harmonia, lembrando
+que a reciprocidade inclui você.
+"""
+scorpio = """
+Com Juno em Escorpião, você tende a buscar parcerias intensas, profundas e transformadoras.
+Lealdade, intimidade e confiança total pesam muito. Há entrega e força emocional. O desafio é
+lidar com o ciúme e o desejo de controle, permitindo que a confiança cresça sem vigilância
+constante.
+"""
+sagittarius = """
+Com Juno em Sagitário, você tende a buscar parcerias com liberdade, aventura e uma visão de mundo
+compartilhada. O compromisso floresce quando há crescimento e espaço para explorar. Há otimismo e
+honestidade. O desafio é manter a presença nos momentos comuns da relação, e não só nas
+descobertas.
+"""
+capricorn = """
+Com Juno em Capricórnio, você tende a levar o compromisso muito a sério, buscando parcerias
+sólidas, responsáveis e com objetivos comuns. Há lealdade e constância. O desafio é não
+transformar a relação num contrato de deveres, cultivando também a ternura, o humor e a leveza.
+"""
+aquarius = """
+Com Juno em Aquário, você tende a buscar parcerias com respeito à individualidade, amizade e
+liberdade. Formatos pouco convencionais de relação podem fazer sentido para você. Há abertura e
+igualdade. O desafio é oferecer também presença emocional e intimidade, e não apenas espaço.
+"""
+pisces = """
+Com Juno em Peixes, você tende a buscar parcerias com afinidade espiritual, romantismo e
+compaixão. O compromisso pode ter um tom de entrega e de idealização. Há sensibilidade profunda.
+O desafio é enxergar o outro como ele é, sem projetar ideais, e cuidar dos próprios limites.
+"""
+h1 = """
+Com Juno na casa 1, as parcerias tendem a fazer parte da sua identidade. Você pode se definir, em
+parte, pelos compromissos que assume, e tem um forte senso de lealdade. Há uma presença que
+valoriza vínculos. O desafio é manter uma identidade própria dentro da relação.
+"""
+h2 = """
+Com Juno na casa 2, o compromisso tende a se ligar a valores, recursos e segurança material.
+Questões de dinheiro e de bens compartilhados podem pesar nas parcerias. Há constância e senso
+prático. O desafio é conversar abertamente sobre finanças e não medir o afeto pelo que se possui.
+"""
+h3 = """
+Com Juno na casa 3, o compromisso tende a depender do diálogo, das ideias compartilhadas e da
+convivência leve. Irmãos, colegas e vizinhos podem ter um papel importante na sua visão de
+parceria. Há companheirismo intelectual. O desafio é sustentar o compromisso também quando a
+conversa fica difícil.
+"""
+h4 = """
+Com Juno na casa 4, as parcerias tendem a se ligar ao lar, à família e às raízes. Construir uma
+casa com alguém pode ser um desejo forte. Há profundidade afetiva. O desafio é perceber quanto as
+referências familiares moldam as suas escolhas e criar um modelo de relação próprio.
+"""
+h5 = """
+Com Juno na casa 5, as parcerias tendem a precisar de romance, alegria, criatividade e prazer
+compartilhado. O compromisso floresce quando há espaço para brincar. Há entusiasmo afetivo. O
+desafio é manter a chama no cotidiano e não abandonar o vínculo quando a fase de encantamento
+passa.
+"""
+h6 = """
+Com Juno na casa 6, o compromisso tende a aparecer na rotina, nos cuidados mútuos e no trabalho
+conjunto. Parcerias de trabalho podem ter tanta importância quanto as afetivas. Há dedicação
+diária. O desafio é cuidar para que a relação não se reduza a tarefas e obrigações.
+"""
+h7 = """
+Com Juno na casa 7, as parcerias e o casamento tendem a ter um peso central na sua vida. Você
+valoriza compromissos assumidos com clareza e busca relações equilibradas. Há talento para a
+convivência a dois. O desafio é não depender da parceria para encontrar sentido e manter a
+própria voz.
+"""
+h8 = """
+Com Juno na casa 8, as parcerias tendem a ser intensas, com fusão emocional e questões de
+recursos compartilhados. Intimidade e confiança são temas centrais. Há profundidade e capacidade
+de transformação. O desafio é equilibrar entrega e autonomia, sem disputas de poder.
+"""
+h9 = """
+Com Juno na casa 9, você tende a buscar parcerias que ampliem horizontes, com afinidade de
+valores, crenças ou interesses culturais. Relações com pessoas de outros lugares podem atrair. Há
+busca de sentido a dois. O desafio é respeitar visões diferentes dentro da relação.
+"""
+h10 = """
+Com Juno na casa 10, as parcerias tendem a se ligar à carreira, ao status e à imagem pública. Uma
+relação pode influenciar a sua trajetória profissional. Há ambição compartilhada. O desafio é não
+escolher parcerias pela aparência ou pela posição social, e cuidar da intimidade.
+"""
+h11 = """
+Com Juno na casa 11, você tende a valorizar parcerias com amizade, ideais comuns e liberdade. O
+vínculo pode nascer em grupos ou em causas compartilhadas. Há companheirismo e visão de futuro. O
+desafio é dar à relação a mesma atenção que se dá aos projetos coletivos.
+"""
+h12 = """
+Com Juno na casa 12, os compromissos tendem a ter algo de discreto, espiritual ou ligado a
+renúncias. Pode haver idealização ou relações vividas longe dos olhos dos outros. Há compaixão e
+entrega. O desafio é trazer clareza aos vínculos e não aceitar menos do que você merece.
+"""
+
+[vesta]
+aries = """
+Com Vesta em Áries, a sua capacidade de foco tende a se acender com desafios e começos. Você se
+dedica com intensidade ao que inicia, com espírito pioneiro. Há chama própria e determinação. O
+desafio é sustentar a devoção além do entusiasmo inicial, cuidando do projeto até ele
+amadurecer.
+"""
+taurus = """
+Com Vesta em Touro, a dedicação tende a se voltar para o que é concreto, belo e duradouro. Você
+se concentra com paciência e constância, construindo aos poucos. Há firmeza e lealdade ao que
+valoriza. O desafio é não se fechar a mudanças por apego à segurança conhecida.
+"""
+gemini = """
+Com Vesta em Gêmeos, a devoção tende a se dirigir ao conhecimento, à palavra e à comunicação.
+Você pode se concentrar profundamente em estudos, escrita ou ensino. Há uma mente dedicada. O
+desafio é escolher onde colocar a atenção, para que tantos interesses não dispersem a sua chama.
+"""
+cancer = """
+Com Vesta em Câncer, a dedicação tende a se voltar para a família, o lar e o cuidado com quem
+você ama. A casa pode ser um espaço quase sagrado. Há devoção afetiva. O desafio é não esquecer
+as próprias necessidades e os sonhos que ficam fora do ninho.
+"""
+leo = """
+Com Vesta em Leão, a dedicação tende a se expressar na criatividade e no desejo de deixar uma
+marca pessoal. Você se concentra com paixão em projetos que refletem quem você é. Há brilho e
+entrega. O desafio é criar pelo amor ao que faz, e não apenas pelo reconhecimento.
+"""
+virgo = """
+Com Vesta em Virgem, a devoção tende a se expressar no trabalho bem feito, no serviço e no
+aprimoramento constante. Você se concentra nos detalhes com disciplina e cuidado. Há integridade
+e competência. O desafio é não se cobrar perfeição e reconhecer o valor do descanso.
+"""
+libra = """
+Com Vesta em Libra, a dedicação tende a se voltar para as relações, a justiça e a beleza. Você
+pode se concentrar em criar harmonia e cultivar parcerias com cuidado. Há delicadeza e
+compromisso. O desafio é manter um espaço próprio e um foco pessoal mesmo dentro dos vínculos.
+"""
+scorpio = """
+Com Vesta em Escorpião, a dedicação tende a ser intensa, profunda e ligada a transformações. Você
+se concentra em investigar, regenerar ou atravessar experiências que pedem coragem. Há força
+interior. O desafio é não se fechar demais e permitir que os outros conheçam o que você guarda.
+"""
+sagittarius = """
+Com Vesta em Sagitário, a devoção tende a se dirigir à busca de sentido, à fé, ao estudo e às
+viagens. Você se dedica a ideais e a visões de mundo com entusiasmo. Há uma chama filosófica. O
+desafio é respeitar o caminho alheio e manter os pés no chão.
+"""
+capricorn = """
+Com Vesta em Capricórnio, a dedicação tende a se voltar para metas de longo prazo,
+responsabilidade e realização profissional. Você se concentra com disciplina e persistência. Há
+seriedade de propósito. O desafio é não deixar que o trabalho ocupe todo o espaço da vida afetiva
+e do lazer.
+"""
+aquarius = """
+Com Vesta em Aquário, a devoção tende a se voltar para causas coletivas, ideias inovadoras e o
+bem comum. Você se concentra em projetos que olham para o futuro. Há idealismo e originalidade. O
+desafio é equilibrar o compromisso com o coletivo e a atenção às pessoas próximas.
+"""
+pisces = """
+Com Vesta em Peixes, a dedicação tende a ter um tom espiritual, artístico ou compassivo. Você
+pode se entregar a práticas de contemplação, à arte ou à ajuda a quem sofre. Há devoção
+silenciosa. O desafio é cuidar dos próprios limites e manter um centro firme em meio a tanta
+sensibilidade.
+"""
+h1 = """
+Com Vesta na casa 1, o foco e a dedicação tendem a fazer parte da sua imagem. As pessoas percebem
+em você uma presença concentrada, que sabe do que quer cuidar. Há intensidade de propósito. O
+desafio é se permitir leveza e não parecer distante enquanto se dedica ao que importa.
+"""
+h2 = """
+Com Vesta na casa 2, a dedicação tende a se voltar para os recursos, os talentos e a construção
+de segurança. Você pode cuidar do que possui com zelo e trabalhar com constância para sustentar
+a si e aos seus. Há disciplina material. O desafio é não deixar que a busca de estabilidade ocupe
+todo o espaço.
+"""
+h3 = """
+Com Vesta na casa 3, a dedicação tende a aparecer nos estudos, na escrita e na comunicação. Você
+pode se concentrar profundamente em aprender e transmitir conhecimento. Há uma mente devotada. O
+desafio é manter abertura ao diálogo e não se isolar nos próprios pensamentos.
+"""
+h4 = """
+Com Vesta na casa 4, o lar tende a ser um espaço sagrado, onde você recarrega as energias e
+cultiva o que é essencial. Pode haver forte devoção à família ou às tradições. Há raízes firmes.
+O desafio é não se recolher demais e manter a porta aberta para o mundo.
+"""
+h5 = """
+Com Vesta na casa 5, a dedicação tende a se expressar na criatividade, nos passatempos levados a
+sério e no cuidado com os filhos ou com projetos pessoais. Você se entrega com paixão ao que
+cria. Há uma chama criativa. O desafio é não transformar o prazer em obrigação.
+"""
+h6 = """
+Com Vesta na casa 6, a devoção tende a aparecer no trabalho cotidiano e no serviço. Você se
+concentra nas tarefas com disciplina e senso de missão. Há competência e zelo. O desafio é
+equilibrar dedicação e descanso, lembrando que a rotina também precisa de pausas.
+"""
+h7 = """
+Com Vesta na casa 7, a dedicação tende a se dirigir às parcerias. Você pode levar os
+compromissos muito a sério e buscar relações com propósito comum. Há lealdade intensa. O desafio
+é preservar espaço para si dentro do vínculo e não se apagar pelo outro.
+"""
+h8 = """
+Com Vesta na casa 8, a dedicação tende a se voltar para o que é profundo: intimidade,
+transformação, pesquisa e recursos compartilhados. Você se concentra com intensidade em
+atravessar e compreender crises. Há força regeneradora. O desafio é dosar a entrega e cuidar da
+própria energia.
+"""
+h9 = """
+Com Vesta na casa 9, a devoção tende a se dirigir à fé, à filosofia, aos estudos superiores e
+às viagens. Você pode se dedicar a uma busca espiritual ou intelectual com intensidade. Há uma
+chama idealista. O desafio é manter a mente aberta a outras verdades.
+"""
+h10 = """
+Com Vesta na casa 10, a dedicação tende a se concentrar na carreira e na vocação. Você pode ver
+o trabalho como uma missão e entregar o melhor do que sabe fazer. Há seriedade e foco. O desafio
+é não deixar que a ambição profissional apague a vida pessoal.
+"""
+h11 = """
+Com Vesta na casa 11, a dedicação tende a se voltar para grupos, amizades e causas coletivas.
+Você pode se comprometer profundamente com ideais e projetos comunitários. Há senso de missão
+social. O desafio é manter a própria individualidade dentro do grupo.
+"""
+h12 = """
+Com Vesta na casa 12, a dedicação tende a ser silenciosa, interior e espiritual. Você pode
+encontrar sentido em momentos de solitude, contemplação ou serviço discreto. Há devoção
+profunda. O desafio é equilibrar o recolhimento com a presença no mundo e nas relações.
+"""

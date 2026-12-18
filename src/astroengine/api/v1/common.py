@@ -5,7 +5,7 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, timedelta
 from enum import StrEnum
 from typing import Annotated, Any, ClassVar, Literal, Self
@@ -319,6 +319,116 @@ class AspectOptions(Strict):
         )
 
 
+class DeclinationOptions(Strict):
+    """Parallels and contraparallels, off by default (ADR-0059)."""
+
+    declination_aspects: list[domain.DeclinationType] = Field(
+        default_factory=list,
+        description="parallel and/or contraparallel between bodies; default none",
+    )
+    declination_orb: float = Field(
+        default=domain.aspects.DEFAULT_DECLINATION_ORB,
+        ge=domain.aspects.MIN_DECLINATION_ORB,
+        le=domain.aspects.MAX_DECLINATION_ORB,
+        description="Orb of the declination aspects in degrees",
+    )
+
+    @field_validator("declination_aspects")
+    @classmethod
+    def _no_repeated_declination_aspects(
+        cls, value: list[domain.DeclinationType]
+    ) -> list[domain.DeclinationType]:
+        return unique(value, "declination_aspects") or []
+
+    def with_declinations(self, settings: domain.ChartSettings) -> domain.ChartSettings:
+        return replace(
+            settings,
+            declination_aspects=tuple(self.declination_aspects),
+            declination_orb=self.declination_orb,
+        )
+
+
+class DeclinationSettingsOut(BaseModel):
+    declination_aspects: list[domain.DeclinationType]
+    declination_orb: float
+
+
+def declination_settings_fields(s: domain.ChartSettings) -> dict[str, Any]:
+    return {
+        "declination_aspects": list(s.declination_aspects),
+        "declination_orb": s.declination_orb,
+    }
+
+
+class Asteroid(StrEnum):
+    CERES = "ceres"
+    PALLAS = "pallas"
+    JUNO = "juno"
+    VESTA = "vesta"
+
+
+class NatalExtraOptions(DeclinationOptions):
+    """Natal-only additions: declination aspects, asteroids, fixed stars (ADR-0059, ADR-0060)."""
+
+    asteroids: list[Asteroid] = Field(
+        default_factory=list, description="ceres, pallas, juno and/or vesta; default none"
+    )
+    fixed_stars: bool = Field(
+        default=False, description="Report the 22 traditional stars conjunct a point (ADR-0060)"
+    )
+    star_orb: float = Field(
+        default=domain.chart.DEFAULT_STAR_ORB,
+        ge=domain.chart.MIN_STAR_ORB,
+        le=domain.chart.MAX_STAR_ORB,
+        description="Orb of the star conjunctions in degrees",
+    )
+
+    @field_validator("asteroids")
+    @classmethod
+    def _no_repeated_asteroids(cls, value: list[Asteroid]) -> list[Asteroid]:
+        return unique(value, "asteroids") or []
+
+    def with_extras(self, settings: domain.ChartSettings) -> domain.ChartSettings:
+        chosen = {a.value for a in self.asteroids}
+        return replace(
+            self.with_declinations(settings),
+            asteroids=tuple(p for p in domain.ASTEROIDS if p.value in chosen),
+            fixed_stars=self.fixed_stars,
+            star_orb=self.star_orb,
+        )
+
+
+class NatalExtraSettingsOut(DeclinationSettingsOut):
+    asteroids: list[domain.ChartPoint]
+    fixed_stars: bool
+    star_orb: float
+
+
+def natal_extra_settings_fields(s: domain.ChartSettings) -> dict[str, Any]:
+    return {
+        **declination_settings_fields(s),
+        "asteroids": list(s.asteroids),
+        "fixed_stars": s.fixed_stars,
+        "star_orb": s.star_orb,
+    }
+
+
+class DeclinationAspectOut(BaseModel):
+    first: domain.ChartPoint
+    second: domain.ChartPoint
+    type: domain.DeclinationType
+    orb: float = Field(description="|d1 - d2| for a parallel, |d1 + d2| for a contraparallel")
+
+    @classmethod
+    def of(cls, a: domain.DeclinationAspect) -> DeclinationAspectOut:
+        return cls(
+            first=domain.ChartPoint(a.first),
+            second=domain.ChartPoint(a.second),
+            type=a.type,
+            orb=a.orb,
+        )
+
+
 class TightAspectOptions(AspectOptions):
     """Transits and progressions: the five majors, 1° each (ADR-0035, ADR-0036)."""
 
@@ -446,6 +556,29 @@ class ZodiacPoint(BaseModel):
         return cls(longitude=pos.longitude, sign=pos.sign, degree_in_sign=pos.degree_in_sign)
 
 
+class StarContactOut(BaseModel):
+    point: domain.ChartPoint
+    orb: float
+
+
+class FixedStarOut(BaseModel):
+    name: engine.FixedStar
+    longitude: float = Field(description="Ecliptic longitude in the chart's zodiac, [0, 360)")
+    sign: domain.Sign
+    degree_in_sign: float = Field(description="Degrees [0, 30)")
+    magnitude: float = Field(description="Visual magnitude; smaller is brighter")
+    conjunctions: list[StarContactOut] = Field(description="Bodies and angles within star_orb")
+
+    @classmethod
+    def of(cls, s: domain.StarResult) -> FixedStarOut:
+        return cls(
+            name=s.star,
+            **ZodiacPoint.of(s.position).model_dump(),
+            magnitude=s.magnitude,
+            conjunctions=[StarContactOut(point=c.point, orb=c.orb) for c in s.conjunctions],
+        )
+
+
 class BodyOut(BaseModel):
     name: domain.ChartPoint
     longitude: float = Field(description="Ecliptic longitude, degrees [0, 360)")
@@ -459,9 +592,15 @@ class BodyOut(BaseModel):
     dignities: list[domain.Dignity] = Field(
         description="Whole-sign essential dignities, possibly empty (ADR-0051)"
     )
+    declination: float = Field(description="Degrees from the celestial equator, north positive")
+    out_of_bounds: bool = Field(
+        description="Declination beyond the true obliquity of the ecliptic (ADR-0059)"
+    )
 
     @classmethod
     def of(cls, b: domain.BodyResult) -> BodyOut:
+        if b.declination is None:
+            raise ValueError(f"{b.point.value} has no declination")
         return cls(
             name=b.point,
             **ZodiacPoint.of(b.position).model_dump(),
@@ -471,6 +610,8 @@ class BodyOut(BaseModel):
             retrograde=b.retrograde,
             house=b.house,
             dignities=list(b.dignities),
+            declination=b.declination,
+            out_of_bounds=b.out_of_bounds,
         )
 
 

@@ -11,7 +11,17 @@ from datetime import datetime
 from enum import StrEnum
 
 from astroengine import engine
-from astroengine.domain.aspects import Aspect, AspectConfig, AspectPoint, find_aspects
+from astroengine.domain.aspects import (
+    DEFAULT_DECLINATION_ORB,
+    Aspect,
+    AspectConfig,
+    AspectPoint,
+    DeclinationAspect,
+    DeclinationPoint,
+    DeclinationType,
+    find_aspects,
+    find_declination_aspects,
+)
 from astroengine.domain.factors import (
     RULER_NAMES,
     Dignity,
@@ -21,8 +31,15 @@ from astroengine.domain.factors import (
     calc_factors,
     dignities,
 )
-from astroengine.domain.zodiac import Sign, ZodiacPosition, house_of, normalize, zodiac_position
-from astroengine.engine import Ayanamsa, Body, GeoPoint, HouseSystem, Zodiac
+from astroengine.domain.zodiac import (
+    Sign,
+    ZodiacPosition,
+    house_of,
+    normalize,
+    signed_delta,
+    zodiac_position,
+)
+from astroengine.engine import Ayanamsa, Body, FixedStar, GeoPoint, HouseSystem, Zodiac
 
 
 class NodeType(StrEnum):
@@ -57,6 +74,10 @@ class ChartPoint(StrEnum):
     SOUTH_NODE = "south_node"
     CHIRON = "chiron"
     LILITH = "lilith"
+    CERES = "ceres"  # asteroids only when requested (ADR-0060)
+    PALLAS = "pallas"
+    JUNO = "juno"
+    VESTA = "vesta"
     ASCENDANT = "ascendant"
     MC = "mc"
     DESCENDANT = "descendant"
@@ -86,7 +107,22 @@ _NODE_BODY = {NodeType.TRUE: Body.TRUE_NODE, NodeType.MEAN: Body.MEAN_NODE}
 _LILITH_BODY = {LilithType.MEAN: Body.MEAN_LILITH, LilithType.OSCULATING: Body.OSCULATING_LILITH}
 
 # Bodies the chart is still valid without (ADR-0017): left out with a warning.
-OPTIONAL_BODIES = frozenset({Body.CHIRON})
+OPTIONAL_BODIES = frozenset({Body.CHIRON, Body.CERES, Body.PALLAS, Body.JUNO, Body.VESTA})
+
+# ADR-0060: the four asteroids a chart can add, in response order.
+ASTEROIDS: tuple[ChartPoint, ...] = (
+    ChartPoint.CERES,
+    ChartPoint.PALLAS,
+    ChartPoint.JUNO,
+    ChartPoint.VESTA,
+)
+ASTEROID_MAX_ORB = 3.0
+_ASTEROID_BODIES = dict(
+    zip(ASTEROIDS, (Body.CERES, Body.PALLAS, Body.JUNO, Body.VESTA), strict=True)
+)
+DEFAULT_STAR_ORB = 1.0
+MIN_STAR_ORB = 0.1
+MAX_STAR_ORB = 2.0
 
 
 @dataclass(frozen=True, slots=True)
@@ -102,6 +138,11 @@ class ChartSettings:
     aspects: AspectConfig = field(default_factory=AspectConfig)
     rulership: Rulership = Rulership.MODERN  # ADR-0047, ADR-0051
     fortune: FortuneFormula = FortuneFormula.REVERSED  # ADR-0051
+    declination_aspects: tuple[DeclinationType, ...] = ()  # ADR-0059: off by default
+    declination_orb: float = DEFAULT_DECLINATION_ORB
+    asteroids: tuple[ChartPoint, ...] = ()  # ADR-0060: a subset of ASTEROIDS, in that order
+    fixed_stars: bool = False
+    star_orb: float = DEFAULT_STAR_ORB
 
 
 @dataclass(frozen=True, slots=True)
@@ -114,6 +155,9 @@ class BodyResult:
     retrograde: bool
     house: int
     dignities: tuple[Dignity, ...] = ()  # ADR-0051; set by ``dignified``
+    # ADR-0059: computed for charts of a real sky (natal, returns); None for derived charts.
+    declination: float | None = None
+    out_of_bounds: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -138,6 +182,20 @@ class ChartWarning:
 
 
 @dataclass(frozen=True, slots=True)
+class StarContact:
+    point: ChartPoint
+    orb: float  # |star longitude - point longitude|
+
+
+@dataclass(frozen=True, slots=True)
+class StarResult:
+    star: FixedStar  # re-exported by the domain for readers of chart results
+    position: ZodiacPosition
+    magnitude: float
+    conjunctions: tuple[StarContact, ...]
+
+
+@dataclass(frozen=True, slots=True)
 class Chart:
     jd_ut: float
     settings: ChartSettings
@@ -147,6 +205,8 @@ class Chart:
     aspects: tuple[Aspect, ...]
     warnings: tuple[ChartWarning, ...]
     factors: Factors  # sect, lots, Vertex, lunar phase (ADR-0051)
+    declination_aspects: tuple[DeclinationAspect, ...] = ()  # ADR-0059, when requested
+    fixed_stars: tuple[StarResult, ...] = ()  # ADR-0060: stars conjunct some point, if requested
 
 
 def dignified(bodies: tuple[BodyResult, ...], rulership: Rulership) -> tuple[BodyResult, ...]:
@@ -198,6 +258,8 @@ def body_of(point: ChartPoint, settings: ChartSettings) -> Body:
         return _NODE_BODY[settings.node]
     if point is ChartPoint.LILITH:
         return _LILITH_BODY[settings.lilith]
+    if point in _ASTEROID_BODIES:
+        return _ASTEROID_BODIES[point]
     for p, body in (*_PLANETS, (ChartPoint.CHIRON, Body.CHIRON)):
         if p is point:
             return body
@@ -220,12 +282,24 @@ def calc_points(
     settings: ChartSettings,
 ) -> tuple[tuple[tuple[ChartPoint, engine.BodyPosition], ...], tuple[ChartWarning, ...]]:
     """Positions of chart ``points`` (bodies only), in the order given; Chiron optional."""
+    found, warnings, _ = _calc_points(jd_ut, points, options, settings)
+    return found, warnings
+
+
+def _calc_points(
+    jd_ut: float,
+    points: tuple[ChartPoint, ...],
+    options: engine.CalcOptions,
+    settings: ChartSettings,
+) -> tuple[tuple[tuple[ChartPoint, engine.BodyPosition], ...], tuple[ChartWarning, ...], float]:
+    """``calc_points`` plus the true obliquity of the date."""
     bodies = tuple(body_of(p, settings) for p in points)
     point_of = dict(zip(bodies, points, strict=True))
     positions = engine.calc_positions(jd_ut, bodies, options, optional=OPTIONAL_BODIES)
     return (
         tuple((point_of[pos.body], pos) for pos in positions.bodies),
         tuple(ChartWarning(w.code, w.message) for w in positions.warnings),
+        positions.obliquity,
     )
 
 
@@ -233,17 +307,18 @@ def calc_chart_jd(jd_ut: float, place: GeoPoint, settings: ChartSettings | None 
     """Natal chart for a Julian Day (UT) at ``place``; see ``calc_chart``."""
     settings = settings or ChartSettings()
     options = calc_options(settings, place)
-    positions, body_warnings = calc_points(jd_ut, BODY_POINTS, options, settings)
+    points = BODY_POINTS + tuple(a for a in ASTEROIDS if a in settings.asteroids)
+    positions, body_warnings, obliquity = _calc_points(jd_ut, points, options, settings)
     houses = engine.calc_houses(jd_ut, place, settings.house_system, options)
     cusps = houses.cusps
 
     bodies: list[BodyResult] = []
     for point, pos in positions:
-        bodies.append(_body(point, pos.longitude, pos, cusps))
+        bodies.append(_body(point, pos.longitude, pos, cusps, obliquity))
         if point is ChartPoint.NORTH_NODE:
             # The south node is the point opposite, moving with the north node.
             south = normalize(pos.longitude + 180.0)
-            bodies.append(_body(ChartPoint.SOUTH_NODE, south, pos, cusps, mirror=True))
+            bodies.append(_body(ChartPoint.SOUTH_NODE, south, pos, cusps, obliquity, mirror=True))
 
     asc, mc = houses.ascendant, houses.mc
     angles = (
@@ -269,7 +344,70 @@ def calc_chart_jd(jd_ut: float, place: GeoPoint, settings: ChartSettings | None 
         warnings=(*body_warnings, *(ChartWarning(w.code, w.message) for w in houses.warnings)),
         factors=chart_factors(rated, asc, houses.vertex, cusps, settings, illumination),
     )
-    return replace(chart, aspects=find_aspects(aspect_points(chart), settings.aspects))
+    stars, star_warnings = _fixed_stars(chart, options) if settings.fixed_stars else ((), ())
+    return replace(
+        chart,
+        aspects=chart_aspects(aspect_points(chart), settings.aspects),
+        declination_aspects=find_declination_aspects(
+            declination_points(chart), settings.declination_aspects, settings.declination_orb
+        ),
+        fixed_stars=stars,
+        warnings=(*chart.warnings, *star_warnings),
+    )
+
+
+def chart_aspects(points: tuple[AspectPoint, ...], config: AspectConfig) -> tuple[Aspect, ...]:
+    """Aspects of a chart (ADR-0018).
+
+    Asteroids aspect only the other points, and only within 3 degrees (ADR-0060).
+    """
+    asteroids = {a.value for a in ASTEROIDS}
+    return tuple(
+        a
+        for a in find_aspects(points, config)
+        if not (a.first in asteroids and a.second in asteroids)
+        and (a.orb <= ASTEROID_MAX_ORB or not (a.first in asteroids or a.second in asteroids))
+    )
+
+
+def _fixed_stars(
+    chart: Chart, options: engine.CalcOptions
+) -> tuple[tuple[StarResult, ...], tuple[ChartWarning, ...]]:
+    """Stars of ADR-0060 conjunct a body or angle within ``star_orb``, in star order."""
+    try:
+        positions = engine.calc_fixed_stars(chart.jd_ut, tuple(engine.FixedStar), options)
+    except engine.StarsUnavailableError:
+        return (), (
+            ChartWarning(
+                "fixed_stars_unavailable",
+                "The fixed-star data file is unavailable; fixed stars were left out.",
+            ),
+        )
+    points = [(b.point, b.position.longitude) for b in chart.bodies] + [
+        (a.point, a.position.longitude) for a in chart.angles
+    ]
+    orb = chart.settings.star_orb
+    out: list[StarResult] = []
+    for star in positions:
+        contacts = tuple(
+            StarContact(point, abs(signed_delta(star.longitude, lon)))
+            for point, lon in points
+            if abs(signed_delta(star.longitude, lon)) <= orb
+        )
+        if contacts:
+            out.append(
+                StarResult(star.star, zodiac_position(star.longitude), star.magnitude, contacts)
+            )
+    return tuple(out), ()
+
+
+def declination_points(chart: Chart) -> tuple[DeclinationPoint, ...]:
+    """Bodies taking part in declination aspects (ADR-0059): no mirror points, no angles."""
+    return tuple(
+        DeclinationPoint(b.point.value, b.declination)
+        for b in chart.bodies
+        if b.point not in _MIRRORS and b.declination is not None
+    )
 
 
 # Points that take part in aspects (ADR-0018): never the mirror points.
@@ -297,9 +435,11 @@ def _body(
     longitude: float,
     pos: engine.BodyPosition,
     cusps: tuple[float, ...],
+    obliquity: float,
     *,
     mirror: bool = False,
 ) -> BodyResult:
+    declination = -pos.declination if mirror else pos.declination
     return BodyResult(
         point=point,
         position=zodiac_position(longitude),
@@ -308,6 +448,8 @@ def _body(
         speed_longitude=pos.speed_longitude,
         retrograde=pos.retrograde,
         house=house_of(longitude, cusps),
+        declination=declination,
+        out_of_bounds=abs(declination) > obliquity,
     )
 
 

@@ -1,0 +1,142 @@
+# Estrelas fixas em conjunção com um ponto do mapa (ADR-0060). Um texto por estrela, escrito para
+# servir a qualquer astro ou ângulo tocado: o título da seção nomeia o ponto. Textos originais;
+# rascunho aguardando revisão. Tratamento por "você", sem palavras flexionadas pelo gênero de
+# quem lê. Inspirados no simbolismo tradicional, sem previsões de destino nem de saúde.
+
+[star]
+algol = """
+Quando Algol, a estrela da cabeça da Medusa no mito de Perseu, toca um ponto do seu mapa, o tema
+desse ponto tende a ganhar intensidade e força emocional. Há capacidade de enfrentar o que
+assusta e de transformar paixões fortes em determinação. A tradição associa Algol a excessos,
+por isso o desafio é reconhecer a própria força e direcioná-la com consciência, sem se deixar
+levar pela raiva ou pelo impulso.
+"""
+alcyone = """
+Quando Alcyone, a estrela mais brilhante das Plêiades, toca um ponto do seu mapa, esse tema
+tende a ganhar uma qualidade visionária e sensível. Há facilidade para perceber o que está por
+trás das aparências e para sentir a dor ou a beleza do mundo com profundidade. O desafio é
+cuidar das emoções intensas que essa sensibilidade traz e transformar percepção em ajuda
+concreta.
+"""
+aldebaran = """
+Quando Aldebaran, o olho do Touro e uma das quatro estrelas reais da tradição persa, toca um
+ponto do seu mapa, esse tema tende a ganhar coragem, firmeza e um senso de integridade. Há
+potencial para conquistas que pedem persistência e retidão. O desafio que a tradição associa a
+essa estrela é manter a palavra e os princípios mesmo quando o sucesso chega, sem trocar a
+honestidade por atalhos.
+"""
+rigel = """
+Quando Rigel, a estrela brilhante no pé de Órion, toca um ponto do seu mapa, esse tema tende a se
+ligar ao conhecimento, ao ensino e ao desejo de crescer pelo esforço. Há uma inclinação para
+aprender coisas difíceis e compartilhar o que descobre. O desafio é equilibrar a ambição com a
+paciência, entendendo que a sabedoria se constrói passo a passo.
+"""
+capella = """
+Quando Capella, a cabra da constelação do Cocheiro, toca um ponto do seu mapa, esse tema tende a
+ganhar curiosidade, inquietação e vontade de explorar. Há gosto por aprender, por mudar de
+perspectiva e por seguir caminhos próprios. O desafio é dar continuidade ao que começa e
+transformar a sede de novidade em conhecimento que permanece.
+"""
+betelgeuse = """
+Quando Betelgeuse, o ombro avermelhado de Órion, toca um ponto do seu mapa, esse tema tende a
+ganhar destaque, energia e capacidade de realização. A tradição associa essa estrela a sucesso
+conquistado com esforço e a uma presença marcante. O desafio é sustentar o brilho com
+constância, cuidando para que a determinação não vire teimosia.
+"""
+sirius = """
+Quando Sirius, a estrela mais brilhante do céu noturno, toca um ponto do seu mapa, esse tema
+tende a ganhar intensidade, ambição e vontade de se destacar. Na tradição egípcia, Sirius
+anunciava a cheia do Nilo e a renovação da terra. Há fervor e dedicação. O desafio é usar esse
+fogo para servir a algo maior, sem se consumir na busca de reconhecimento.
+"""
+canopus = """
+Quando Canopus, a estrela que guiava navegantes no céu do sul, toca um ponto do seu mapa, esse
+tema tende a se associar a jornadas, orientação e capacidade de encontrar caminho em situações
+novas. Há talento para conduzir outras pessoas e para atravessar mudanças. O desafio é confiar na
+própria bússola interna mesmo quando o destino ainda não aparece com clareza.
+"""
+castor = """
+Quando Castor, o gêmeo mortal do mito dos Dióscuros, toca um ponto do seu mapa, esse tema tende a
+ganhar agilidade mental, gosto pela escrita e pela narrativa e uma sensibilidade para as
+dualidades da vida. Há facilidade para enxergar os dois lados de uma questão. O desafio é não se
+dividir demais entre caminhos opostos e escolher onde colocar a energia.
+"""
+pollux = """
+Quando Pollux, o gêmeo imortal do mito dos Dióscuros, toca um ponto do seu mapa, esse tema tende a
+ganhar ousadia, força competitiva e espírito combativo. Há coragem para defender quem você ama e
+para enfrentar desafios de frente. O desafio é dosar a intensidade, escolhendo as lutas que
+valem a pena e cuidando para que a ousadia não vire agressividade.
+"""
+procyon = """
+Quando Procyon, a estrela que se levanta antes do Cão Maior, toca um ponto do seu mapa, esse tema
+tende a ganhar rapidez, iniciativa e entusiasmo. As oportunidades podem surgir de repente e pedir
+respostas ágeis. O desafio é cultivar persistência para que o impulso inicial se transforme em
+algo duradouro, sem abandonar os projetos na primeira dificuldade.
+"""
+regulus = """
+Quando Regulus, o coração do Leão e uma das quatro estrelas reais da tradição persa, toca um
+ponto do seu mapa, esse tema tende a ganhar nobreza, ambição e capacidade de liderança. Há
+potencial para posições de destaque e para inspirar outras pessoas. O desafio que a tradição
+associa a Regulus é manter a generosidade e a humildade, sem buscar vingança nem agir por
+orgulho ferido.
+"""
+spica = """
+Quando Spica, a espiga de trigo na mão da Virgem, toca um ponto do seu mapa, esse tema tende a ser
+favorecido por talento, refinamento e capacidade de fazer florescer o que recebe cuidado. A
+tradição vê Spica como uma das estrelas mais benéficas do céu. O desafio é cultivar com
+dedicação os dons que chegam com facilidade, em vez de apenas contar com eles.
+"""
+arcturus = """
+Quando Arcturus, o guardião da Ursa, toca um ponto do seu mapa, esse tema tende a ganhar um
+sentido de exploração e de busca por caminhos diferentes. Há disposição para abrir trilhas,
+proteger o que valoriza e prosperar por meios pouco convencionais. O desafio é seguir a própria
+rota com serenidade, sem desprezar quem escolhe caminhos mais comuns.
+"""
+zubenelgenubi = """
+Quando Zubenelgenubi, o prato sul da Balança, toca um ponto do seu mapa, esse tema tende a se
+ligar a questões de justiça, de troca e de responsabilidade pelas consequências. Há uma
+sensibilidade aguda para o que é injusto e uma vontade de reparar. O desafio é cuidar das
+próprias escolhas e acordos com atenção, sem se colocar sempre no lugar de quem paga a conta.
+"""
+zubeneschamali = """
+Quando Zubeneschamali, o prato norte da Balança, toca um ponto do seu mapa, esse tema tende a ser
+favorecido por boas intenções, senso de justiça e capacidade de reconhecer o valor de outras
+pessoas. A tradição associa essa estrela a ganhos merecidos e a uma reputação construída com
+integridade. O desafio é manter a coerência entre princípios e ações nas situações difíceis.
+"""
+antares = """
+Quando Antares, o coração do Escorpião e uma das quatro estrelas reais da tradição persa, toca um
+ponto do seu mapa, esse tema tende a ganhar intensidade, coragem e espírito estratégico. Há força
+para enfrentar batalhas e para recomeçar depois de uma perda. O desafio é não alimentar
+obsessões nem conflitos desnecessários, guardando a garra para o que realmente importa.
+"""
+vega = """
+Quando Vega, a estrela da Lira, toca um ponto do seu mapa, esse tema tende a ganhar charme, senso
+artístico e uma ligação especial com a música, a poesia ou as linguagens que encantam. Há carisma
+e um olhar idealista. O desafio é dar substância ao encanto, cuidando para que a imagem não fale
+mais alto do que o conteúdo.
+"""
+altair = """
+Quando Altair, a estrela da Águia, toca um ponto do seu mapa, esse tema tende a ganhar ousadia,
+confiança e vontade de voar mais alto. Há coragem para assumir riscos e iniciar empreitadas
+ambiciosas. O desafio é combinar a audácia com prudência, observando o terreno antes do salto,
+para que a pressa não comprometa os resultados.
+"""
+deneb_algedi = """
+Quando Deneb Algedi, a cauda da cabra-marinha de Capricórnio, toca um ponto do seu mapa, esse tema
+tende a se ligar à justiça, à organização e à responsabilidade diante da comunidade. Há
+capacidade de conduzir, administrar e proteger o que é coletivo. O desafio é exercer autoridade
+com ética e sensibilidade, lembrando que as decisões afetam outras pessoas.
+"""
+fomalhaut = """
+Quando Fomalhaut, a boca do Peixe Austral e uma das quatro estrelas reais da tradição persa, toca
+um ponto do seu mapa, esse tema tende a ganhar idealismo, imaginação e uma visão quase mágica das
+possibilidades. Há inspiração para criar e sonhar alto. O desafio que a tradição associa a essa
+estrela é manter os ideais puros e realistas, sem se perder em ilusões ou atalhos.
+"""
+achernar = """
+Quando Achernar, a foz do rio Erídano, toca um ponto do seu mapa, esse tema tende a ganhar um
+sentido de fluxo, de fé no caminho e de busca por algo que dê significado à vida. Há abertura
+para a espiritualidade e para mudanças de rumo que ampliam horizontes. O desafio é seguir a
+correnteza com confiança, sem deixar que a vontade de partir impeça os compromissos.
+"""

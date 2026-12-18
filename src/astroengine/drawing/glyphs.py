@@ -51,6 +51,11 @@ POINT_GLYPHS: dict[Point, str] = {
     + _circle(-1.5, 6.8, 3.2),
     ChartPoint.LILITH: "M1.5,-10A5.2,5.2 0 1 0 1.5,0.4A4,4 0 1 1 1.5,-10Z"
     "M-1,0.6L-1,10M-4.5,6.5L2.5,6.5",
+    # ADR-0060: sickle, lozenge, star and hearth, each over a short cross (Vesta on an altar).
+    ChartPoint.CERES: "M-5,-8.5C-1,-11 5,-8.5 4.5,-4C4,-0.5 1,0.5 0,0.5M0,0.5L0,10M-4,6L4,6",
+    ChartPoint.PALLAS: "M0,-10L5,-4.5L0,1L-5,-4.5ZM0,1L0,10M-4,6L4,6",
+    ChartPoint.JUNO: "M0,-10L0,10M-4.5,-7.5L4.5,-2.5M4.5,-7.5L-4.5,-2.5M-4,6L4,6",
+    ChartPoint.VESTA: "M-6,-9L0,-1L6,-9M-8,2L8,2M-5,2L-5,9L5,9L5,2",
     Marker.FORTUNE: _circle(0, 0, 8) + "M-5.6,-5.6L5.6,5.6M5.6,-5.6L-5.6,5.6",
     Marker.VERTEX: "M-9,-6L-4.5,7L0,-6M2.5,-1.5L9,7M9,-1.5L2.5,7",
 }
@@ -105,6 +110,10 @@ POINT_NAMES: dict[Point, str] = {
     ChartPoint.SOUTH_NODE: "Nodo Sul",
     ChartPoint.CHIRON: "Quíron",
     ChartPoint.LILITH: "Lilith",
+    ChartPoint.CERES: "Ceres",
+    ChartPoint.PALLAS: "Palas",
+    ChartPoint.JUNO: "Juno",
+    ChartPoint.VESTA: "Vesta",
     ChartPoint.ASCENDANT: "Ascendente",
     ChartPoint.MC: "Meio do Céu",
     ChartPoint.DESCENDANT: "Descendente",

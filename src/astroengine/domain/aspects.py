@@ -186,3 +186,73 @@ def find_cross_aspects(
             if aspect is not None:
                 found.append(aspect)
     return tuple(found)
+
+
+# --- declination aspects (ADR-0059) ----------------------------------------------------------
+
+
+class DeclinationType(StrEnum):
+    PARALLEL = "parallel"  # same declination, same hemisphere
+    CONTRAPARALLEL = "contraparallel"  # same value, opposite hemispheres
+
+
+DEFAULT_DECLINATION_ORB = 1.0
+MIN_DECLINATION_ORB = 0.1
+MAX_DECLINATION_ORB = 2.0
+
+
+@dataclass(frozen=True, slots=True)
+class DeclinationPoint:
+    name: str
+    declination: float
+
+
+@dataclass(frozen=True, slots=True)
+class DeclinationAspect:
+    first: str
+    second: str
+    type: DeclinationType
+    orb: float  # |d1 - d2| (parallel) or |d1 + d2| (contraparallel)
+
+
+def _declination_aspect(
+    a: DeclinationPoint,
+    b: DeclinationPoint,
+    types: tuple[DeclinationType, ...],
+    orb: float,
+) -> DeclinationAspect | None:
+    """The tightest of ``types`` within ``orb``; near the equator both can qualify."""
+    best: tuple[float, DeclinationType] | None = None
+    for kind in types:
+        if kind is DeclinationType.PARALLEL:
+            dev = abs(a.declination - b.declination)
+        else:
+            dev = abs(a.declination + b.declination)
+        if dev <= orb and (best is None or dev < best[0]):
+            best = (dev, kind)
+    if best is None:
+        return None
+    return DeclinationAspect(a.name, b.name, best[1], best[0])
+
+
+def find_declination_aspects(
+    points: Sequence[DeclinationPoint], types: tuple[DeclinationType, ...], orb: float
+) -> tuple[DeclinationAspect, ...]:
+    """Every pair of ``points`` within ``orb`` of a parallel or contraparallel, in pair order."""
+    if not types:
+        return ()
+    found = (_declination_aspect(a, b, types, orb) for a, b in combinations(points, 2))
+    return tuple(a for a in found if a is not None)
+
+
+def find_cross_declination_aspects(
+    first: Sequence[DeclinationPoint],
+    second: Sequence[DeclinationPoint],
+    types: tuple[DeclinationType, ...],
+    orb: float,
+) -> tuple[DeclinationAspect, ...]:
+    """As ``find_declination_aspects`` for ordered pairs across two charts (synastry)."""
+    if not types:
+        return ()
+    found = (_declination_aspect(a, b, types, orb) for a in first for b in second)
+    return tuple(a for a in found if a is not None)

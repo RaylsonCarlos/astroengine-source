@@ -20,6 +20,7 @@ from astroengine.interpretation.natal import (
 from astroengine.interpretation.techniques import (
     interpret_composite,
     interpret_lunations,
+    interpret_profection,
     interpret_progressions,
     interpret_solar_return,
     interpret_synastry,
@@ -42,6 +43,7 @@ __all__ = [
     "interpret",
     "interpret_composite",
     "interpret_lunations",
+    "interpret_profection",
     "interpret_progressions",
     "interpret_solar_return",
     "interpret_synastry",

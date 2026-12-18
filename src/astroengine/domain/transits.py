@@ -1,12 +1,14 @@
-"""Transits to a natal chart: snapshot and period search (ADR-0034, ADR-0035)."""
+"""Transits to a natal chart: snapshot, period search and aspect windows (ADR-0034, ADR-0035,
+ADR-0057)."""
 
 from __future__ import annotations
 
 import bisect
 import math
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from enum import StrEnum
+from typing import Any
 
 from astroengine import engine
 from astroengine.domain.aspects import (
@@ -128,14 +130,44 @@ class TransitEvent:
 
 
 @dataclass(frozen=True, slots=True)
+class TransitWindow:
+    """A maximal interval with ``body`` within orb of ``aspect`` to ``natal_point`` (ADR-0057).
+
+    ``start``/``end`` are None when the body was already (still) in orb at the search start (end).
+    """
+
+    body: ChartPoint
+    natal_point: ChartPoint
+    aspect: AspectType
+    start: float | None
+    end: float | None
+    exact: tuple[float, ...]  # exact hits inside the window, Julian Day UT
+    retrograde_passes: bool  # some exact hit with the body retrograde
+
+
+MIN_WINDOW_ORB = 0.1
+MAX_WINDOW_ORB = 5.0
+
+
+@dataclass(frozen=True, slots=True)
+class _Zone:
+    """Longitudes within ``orb`` of one exact aspect target."""
+
+    natal_point: ChartPoint
+    aspect: AspectType
+    exact: float
+
+
+@dataclass(frozen=True, slots=True)
 class _Targets:
     """Longitudes to watch, sorted, with what reaching each one means."""
 
     longitudes: list[float]
-    labels: list[tuple[ChartPoint, AspectType] | int]  # (natal point, aspect) or sign boundary
+    # (natal point, aspect), sign boundary, or (zone index, lower edge) for windows
+    labels: list[Any]
 
     @classmethod
-    def build(cls, items: list[tuple[float, tuple[ChartPoint, AspectType] | int]]) -> _Targets:
+    def build(cls, items: list[tuple[float, Any]]) -> _Targets:
         items.sort(key=lambda item: item[0])
         return cls([lon for lon, _ in items], [label for _, label in items])
 
@@ -254,31 +286,155 @@ def search_transits(
     kinds: frozenset[EventKind],
 ) -> tuple[tuple[TransitEvent, ...], tuple[ChartWarning, ...]]:
     """Exact transit events in [start_jd, end_jd], in time order (ADR-0035)."""
+    events, _, warnings = _search(natal, start_jd, end_jd, place, points, aspects, kinds, None)
+    return events, warnings
+
+
+def search_transit_windows(
+    natal: Chart,
+    start_jd: float,
+    end_jd: float,
+    place: GeoPoint,
+    points: tuple[ChartPoint, ...],
+    aspects: tuple[AspectType, ...],
+    kinds: frozenset[EventKind],
+    window_orb: float,
+) -> tuple[tuple[TransitEvent, ...], tuple[TransitWindow, ...], tuple[ChartWarning, ...]]:
+    """``search_transits`` plus the aspect windows of ADR-0057 (``kinds`` must include aspect)."""
+    if EventKind.ASPECT not in kinds:
+        raise ValueError("windows need aspect events")
+    if not MIN_WINDOW_ORB <= window_orb <= MAX_WINDOW_ORB:
+        raise ValueError("window orb out of range")
+    return _search(natal, start_jd, end_jd, place, points, aspects, kinds, window_orb)
+
+
+def _search(
+    natal: Chart,
+    start_jd: float,
+    end_jd: float,
+    place: GeoPoint,
+    points: tuple[ChartPoint, ...],
+    aspects: tuple[AspectType, ...],
+    kinds: frozenset[EventKind],
+    window_orb: float | None,
+) -> tuple[tuple[TransitEvent, ...], tuple[TransitWindow, ...], tuple[ChartWarning, ...]]:
     check_search_range(start_jd, end_jd, points)
     if end_jd <= start_jd:
         raise ValueError("end must be after start")
     options = calc_options(natal.settings, place)
-    aspect_targets: list[tuple[float, tuple[ChartPoint, AspectType] | int]] = []
+    aspect_targets: list[tuple[float, Any]] = []
+    zones: list[_Zone] = []
     if EventKind.ASPECT in kinds:
         for p in aspect_points(natal):
             for kind in aspects:
                 offsets = (kind.angle,) if kind.angle in (0.0, 180.0) else (kind.angle, -kind.angle)
                 for offset in offsets:
-                    aspect_targets.append(
-                        (normalize(p.longitude + offset), (ChartPoint(p.name), kind))
-                    )
+                    exact = normalize(p.longitude + offset)
+                    aspect_targets.append((exact, (ChartPoint(p.name), kind)))
+                    zones.append(_Zone(ChartPoint(p.name), kind, exact))
     targets = _Targets.build(aspect_targets)
     signs = _Targets.build([(i * SIGN_WIDTH, i) for i in range(12)])
+    edges: _Windows | None = None
+    if window_orb is not None:
+        edges = _Windows(zones, window_orb)
 
     events: list[TransitEvent] = []
+    windows: list[TransitWindow] = []
     warnings: dict[str, ChartWarning] = {}
     for point in points:
         sampler = _Sampler(point, options, natal)
-        _search_body(point, sampler, start_jd, end_jd, targets, signs, kinds, events)
+        tracker = None if edges is None else edges.tracker(point, windows, events)
+        _search_body(point, sampler, start_jd, end_jd, targets, signs, kinds, events, tracker)
         for code, w in sampler.warnings.items():
             warnings.setdefault(code, w)
     events.sort(key=lambda e: e.jd_ut)
-    return tuple(events), tuple(warnings.values())
+    order = {p: i for i, p in enumerate(points)}
+    windows.sort(key=lambda w: (-math.inf if w.start is None else w.start, order[w.body]))
+    return tuple(events), tuple(_with_exact(windows, events)), tuple(warnings.values())
+
+
+def _with_exact(windows: list[TransitWindow], events: list[TransitEvent]) -> list[TransitWindow]:
+    """Fill each window's exact hits from the aspect events (same body, point, aspect, in time)."""
+    hits: dict[tuple[ChartPoint, ChartPoint | None, AspectType | None], list[TransitEvent]] = {}
+    for e in events:
+        if e.kind is EventKind.ASPECT:
+            hits.setdefault((e.body, e.natal_point, e.aspect), []).append(e)
+    out: list[TransitWindow] = []
+    for w in windows:
+        lo = -math.inf if w.start is None else w.start
+        hi = math.inf if w.end is None else w.end
+        inside = [e for e in hits.get((w.body, w.natal_point, w.aspect), []) if lo <= e.jd_ut <= hi]
+        out.append(
+            replace(
+                w,
+                exact=tuple(e.jd_ut for e in inside),
+                retrograde_passes=any(e.retrograde for e in inside),
+            )
+        )
+    return out
+
+
+class _Windows:
+    """Window edges (exact target ± orb) shared by every transiting body (ADR-0057)."""
+
+    def __init__(self, zones: list[_Zone], orb: float) -> None:
+        self.zones = zones
+        self.orb = orb
+        items: list[tuple[float, Any]] = []
+        for i, z in enumerate(zones):
+            items.append((normalize(z.exact - orb), (i, True)))
+            items.append((normalize(z.exact + orb), (i, False)))
+        self.edges = _Targets.build(items)
+
+    def tracker(
+        self, point: ChartPoint, windows: list[TransitWindow], events: list[TransitEvent]
+    ) -> _Tracker:
+        return _Tracker(self, point, windows, events)
+
+
+class _Tracker:
+    """Open windows of one transiting body while its scan advances."""
+
+    def __init__(
+        self,
+        edges: _Windows,
+        point: ChartPoint,
+        windows: list[TransitWindow],
+        events: list[TransitEvent],
+    ) -> None:
+        self.e = edges
+        self.point = point
+        self.windows = windows
+        self.events = events
+        self.open: dict[int, float | None] = {}
+
+    def begin(self, lon: float) -> None:
+        for i, z in enumerate(self.e.zones):
+            if abs(signed_delta(lon, z.exact)) <= self.e.orb:
+                self.open[i] = None
+
+    def cross(self, t: float, zone: int, lower: bool, forward: bool) -> None:
+        """Entering when moving forward over the lower edge or backward over the upper one."""
+        if lower == forward:
+            self.open.setdefault(zone, t)
+        elif zone in self.open:
+            self._close(zone, self.open.pop(zone), t)
+
+    def finish(self) -> None:
+        for zone, start in sorted(self.open.items()):
+            self._close(zone, start, None)
+        self.open.clear()
+
+    def _close(self, zone: int, start: float | None, end: float | None) -> None:
+        z = self.e.zones[zone]
+        self.windows.append(
+            TransitWindow(self.point, z.natal_point, z.aspect, start, end, (), False)
+        )
+        if len(self.windows) + len(self.events) > MAX_EVENTS:
+            raise RangeTooLargeError(
+                f"more than {MAX_EVENTS} events and windows; use a shorter period or fewer "
+                "bodies or aspects"
+            )
 
 
 def _search_body(
@@ -290,11 +446,17 @@ def _search_body(
     signs: _Targets,
     kinds: frozenset[EventKind],
     events: list[TransitEvent],
+    tracker: _Tracker | None = None,
 ) -> None:
-    """Append ``point``'s events to ``events``; a body that cannot be computed is skipped."""
+    """Append ``point``'s events to ``events``; a body that cannot be computed is skipped.
+
+    ``tracker`` (ADR-0057) receives the window edges crossed, in time order within each step.
+    """
     first = sample(start_jd)
     if first is None:
         return
+    if tracker is not None:
+        tracker.begin(first[0])
     step = _STEP_DAYS.get(point, _DEFAULT_STEP)
     count = max(1, math.ceil((end_jd - start_jd) / step))
 
@@ -318,9 +480,17 @@ def _search_body(
         tb = min(start_jd + i * step, end_jd)
         b = _Sample(tb, *at(tb))
         arc = signed_delta(b.lon, a.lon)
+        if tracker is not None:
+            edges = tracker.e.edges
+            crossings = sorted(
+                (_solve_longitude(at, a, b, edges.longitudes[index]), edges.labels[index])
+                for index in edges.crossed(a.lon, arc)
+            )
+            for t, (zone, lower) in crossings:
+                tracker.cross(t, zone, lower, arc > 0)
         if EventKind.ASPECT in kinds:
             for index in targets.crossed(a.lon, arc):
-                natal_point, aspect = targets.labels[index]  # type: ignore[misc]
+                natal_point, aspect = targets.labels[index]
                 t = _solve_longitude(at, a, b, targets.longitudes[index])
                 add(EventKind.ASPECT, t, natal_point=natal_point, aspect=aspect)
         if EventKind.INGRESS in kinds:
@@ -336,6 +506,8 @@ def _search_body(
                 station=Station.RETROGRADE if a.speed > 0.0 else Station.DIRECT,
             )
         a = b
+    if tracker is not None:
+        tracker.finish()
 
 
 @dataclass(frozen=True, slots=True)

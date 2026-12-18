@@ -15,12 +15,15 @@ from astroengine.api.v1.common import (
     ChartOptions,
     Instant,
     LocationInfo,
+    NatalExtraOptions,
+    NatalExtraSettingsOut,
     OptionsOut,
     Subject,
     TimeInfo,
     WarningOut,
     aspect_settings_fields,
     natal,
+    natal_extra_settings_fields,
     options_fields,
     warnings_out,
 )
@@ -51,7 +54,7 @@ class NatalAspectOptions(AspectOptions):
     )
 
 
-class InterpretationRequest(NatalAspectOptions, ChartOptions, Subject):
+class InterpretationRequest(NatalExtraOptions, NatalAspectOptions, ChartOptions, Subject):
     """The chart request (ADR-0017), the language of the texts and the rulership scheme."""
 
     language: interpretation.Language = Field(
@@ -59,7 +62,7 @@ class InterpretationRequest(NatalAspectOptions, ChartOptions, Subject):
     )
 
 
-class Settings(AspectSettingsOut, OptionsOut):
+class Settings(NatalExtraSettingsOut, AspectSettingsOut, OptionsOut):
     """Every option that applied, defaults included."""
 
     language: interpretation.Language
@@ -112,6 +115,12 @@ class SectionOut(BaseModel):
         default=None,
         description="lunar_phase: one of the eight phases; lunation_in_house: new or full",
     )
+    declination_aspect: domain.DeclinationType | None = Field(
+        default=None, description="declination_aspect: parallel or contraparallel (ADR-0059)"
+    )
+    star: domain.FixedStar | None = Field(
+        default=None, description="fixed_star: the star conjunct `name` (ADR-0060)"
+    )
 
     @classmethod
     def of(cls, s: interpretation.Section, zone: str | None = None) -> SectionOut:
@@ -141,6 +150,8 @@ class SectionOut(BaseModel):
             dignity=s.dignity,
             sect=s.sect,
             phase=s.phase,
+            declination_aspect=s.declination_aspect,
+            star=s.star,
         )
 
 
@@ -172,6 +183,16 @@ INTERPRETATION_EXAMPLES: dict[str, Any] = {
             "rulership": "traditional",
         },
     },
+    "extras": {
+        "summary": "Parallels, asteroids and fixed stars",
+        "value": {
+            "datetime": "1991-02-27T08:00:00",
+            "location": {"city": "Recife", "country": "BR"},
+            "declination_aspects": ["parallel", "contraparallel"],
+            "asteroids": ["ceres", "pallas", "juno", "vesta"],
+            "fixed_stars": True,
+        },
+    },
 }
 
 
@@ -188,9 +209,11 @@ def interpret(
     body: Annotated[InterpretationRequest, Body(openapi_examples=INTERPRETATION_EXAMPLES)],
 ) -> InterpretationResponse:
     """Texts for the chart's factors: element and modality balance, sect, lunar phase,
-    Ascendant and Midheaven signs, each planet's sign, house and essential dignities, the north
-    node, Chiron and Lilith, the Part of Fortune and the Vertex, the twelve house rulers, and
-    aspects by increasing orb (minor aspects only when requested).
+    Ascendant and Midheaven signs, each planet's sign, house, essential dignities and whether it
+    is out of bounds, the north node, Chiron and Lilith, the requested asteroids, the Part of
+    Fortune and the Vertex, fixed stars on points (when requested), the twelve house rulers,
+    aspects by increasing orb (minor aspects only when requested), then the requested parallels
+    and contraparallels, read through the pair's conjunction or tense text.
 
     New section kinds may be added within /v1: clients should skip kinds they do not know.
 
@@ -198,13 +221,14 @@ def interpret(
     tendencies, not predictions.
     """
     response.headers["Cache-Control"] = "no-store"  # birth data (ADR-0022)
-    settings = body.chart_settings(body.aspect_config())
+    settings = body.with_extras(body.chart_settings(body.aspect_config()))
     n = natal(request, body, settings)
     sections = interpretation.interpret(n.chart, interpretation.catalog(body.language))
     return InterpretationResponse(
         settings=Settings(
             **options_fields(settings),
             **aspect_settings_fields(settings.aspects),
+            **natal_extra_settings_fields(settings),
             language=body.language,
         ),
         time=TimeInfo.of(n.resolved, n.chart.jd_ut),

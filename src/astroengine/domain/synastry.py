@@ -7,7 +7,14 @@ from dataclasses import dataclass
 from enum import StrEnum
 
 from astroengine import engine
-from astroengine.domain.aspects import Aspect, AspectConfig, find_aspects, find_cross_aspects
+from astroengine.domain.aspects import (
+    Aspect,
+    AspectConfig,
+    DeclinationAspect,
+    find_aspects,
+    find_cross_aspects,
+    find_cross_declination_aspects,
+)
 from astroengine.domain.chart import (
     AngleResult,
     Chart,
@@ -19,6 +26,7 @@ from astroengine.domain.chart import (
     aspect_points,
     calc_chart_jd,
     calc_options,
+    declination_points,
 )
 from astroengine.domain.factors import Dignity, Factors, calc_factors, dignities
 from astroengine.domain.zodiac import ZodiacPosition, house_of, midpoint, zodiac_position
@@ -51,15 +59,24 @@ class Synastry:
     aspects: tuple[Aspect, ...]  # first = point of the first chart; motion is meaningless
     first_in_second: tuple[Overlay, ...]
     second_in_first: tuple[Overlay, ...]
+    declination_aspects: tuple[DeclinationAspect, ...] = ()  # ADR-0059; first = first chart
 
 
 def calc_synastry(first: Chart, second: Chart, config: AspectConfig) -> Synastry:
+    """Cross aspects and overlays; declination aspects per the first chart's settings."""
+    s = first.settings
     return Synastry(
         aspects=find_cross_aspects(
             aspect_points(first, fixed=True), aspect_points(second, fixed=True), config
         ),
         first_in_second=_overlay(first, second),
         second_in_first=_overlay(second, first),
+        declination_aspects=find_cross_declination_aspects(
+            declination_points(first),
+            declination_points(second),
+            s.declination_aspects,
+            s.declination_orb,
+        ),
     )
 
 

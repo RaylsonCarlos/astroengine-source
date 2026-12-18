@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import datetime as dt
 from dataclasses import dataclass
-from typing import Annotated, Any
+from typing import Annotated, Any, Self
 
 from fastapi import APIRouter, Body, Request, Response
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 from astroengine import domain, engine, geo
 from astroengine.api.v1.common import (
@@ -28,6 +28,7 @@ from astroengine.api.v1.common import (
     WarningOut,
     aspect_settings_fields,
     check_year,
+    instant,
     locate,
     moment_at,
     natal,
@@ -178,11 +179,27 @@ class SearchRequest(SearchBase):
     events: list[tr.EventKind] | None = Field(
         default=None, description="Event types; default aspect, station and ingress"
     )
+    windows: bool = Field(
+        default=False,
+        description="Also return aspect windows: entering and leaving orb (ADR-0057)",
+    )
+    window_orb: float = Field(
+        default=1.0,
+        ge=tr.MIN_WINDOW_ORB,
+        le=tr.MAX_WINDOW_ORB,
+        description="Orb of the windows in degrees",
+    )
 
     @field_validator("events")
     @classmethod
     def _no_repeated_events(cls, value: list[Any] | None) -> list[Any] | None:
         return unique(value, "list items")
+
+    @model_validator(mode="after")
+    def _windows_need_aspects(self) -> Self:
+        if self.windows and self.events is not None and tr.EventKind.ASPECT not in self.events:
+            raise ValueError("windows require 'aspect' among events")
+        return self
 
 
 @dataclass(frozen=True, slots=True)
@@ -197,6 +214,7 @@ class SearchCalc:
     aspects: tuple[AspectType, ...]
     events: tuple[tr.TransitEvent, ...]
     warnings: tuple[domain.ChartWarning, ...]
+    windows: tuple[tr.TransitWindow, ...] = ()
 
     def warnings_out(self) -> list[WarningOut]:
         return warnings_out(
@@ -204,7 +222,12 @@ class SearchCalc:
         )
 
 
-def run_search(request: Request, body: SearchBase, kinds: frozenset[tr.EventKind]) -> SearchCalc:
+def run_search(
+    request: Request,
+    body: SearchBase,
+    kinds: frozenset[tr.EventKind],
+    window_orb: float | None = None,
+) -> SearchCalc:
     settings = body.chart_settings()
     n = natal(request, body.natal, settings)
     located = n.located if body.location is None else locate(request, body.location)
@@ -218,11 +241,17 @@ def run_search(request: Request, body: SearchBase, kinds: frozenset[tr.EventKind
         tr.DEFAULT_SEARCH_POINTS if body.bodies is None else tuple(b.point for b in body.bodies)
     )
     aspects = domain.MAJOR_ASPECTS if body.aspects is None else tuple(body.aspects)
-    events, warnings = tr.search_transits(
-        n.chart, start, end, located.point, points, aspects, kinds
-    )
+    windows: tuple[tr.TransitWindow, ...] = ()
+    if window_orb is None:
+        events, warnings = tr.search_transits(
+            n.chart, start, end, located.point, points, aspects, kinds
+        )
+    else:
+        events, windows, warnings = tr.search_transit_windows(
+            n.chart, start, end, located.point, points, aspects, kinds, window_orb
+        )
     return SearchCalc(
-        settings, n, located, (start_time, end_time), points, aspects, events, warnings
+        settings, n, located, (start_time, end_time), points, aspects, events, warnings, windows
     )
 
 
@@ -230,6 +259,7 @@ class SearchSettings(OptionsOut):
     bodies: list[domain.ChartPoint]
     aspects: list[AspectType]
     events: list[tr.EventKind]
+    window_orb: float | None = Field(description="Orb of the windows; null when not requested")
 
 
 class EventOut(BaseModel):
@@ -244,10 +274,21 @@ class EventOut(BaseModel):
     station: tr.Station | None = Field(default=None, description="station events")
 
 
+class WindowOut(BaseModel):
+    body: domain.ChartPoint
+    natal_point: domain.ChartPoint
+    aspect: AspectType
+    start: Instant | None = Field(description="Entering orb; null if already in orb at start")
+    end: Instant | None = Field(description="Leaving orb; null if still in orb at end")
+    exact: list[Instant] = Field(description="Exact hits inside the window, possibly none")
+    retrograde_passes: bool = Field(description="Some exact hit with the body retrograde")
+
+
 class SearchResponse(BaseModel):
     settings: SearchSettings
     natal: NatalOut
     events: list[EventOut]
+    windows: list[WindowOut] = Field(description="Aspect windows; empty unless requested")
     warnings: list[WarningOut]
 
 
@@ -255,6 +296,17 @@ SEARCH_EXAMPLES: dict[str, Any] = {
     "year": {
         "summary": "One year of exact transits",
         "value": {"natal": _BIRTH, "start": "2027-01-01T00:00:00", "end": "2028-01-01T00:00:00"},
+    },
+    "windows": {
+        "summary": "Slow-planet transits with their windows",
+        "value": {
+            "natal": _BIRTH,
+            "start": "2027-01-01T00:00:00",
+            "end": "2029-01-01T00:00:00",
+            "bodies": ["jupiter", "saturn", "uranus", "neptune", "pluto"],
+            "events": ["aspect"],
+            "windows": True,
+        },
     },
 }
 
@@ -267,11 +319,12 @@ def search(
 ) -> SearchResponse:
     """Exact aspects of transiting bodies to natal points, stations and sign ingresses.
 
+    With `windows`, also the intervals each aspect stays within `window_orb` (ADR-0057).
     A period over the bound answers 422 `range-too-large` (ADR-0035).
     """
     response.headers["Cache-Control"] = "no-store"
     kinds = tuple(tr.EventKind) if body.events is None else tuple(body.events)
-    c = run_search(request, body, frozenset(kinds))
+    c = run_search(request, body, frozenset(kinds), body.window_orb if body.windows else None)
     zone = c.located.zone
     return SearchResponse(
         settings=SearchSettings(
@@ -279,6 +332,7 @@ def search(
             bodies=list(c.points),
             aspects=list(c.aspects),
             events=list(kinds),
+            window_orb=body.window_orb if body.windows else None,
         ),
         natal=c.natal.out(),
         events=[
@@ -294,6 +348,18 @@ def search(
                 station=e.station,
             )
             for e in c.events
+        ],
+        windows=[
+            WindowOut(
+                body=w.body,
+                natal_point=w.natal_point,
+                aspect=w.aspect,
+                start=instant(w.start, zone),
+                end=instant(w.end, zone),
+                exact=[Instant.of(t, zone) for t in w.exact],
+                retrograde_passes=w.retrograde_passes,
+            )
+            for w in c.windows
         ],
         warnings=c.warnings_out(),
     )

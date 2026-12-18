@@ -25,6 +25,7 @@ import swisseph as swe
 # Files needed for full precision over 1800-2399 CE. seas_18 is required for Chiron:
 # the built-in Moshier fallback does not compute asteroids.
 REQUIRED_FILES: tuple[str, ...] = ("sepl_18.se1", "semo_18.se1", "seas_18.se1")
+STARS = "sefstars.txt"  # optional: listed when present, never required (ADR-0060)
 
 _lock = threading.RLock()
 _ephe_path: Path | None = None
@@ -90,7 +91,11 @@ def configure(ephe_path: Path) -> None:
 
 def info() -> EngineInfo:
     path = _ephe_path
-    present = tuple(sorted(p.name for p in path.glob("*.se1"))) if path and path.is_dir() else ()
+    present = (
+        tuple(sorted(p.name for p in path.iterdir() if p.suffix == ".se1" or p.name == STARS))
+        if path and path.is_dir()
+        else ()
+    )
     missing = tuple(f for f in REQUIRED_FILES if f not in present)
     return EngineInfo(
         swisseph_version=str(swe.version),

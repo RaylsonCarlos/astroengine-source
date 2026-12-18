@@ -5,8 +5,9 @@ from __future__ import annotations
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Body, Request, Response
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
+from astroengine import domain
 from astroengine.api.v1.common import (
     MAX_YEAR,
     Angles,
@@ -15,10 +16,14 @@ from astroengine.api.v1.common import (
     AspectSettingsOut,
     BodyOut,
     ChartOptions,
+    DeclinationAspectOut,
+    FixedStarOut,
     HousesOut,
     LocationInfo,
     LotOut,
     LunarPhaseOut,
+    NatalExtraOptions,
+    NatalExtraSettingsOut,
     OptionsOut,
     SectOut,
     Subject,
@@ -27,6 +32,7 @@ from astroengine.api.v1.common import (
     aspect_settings_fields,
     factors_fields,
     natal,
+    natal_extra_settings_fields,
     options_fields,
     warnings_out,
 )
@@ -36,11 +42,15 @@ __all__ = ["CHART_EXAMPLES", "MAX_YEAR", "ChartRequest", "ChartResponse", "route
 router = APIRouter(tags=["chart"])
 
 
-class ChartRequest(AspectOptions, ChartOptions, Subject):
+class ChartRequest(NatalExtraOptions, AspectOptions, ChartOptions, Subject):
     """Birth time and place, calculation options and aspect selection (ADR-0017)."""
 
+    def natal_settings(self) -> domain.ChartSettings:
+        """Every option of the request, natal extras included (ADR-0059, ADR-0060)."""
+        return self.with_extras(self.chart_settings(self.aspect_config()))
 
-class Settings(AspectSettingsOut, OptionsOut):
+
+class Settings(NatalExtraSettingsOut, AspectSettingsOut, OptionsOut):
     """Every option that applied, defaults included: resend them to reproduce the chart."""
 
 
@@ -55,6 +65,12 @@ class ChartResponse(BaseModel):
     lots: list[LotOut]
     lunar_phase: LunarPhaseOut
     aspects: list[AspectOut]
+    declination_aspects: list[DeclinationAspectOut] = Field(
+        description="Parallels and contraparallels between bodies; empty unless requested"
+    )
+    fixed_stars: list[FixedStarOut] = Field(
+        description="Stars conjunct a body or angle; empty unless requested (ADR-0060)"
+    )
     warnings: list[WarningOut]
 
 
@@ -78,6 +94,9 @@ CHART_EXAMPLES: dict[str, Any] = {
             "aspects": ["conjunction", "opposition", "trine", "square", "sextile"],
             "orbs": {"conjunction": 8, "opposition": 8},
             "luminary_orb_bonus": 2,
+            "declination_aspects": ["parallel", "contraparallel"],
+            "asteroids": ["ceres", "pallas", "juno", "vesta"],
+            "fixed_stars": True,
         },
     },
     "coordinates": {
@@ -118,11 +137,15 @@ def chart(
     """
     # The response repeats birth data: no cache may keep it (ADR-0022).
     response.headers["Cache-Control"] = "no-store"
-    settings = body.chart_settings(body.aspect_config())
+    settings = body.natal_settings()
     n = natal(request, body, settings)
     c = n.chart
     return ChartResponse(
-        settings=Settings(**options_fields(settings), **aspect_settings_fields(settings.aspects)),
+        settings=Settings(
+            **options_fields(settings),
+            **aspect_settings_fields(settings.aspects),
+            **natal_extra_settings_fields(settings),
+        ),
         time=TimeInfo.of(n.resolved, c.jd_ut),
         location=LocationInfo.of(n.located),
         bodies=[BodyOut.of(b) for b in c.bodies],
@@ -130,5 +153,7 @@ def chart(
         houses=HousesOut.of(c.houses),
         **factors_fields(c.factors),
         aspects=[AspectOut.of(a) for a in c.aspects],
+        declination_aspects=[DeclinationAspectOut.of(a) for a in c.declination_aspects],
+        fixed_stars=[FixedStarOut.of(s) for s in c.fixed_stars],
         warnings=warnings_out((n.resolved,), c.warnings),
     )

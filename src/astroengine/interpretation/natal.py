@@ -6,12 +6,16 @@ from dataclasses import dataclass
 from enum import StrEnum
 
 from astroengine.domain import (
+    ASTEROIDS,
     RULERS,
     AspectMotion,
     AspectType,
     Chart,
     ChartPoint,
+    DeclinationAspect,
+    DeclinationType,
     Dignity,
+    FixedStar,
     LotName,
     LunarPhaseName,
     SectName,
@@ -61,6 +65,14 @@ class SectionKind(StrEnum):
     VERTEX_IN_SIGN = "vertex_in_sign"
     VERTEX_IN_HOUSE = "vertex_in_house"
     LUNATION_IN_HOUSE = "lunation_in_house"
+    # ADR-0058..0060
+    OUT_OF_BOUNDS = "out_of_bounds"
+    ASTEROID_IN_SIGN = "asteroid_in_sign"
+    ASTEROID_IN_HOUSE = "asteroid_in_house"
+    FIXED_STAR = "fixed_star"
+    DECLINATION_ASPECT = "declination_aspect"
+    PROFECTION_HOUSE = "profection_house"
+    LORD_OF_YEAR = "lord_of_year"
 
 
 class Owner(StrEnum):
@@ -100,6 +112,8 @@ class Section:
     dignity: Dignity | None = None  # ADR-0053
     sect: SectName | None = None
     phase: LunarPhaseName | LunationPhase | None = None  # lunar_phase or lunation_in_house
+    declination_aspect: DeclinationType | None = None  # ADR-0059
+    star: FixedStar | None = None  # ADR-0060
 
 
 ELEMENT_OF: dict[Sign, str] = {s: ELEMENTS[i % 4] for i, s in enumerate(Sign)}
@@ -125,12 +139,15 @@ _ORDER = {p: i for i, p in enumerate(PLANETS + ANGLES + SENSITIVE)}
 
 
 def interpret(chart: Chart, catalog: Catalog) -> tuple[Section, ...]:
-    """Sections in ADR-0047's order with ADR-0053's additions: balance, sect, lunar phase,
-    angles, each planet in sign, in house and its dignities, the north node, Chiron, Lilith, the
-    Part of Fortune and the Vertex, house rulers, aspects by increasing orb."""
+    """Sections in ADR-0047's order with ADR-0053's and phase 10's additions: balance, sect,
+    lunar phase, angles, each planet in sign, in house, its dignities and whether it is out of
+    bounds, the north node, Chiron, Lilith, the requested asteroids, the Part of Fortune and the
+    Vertex, fixed stars on points, house rulers, aspects by increasing orb, then parallels and
+    contraparallels by increasing orb."""
     signs = {b.point: b.position.sign for b in chart.bodies}
     houses = {b.point: b.house for b in chart.bodies}
     dignities = {b.point: b.dignities for b in chart.bodies}
+    out_of_bounds = {b.point for b in chart.bodies if b.out_of_bounds}
     signs |= {a.point: a.position.sign for a in chart.angles}
     factors = chart.factors
 
@@ -193,6 +210,15 @@ def interpret(chart: Chart, catalog: Catalog) -> tuple[Section, ...]:
                     dignity=kind,
                 )
             )
+        if planet in out_of_bounds and planet is not ChartPoint.SUN:
+            out.append(
+                Section(
+                    SectionKind.OUT_OF_BOUNDS,
+                    v.out_of_bounds(planet),
+                    catalog.text("natal/out_of_bounds", "out_of_bounds", planet.value),
+                    point=planet,
+                )
+            )
     node = ChartPoint.NORTH_NODE
     if node in signs:
         out.append(
@@ -235,6 +261,27 @@ def interpret(chart: Chart, catalog: Catalog) -> tuple[Section, ...]:
                 house=houses[point],
             )
         )
+    for point in ASTEROIDS:
+        if point not in signs:
+            continue  # not requested, or outside the asteroid files' range (with a warning)
+        out.append(
+            Section(
+                SectionKind.ASTEROID_IN_SIGN,
+                v.in_sign(point, signs[point]),
+                catalog.text("natal/asteroids", point.value, signs[point].value),
+                point=point,
+                sign=signs[point],
+            )
+        )
+        out.append(
+            Section(
+                SectionKind.ASTEROID_IN_HOUSE,
+                v.in_house(point, houses[point]),
+                catalog.text("natal/asteroids", point.value, f"h{houses[point]}"),
+                point=point,
+                house=houses[point],
+            )
+        )
     fortune = next(lot for lot in factors.lots if lot.name is LotName.FORTUNE)
     for file, name, (in_sign, in_house), position, house in (
         (
@@ -269,6 +316,19 @@ def interpret(chart: Chart, catalog: Catalog) -> tuple[Section, ...]:
                 house=house,
             )
         )
+    for star in chart.fixed_stars:
+        for contact in star.conjunctions:
+            out.append(
+                Section(
+                    SectionKind.FIXED_STAR,
+                    v.fixed_star(contact.point, star.star),
+                    catalog.text("natal/fixed_stars", "star", star.star.value),
+                    point=contact.point,
+                    sign=star.position.sign,
+                    star=star.star,
+                    orb=contact.orb,
+                )
+            )
     rulers = RULERS[chart.settings.rulership]
     for house, cusp in enumerate(chart.houses.cusps, start=1):
         ruler = rulers[cusp.sign]
@@ -283,7 +343,44 @@ def interpret(chart: Chart, catalog: Catalog) -> tuple[Section, ...]:
             )
         )
     out.extend(_aspects(chart, catalog))
+    out.extend(declination_sections(chart.declination_aspects, catalog))
     return tuple(out)
+
+
+# ADR-0059: a parallel reads as a conjunction, a contraparallel as an opposition.
+DECLINATION_FAMILY = {
+    DeclinationType.PARALLEL: Family.CONJUNCTION,
+    DeclinationType.CONTRAPARALLEL: Family.TENSE,
+}
+
+
+def declination_sections(aspects: tuple[DeclinationAspect, ...], catalog: Catalog) -> list[Section]:
+    """Parallels and contraparallels between planets, or a planet and Chiron or Lilith, through
+    the pair's conjunction or tense text, by increasing orb; other pairs have no text."""
+    out: list[tuple[float, int, int, Section]] = []
+    for a in aspects:
+        first, second = ChartPoint(a.first), ChartPoint(a.second)
+        if first not in _ORDER or second not in _ORDER:
+            continue
+        if _ORDER[first] > _ORDER[second]:
+            first, second = second, first
+        if first in SENSITIVE:
+            continue  # Chiron-Lilith: no text
+        file = "natal/chiron_lilith_aspects" if second in SENSITIVE else "natal/aspects"
+        if first in ANGLES or second in ANGLES:
+            continue  # angles take no part in declination aspects
+        text = catalog.text(file, f"{first.value}-{second.value}", DECLINATION_FAMILY[a.type].value)
+        section = Section(
+            SectionKind.DECLINATION_ASPECT,
+            v.declination_aspect(first, a.type, second),
+            text,
+            first=first,
+            second=second,
+            declination_aspect=a.type,
+            orb=a.orb,
+        )
+        out.append((a.orb, _ORDER[first], _ORDER[second], section))
+    return [s for *_, s in sorted(out, key=lambda t: t[:3])]
 
 
 def _balance(signs: dict[ChartPoint, Sign], catalog: Catalog) -> list[Section]:

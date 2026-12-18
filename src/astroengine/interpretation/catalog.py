@@ -10,7 +10,15 @@ from functools import cache
 from itertools import combinations, combinations_with_replacement
 from pathlib import Path
 
-from astroengine.domain import ChartPoint, Dignity, LunarPhaseName, SectName, Sign
+from astroengine.domain import (
+    ASTEROIDS,
+    ChartPoint,
+    Dignity,
+    FixedStar,
+    LunarPhaseName,
+    SectName,
+    Sign,
+)
 
 TEXTS_DIR = Path(__file__).parent / "texts"
 
@@ -96,6 +104,11 @@ SCHEMA: dict[str, dict[str, tuple[str, ...]]] = {
     "natal/vertex": {"vertex": SIGNS + H_HOUSES},
     "natal/lunar_phase": {"phase": tuple(p.value for p in LunarPhaseName)},
     "lunations/in_house": {"new": H_HOUSES, "full": H_HOUSES},
+    # ADR-0058..0060: profections, out-of-bounds bodies, asteroids, fixed stars
+    "profections/year": {"house": H_HOUSES, "lord": tuple(p.value for p in PLANETS)},
+    "natal/out_of_bounds": {"out_of_bounds": tuple(p.value for p in PLANETS[1:])},
+    "natal/asteroids": {a.value: SIGNS + H_HOUSES for a in ASTEROIDS},
+    "natal/fixed_stars": {"star": tuple(s.value for s in FixedStar)},
 }
 
 

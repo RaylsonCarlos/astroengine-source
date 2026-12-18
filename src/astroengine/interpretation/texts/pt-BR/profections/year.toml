@@ -1,0 +1,139 @@
+# Profecção anual (ADR-0058): a casa ativada no ano de vida e o regente do ano. Textos
+# originais; rascunho aguardando revisão. Tratamento por "você", sem palavras flexionadas pelo
+# gênero de quem lê. Falam de um período ("neste ano de vida"), nunca de eventos certos.
+
+[house]
+h1 = """
+Num ano de profecção da casa 1, o foco tende a voltar para você: o corpo, a imagem, a forma de
+começar as coisas e de se colocar no mundo. É um ciclo propício para recomeços e para decisões que
+partem da sua própria vontade, como acontece a cada doze anos. O desafio deste ano de vida é
+cuidar de si sem perder de vista as pessoas ao redor.
+"""
+h2 = """
+Num ano de profecção da casa 2, os recursos ganham destaque: dinheiro, bens, talentos e o valor
+que você dá ao que tem e ao que faz. Este ano de vida tende a favorecer a construção de
+segurança e a revisão de prioridades materiais. O desafio é lembrar que estabilidade também
+depende de confiança nas próprias capacidades, e não só do que se acumula.
+"""
+h3 = """
+Num ano de profecção da casa 3, a vida tende a se movimentar pelas conversas, pelos estudos
+curtos, pelos deslocamentos e pela convivência com irmãos, vizinhos e colegas. É um período de
+curiosidade e de troca de ideias, bom para aprender e para escrever. O desafio deste ano de vida é
+não dispersar a atenção em mil direções ao mesmo tempo.
+"""
+h4 = """
+Num ano de profecção da casa 4, a atenção tende a se voltar para a casa, a família, as raízes e
+o seu mundo interior. Este ano de vida pode trazer mudanças no lar, reencontros com a história
+familiar ou a necessidade de criar uma base mais firme. O desafio é cuidar das origens sem se
+prender ao passado.
+"""
+h5 = """
+Num ano de profecção da casa 5, ganham espaço a criatividade, o prazer, os romances, os filhos e
+tudo o que você faz por alegria. Este ano de vida convida a se expressar, brincar e arriscar um
+pouco mais no que encanta. O desafio é aproveitar o entusiasmo sem depender de aplausos para
+seguir criando.
+"""
+h6 = """
+Num ano de profecção da casa 6, a rotina, o trabalho diário e os cuidados com o corpo tendem a
+pedir atenção. É um período bom para ajustar hábitos, organizar tarefas e aprimorar habilidades
+com paciência. O desafio deste ano de vida é não transformar a busca de eficiência em cobrança
+excessiva, e reservar tempo para o descanso.
+"""
+h7 = """
+Num ano de profecção da casa 7, as parcerias ficam em evidência: relações amorosas, sócios,
+acordos e também quem desafia você abertamente. Este ano de vida tende a mostrar o que cada
+vínculo pede e oferece. O desafio é equilibrar o que você quer com o que o outro precisa,
+negociando com clareza em vez de ceder ou resistir por hábito.
+"""
+h8 = """
+Num ano de profecção da casa 8, temas de partilha, intimidade, recursos comuns e transformação
+tendem a vir à tona. Este ano de vida pode envolver acertos financeiros com outras pessoas,
+heranças emocionais ou o fim de algo que já cumpriu o seu papel. O desafio é atravessar as
+mudanças profundas com coragem, deixando ir o que precisa partir.
+"""
+h9 = """
+Num ano de profecção da casa 9, o desejo de ampliar horizontes tende a crescer: viagens,
+estudos, crenças, filosofia e contato com outras culturas. É um ciclo bom para buscar sentido e
+aprender algo que mude a sua visão de mundo. O desafio deste ano de vida é transformar ideias e
+descobertas em escolhas concretas.
+"""
+h10 = """
+Num ano de profecção da casa 10, a carreira, a reputação e o seu papel público ficam em
+destaque. Este ano de vida tende a pedir responsabilidade e a mostrar o resultado dos esforços
+anteriores, com chances de assumir posições mais visíveis. O desafio é perseguir metas sem deixar
+que o reconhecimento externo dite todo o seu valor.
+"""
+h11 = """
+Num ano de profecção da casa 11, amizades, grupos, redes de apoio e projetos para o futuro
+ganham força. Este ano de vida favorece alianças, causas coletivas e a realização de esperanças
+antigas com a ajuda de outras pessoas. O desafio é escolher bem as companhias e não perder a
+própria voz dentro do grupo.
+"""
+h12 = """
+Num ano de profecção da casa 12, o movimento tende a ser mais interno: recolhimento, descanso,
+espiritualidade e encerramento de ciclos. É um período bom para cuidar do que ficou guardado,
+fazer balanços e preparar silenciosamente o recomeço que vem com a casa 1. O desafio deste ano de
+vida é respeitar o próprio ritmo sem se isolar demais.
+"""
+
+[lord]
+sun = """
+Com o Sol como regente do ano, este ano de vida tende a girar em torno de identidade, vitalidade
+e propósito. Questões de liderança, reconhecimento e expressão pessoal ganham peso, e a forma
+como o Sol está no seu mapa natal mostra por onde isso passa. O desafio é brilhar com
+autenticidade, sem que o orgulho atrapalhe a cooperação.
+"""
+moon = """
+Com a Lua como regente do ano, este ano de vida tende a ser marcado pelas emoções, pela família,
+pelo lar e pelas necessidades de cuidado. Mudanças de humor e de rotina podem ser mais
+frequentes, e a posição da Lua no seu mapa natal indica onde isso se concentra. O desafio é
+acolher o que sente sem deixar que cada oscilação dite as decisões.
+"""
+mercury = """
+Com Mercúrio como regente do ano, este ano de vida tende a ser movimentado por ideias, estudos,
+contratos, negociações e deslocamentos. A comunicação ganha importância, e a posição de Mercúrio
+no seu mapa natal mostra onde a mente vai trabalhar mais. O desafio é organizar a informação e
+escolher bem as palavras nos momentos que contam.
+"""
+venus = """
+Com Vênus como regente do ano, este ano de vida tende a destacar os afetos, as parcerias, o
+prazer, a beleza e os valores. Relações e acordos ganham peso, e a posição de Vênus no seu mapa
+natal indica onde há mais doçura ou mais negociação. O desafio é buscar harmonia sem evitar as
+conversas necessárias.
+"""
+mars = """
+Com Marte como regente do ano, este ano de vida tende a pedir ação, iniciativa e coragem. Pode
+haver mais disputas, pressa e vontade de conquistar, e a posição de Marte no seu mapa natal
+mostra onde essa energia se concentra. O desafio é direcionar a força para objetivos claros e
+cuidar do modo de lidar com conflitos.
+"""
+jupiter = """
+Com Júpiter como regente do ano, este ano de vida tende a trazer expansão, aprendizado, fé e
+oportunidades de crescimento. Viagens, estudos e mentores podem ganhar espaço, e a posição de
+Júpiter no seu mapa natal indica onde a abundância costuma aparecer. O desafio é não exagerar nas
+promessas nem nos excessos.
+"""
+saturn = """
+Com Saturno como regente do ano, este ano de vida tende a pedir estrutura, compromisso e
+paciência. Responsabilidades e limites ganham peso, e a posição de Saturno no seu mapa natal
+mostra onde o esforço constante rende mais. O desafio é trabalhar com perseverança sem ceder ao
+desânimo, sabendo que o que se constrói agora tende a durar.
+"""
+uranus = """
+Com Urano como regente do ano, na regência moderna, este ano de vida tende a trazer mudanças,
+surpresas e desejo de liberdade. Rotinas podem se romper e ideias novas pedem espaço, e a posição
+de Urano no seu mapa natal mostra onde a renovação é mais forte. O desafio é acolher o inesperado
+sem romper tudo de uma vez.
+"""
+neptune = """
+Com Netuno como regente do ano, na regência moderna, este ano de vida tende a favorecer a
+sensibilidade, a imaginação, a espiritualidade e a compaixão. Limites podem ficar menos nítidos,
+e a posição de Netuno no seu mapa natal indica onde a inspiração aparece. O desafio é seguir
+sonhos sem perder a clareza sobre fatos e compromissos.
+"""
+pluto = """
+Com Plutão como regente do ano, na regência moderna, este ano de vida tende a trazer
+transformações profundas, questões de poder e a necessidade de deixar ir o que já não serve. A
+posição de Plutão no seu mapa natal mostra onde essa intensidade se concentra. O desafio é
+atravessar as mudanças com honestidade, usando a força para regenerar.
+"""

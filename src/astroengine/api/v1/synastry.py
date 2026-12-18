@@ -16,6 +16,9 @@ from astroengine.api.v1.common import (
     AspectSettingsOut,
     BodyOut,
     ChartOptions,
+    DeclinationAspectOut,
+    DeclinationOptions,
+    DeclinationSettingsOut,
     HousesOut,
     Located,
     LocationInfo,
@@ -31,6 +34,7 @@ from astroengine.api.v1.common import (
     WarningOut,
     ZodiacPoint,
     aspect_settings_fields,
+    declination_settings_fields,
     factors_fields,
     located_at,
     natal,
@@ -48,12 +52,12 @@ PAIR = {
 }
 
 
-class SynastryRequest(AspectOptions, ChartOptions):
+class SynastryRequest(DeclinationOptions, AspectOptions, ChartOptions):
     first: Subject
     second: Subject
 
 
-class PairSettings(AspectSettingsOut, OptionsOut):
+class PairSettings(DeclinationSettingsOut, AspectSettingsOut, OptionsOut):
     pass
 
 
@@ -73,6 +77,9 @@ class SynastryResponse(BaseModel):
     second: NatalOut
     aspects: list[StaticAspectOut] = Field(description="first = point of the first chart")
     overlays: Overlays
+    declination_aspects: list[DeclinationAspectOut] = Field(
+        description="first = body of the first chart; empty unless requested (ADR-0059)"
+    )
     warnings: list[WarningOut]
 
 
@@ -91,11 +98,15 @@ def synastry(
     """Aspects between two charts and where each chart's points fall in the other's houses."""
     response.headers["Cache-Control"] = "no-store"
     config = body.aspect_config()
-    settings = body.chart_settings(config)
+    settings = body.with_declinations(body.chart_settings(config))
     a, b = natal(request, body.first, settings), natal(request, body.second, settings)
     result = syn.calc_synastry(a.chart, b.chart, config)
     return SynastryResponse(
-        settings=PairSettings(**options_fields(settings), **aspect_settings_fields(config)),
+        settings=PairSettings(
+            **options_fields(settings),
+            **aspect_settings_fields(config),
+            **declination_settings_fields(settings),
+        ),
         first=a.out(),
         second=b.out(),
         aspects=[StaticAspectOut.of(x) for x in result.aspects],
@@ -107,6 +118,7 @@ def synastry(
                 OverlayOut(point=o.point, house=o.house) for o in result.second_in_first
             ],
         ),
+        declination_aspects=[DeclinationAspectOut.of(x) for x in result.declination_aspects],
         warnings=warnings_out((a.resolved, b.resolved), (*a.chart.warnings, *b.chart.warnings)),
     )
 

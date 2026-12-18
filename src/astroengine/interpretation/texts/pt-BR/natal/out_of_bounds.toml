@@ -1,0 +1,64 @@
+# Astros fora dos limites (ADR-0059): declinação além da inclinação da eclíptica. Textos
+# originais; rascunho aguardando revisão. Tratamento por "você", sem palavras flexionadas pelo
+# gênero de quem lê. O Sol nunca fica fora dos limites. Urano, Netuno e Plutão ficam fora dos
+# limites por anos: os textos dizem que o tema é compartilhado por quem nasceu na mesma época.
+
+[out_of_bounds]
+moon = """
+Com a Lua fora dos limites, as suas emoções tendem a seguir caminhos próprios, longe do que a
+família ou o ambiente consideram habitual. Você pode sentir com uma intensidade que os outros
+estranham, ou precisar de formas pouco comuns de acolhimento. Há originalidade afetiva e uma
+intuição que vai longe. O desafio é encontrar referências de cuidado que funcionem para você, sem
+se fechar por achar que ninguém vai entender.
+"""
+mercury = """
+Com Mercúrio fora dos limites, a sua mente tende a percorrer trilhas que fogem do raciocínio
+convencional. Ideias surgem por associações inesperadas, e você pode aprender melhor do seu
+próprio jeito do que pelos métodos de sempre. Há inventividade e uma voz que soa diferente. O
+desafio é traduzir o que pensa para quem segue um ritmo mais linear, sem abrir mão da sua forma
+singular de perceber.
+"""
+venus = """
+Com Vênus fora dos limites, o seu jeito de amar, de escolher e de apreciar o belo tende a
+escapar dos padrões do seu meio. Você pode se encantar pelo que os outros não notam e buscar
+vínculos com regras próprias. Há liberdade estética e afetiva. O desafio é equilibrar essa
+independência com a reciprocidade, para que a diferença enriqueça as relações em vez de criar
+distância.
+"""
+mars = """
+Com Marte fora dos limites, a sua energia e a sua forma de agir tendem a ter um alcance fora do
+comum. Quando um objetivo acende, você pode ir mais longe do que os outros imaginam, por caminhos
+que ninguém indicou. Há coragem e iniciativa independentes. O desafio é medir a intensidade, cuidar
+do próprio ritmo de descanso e canalizar a força para o que realmente importa.
+"""
+jupiter = """
+Com Júpiter fora dos limites, a sua busca de sentido e de crescimento tende a ultrapassar as
+fronteiras do que lhe ensinaram. Você pode encontrar fé, sabedoria ou oportunidades em lugares
+inesperados e ter uma generosidade que surpreende. Há visão ampla e apetite por horizontes novos. O
+desafio é dar forma prática a tanta expansão, sem prometer mais do que é possível cumprir.
+"""
+saturn = """
+Com Saturno fora dos limites, a sua relação com regras, responsabilidade e autoridade tende a
+ser construída por conta própria. Você pode questionar as estruturas que recebeu e criar uma
+disciplina pessoal, com critérios que fazem sentido para você. Há maturidade independente e
+firmeza. O desafio é não carregar cada decisão sem ajuda e aceitar apoio quando ele vier.
+"""
+uranus = """
+Com Urano fora dos limites, um tema que você divide com quem nasceu na mesma época, o impulso de
+renovação tende a ser ainda mais radical. A sua geração pode carregar ideias de mudança que
+chegam antes do tempo e desafiam o que parecia certo. Em você, isso aparece como gosto pela
+liberdade e pelo novo. O desafio é transformar a inquietação em contribuição concreta.
+"""
+neptune = """
+Com Netuno fora dos limites, posição compartilhada por toda uma geração, a imaginação e a
+sensibilidade espiritual tendem a ir além das referências comuns. Pode haver acesso a visões,
+sonhos e ideais que o seu tempo ainda não sabe nomear. Em você, isso pede um canal criativo ou de
+cuidado. O desafio é manter os pés no chão enquanto o olhar vai longe.
+"""
+pluto = """
+Com Plutão fora dos limites, tema de quem nasceu na mesma época, as forças de transformação
+coletiva tendem a agir por caminhos inesperados. A sua geração pode enfrentar crises e
+renascimentos que não cabem nas soluções antigas. Em você, isso aparece como intensidade e
+capacidade de ir ao fundo das questões. O desafio é usar esse poder para regenerar, e não para
+controlar.
+"""
