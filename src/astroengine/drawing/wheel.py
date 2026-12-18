@@ -9,11 +9,19 @@ from dataclasses import dataclass
 from enum import StrEnum
 
 from astroengine.domain import AspectClass, AspectType, ChartPoint, Sign
-from astroengine.drawing.glyphs import AXIS_LABELS, POINT_GLYPHS, POINT_LABELS, SIGN_GLYPHS
+from astroengine.drawing.glyphs import (
+    AXIS_LABELS,
+    POINT_GLYPHS,
+    POINT_LABELS,
+    POINT_NAMES,
+    SIGN_GLYPHS,
+    SIGN_NAMES,
+)
 
 VIEW = 1000.0
 CENTER = VIEW / 2
 MIN_SIZE, MAX_SIZE, DEFAULT_SIZE = 300, 2000, 800
+LEGEND_WIDTH = 400.0  # extra viewBox width on the right when the legend is drawn (ADR-0054)
 
 
 class Theme(StrEnum):
@@ -232,28 +240,36 @@ class _Canvas:
         return f'<text class="{cls}" x="{x}" y="{y}" font-size="{_f(size)}">{value}</text>'
 
 
-def render(wheel: Wheel, theme: Theme = Theme.LIGHT, size: int = DEFAULT_SIZE) -> str:
+def render(
+    wheel: Wheel, theme: Theme = Theme.LIGHT, size: int = DEFAULT_SIZE, legend: bool = True
+) -> str:
+    """The SVG document. ``size`` is the height in pixels; with the legend the image is 1.4 times
+    as wide (ADR-0054), without it square, as in ADR-0049."""
     layout = _SINGLE if wheel.outer is None else _BIWHEEL
     c = _Canvas(wheel, layout)
+    width = VIEW + LEGEND_WIDTH if legend else VIEW
+    pixels = round(size * width / VIEW)
     c.add(
         f'<svg xmlns="http://www.w3.org/2000/svg" class="ae-wheel ae-{theme.value}" '
-        f'width="{size}" height="{size}" viewBox="0 0 {VIEW:g} {VIEW:g}" role="img">'
+        f'width="{pixels}" height="{size}" viewBox="0 0 {width:g} {VIEW:g}" role="img">'
     )
     c.add(f"<title>{wheel.title}</title>")
-    c.add(_style(theme))
+    c.add(_style(theme, legend))
     c.add(_defs(wheel))
-    c.add(f'<rect class="ae-bg" width="{VIEW:g}" height="{VIEW:g}"/>')
+    c.add(f'<rect class="ae-bg" width="{width:g}" height="{VIEW:g}"/>')
     _zodiac(c)
     _houses(c)
     _aspects(c)
     _points(c, wheel.inner, layout.rings[0], "inner")
     if wheel.outer is not None:
         _points(c, wheel.outer, layout.rings[1], "outer")
+    if legend:
+        _legend(c)
     c.add("</svg>")
     return "".join(c.parts)
 
 
-def _style(theme: Theme) -> str:
+def _style(theme: Theme, legend: bool = False) -> str:
     p = _PALETTES[theme]
     root = f".ae-{theme.value}"
     rules = [
@@ -282,6 +298,14 @@ def _style(theme: Theme) -> str:
         f"{root} .ae-aspect.ae-{k}{{stroke:{p[k]}}}"
         for k in ("conjunction", "flowing", "tense", "minor")
     ]
+    if legend:
+        rules += [
+            f"{root} .ae-legend text{{text-anchor:start}}",
+            f"{root} .ae-legend .ae-label{{text-anchor:middle}}",
+            f"{root} .ae-legend-heading{{font-weight:bold}}",
+            f"{root} .ae-legend-column{{fill:{p['muted']}}}",
+            f"{root} .ae-legend-rule{{stroke:{p['faint']};stroke-width:1}}",
+        ]
     return "<style>" + "".join(rules) + "</style>"
 
 
@@ -398,5 +422,49 @@ def _points(c: _Canvas, points: tuple[Placed, ...], ring: _Ring, which: str) -> 
         c.add(c.text(f"{minutes:02d}'", at, ring.minute, ring.font * 0.8, "ae-minute"))
         if p.retrograde:
             c.add(c.text("R", at, ring.retro, ring.font * 0.8, "ae-retrograde"))
+        c.add("</g>")
+    c.add("</g>")
+
+
+_LEGEND_ROW = 36.0
+_LEGEND_SCALE = 1.1
+
+
+def _legend(c: _Canvas) -> None:
+    """Glyph and pt-BR name of every point drawn, once, and of the twelve signs (ADR-0054)."""
+    w = c.wheel
+    drawn = {p.point for p in w.inner} | {p.point for p in w.outer or ()}
+    points = [p for p in ChartPoint if p in drawn]
+    left, right = VIEW + 30.0, VIEW + 225.0
+    c.add('<g class="ae-legend">')
+    c.add(f'<line class="ae-legend-rule" x1="{VIEW:g}" y1="40" x2="{VIEW:g}" y2="960"/>')
+    c.add(f'<text class="ae-legend-heading" x="{_f(left)}" y="60" font-size="24">Legenda</text>')
+    for x, heading in ((left, "Astros e pontos"), (right, "Signos")):
+        c.add(f'<text class="ae-legend-column" x="{_f(x)}" y="108" font-size="16">{heading}</text>')
+    for k, point in enumerate(points):
+        y = _f(150.0 + k * _LEGEND_ROW)
+        gx = _f(left + 12.0)
+        c.add(f'<g class="ae-legend-item" data-point="{point.value}">')
+        if point in POINT_GLYPHS:
+            c.add(
+                f'<use class="ae-glyph ae-body" href="#ae-{point.value}" '
+                f'transform="translate({gx} {y}) scale({_f(_LEGEND_SCALE)})"/>'
+            )
+        else:
+            c.add(
+                f'<text class="ae-label" x="{gx}" y="{y}" font-size="15">'
+                f"{POINT_LABELS[point]}</text>"
+            )
+        c.add(f'<text x="{_f(left + 34.0)}" y="{y}" font-size="17">{POINT_NAMES[point]}</text>')
+        c.add("</g>")
+    for k, sign in enumerate(Sign):
+        y = _f(150.0 + k * _LEGEND_ROW)
+        element = element_of(sign)
+        c.add(f'<g class="ae-legend-item" data-sign="{sign.value}">')
+        c.add(
+            f'<use class="ae-glyph ae-{element}" href="#ae-{sign.value}" '
+            f'transform="translate({_f(right + 12.0)} {y}) scale({_f(_LEGEND_SCALE)})"/>'
+        )
+        c.add(f'<text x="{_f(right + 34.0)}" y="{y}" font-size="17">{SIGN_NAMES[sign]}</text>')
         c.add("</g>")
     c.add("</g>")

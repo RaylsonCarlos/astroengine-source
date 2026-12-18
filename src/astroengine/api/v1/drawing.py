@@ -47,20 +47,25 @@ class DrawingOptions(Strict):
         default=drawing.DEFAULT_SIZE,
         ge=drawing.MIN_SIZE,
         le=drawing.MAX_SIZE,
-        description="Width and height of the square image in pixels (it has a viewBox)",
+        description="Height of the image in pixels; the width is 1.4 times the height with "
+        "the legend, equal without it (the image has a viewBox)",
     )
     draw_aspects: bool = Field(default=True, description="Draw aspect lines in the centre")
+    legend: bool = Field(
+        default=True, description="Draw a legend of the symbols to the right of the wheel"
+    )
 
 
 class DrawingSettings(BaseModel):
     theme: drawing.Theme
     size: int
     draw_aspects: bool
+    legend: bool
 
 
 class DrawingResponse(BaseModel):
     settings: dict[str, Any] = Field(
-        description="The technique's settings, defaults included, plus theme, size, draw_aspects"
+        description="The technique's settings, defaults included, plus the drawing options"
     )
     svg: str = Field(description="A standalone SVG document (role=img, pt-BR <title>)")
     warnings: list[WarningOut]
@@ -75,11 +80,14 @@ def _respond(
 ) -> DrawingResponse:
     response.headers["Cache-Control"] = "no-store"  # birth data (ADR-0022)
     extra = DrawingSettings(
-        theme=options.theme, size=options.size, draw_aspects=options.draw_aspects
+        theme=options.theme,
+        size=options.size,
+        draw_aspects=options.draw_aspects,
+        legend=options.legend,
     )
     return DrawingResponse(
         settings=settings.model_dump(mode="json") | extra.model_dump(mode="json"),
-        svg=drawing.render(wheel, options.theme, options.size),
+        svg=drawing.render(wheel, options.theme, options.size, options.legend),
         warnings=warnings,
     )
 

@@ -73,3 +73,39 @@ AXIS_LABELS: dict[ChartPoint, str] = {
     ChartPoint.MC: "MC",
     ChartPoint.IC: "FC",
 }
+
+# Fixed pt-BR names for the legend (ADR-0054).
+POINT_NAMES: dict[ChartPoint, str] = {
+    ChartPoint.SUN: "Sol",
+    ChartPoint.MOON: "Lua",
+    ChartPoint.MERCURY: "Mercúrio",
+    ChartPoint.VENUS: "Vênus",
+    ChartPoint.MARS: "Marte",
+    ChartPoint.JUPITER: "Júpiter",
+    ChartPoint.SATURN: "Saturno",
+    ChartPoint.URANUS: "Urano",
+    ChartPoint.NEPTUNE: "Netuno",
+    ChartPoint.PLUTO: "Plutão",
+    ChartPoint.NORTH_NODE: "Nodo Norte",
+    ChartPoint.SOUTH_NODE: "Nodo Sul",
+    ChartPoint.CHIRON: "Quíron",
+    ChartPoint.LILITH: "Lilith",
+    ChartPoint.ASCENDANT: "Ascendente",
+    ChartPoint.MC: "Meio do Céu",
+    ChartPoint.DESCENDANT: "Descendente",
+    ChartPoint.IC: "Fundo do Céu",
+}
+SIGN_NAMES: dict[Sign, str] = {
+    Sign.ARIES: "Áries",
+    Sign.TAURUS: "Touro",
+    Sign.GEMINI: "Gêmeos",
+    Sign.CANCER: "Câncer",
+    Sign.LEO: "Leão",
+    Sign.VIRGO: "Virgem",
+    Sign.LIBRA: "Libra",
+    Sign.SCORPIO: "Escorpião",
+    Sign.SAGITTARIUS: "Sagitário",
+    Sign.CAPRICORN: "Capricórnio",
+    Sign.AQUARIUS: "Aquário",
+    Sign.PISCES: "Peixes",
+}
