@@ -5,7 +5,19 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import StrEnum
 
-from astroengine.domain import AspectMotion, AspectType, Chart, ChartPoint, Sign
+from astroengine.domain import (
+    RULERS,
+    AspectMotion,
+    AspectType,
+    Chart,
+    ChartPoint,
+    Dignity,
+    LotName,
+    LunarPhaseName,
+    SectName,
+    Sign,
+)
+from astroengine.domain.lunations import LunationPhase
 from astroengine.interpretation import vocabulary as v
 from astroengine.interpretation.catalog import (
     ANGLES,
@@ -40,6 +52,15 @@ class SectionKind(StrEnum):
     PROGRESSED_IN_HOUSE = "progressed_in_house"
     RETURN_ANGLE_IN_SIGN = "return_angle_in_sign"
     RETURN_IN_HOUSE = "return_in_house"
+    # ADR-0053
+    SECT = "sect"
+    LUNAR_PHASE = "lunar_phase"
+    DIGNITY = "dignity"
+    FORTUNE_IN_SIGN = "fortune_in_sign"
+    FORTUNE_IN_HOUSE = "fortune_in_house"
+    VERTEX_IN_SIGN = "vertex_in_sign"
+    VERTEX_IN_HOUSE = "vertex_in_house"
+    LUNATION_IN_HOUSE = "lunation_in_house"
 
 
 class Owner(StrEnum):
@@ -47,13 +68,6 @@ class Owner(StrEnum):
 
     FIRST = "first"
     SECOND = "second"
-
-
-class Rulership(StrEnum):
-    """Sign rulers for house rulers (ADR-0047)."""
-
-    MODERN = "modern"  # default: Pluto, Uranus, Neptune rule Scorpio, Aquarius, Pisces
-    TRADITIONAL = "traditional"  # Sun to Saturn only
 
 
 class BalanceQuality(StrEnum):
@@ -82,7 +96,10 @@ class Section:
     natal: ChartPoint | None = None
     motion: AspectMotion | None = None
     owner: Owner | None = None
-    jd_ut: float | None = None  # transit search: the moment of the exact aspect
+    jd_ut: float | None = None  # transit search, lunations: the exact moment
+    dignity: Dignity | None = None  # ADR-0053
+    sect: SectName | None = None
+    phase: LunarPhaseName | LunationPhase | None = None  # lunar_phase or lunation_in_house
 
 
 ELEMENT_OF: dict[Sign, str] = {s: ELEMENTS[i % 4] for i, s in enumerate(Sign)}
@@ -94,29 +111,6 @@ FAMILY_OF: dict[AspectType, Family] = {
     AspectType.SQUARE: Family.TENSE,
     AspectType.OPPOSITION: Family.TENSE,
 } | {t: Family.MINOR for t in AspectType if t.aspect_class == "minor"}
-_TRADITIONAL: dict[Sign, ChartPoint] = {
-    Sign.ARIES: ChartPoint.MARS,
-    Sign.TAURUS: ChartPoint.VENUS,
-    Sign.GEMINI: ChartPoint.MERCURY,
-    Sign.CANCER: ChartPoint.MOON,
-    Sign.LEO: ChartPoint.SUN,
-    Sign.VIRGO: ChartPoint.MERCURY,
-    Sign.LIBRA: ChartPoint.VENUS,
-    Sign.SCORPIO: ChartPoint.MARS,
-    Sign.SAGITTARIUS: ChartPoint.JUPITER,
-    Sign.CAPRICORN: ChartPoint.SATURN,
-    Sign.AQUARIUS: ChartPoint.SATURN,
-    Sign.PISCES: ChartPoint.JUPITER,
-}
-RULERS: dict[Rulership, dict[Sign, ChartPoint]] = {
-    Rulership.TRADITIONAL: _TRADITIONAL,
-    Rulership.MODERN: _TRADITIONAL
-    | {
-        Sign.SCORPIO: ChartPoint.PLUTO,
-        Sign.AQUARIUS: ChartPoint.URANUS,
-        Sign.PISCES: ChartPoint.NEPTUNE,
-    },
-}
 _SENSITIVE_KINDS = {
     ChartPoint.CHIRON: (SectionKind.CHIRON_IN_SIGN, SectionKind.CHIRON_IN_HOUSE),
     ChartPoint.LILITH: (SectionKind.LILITH_IN_SIGN, SectionKind.LILITH_IN_HOUSE),
@@ -130,16 +124,34 @@ _WEIGHTS: dict[ChartPoint, int] = {p: 1 for p in PLANETS} | {
 _ORDER = {p: i for i, p in enumerate(PLANETS + ANGLES + SENSITIVE)}
 
 
-def interpret(
-    chart: Chart, catalog: Catalog, rulership: Rulership = Rulership.MODERN
-) -> tuple[Section, ...]:
-    """Sections in ADR-0047's order: balance, angles, each planet in sign then house, the north
-    node, Chiron, Lilith, house rulers, aspects by increasing orb."""
+def interpret(chart: Chart, catalog: Catalog) -> tuple[Section, ...]:
+    """Sections in ADR-0047's order with ADR-0053's additions: balance, sect, lunar phase,
+    angles, each planet in sign, in house and its dignities, the north node, Chiron, Lilith, the
+    Part of Fortune and the Vertex, house rulers, aspects by increasing orb."""
     signs = {b.point: b.position.sign for b in chart.bodies}
     houses = {b.point: b.house for b in chart.bodies}
+    dignities = {b.point: b.dignities for b in chart.bodies}
     signs |= {a.point: a.position.sign for a in chart.angles}
+    factors = chart.factors
 
     out = list(_balance(signs, catalog))
+    out.append(
+        Section(
+            SectionKind.SECT,
+            v.sect(factors.sect.chart),
+            catalog.text("natal/sect", "chart", factors.sect.chart.value),
+            sect=factors.sect.chart,
+        )
+    )
+    phase = factors.lunar_phase.name
+    out.append(
+        Section(
+            SectionKind.LUNAR_PHASE,
+            v.lunar_phase(phase),
+            catalog.text("natal/lunar_phase", "phase", phase.value),
+            phase=phase,
+        )
+    )
     for angle in ANGLES:
         out.append(
             Section(
@@ -170,6 +182,17 @@ def interpret(
                 house=house,
             )
         )
+        for kind in dignities[planet]:
+            out.append(
+                Section(
+                    SectionKind.DIGNITY,
+                    v.dignity(planet, kind),
+                    catalog.text("natal/dignities", planet.value, kind.value),
+                    point=planet,
+                    sign=sign,
+                    dignity=kind,
+                )
+            )
     node = ChartPoint.NORTH_NODE
     if node in signs:
         out.append(
@@ -212,7 +235,41 @@ def interpret(
                 house=houses[point],
             )
         )
-    rulers = RULERS[rulership]
+    fortune = next(lot for lot in factors.lots if lot.name is LotName.FORTUNE)
+    for file, name, (in_sign, in_house), position, house in (
+        (
+            "natal/fortune",
+            v.FORTUNE,
+            (SectionKind.FORTUNE_IN_SIGN, SectionKind.FORTUNE_IN_HOUSE),
+            fortune.position,
+            fortune.house,
+        ),
+        (
+            "natal/vertex",
+            v.VERTEX,
+            (SectionKind.VERTEX_IN_SIGN, SectionKind.VERTEX_IN_HOUSE),
+            factors.vertex.position,
+            factors.vertex.house,
+        ),
+    ):
+        table = file.removeprefix("natal/")
+        out.append(
+            Section(
+                in_sign,
+                v.lot_in_sign(name, position.sign),
+                catalog.text(file, table, position.sign.value),
+                sign=position.sign,
+            )
+        )
+        out.append(
+            Section(
+                in_house,
+                v.lot_in_house(name, house),
+                catalog.text(file, table, f"h{house}"),
+                house=house,
+            )
+        )
+    rulers = RULERS[chart.settings.rulership]
     for house, cusp in enumerate(chart.houses.cusps, start=1):
         ruler = rulers[cusp.sign]
         out.append(

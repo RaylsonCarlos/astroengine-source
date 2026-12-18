@@ -3,7 +3,20 @@ on the origin, drawn for this project and published with it under the AGPL."""
 
 from __future__ import annotations
 
+from enum import StrEnum
+
 from astroengine.domain import ChartPoint, Sign
+
+
+class Marker(StrEnum):
+    """Chart points that are not bodies: drawn on the inner ring, never in aspect lines
+    (ADR-0051)."""
+
+    FORTUNE = "fortune"
+    VERTEX = "vertex"
+
+
+type Point = ChartPoint | Marker
 
 
 def _circle(cx: float, cy: float, r: float) -> str:
@@ -11,7 +24,7 @@ def _circle(cx: float, cy: float, r: float) -> str:
     return f"M{cx + r:g},{cy:g}{arc} {cx - r:g},{cy:g}{arc} {cx + r:g},{cy:g}Z"
 
 
-POINT_GLYPHS: dict[ChartPoint, str] = {
+POINT_GLYPHS: dict[Point, str] = {
     ChartPoint.SUN: _circle(0, 0, 8) + _circle(0, 0, 1.2),
     ChartPoint.MOON: "M2,-8.5A8.5,8.5 0 1 0 2,8.5A6.6,6.6 0 1 1 2,-8.5Z",
     ChartPoint.MERCURY: _circle(0, -0.5, 4.2)
@@ -38,6 +51,8 @@ POINT_GLYPHS: dict[ChartPoint, str] = {
     + _circle(-1.5, 6.8, 3.2),
     ChartPoint.LILITH: "M1.5,-10A5.2,5.2 0 1 0 1.5,0.4A4,4 0 1 1 1.5,-10Z"
     "M-1,0.6L-1,10M-4.5,6.5L2.5,6.5",
+    Marker.FORTUNE: _circle(0, 0, 8) + "M-5.6,-5.6L5.6,5.6M5.6,-5.6L-5.6,5.6",
+    Marker.VERTEX: "M-9,-6L-4.5,7L0,-6M2.5,-1.5L9,7M9,-1.5L2.5,7",
 }
 
 SIGN_GLYPHS: dict[Sign, str] = {
@@ -63,7 +78,7 @@ SIGN_GLYPHS: dict[Sign, str] = {
 }
 
 # Text labels for points without a glyph (the outer chart's angles in a bi-wheel).
-POINT_LABELS: dict[ChartPoint, str] = {
+POINT_LABELS: dict[Point, str] = {
     ChartPoint.ASCENDANT: "AC",
     ChartPoint.MC: "MC",
 }
@@ -75,7 +90,7 @@ AXIS_LABELS: dict[ChartPoint, str] = {
 }
 
 # Fixed pt-BR names for the legend (ADR-0054).
-POINT_NAMES: dict[ChartPoint, str] = {
+POINT_NAMES: dict[Point, str] = {
     ChartPoint.SUN: "Sol",
     ChartPoint.MOON: "Lua",
     ChartPoint.MERCURY: "Mercúrio",
@@ -94,6 +109,8 @@ POINT_NAMES: dict[ChartPoint, str] = {
     ChartPoint.MC: "Meio do Céu",
     ChartPoint.DESCENDANT: "Descendente",
     ChartPoint.IC: "Fundo do Céu",
+    Marker.FORTUNE: "Parte da Fortuna",
+    Marker.VERTEX: "Vértice",
 }
 SIGN_NAMES: dict[Sign, str] = {
     Sign.ARIES: "Áries",

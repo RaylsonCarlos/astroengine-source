@@ -19,15 +19,19 @@ from astroengine.api.v1.common import (
     HousesOut,
     Located,
     LocationInfo,
+    LotOut,
+    LunarPhaseOut,
     Natal,
     NatalOut,
     OptionsOut,
+    SectOut,
     StaticAspectOut,
     Subject,
     TimeInfo,
     WarningOut,
     ZodiacPoint,
     aspect_settings_fields,
+    factors_fields,
     located_at,
     natal,
     options_fields,
@@ -151,6 +155,7 @@ class CompositeBodyOut(BaseModel):
     sign: domain.Sign
     degree_in_sign: float
     house: int
+    dignities: list[domain.Dignity] = Field(description="Essential dignities (ADR-0051)")
 
 
 class MidpointCompositeOut(BaseModel):
@@ -158,6 +163,9 @@ class MidpointCompositeOut(BaseModel):
     bodies: list[CompositeBodyOut]
     angles: Angles
     houses: HousesOut
+    sect: SectOut
+    lots: list[LotOut]
+    lunar_phase: LunarPhaseOut
     aspects: list[StaticAspectOut]
 
 
@@ -168,6 +176,9 @@ class DavisonOut(BaseModel):
     bodies: list[BodyOut]
     angles: Angles
     houses: HousesOut
+    sect: SectOut
+    lots: list[LotOut]
+    lunar_phase: LunarPhaseOut
     aspects: list[AspectOut]
 
 
@@ -201,12 +212,16 @@ def composite(
         out = MidpointCompositeOut(
             bodies=[
                 CompositeBodyOut(
-                    name=x.point, **ZodiacPoint.of(x.position).model_dump(), house=x.house
+                    name=x.point,
+                    **ZodiacPoint.of(x.position).model_dump(),
+                    house=x.house,
+                    dignities=list(x.dignities),
                 )
                 for x in m.bodies
             ],
-            angles=Angles.of(m.angles),
+            angles=Angles.of(m.angles, m.factors),
             houses=HousesOut.of(m.houses),
+            **factors_fields(m.factors),
             aspects=[StaticAspectOut.of(x) for x in m.aspects],
         )
     else:
@@ -216,8 +231,9 @@ def composite(
             time=time_info_at(jd, c.davison_place.zone),
             location=LocationInfo.of(c.davison_place),
             bodies=[BodyOut.of(x) for x in chart.bodies],
-            angles=Angles.of(chart.angles),
+            angles=Angles.of(chart.angles, chart.factors),
             houses=HousesOut.of(chart.houses),
+            **factors_fields(chart.factors),
             aspects=[AspectOut.of(x) for x in chart.aspects],
         )
     return CompositeResponse(

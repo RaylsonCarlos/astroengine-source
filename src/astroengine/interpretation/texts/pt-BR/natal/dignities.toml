@@ -1,0 +1,247 @@
+# Dignidades essenciais de Sol a Plutão (ADR-0053): domicílio, exaltação, exílio e queda; Urano,
+# Netuno e Plutão só têm domicílio e exílio, na regência moderna. O signo já tem o seu texto; aqui
+# só a condição. Textos originais; revisados e aprovados em 2026-12-17. Tratamento por "você", sem
+# palavras flexionadas pelo gênero de quem lê.
+
+[sun]
+domicile = """
+Com o Sol em domicílio, a vitalidade e o senso de identidade encontram um ambiente natural para se
+expressar. Tende a haver facilidade em ocupar o centro, assumir a autoria das próprias escolhas e
+irradiar confiança, como quem está em casa no próprio papel. A força está na presença e na
+generosidade; o desafio é não confundir brilho com importância, deixando espaço para que outras
+pessoas também ocupem o palco e tenham voz.
+"""
+exaltation = """
+Com o Sol em exaltação, a energia vital ganha um tom de impulso e de estreia: existe uma vontade
+forte de começar, liderar e afirmar a própria direção. A confiança tende a aparecer cedo e a
+contagiar quem está por perto, abrindo caminhos onde outras pessoas hesitariam. O desafio é
+sustentar o que foi iniciado e lembrar que coragem também inclui ouvir, ponderar e reconhecer
+limites.
+"""
+detriment = """
+Com o Sol em exílio, a identidade se forma num ambiente que valoriza mais o coletivo, as ideias e
+a igualdade do que o destaque individual. Pode levar mais tempo para ocupar o centro das atenções
+com naturalidade, e o brilho pessoal tende a aparecer por meio de causas, grupos e projetos
+compartilhados. A força está na visão ampla; o desafio é não esconder o próprio valor atrás do
+grupo.
+"""
+fall = """
+Com o Sol em queda, a afirmação pessoal passa muito pela relação com os outros: a identidade tende
+a se definir no diálogo, na busca de equilíbrio e na atenção ao que é justo. Existe talento para
+mediar, ponderar e criar harmonia. O desafio é não adiar decisões nem diluir a própria vontade
+para agradar, aprendendo que se posicionar com clareza também é uma forma de cuidar do vínculo.
+"""
+
+[moon]
+domicile = """
+Com a Lua em domicílio, as emoções circulam com naturalidade e a necessidade de cuidar e de
+receber cuidado ocupa um lugar central. Tende a haver uma sensibilidade fina para o clima dos
+ambientes e para o que as pessoas próximas sentem, além de facilidade em criar acolhimento. O
+desafio é não se fechar na própria concha quando algo fere, nem deixar que o humor do momento
+decida tudo.
+"""
+exaltation = """
+Com a Lua em exaltação, a vida emocional tende a buscar estabilidade, conforto e constância. Há
+uma capacidade de encontrar calma por meio do corpo, da natureza e dos prazeres simples, e os
+afetos costumam ser leais e duradouros. Essa base serena ajuda a atravessar períodos difíceis. O
+desafio é não confundir segurança com apego, permitindo que hábitos e vínculos mudem quando já não
+alimentam.
+"""
+detriment = """
+Com a Lua em exílio, as emoções tendem a ser tratadas com reserva e senso de responsabilidade,
+como se sentir fosse algo a ser administrado. Existe uma força rara para enfrentar dificuldades
+com maturidade e cuidar de forma prática de quem precisa. O desafio é permitir-se receber afeto,
+mostrar vulnerabilidade e reconhecer que as próprias necessidades emocionais também merecem
+atenção, não apenas as obrigações.
+"""
+fall = """
+Com a Lua em queda, a vida emocional tende a ser intensa, profunda e pouco superficial: os
+sentimentos chegam fortes e pedem verdade. Há uma capacidade notável de atravessar crises,
+perceber o que está escondido e se transformar a partir da dor. O desafio é não guardar mágoas por
+tempo demais nem testar a confiança das pessoas próximas, encontrando formas seguras de expressar
+o que se sente.
+"""
+
+[mercury]
+domicile = """
+Com Mercúrio em domicílio, o pensamento e a comunicação funcionam com agilidade e precisão. Tende
+a haver facilidade para aprender, organizar ideias, fazer perguntas e encontrar as palavras
+certas, seja pela curiosidade versátil, seja pela atenção minuciosa ao que é concreto. O desafio é
+não viver apenas no plano mental: analisar tudo pode cansar, e algumas questões pedem também
+sentimento, silêncio e intuição.
+"""
+exaltation = """
+Com Mercúrio em exaltação, a mente tende a ser cuidadosa, analítica e voltada para o que é útil.
+Há talento para perceber falhas, aperfeiçoar processos e transformar conhecimento em soluções
+práticas, o que costuma ser muito valorizado no trabalho e no cotidiano. O desafio é não cobrar
+perfeição de tudo e de todos, aceitando que o bom o suficiente muitas vezes já cumpre o seu papel.
+"""
+detriment = """
+Com Mercúrio em exílio, o pensamento tende a funcionar mais por imagens, intuições e grandes
+visões do que por detalhes e sequências lógicas. Existe facilidade para perceber o sentido geral
+das coisas, inspirar com ideias e fazer conexões inesperadas. O desafio é cuidar da precisão:
+conferir dados, organizar o raciocínio e ouvir até o fim antes de concluir evitam mal-entendidos e
+promessas difíceis de cumprir.
+"""
+fall = """
+Com Mercúrio em queda, a mente tende a ser porosa, imaginativa e sensível ao que não é dito. Há
+uma inteligência poética, capaz de captar atmosferas, compreender sem precisar de explicações e
+traduzir emoções em palavras ou imagens. O desafio é dar contorno ao pensamento: anotar,
+estruturar e checar fatos ajuda a não se perder em dúvidas, distrações ou interpretações vagas.
+"""
+
+[venus]
+domicile = """
+Com Vênus em domicílio, o afeto, o prazer e o senso estético encontram terreno favorável. Tende a
+haver facilidade em criar beleza, cultivar relações harmoniosas e saber o que realmente traz
+satisfação, seja pelos sentidos, seja pelo encontro e pela delicadeza. O desafio é não evitar
+conflitos necessários nem se acomodar no conforto, lembrando que vínculos vivos também pedem
+esforço.
+"""
+exaltation = """
+Com Vênus em exaltação, o amor tende a ser generoso, compassivo e capaz de enxergar beleza onde
+outras pessoas não veem. Há uma sensibilidade artística e uma disposição para perdoar e acolher
+que tornam os vínculos profundos. O desafio é não idealizar demais quem se ama nem se doar a ponto
+de esquecer as próprias necessidades, mantendo limites claros mesmo nas relações mais afetuosas.
+"""
+detriment = """
+Com Vênus em exílio, o afeto tende a se expressar de modo menos convencional: pode ser intenso e
+exigente, ou direto e impaciente. Os vínculos costumam ser vividos com paixão e verdade, sem meias
+palavras. O desafio é encontrar leveza e reciprocidade, cuidando para que o desejo não vire
+disputa ou controle, e aprendendo que a harmonia também nasce de pequenas concessões.
+"""
+fall = """
+Com Vênus em queda, o amor tende a se mostrar por meio de gestos práticos, cuidado concreto e
+atenção aos detalhes, mais do que por grandes declarações. Existe uma dedicação sincera e uma
+vontade de ser útil a quem se ama. O desafio é não criticar demais a si e aos outros nem esperar
+perfeição das relações, permitindo que o prazer e a espontaneidade também tenham espaço.
+"""
+
+[mars]
+domicile = """
+Com Marte em domicílio, a energia de ação, desejo e defesa flui com força e clareza. Tende a haver
+coragem para enfrentar desafios, iniciativa para começar e capacidade de lutar pelo que importa,
+seja com impulso direto, seja com persistência estratégica. O desafio é dosar essa força: escolher
+as batalhas, canalizar a raiva de modo construtivo e não transformar cada obstáculo em confronto.
+"""
+exaltation = """
+Com Marte em exaltação, a energia tende a ser disciplinada, focada e orientada para resultados. Há
+capacidade de trabalhar duro, sustentar o esforço por muito tempo e transformar ambição em
+conquistas concretas, com domínio sobre os próprios impulsos. O desafio é não endurecer demais nem
+medir o próprio valor apenas pelo desempenho, reservando tempo para descanso, prazer e afeto.
+"""
+detriment = """
+Com Marte em exílio, a forma de agir tende a passar pela ponderação, pela negociação ou pela
+paciência, e o impulso direto nem sempre encontra espaço. Existe habilidade para defender causas
+alheias, mediar disputas e avançar de forma gradual e consistente. O desafio é reconhecer a
+própria raiva e o próprio desejo, sem engoli-los para manter a paz, e aprender a dizer não quando
+é preciso.
+"""
+fall = """
+Com Marte em queda, a energia de ação tende a estar ligada às emoções: o impulso de agir surge com
+força quando algo toca a segurança, a família ou as pessoas queridas. Há uma coragem protetora
+notável. O desafio é lidar com a raiva de modo direto, sem guardá-la até explodir nem expressá-la
+por caminhos indiretos, e separar a defesa legítima da reação ao humor do momento.
+"""
+
+[jupiter]
+domicile = """
+Com Júpiter em domicílio, a confiança, a fé e a vontade de crescer encontram expressão natural.
+Tende a haver otimismo, generosidade e facilidade para enxergar sentido nas experiências, seja
+pela busca de conhecimento e de horizontes amplos, seja pela compaixão. O desafio é não prometer
+mais do que se pode cumprir nem exagerar nos excessos, lembrando que expansão também precisa de
+foco.
+"""
+exaltation = """
+Com Júpiter em exaltação, a generosidade tende a se expressar pelo cuidado, pela proteção e pela
+capacidade de fazer as pessoas se sentirem em casa. Há uma bondade calorosa e uma fé ligada aos
+laços afetivos, à família e às raízes. O desafio é não superproteger nem se apegar demais ao
+passado, permitindo que o crescimento também venha de experiências novas, fora da zona de
+conforto.
+"""
+detriment = """
+Com Júpiter em exílio, a busca de sentido tende a passar pelos detalhes, pelas informações e pela
+análise, mais do que por grandes certezas. Existe curiosidade ampla e facilidade em reunir
+conhecimentos variados ou aperfeiçoar o que já existe. O desafio é não se dispersar em muitos
+caminhos nem perder a visão do todo, escolhendo algumas convicções que deem direção ao
+crescimento.
+"""
+fall = """
+Com Júpiter em queda, a expansão tende a ser cautelosa, construída passo a passo e baseada no que
+é concreto. Há um otimismo realista, capaz de transformar planos em resultados duradouros e de
+crescer com responsabilidade. O desafio é não limitar a fé ao que pode ser medido, nem adiar a
+alegria até que tudo esteja garantido, permitindo-se confiar e celebrar no caminho.
+"""
+
+[saturn]
+domicile = """
+Com Saturno em domicílio, a disciplina, a responsabilidade e o senso de estrutura funcionam com
+solidez. Tende a haver paciência para construir a longo prazo, respeito aos compromissos e
+capacidade de lidar com limites de forma madura, seja pela via prática, seja pela organização de
+ideias e grupos. O desafio é não endurecer: regras servem às pessoas, e não o contrário, e a
+flexibilidade também é uma forma de força.
+"""
+exaltation = """
+Com Saturno em exaltação, a responsabilidade tende a se expressar pelo senso de justiça, pela
+imparcialidade e pelo compromisso com acordos. Há maturidade para viver as relações de forma séria
+e equilibrada, honrando a palavra dada e buscando regras justas para todos. O desafio é não
+transformar os vínculos numa lista de cobranças nem medir o amor pelo cumprimento de deveres.
+"""
+detriment = """
+Com Saturno em exílio, a estrutura e a responsabilidade tendem a se misturar com as emoções ou com
+a necessidade de reconhecimento. Pode haver a impressão de que o afeto ou o brilho precisam ser
+conquistados com esforço. Essa experiência costuma gerar maturidade emocional e grande capacidade
+de cuidar ou de liderar com seriedade. O desafio é suavizar a autocrítica e permitir-se receber
+sem ter de merecer.
+"""
+fall = """
+Com Saturno em queda, a disciplina tende a entrar em atrito com a pressa e a vontade de agir já.
+Pode haver alternância entre impulsos e freios, ou dificuldade em esperar o tempo das coisas. Com
+prática, essa tensão vira uma coragem madura, capaz de iniciar projetos com responsabilidade e de
+sustentá-los. O desafio é aprender a planejar antes de agir, sem perder a iniciativa.
+"""
+
+[uranus]
+domicile = """
+Com Urano em domicílio, na regência moderna, a vontade de inovar, questionar convenções e pensar
+no coletivo ganha força. Como Urano passa cerca de sete anos em cada signo, essa condição é
+compartilhada por toda uma geração, e se torna mais pessoal quando Urano está em contato com o
+Sol, a Lua ou os ângulos. A força está na originalidade; o desafio é unir independência e
+cooperação.
+"""
+detriment = """
+Com Urano em exílio, na regência moderna, o impulso de mudança tende a se expressar pela
+criatividade e pela afirmação individual, mais do que por causas coletivas. É uma condição
+compartilhada por toda uma geração, já que Urano passa cerca de sete anos em cada signo, e ganha
+peso pessoal quando ele toca o Sol, a Lua ou os ângulos. O desafio é conciliar a liberdade de ser
+diferente com a escuta do grupo.
+"""
+
+[neptune]
+domicile = """
+Com Netuno em domicílio, na regência moderna, a sensibilidade, a imaginação e o anseio por algo
+maior fluem com facilidade. Netuno fica cerca de catorze anos em cada signo, então essa condição é
+marca de uma geração inteira, e se torna mais pessoal quando ele aspecta o Sol, a Lua ou os
+ângulos. A força está na compaixão e na arte; o desafio é manter os pés no chão diante de ilusões.
+"""
+detriment = """
+Com Netuno em exílio, na regência moderna, os ideais tendem a se voltar para o serviço, a rotina e
+o trabalho bem-feito, e a inspiração precisa conviver com a análise. É uma marca de geração, pois
+Netuno fica cerca de catorze anos em cada signo, e ganha força pessoal quando toca o Sol, a Lua ou
+os ângulos. O desafio é não buscar uma perfeição impossível, deixando espaço para o mistério.
+"""
+
+[pluto]
+domicile = """
+Com Plutão em domicílio, na regência moderna, a intensidade, o poder de transformação e o
+interesse pelo que está oculto ganham força. Plutão permanece muitos anos em cada signo, então
+essa condição é compartilhada por toda uma geração, e se torna pessoal quando ele aspecta o Sol, a
+Lua ou os ângulos. A força está na capacidade de renascer de crises; o desafio é não usar essa
+força para controlar.
+"""
+detriment = """
+Com Plutão em exílio, na regência moderna, a energia de transformação tende a se concentrar em
+recursos, valores e segurança material, onde as mudanças costumam ser lentas e resistidas. Plutão
+permanece muitos anos em cada signo, então essa marca é de geração, e ganha peso pessoal quando
+ele aspecta o Sol, a Lua ou os ângulos. O desafio é soltar o apego quando algo precisa terminar.
+"""

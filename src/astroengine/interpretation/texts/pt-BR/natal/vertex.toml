@@ -1,0 +1,168 @@
+# Vértice em cada signo e em cada casa (ADR-0053). Encontros marcantes, nunca destino. Textos
+# originais; revisados e aprovados em 2026-12-17. Tratamento por "você", sem palavras flexionadas
+# pelo gênero de quem lê.
+
+[vertex]
+aries = """
+Com o Vértice em Áries, os encontros que mais marcam a vida tendem a despertar coragem, iniciativa
+e vontade de se afirmar. Pessoas e situações que chegam de modo inesperado costumam convidar você
+a agir, tomar a frente e descobrir a própria força. Esses momentos tendem a funcionar como pontos
+de virada. O desafio é responder com decisão, sem agir por impulso nem transformar o encontro em
+disputa.
+"""
+taurus = """
+Com o Vértice em Touro, os encontros marcantes tendem a girar em torno de estabilidade, valores e
+prazer. Pessoas que chegam de modo inesperado costumam ensinar algo sobre segurança, autoestima e
+a arte de desfrutar com calma do que a vida oferece. Esses vínculos podem se tornar duradouros. O
+desafio é perceber quando um encontro pede mudança e não apenas conforto, sem resistir ao novo por
+apego.
+"""
+gemini = """
+Com o Vértice em Gêmeos, os encontros marcantes tendem a acontecer por meio de conversas, trocas
+de ideias e circunstâncias do cotidiano. Uma palavra, um livro ou uma pessoa que cruza o seu
+caminho por acaso pode abrir perspectivas inesperadas. A curiosidade torna esses momentos férteis.
+O desafio é aprofundar o que começa de modo leve, sem deixar que oportunidades importantes passem
+como simples distrações.
+"""
+cancer = """
+Com o Vértice em Câncer, os encontros marcantes tendem a tocar temas de família, lar e
+pertencimento. Pessoas que chegam de modo inesperado podem despertar sentimentos profundos de
+cuidado ou trazer à tona memórias e raízes. Esses vínculos costumam ter um tom familiar desde o
+início. O desafio é acolher sem se perder no papel de quem cuida, deixando espaço também para
+receber.
+"""
+leo = """
+Com o Vértice em Leão, os encontros marcantes tendem a despertar criatividade, alegria e vontade
+de brilhar. Pessoas e situações que chegam de repente podem incentivar você a se expressar,
+assumir um papel de destaque ou redescobrir o prazer de criar. Há algo de intenso e caloroso
+nesses vínculos. O desafio é viver esses encontros com generosidade, sem depender deles para
+confirmar o próprio valor.
+"""
+virgo = """
+Com o Vértice em Virgem, os encontros marcantes tendem a acontecer no trabalho, na rotina ou em
+situações de cuidado e ajuda. Pessoas que chegam de modo inesperado podem ensinar novas
+habilidades, mudar hábitos ou mostrar formas mais úteis de servir. Esses vínculos costumam se
+construir com dedicação concreta. O desafio é não transformar cada encontro em tarefa nem cobrar
+perfeição de quem chega.
+"""
+libra = """
+Com o Vértice em Libra, os encontros marcantes tendem a envolver parcerias, acordos e a busca de
+equilíbrio a dois. Pessoas que surgem de modo inesperado podem se tornar parceiras importantes ou
+ensinar algo essencial sobre reciprocidade e justiça. A diplomacia ajuda a aproveitar esses
+momentos. O desafio é não se moldar demais ao outro para preservar a harmonia, mantendo a própria
+voz no encontro.
+"""
+scorpio = """
+Com o Vértice em Escorpião, os encontros marcantes tendem a ser intensos e transformadores.
+Pessoas que chegam de forma inesperada podem mexer com emoções profundas, revelar segredos ou
+provocar mudanças que não teriam acontecido de outro modo. Esses vínculos costumam deixar marcas
+duradouras. O desafio é atravessar a intensidade com confiança, sem cair em jogos de poder nem
+fugir da vulnerabilidade.
+"""
+sagittarius = """
+Com o Vértice em Sagitário, os encontros marcantes tendem a ampliar horizontes. Pessoas de outras
+culturas, professores, viagens ou ideias inesperadas podem trazer um novo sentido para a vida e
+despertar a vontade de aprender. Esses momentos funcionam como portas para o mundo. O desafio é
+integrar as descobertas ao cotidiano, sem idealizar quem chega nem esperar que o encontro traga
+todas as respostas.
+"""
+capricorn = """
+Com o Vértice em Capricórnio, os encontros marcantes tendem a envolver responsabilidade, carreira
+e construção de longo prazo. Pessoas que chegam de modo inesperado podem ocupar papéis de
+autoridade, orientação ou parceria séria, ajudando a estruturar objetivos. Esses vínculos costumam
+amadurecer com o tempo. O desafio é não tratar cada encontro como dever, permitindo também leveza
+e afeto.
+"""
+aquarius = """
+Com o Vértice em Aquário, os encontros marcantes tendem a acontecer em grupos, redes e causas
+coletivas, muitas vezes de forma surpreendente. Pessoas diferentes do habitual podem abrir
+caminhos para ideias novas, amizades duradouras e projetos de futuro. Esses vínculos valorizam
+liberdade e autenticidade. O desafio é se envolver de verdade, sem manter distância emocional em
+nome da independência.
+"""
+pisces = """
+Com o Vértice em Peixes, os encontros marcantes tendem a ter um tom sensível, intuitivo ou até
+espiritual, como se a pessoa certa aparecesse na hora certa. Esses vínculos podem despertar
+compaixão, inspiração artística ou um desejo de entrega. A intuição ajuda a reconhecer esses
+momentos. O desafio é não idealizar quem chega nem fazer sacrifícios além da conta, mantendo os
+pés no chão.
+"""
+h1 = """
+Com o Vértice na casa 1, os encontros marcantes tendem a mexer com a própria identidade e com a
+forma como você se apresenta ao mundo. Pessoas que chegam de modo inesperado podem funcionar como
+espelhos, revelando aspectos seus que ainda não eram conscientes. O desafio é não definir quem
+você é apenas pela reação dos outros, usando esses encontros para se conhecer melhor.
+"""
+h2 = """
+Com o Vértice na casa 2, os encontros marcantes tendem a envolver recursos, talentos e valores
+pessoais. Pessoas que surgem de modo inesperado podem ajudar a reconhecer habilidades e a repensar
+a relação com dinheiro, posses e segurança. Esses vínculos convidam a fortalecer a autoestima. O
+desafio é não medir o valor das relações pelo que elas oferecem materialmente.
+"""
+h3 = """
+Com o Vértice na casa 3, os encontros marcantes tendem a acontecer em conversas, estudos,
+deslocamentos curtos ou no convívio com irmãos, vizinhos e colegas. Uma troca aparentemente casual
+pode mudar o modo como você pensa ou se comunica. A abertura ao diálogo favorece esses momentos. O
+desafio é perceber a importância do que parece corriqueiro, dando atenção às mensagens que chegam
+pelo caminho.
+"""
+h4 = """
+Com o Vértice na casa 4, os encontros marcantes tendem a envolver família, lar e raízes. Pessoas
+que chegam de modo inesperado podem passar a fazer parte da vida íntima ou despertar questões
+ligadas à origem e à história familiar. Esses vínculos costumam tocar o sentimento de pertencer. O
+desafio é acolher o que esses encontros revelam sobre o passado, sem se prender a ele.
+"""
+h5 = """
+Com o Vértice na casa 5, os encontros marcantes tendem a acontecer por meio de romances,
+criatividade, lazer ou convivência com crianças. Pessoas que surgem de repente podem despertar
+paixão, alegria e vontade de criar algo próprio. Esses vínculos costumam trazer brilho e
+intensidade. O desafio é viver esses encontros com entrega, sem confundir encantamento passageiro
+com compromisso nem fugir da responsabilidade afetiva.
+"""
+h6 = """
+Com o Vértice na casa 6, os encontros marcantes tendem a acontecer no trabalho, na rotina ou em
+situações de cuidado. Colegas, clientes ou pessoas que você ajuda, ou que ajudam você, podem
+provocar mudanças importantes de hábitos e de prioridades. Esses vínculos costumam se firmar na
+prática. O desafio é valorizar essas relações sem reduzi-las a obrigações e sem assumir mais
+tarefas do que cabe.
+"""
+h7 = """
+Com o Vértice na casa 7, uma posição comum para ele, os encontros marcantes tendem a se dar nas
+parcerias diretas: relações amorosas, sociedades e pessoas que se colocam frente a frente com
+você. Esses vínculos costumam surgir com uma sensação de reconhecimento imediato e convidam a
+aprender sobre reciprocidade. O desafio é não esperar que o outro complete o que falta, mantendo a
+própria inteireza no encontro.
+"""
+h8 = """
+Com o Vértice na casa 8, os encontros marcantes tendem a ser profundos e transformadores,
+envolvendo intimidade, confiança e recursos compartilhados. Pessoas que chegam de modo inesperado
+podem provocar crises que levam a renovações importantes. Esses vínculos costumam pedir entrega e
+honestidade. O desafio é atravessar a intensidade sem tentar controlar o outro nem fugir quando a
+relação toca pontos sensíveis.
+"""
+h9 = """
+Com o Vértice na casa 9, os encontros marcantes tendem a acontecer em viagens, estudos, contato
+com outras culturas ou busca espiritual. Professores, guias ou pessoas de lugares distantes podem
+ampliar a visão de mundo e trazer novos sentidos para a vida. Esses vínculos convidam a crescer. O
+desafio é não idealizar quem parece trazer respostas, construindo também as próprias convicções.
+"""
+h10 = """
+Com o Vértice na casa 10, os encontros marcantes tendem a envolver carreira, vocação e vida
+pública. Pessoas que surgem de modo inesperado podem abrir portas profissionais, oferecer
+orientação ou inspirar mudanças de rumo. Esses vínculos costumam ter peso nas escolhas de longo
+prazo. O desafio é aproveitar as oportunidades sem deixar que a imagem ou a ambição dominem as
+relações.
+"""
+h11 = """
+Com o Vértice na casa 11, os encontros marcantes tendem a acontecer entre amigos, grupos e redes.
+Pessoas que surgem de modo inesperado podem se tornar aliadas em projetos coletivos ou despertar
+sonhos para o futuro. Esses vínculos valorizam a troca e a liberdade. O desafio é se envolver de
+forma pessoal, sem manter as relações apenas no plano das ideias ou dos interesses comuns.
+"""
+h12 = """
+Com o Vértice na casa 12, os encontros marcantes tendem a acontecer de forma discreta, em
+ambientes reservados, em situações de cuidado ou por caminhos espirituais. Algumas relações podem
+ter um tom de mistério ou de vínculo antigo, difícil de explicar. Esses encontros convidam ao
+autoconhecimento. O desafio é não manter vínculos importantes escondidos nem fazer por eles
+sacrifícios além do razoável.
+"""

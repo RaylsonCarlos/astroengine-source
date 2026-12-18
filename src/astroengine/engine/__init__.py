@@ -11,6 +11,7 @@ from astroengine.engine.bodies import (
     Positions,
     calc_longitude,
     calc_positions,
+    moon_illumination,
 )
 from astroengine.engine.core import (
     EngineError,
@@ -93,6 +94,7 @@ __all__ = [
     "engine_lock",
     "info",
     "julian_day_ut",
+    "moon_illumination",
     "next_crossing",
     "next_horizon_event",
     "next_local_lunar_eclipse",

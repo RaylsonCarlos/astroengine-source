@@ -10,7 +10,7 @@ from functools import cache
 from itertools import combinations, combinations_with_replacement
 from pathlib import Path
 
-from astroengine.domain import ChartPoint, Sign
+from astroengine.domain import ChartPoint, Dignity, LunarPhaseName, SectName, Sign
 
 TEXTS_DIR = Path(__file__).parent / "texts"
 
@@ -49,6 +49,8 @@ HOUSES = tuple(str(h) for h in range(1, 13))
 SIGNS = tuple(s.value for s in Sign)
 FAMILIES = tuple(f.value for f in Family if f is not Family.MINOR)  # the three major families
 H_HOUSES = tuple(f"h{h}" for h in HOUSES)  # ADR-0047 keys: [chiron.h1], [h1.h7]
+DIGNITIES = tuple(d.value for d in Dignity)
+OUTER_DIGNITIES = (Dignity.DOMICILE.value, Dignity.DETRIMENT.value)  # modern rulership only
 
 # File name -> table -> keys. The catalog of every language has exactly these entries.
 SCHEMA: dict[str, dict[str, tuple[str, ...]]] = {
@@ -86,6 +88,14 @@ SCHEMA: dict[str, dict[str, tuple[str, ...]]] = {
     "composite/aspects": {f"{a.value}-{b.value}": FAMILIES for a, b in combinations(PLANETS, 2)},
     "progressions/progressed": {"moon": SIGNS + H_HOUSES, "sun": SIGNS},
     "returns/solar": {"ascendant": SIGNS, "sun": H_HOUSES, "moon": H_HOUSES},
+    # ADR-0053: dignities, sect, Part of Fortune, Vertex, lunar phase, lunations
+    "natal/dignities": {p.value: DIGNITIES for p in PLANETS[:7]}
+    | {p.value: OUTER_DIGNITIES for p in PLANETS[7:]},
+    "natal/sect": {"chart": tuple(s.value for s in SectName)},
+    "natal/fortune": {"fortune": SIGNS + H_HOUSES},
+    "natal/vertex": {"vertex": SIGNS + H_HOUSES},
+    "natal/lunar_phase": {"phase": tuple(p.value for p in LunarPhaseName)},
+    "lunations/in_house": {"new": H_HOUSES, "full": H_HOUSES},
 }
 
 

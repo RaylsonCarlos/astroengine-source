@@ -1,0 +1,56 @@
+# Fase lunar do nascimento, oito fases de 45° (ADR-0053). Textos originais; revisados e aprovados em
+# 2026-12-17. Tratamento por "você", sem palavras flexionadas pelo gênero de quem lê.
+
+[phase]
+new = """
+Na fase de Lua Nova, com a Lua até 45° à frente do Sol, há um impulso instintivo para começar,
+experimentar e seguir em frente sem olhar muito para trás. Quem nasce nessa fase tende a ter uma
+energia de semente: espontânea, subjetiva e cheia de potencial. A força está na iniciativa e na
+capacidade de se renovar; o desafio é desenvolver consciência de como as próprias ações afetam os
+outros.
+"""
+crescent = """
+Na fase de Lua Crescente, com a Lua entre 45° e 90° à frente do Sol, há um impulso de afirmar o
+novo e se libertar de padrões antigos. Quem nasce nessa fase tende a sentir que precisa conquistar
+espaço e vencer resistências para crescer. A força está na determinação e na vontade de construir;
+o desafio é não brigar com o passado o tempo todo, aproveitando também o que ele ensinou.
+"""
+first_quarter = """
+Na fase de Quarto Crescente, com a Lua entre 90° e 135° à frente do Sol, a energia é de ação e de
+crise construtiva. Quem nasce nessa fase tende a gostar de desafios, tomar decisões firmes e
+derrubar o que já não serve para abrir caminho ao novo. A força está na coragem de agir; o desafio
+é não transformar tudo em luta, aprendendo quando insistir e quando esperar.
+"""
+gibbous = """
+Na fase de Lua Gibosa, com a Lua entre 135° e 180° à frente do Sol, a energia é de análise e
+aperfeiçoamento. Quem nasce nessa fase tende a buscar o sentido das coisas, ajustar detalhes e
+querer fazer melhor, muitas vezes com dedicação a um propósito. A força está na capacidade de
+refinar; o desafio é não se perder na autocrítica nem esperar a perfeição para começar.
+"""
+full = """
+Na fase de Lua Cheia, com a Lua entre 180° e 225° do Sol, tudo tende a ganhar visibilidade e
+consciência. Quem nasce nessa fase costuma perceber a vida por meio das relações, buscando
+equilíbrio entre opostos e clareza sobre os próprios objetivos. A força está na capacidade de
+enxergar o todo e de se conectar com os outros; o desafio é lidar com a tensão entre razão e
+emoção sem se dividir.
+"""
+disseminating = """
+Na fase de Lua Disseminadora, com a Lua entre 225° e 270° do Sol, a energia é de compartilhar o
+que foi vivido e aprendido. Quem nasce nessa fase tende a ter vocação para ensinar, comunicar e
+divulgar ideias em que acredita. A força está na capacidade de transmitir sentido; o desafio é
+ouvir tanto quanto falar e não tentar convencer todo mundo de uma única verdade.
+"""
+last_quarter = """
+Na fase de Quarto Minguante, com a Lua entre 270° e 315° do Sol, a energia é de reavaliação e
+mudança de consciência. Quem nasce nessa fase tende a questionar estruturas, rever crenças e
+sentir necessidade de desapego do que já cumpriu o seu papel. A força está na visão crítica e na
+capacidade de reorientar caminhos; o desafio é não romper com tudo de forma brusca, honrando o que
+foi construído.
+"""
+balsamic = """
+Na fase de Lua Balsâmica, com a Lua nos últimos 45° antes de alcançar o Sol, a energia é de
+encerramento, entrega e preparação para um novo ciclo. Quem nasce nessa fase tende a ter intuição
+aguçada, sensibilidade para o futuro e uma relação especial com o silêncio e a introspecção. A
+força está na sabedoria e na capacidade de deixar ir; o desafio é não se afastar do mundo nem
+viver como quem chega ao fim de algo.
+"""

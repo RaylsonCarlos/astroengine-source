@@ -5,7 +5,16 @@ from __future__ import annotations
 from collections.abc import Iterable, Sequence
 from typing import Protocol
 
-from astroengine.domain import AngleResult, Aspect, ChartPoint, HousesResult, ZodiacPosition
+from astroengine.domain import (
+    AngleResult,
+    Aspect,
+    ChartPoint,
+    Factors,
+    HousesResult,
+    LotName,
+    ZodiacPosition,
+)
+from astroengine.drawing.glyphs import Marker
 from astroengine.drawing.wheel import Line, Placed, Wheel
 
 # Fixed pt-BR titles (the SVG never contains text from the request).
@@ -50,6 +59,15 @@ def placed(bodies: Iterable[Body]) -> tuple[Placed, ...]:
     )
 
 
+def markers(factors: Factors) -> tuple[Placed, ...]:
+    """The Part of Fortune and the Vertex of a chart (ADR-0051)."""
+    fortune = next(lot for lot in factors.lots if lot.name is LotName.FORTUNE)
+    return (
+        Placed(Marker.FORTUNE, fortune.position.longitude, house=fortune.house),
+        Placed(Marker.VERTEX, factors.vertex.position.longitude, house=factors.vertex.house),
+    )
+
+
 def _angle(angles: Sequence[AngleResult], point: ChartPoint) -> float:
     return next(a.position.longitude for a in angles if a.point is point)
 
@@ -71,7 +89,7 @@ def _lines(
 
 
 def _longitudes(points: Iterable[Placed], angles: Sequence[AngleResult]) -> dict[ChartPoint, float]:
-    lons = {p.point: p.longitude for p in points}
+    lons = {p.point: p.longitude for p in points if isinstance(p.point, ChartPoint)}
     lons |= {a.point: a.position.longitude for a in angles if a.point in _OUTER_ANGLES}
     return lons
 
@@ -83,8 +101,10 @@ def single(
     houses: HousesResult,
     aspects: Iterable[Aspect],
     draw_aspects: bool,
+    factors: Factors,
 ) -> Wheel:
-    """A chart on its own: natal, composite, Davison or return."""
+    """A chart on its own: natal, composite, Davison or return, with its Part of Fortune and
+    Vertex (ADR-0051)."""
     points = placed(bodies)
     lons = _longitudes(points, angles)
     return Wheel(
@@ -92,7 +112,7 @@ def single(
         cusps=tuple(c.longitude for c in houses.cusps),
         ascendant=_angle(angles, ChartPoint.ASCENDANT),
         mc=_angle(angles, ChartPoint.MC),
-        inner=points,
+        inner=points + markers(factors),
         lines=_lines(aspects, lons, lons, draw_aspects),
     )
 
@@ -107,10 +127,12 @@ def biwheel(
     aspects: Iterable[Aspect],
     first_is_outer: bool,
     draw_aspects: bool,
+    factors: Factors,
 ) -> Wheel:
     """The inner chart with its houses and axes, the other chart's points (and Ascendant and MC,
     when it has them) on the outer ring. ``first_is_outer``: each aspect's first point belongs to
-    the outer chart (transits, progressions) rather than the inner one (synastry)."""
+    the outer chart (transits, progressions) rather than the inner one (synastry). The inner
+    chart's Part of Fortune and Vertex (``factors``) are drawn with its points."""
     inner = placed(inner_bodies)
     outer = placed(outer_bodies) + tuple(
         Placed(a.point, a.position.longitude) for a in outer_angles if a.point in _OUTER_ANGLES
@@ -122,7 +144,7 @@ def biwheel(
         cusps=tuple(c.longitude for c in houses.cusps),
         ascendant=_angle(inner_angles, ChartPoint.ASCENDANT),
         mc=_angle(inner_angles, ChartPoint.MC),
-        inner=inner,
+        inner=inner + markers(factors),
         outer=outer,
         lines=_lines(aspects, first, second, draw_aspects),
     )

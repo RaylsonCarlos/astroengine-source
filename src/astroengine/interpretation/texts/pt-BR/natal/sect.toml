@@ -1,0 +1,18 @@
+# Seita do mapa (ADR-0053): diurno ou noturno. Textos originais; revisados e aprovados em
+# 2026-12-17. Tratamento por "você", sem palavras flexionadas pelo gênero de quem lê.
+
+[chart]
+day = """
+Num mapa diurno, o Sol estava acima do horizonte no momento do nascimento. Na tradição
+astrológica, isso dá destaque ao Sol, a Júpiter e a Saturno, os planetas da seita diurna, e tende
+a favorecer uma orientação para a visibilidade, os objetivos e a construção de um papel no mundo.
+Marte costuma ser o planeta mais difícil de integrar, pedindo atenção ao modo de lidar com
+conflitos e impulsos.
+"""
+night = """
+Num mapa noturno, o Sol estava abaixo do horizonte no momento do nascimento. Na tradição
+astrológica, isso dá destaque à Lua, a Vênus e a Marte, os planetas da seita noturna, e tende a
+favorecer uma orientação para a vida interior, os vínculos e a percepção sutil das situações.
+Saturno costuma ser o planeta mais difícil de integrar, pedindo atenção ao modo de lidar com
+limites, medos e cobranças.
+"""

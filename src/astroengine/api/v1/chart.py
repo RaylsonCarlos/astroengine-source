@@ -17,11 +17,15 @@ from astroengine.api.v1.common import (
     ChartOptions,
     HousesOut,
     LocationInfo,
+    LotOut,
+    LunarPhaseOut,
     OptionsOut,
+    SectOut,
     Subject,
     TimeInfo,
     WarningOut,
     aspect_settings_fields,
+    factors_fields,
     natal,
     options_fields,
     warnings_out,
@@ -47,6 +51,9 @@ class ChartResponse(BaseModel):
     bodies: list[BodyOut]
     angles: Angles
     houses: HousesOut
+    sect: SectOut
+    lots: list[LotOut]
+    lunar_phase: LunarPhaseOut
     aspects: list[AspectOut]
     warnings: list[WarningOut]
 
@@ -119,8 +126,9 @@ def chart(
         time=TimeInfo.of(n.resolved, c.jd_ut),
         location=LocationInfo.of(n.located),
         bodies=[BodyOut.of(b) for b in c.bodies],
-        angles=Angles.of(c.angles),
+        angles=Angles.of(c.angles, c.factors),
         houses=HousesOut.of(c.houses),
+        **factors_fields(c.factors),
         aspects=[AspectOut.of(a) for a in c.aspects],
         warnings=warnings_out((n.resolved,), c.warnings),
     )

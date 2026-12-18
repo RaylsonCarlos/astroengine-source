@@ -1,6 +1,7 @@
 """Interpretation texts selected from a fixed catalog (ADR-0044). Reads domain results only:
 no engine, no FastAPI."""
 
+from astroengine.domain import RULERS, Rulership
 from astroengine.interpretation.catalog import (
     Catalog,
     CatalogError,
@@ -10,16 +11,15 @@ from astroengine.interpretation.catalog import (
     load_catalog,
 )
 from astroengine.interpretation.natal import (
-    RULERS,
     BalanceQuality,
     Owner,
-    Rulership,
     Section,
     SectionKind,
     interpret,
 )
 from astroengine.interpretation.techniques import (
     interpret_composite,
+    interpret_lunations,
     interpret_progressions,
     interpret_solar_return,
     interpret_synastry,
@@ -41,6 +41,7 @@ __all__ = [
     "catalog",
     "interpret",
     "interpret_composite",
+    "interpret_lunations",
     "interpret_progressions",
     "interpret_solar_return",
     "interpret_synastry",

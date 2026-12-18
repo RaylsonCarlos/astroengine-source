@@ -1,0 +1,154 @@
+# Lua nova e Lua cheia em cada casa natal (ADR-0053). Descrevem um ciclo de cerca de quatro semanas
+# ("neste ciclo"), nunca um acontecimento certo. Textos originais; revisados e aprovados em
+# 2026-12-17. Tratamento por "você", sem palavras flexionadas pelo gênero de quem lê.
+
+[new]
+h1 = """
+A Lua nova na sua casa 1 abre um ciclo de cerca de quatro semanas favorável a recomeços pessoais.
+Neste ciclo, vale definir intenções sobre a própria imagem, o cuidado com o corpo e a forma de se
+colocar no mundo, e pequenas iniciativas tendem a ganhar força. O desafio é começar sem pressa
+excessiva, dando tempo para que as mudanças criem raízes.
+"""
+h2 = """
+A Lua nova na sua casa 2 abre um ciclo de cerca de quatro semanas voltado para recursos, valores e
+autoestima. Neste ciclo, vale plantar intenções sobre como você usa os seus talentos, organiza o
+que tem e define o que realmente importa. Novas ideias para gerar valor podem surgir. O desafio é
+agir com calma e critério, sem decisões impulsivas sobre gastos ou posses.
+"""
+h3 = """
+A Lua nova na sua casa 3 abre um ciclo de cerca de quatro semanas propício a conversas, estudos e
+contatos. Neste ciclo, pode ser um bom momento para começar um curso, escrever, retomar diálogos
+ou se aproximar de irmãos, vizinhos e colegas. A curiosidade tende a estar em alta. O desafio é
+não espalhar a atenção em tarefas demais, escolhendo bem as conversas que merecem tempo.
+"""
+h4 = """
+A Lua nova na sua casa 4 abre um ciclo de cerca de quatro semanas dedicado ao lar, à família e à
+vida interior. Neste ciclo, vale plantar intenções sobre a casa, as raízes e o sentimento de
+pertencimento, seja arrumando o espaço, seja cuidando dos vínculos próximos. O desafio é olhar
+para as emoções que surgirem com acolhimento, sem se fechar em casa diante das demandas externas.
+"""
+h5 = """
+A Lua nova na sua casa 5 abre um ciclo de cerca de quatro semanas favorável à criatividade, ao
+prazer e aos afetos. Neste ciclo, pode ser um bom momento para começar um projeto criativo,
+investir em hobbies, viver o romance com mais leveza ou dedicar tempo a crianças. A espontaneidade
+tende a abrir portas. O desafio é equilibrar diversão e responsabilidade.
+"""
+h6 = """
+A Lua nova na sua casa 6 abre um ciclo de cerca de quatro semanas voltado para a rotina, o
+trabalho e os hábitos. Neste ciclo, vale plantar intenções sobre organização, produtividade e
+cuidado com o corpo, ajustando o que não funciona no dia a dia. Pequenas mudanças tendem a render
+bons frutos. O desafio é não querer transformar tudo de uma vez nem acumular tarefas demais.
+"""
+h7 = """
+A Lua nova na sua casa 7 abre um ciclo de cerca de quatro semanas voltado para as parcerias. Neste
+ciclo, pode ser um bom momento para iniciar colaborações, renovar acordos ou dar um novo passo
+numa relação, amorosa ou profissional. A atenção ao outro tende a estar em evidência. O desafio é
+buscar reciprocidade, sem abrir mão das próprias necessidades para agradar.
+"""
+h8 = """
+A Lua nova na sua casa 8 abre um ciclo de cerca de quatro semanas de transformações internas e de
+atenção aos recursos compartilhados. Neste ciclo, vale plantar intenções sobre intimidade,
+confiança e desapego, encerrando o que já não faz sentido. Emoções profundas podem vir à tona. O
+desafio é lidar com elas com honestidade, sem controlar demais nem evitar conversas necessárias.
+"""
+h9 = """
+A Lua nova na sua casa 9 abre um ciclo de cerca de quatro semanas propício a ampliar horizontes.
+Neste ciclo, pode ser um bom momento para começar estudos, planejar viagens, explorar novas
+crenças ou buscar sentido para as próprias escolhas. O entusiasmo tende a crescer. O desafio é
+transformar inspiração em passos concretos, sem prometer mais do que é possível realizar.
+"""
+h10 = """
+A Lua nova na sua casa 10 abre um ciclo de cerca de quatro semanas voltado para a carreira e os
+objetivos de longo prazo. Neste ciclo, vale plantar intenções sobre a vocação, a imagem pública e
+as metas profissionais, dando os primeiros passos de um plano. O desafio é agir com consistência e
+paciência, sem cobrar resultados imediatos nem esquecer a vida pessoal.
+"""
+h11 = """
+A Lua nova na sua casa 11 abre um ciclo de cerca de quatro semanas favorável a amizades, grupos e
+projetos para o futuro. Neste ciclo, pode ser um bom momento para se aproximar de pessoas com
+ideais parecidos, participar de iniciativas coletivas ou redesenhar sonhos. A troca tende a ser
+estimulante. O desafio é manter os próprios desejos em vista, sem se diluir nas expectativas do
+grupo.
+"""
+h12 = """
+A Lua nova na sua casa 12 abre um ciclo de cerca de quatro semanas de recolhimento e preparação.
+Neste ciclo, vale reservar tempo para descanso, reflexão, espiritualidade e encerramento de
+pendências, antes de novos começos. A intuição tende a estar aguçada. O desafio é aproveitar esse
+silêncio fértil sem se afastar demais do convívio nem fugir das responsabilidades práticas.
+"""
+
+[full]
+h1 = """
+A Lua cheia na sua casa 1 ilumina, neste ciclo de cerca de quatro semanas, a relação entre as suas
+necessidades pessoais e as dos outros. Questões sobre identidade, imagem e independência podem
+ganhar visibilidade, trazendo clareza sobre o que precisa mudar. As emoções tendem a ficar à flor
+da pele. O desafio é afirmar quem você é sem desconsiderar as parcerias, buscando equilíbrio entre
+o eu e o nós.
+"""
+h2 = """
+A Lua cheia na sua casa 2 ilumina, neste ciclo de cerca de quatro semanas, temas de recursos,
+valores e segurança. Pode ficar evidente o que funciona ou não na forma de lidar com dinheiro,
+posses e autoestima, e alguma situação tende a chegar a um ponto de decisão. O desafio é agir com
+equilíbrio, sem gastos impulsivos nem apego exagerado ao que já se tem.
+"""
+h3 = """
+A Lua cheia na sua casa 3 ilumina, neste ciclo de cerca de quatro semanas, a comunicação e as
+relações próximas. Conversas importantes podem acontecer, assuntos pendentes tendem a chegar a um
+desfecho e ideias amadurecidas pedem para ser compartilhadas. A mente tende a ficar agitada. O
+desafio é falar com clareza e escutar com paciência, evitando reações precipitadas a palavras
+ditas no calor do momento.
+"""
+h4 = """
+A Lua cheia na sua casa 4 ilumina, neste ciclo de cerca de quatro semanas, o lar, a família e a
+vida emocional. Pode ficar evidente a tensão entre as demandas da carreira e as necessidades de
+casa, pedindo um novo equilíbrio. Sentimentos guardados tendem a vir à tona. O desafio é acolher
+essas emoções com cuidado, sem tomar decisões importantes sobre a família no auge da intensidade.
+"""
+h5 = """
+A Lua cheia na sua casa 5 ilumina, neste ciclo de cerca de quatro semanas, a criatividade, os
+romances e a alegria de viver. Um projeto pessoal pode chegar a um ponto de conclusão ou de
+reconhecimento, e os afetos tendem a se expressar com intensidade. O desafio é equilibrar o desejo
+de brilhar com as responsabilidades coletivas, sem dramatizar o que pede apenas leveza.
+"""
+h6 = """
+A Lua cheia na sua casa 6 ilumina, neste ciclo de cerca de quatro semanas, o trabalho, a rotina e
+os hábitos. Pode ficar claro o que está sobrecarregando o dia a dia ou o que precisa de ajuste
+para trazer mais bem-estar, e tarefas em andamento tendem a se concluir. O desafio é ouvir os
+sinais de cansaço e respeitar o próprio ritmo, sem cobrar perfeição de si ou dos outros.
+"""
+h7 = """
+A Lua cheia na sua casa 7 ilumina, neste ciclo de cerca de quatro semanas, as parcerias e os
+relacionamentos próximos. Questões pendentes com alguém importante podem chegar a um ponto de
+decisão ou de maior clareza, mostrando o que está em equilíbrio e o que não está. O desafio é
+buscar o diálogo honesto, sem perder a própria voz nem jogar toda a responsabilidade no outro.
+"""
+h8 = """
+A Lua cheia na sua casa 8 ilumina, neste ciclo de cerca de quatro semanas, a intimidade, a
+confiança e os recursos compartilhados. Emoções profundas e questões delicadas podem vir à tona,
+abrindo espaço para encerrar etapas e renovar vínculos. O desafio é atravessar essa intensidade
+com honestidade, sem ciúme, controle ou medo de mostrar vulnerabilidade.
+"""
+h9 = """
+A Lua cheia na sua casa 9 ilumina, neste ciclo de cerca de quatro semanas, os estudos, as viagens,
+as crenças e a busca de sentido. Um aprendizado pode se completar, uma viagem pode ganhar forma ou
+uma convicção pode ser posta à prova. O desafio é manter a mente aberta, sem impor verdades nem
+perder de vista as necessidades práticas do dia a dia.
+"""
+h10 = """
+A Lua cheia na sua casa 10 ilumina, neste ciclo de cerca de quatro semanas, a carreira, as metas e
+a imagem pública. Esforços anteriores podem ganhar visibilidade, e a tensão entre ambição e vida
+pessoal tende a ficar evidente. O desafio é reconhecer o que foi alcançado e ajustar o rumo com
+serenidade, sem sacrificar o lar nem as relações por resultados.
+"""
+h11 = """
+A Lua cheia na sua casa 11 ilumina, neste ciclo de cerca de quatro semanas, as amizades, os grupos
+e os planos para o futuro. Um projeto coletivo pode chegar a um ponto alto, e fica mais fácil
+perceber quais vínculos realmente apoiam os seus sonhos. O desafio é equilibrar a vontade de
+pertencer com a necessidade de expressão pessoal, sem se anular no grupo.
+"""
+h12 = """
+A Lua cheia na sua casa 12 ilumina, neste ciclo de cerca de quatro semanas, a vida interior, os
+medos e o que costuma ficar escondido. Sonhos, intuições e sentimentos difíceis podem ganhar
+nitidez, pedindo descanso e reflexão. O desafio é acolher o que surgir com gentileza, buscando
+apoio quando preciso e equilibrando o recolhimento com as obrigações práticas.
+"""

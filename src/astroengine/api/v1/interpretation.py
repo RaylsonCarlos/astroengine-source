@@ -25,6 +25,7 @@ from astroengine.api.v1.common import (
     warnings_out,
 )
 from astroengine.domain import AspectType
+from astroengine.domain.lunations import LunationPhase
 
 __all__ = [
     "INTERPRETATION_EXAMPLES",
@@ -56,17 +57,12 @@ class InterpretationRequest(NatalAspectOptions, ChartOptions, Subject):
     language: interpretation.Language = Field(
         default=interpretation.Language.PT_BR, description="Language of the texts"
     )
-    rulership: interpretation.Rulership = Field(
-        default=interpretation.Rulership.MODERN,
-        description="Sign rulers used for house rulers (ADR-0047)",
-    )
 
 
 class Settings(AspectSettingsOut, OptionsOut):
     """Every option that applied, defaults included."""
 
     language: interpretation.Language
-    rulership: interpretation.Rulership
 
 
 class SectionOut(BaseModel):
@@ -108,7 +104,13 @@ class SectionOut(BaseModel):
         default=None, description="synastry_overlay: whose point falls in the other's `house`"
     )
     time: Instant | None = Field(
-        default=None, description="Transit search: the moment the aspect is exact"
+        default=None, description="Transit search and lunations: the exact moment"
+    )
+    dignity: domain.Dignity | None = Field(default=None, description="dignity (ADR-0053)")
+    sect: domain.SectName | None = Field(default=None, description="sect: day or night")
+    phase: domain.LunarPhaseName | LunationPhase | None = Field(
+        default=None,
+        description="lunar_phase: one of the eight phases; lunation_in_house: new or full",
     )
 
     @classmethod
@@ -136,6 +138,9 @@ class SectionOut(BaseModel):
             motion=s.motion,
             owner=s.owner,
             time=None if s.jd_ut is None else Instant.of(s.jd_ut, zone),
+            dignity=s.dignity,
+            sect=s.sect,
+            phase=s.phase,
         )
 
 
@@ -182,9 +187,10 @@ def interpret(
     response: Response,
     body: Annotated[InterpretationRequest, Body(openapi_examples=INTERPRETATION_EXAMPLES)],
 ) -> InterpretationResponse:
-    """Texts for the chart's factors: element and modality balance, Ascendant and Midheaven
-    signs, each planet's sign and house, the north node, Chiron and Lilith, the twelve house
-    rulers, and aspects by increasing orb (minor aspects only when requested).
+    """Texts for the chart's factors: element and modality balance, sect, lunar phase,
+    Ascendant and Midheaven signs, each planet's sign, house and essential dignities, the north
+    node, Chiron and Lilith, the Part of Fortune and the Vertex, the twelve house rulers, and
+    aspects by increasing orb (minor aspects only when requested).
 
     New section kinds may be added within /v1: clients should skip kinds they do not know.
 
@@ -194,15 +200,12 @@ def interpret(
     response.headers["Cache-Control"] = "no-store"  # birth data (ADR-0022)
     settings = body.chart_settings(body.aspect_config())
     n = natal(request, body, settings)
-    sections = interpretation.interpret(
-        n.chart, interpretation.catalog(body.language), body.rulership
-    )
+    sections = interpretation.interpret(n.chart, interpretation.catalog(body.language))
     return InterpretationResponse(
         settings=Settings(
             **options_fields(settings),
             **aspect_settings_fields(settings.aspects),
             language=body.language,
-            rulership=body.rulership,
         ),
         time=TimeInfo.of(n.resolved, n.chart.jd_ut),
         location=LocationInfo.of(n.located),

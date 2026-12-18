@@ -16,7 +16,12 @@ from astroengine.drawing.glyphs import (
     POINT_NAMES,
     SIGN_GLYPHS,
     SIGN_NAMES,
+    Marker,
+    Point,
 )
+
+# Every drawable point, in legend and <defs> order.
+ALL_POINTS: tuple[Point, ...] = (*ChartPoint, *Marker)
 
 VIEW = 1000.0
 CENTER = VIEW / 2
@@ -33,7 +38,7 @@ class Theme(StrEnum):
 class Placed:
     """A point to draw: its exact longitude, and what the data attributes report."""
 
-    point: ChartPoint
+    point: Point
     longitude: float
     retrograde: bool = False
     house: int | None = None
@@ -314,7 +319,7 @@ def _defs(wheel: Wheel) -> str:
     paths = [f'<path id="ae-{s.value}" d="{SIGN_GLYPHS[s]}"/>' for s in Sign]
     paths += [
         f'<path id="ae-{p.value}" d="{POINT_GLYPHS[p]}"/>'
-        for p in ChartPoint
+        for p in ALL_POINTS
         if p in points and p in POINT_GLYPHS
     ]
     return "<defs>" + "".join(paths) + "</defs>"
@@ -434,7 +439,7 @@ def _legend(c: _Canvas) -> None:
     """Glyph and pt-BR name of every point drawn, once, and of the twelve signs (ADR-0054)."""
     w = c.wheel
     drawn = {p.point for p in w.inner} | {p.point for p in w.outer or ()}
-    points = [p for p in ChartPoint if p in drawn]
+    points = [p for p in ALL_POINTS if p in drawn]
     left, right = VIEW + 30.0, VIEW + 225.0
     c.add('<g class="ae-legend">')
     c.add(f'<line class="ae-legend-rule" x1="{VIEW:g}" y1="40" x2="{VIEW:g}" y2="960"/>')

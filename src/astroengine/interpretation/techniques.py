@@ -1,5 +1,5 @@
-"""Interpretation of transits, synastry, composite, progressions and solar returns: picks the
-catalog texts that match a technique's result (ADR-0048)."""
+"""Interpretation of transits, synastry, composite, progressions, solar returns (ADR-0048) and
+lunations (ADR-0053): picks the catalog texts that match a technique's result."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ from collections.abc import Iterable, Sequence
 from typing import Protocol
 
 from astroengine.domain import AngleResult, Aspect, ChartPoint, ZodiacPosition
+from astroengine.domain import lunations as lun
 from astroengine.domain import progressions as prog
 from astroengine.domain import synastry as syn
 from astroengine.domain import transits as tr
@@ -92,6 +93,29 @@ def interpret_transit_events(
                 natal=e.natal_point,
                 aspect=e.aspect,
                 jd_ut=e.jd_ut,
+            )
+        )
+    return tuple(out)
+
+
+# --- lunations (ADR-0053) ------------------------------------------------------------------
+
+
+def interpret_lunations(events: Sequence[lun.Lunation], catalog: Catalog) -> tuple[Section, ...]:
+    """One text per new or full moon in a natal house, in time order; quarters have no text."""
+    out: list[Section] = []
+    for e in events:
+        if e.natal_house is None or e.phase not in (lun.LunationPhase.NEW, lun.LunationPhase.FULL):
+            continue
+        out.append(
+            Section(
+                SectionKind.LUNATION_IN_HOUSE,
+                v.lunation(e.phase.value, e.position.sign, e.natal_house),
+                catalog.text("lunations/in_house", e.phase.value, f"h{e.natal_house}"),
+                sign=e.position.sign,
+                house=e.natal_house,
+                jd_ut=e.jd_ut,
+                phase=e.phase,
             )
         )
     return tuple(out)

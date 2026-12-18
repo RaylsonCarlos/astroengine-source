@@ -12,6 +12,7 @@ from fastapi import APIRouter, Body, Request, Response
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 from astroengine import domain, engine, geo, interpretation
+from astroengine.api.v1 import lunations as lunations_api
 from astroengine.api.v1 import progressions as progressions_api
 from astroengine.api.v1 import returns as returns_api
 from astroengine.api.v1 import synastry as synastry_api
@@ -23,6 +24,7 @@ from astroengine.api.v1.common import (
     LocationInfo,
     OptionsOut,
     Strict,
+    Subject,
     TimeInfo,
     WarningOut,
     aspect_settings_fields,
@@ -36,6 +38,7 @@ from astroengine.api.v1.common import (
 from astroengine.api.v1.interpretation import SectionOut
 from astroengine.api.v1.synastry import SubjectInfo
 from astroengine.domain import AspectType
+from astroengine.domain import lunations as lun
 from astroengine.domain import progressions as prog
 from astroengine.domain import returns as ret
 from astroengine.domain import synastry as syn
@@ -444,4 +447,81 @@ def returns(
             )
         ),
         warnings=warnings_out((n.resolved, after), (*n.chart.warnings, *chart.warnings)),
+    )
+
+
+# --- lunations (ADR-0053) ------------------------------------------------------------------
+
+_TEXT_PHASES = (lun.LunationPhase.NEW, lun.LunationPhase.FULL)
+
+
+class LunationsInterpretationRequest(lunations_api.LunationsRequest, _Language):
+    """The /v1/lunations request with a birth required and new and full moons only."""
+
+    natal: Subject = Field(description="The birth: each lunation is read in its natal house")
+    phases: list[lun.LunationPhase] | None = Field(
+        default=None, description="new and full (default both); quarters have no text"
+    )
+
+    @field_validator("phases")
+    @classmethod
+    def _text_phases(cls, value: list[lun.LunationPhase] | None) -> list[lun.LunationPhase] | None:
+        other = [p.value for p in value or () if p not in _TEXT_PHASES]
+        if other:
+            raise ValueError(f"only new and full moons have interpretation texts: {other}")
+        return value
+
+
+class LunationsInterpretationSettings(lunations_api.LunationSettings):
+    language: interpretation.Language
+
+
+class LunationsInterpretationResponse(_Interpreted):
+    settings: LunationsInterpretationSettings
+    natal: SubjectInfo
+
+
+_LUNATION_EXAMPLES: dict[str, Any] = {
+    "year": {
+        "summary": "New and full moons of a year in the natal houses",
+        "value": {
+            "natal": {
+                "datetime": "1991-02-27T08:00:00",
+                "location": {"city": "Recife", "country": "BR"},
+            },
+            "start": "2027-01-01T00:00:00",
+            "end": "2028-01-01T00:00:00",
+        },
+    },
+}
+
+
+@router.post(
+    "/lunations",
+    response_model=LunationsInterpretationResponse,
+    response_model_exclude_none=True,
+    summary="Lunation interpretation",
+    responses=_ERRORS,
+)
+def lunations(
+    request: Request,
+    response: Response,
+    body: Annotated[LunationsInterpretationRequest, Body(openapi_examples=_LUNATION_EXAMPLES)],
+) -> LunationsInterpretationResponse:
+    """One text per new or full moon in the period, in time order, for the natal house it falls
+    in; the title names its sign. Each text describes the cycle of about four weeks it opens or
+    lights up, not an event. The bounds of /v1/lunations apply (422 `range-too-large`)."""
+    response.headers["Cache-Control"] = _NO_STORE
+    c = lunations_api.run_lunations(request, body)
+    assert c.natal is not None
+    return LunationsInterpretationResponse(
+        settings=LunationsInterpretationSettings(
+            **lunations_api.lunation_settings(c).model_dump(), language=body.language
+        ),
+        natal=SubjectInfo.of(c.natal),
+        sections=_sections(
+            interpretation.interpret_lunations(c.events, interpretation.catalog(body.language)),
+            c.zone,
+        ),
+        warnings=c.warnings_out(),
     )

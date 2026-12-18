@@ -16,13 +16,17 @@ from astroengine.api.v1.common import (
     ChartOptions,
     HousesOut,
     Location,
+    LotOut,
+    LunarPhaseOut,
     NatalOut,
     OptionsOut,
+    SectOut,
     Subject,
     TightAspectOptions,
     WarningOut,
     aspect_settings_fields,
     check_year,
+    factors_fields,
     locate,
     natal,
     options_fields,
@@ -76,13 +80,20 @@ class ProgressedAspectOut(BaseModel):
     motion: domain.AspectMotion
 
 
+class ProgressedBodyOut(BodyInNatalOut):
+    dignities: list[domain.Dignity] = Field(description="Essential dignities (ADR-0051)")
+
+
 class ProgressedOut(BaseModel):
     julian_day_ut: float | None = Field(description="Progressed moment; null for solar arc")
     years: float = Field(description="Years of life (tropical years) at the date")
     arc: float = Field(description="Solar arc in degrees")
-    bodies: list[BodyInNatalOut]
+    bodies: list[ProgressedBodyOut]
     angles: Angles
     houses: HousesOut
+    sect: SectOut
+    lots: list[LotOut] = Field(description="Houses are natal houses, as for the bodies")
+    lunar_phase: LunarPhaseOut
 
 
 class ProgressionsResponse(BaseModel):
@@ -142,7 +153,7 @@ def progressions(
             years=p.years,
             arc=p.arc,
             bodies=[
-                BodyInNatalOut(
+                ProgressedBodyOut(
                     name=b.point,
                     longitude=b.position.longitude,
                     sign=b.position.sign,
@@ -152,11 +163,13 @@ def progressions(
                     speed_longitude=b.speed_longitude,
                     retrograde=b.retrograde,
                     natal_house=b.house,
+                    dignities=list(b.dignities),
                 )
                 for b in p.bodies
             ],
-            angles=Angles.of(p.angles),
+            angles=Angles.of(p.angles, p.factors),
             houses=HousesOut.of(p.houses),
+            **factors_fields(p.factors),
         ),
         aspects=[
             ProgressedAspectOut(

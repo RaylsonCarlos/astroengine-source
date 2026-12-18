@@ -1,0 +1,164 @@
+# Parte da Fortuna em cada signo e em cada casa (ADR-0053). Textos originais; revisados e aprovados
+# em 2026-12-17. Tratamento por "você", sem palavras flexionadas pelo gênero de quem lê.
+
+[fortune]
+aries = """
+Com a Parte da Fortuna em Áries, o bem-estar tende a vir da iniciativa, do movimento e da coragem
+de começar. As coisas costumam fluir melhor quando você toma a frente, age com espontaneidade e se
+permite competir de forma saudável. A sensação de prosperidade cresce com desafios novos. O
+desafio é não depender da pressa para sentir que a vida anda nem abandonar o que começou assim que
+a novidade passa.
+"""
+taurus = """
+Com a Parte da Fortuna em Touro, o bem-estar tende a vir da estabilidade, do contato com o corpo e
+dos prazeres simples. As coisas costumam fluir melhor quando há tempo para construir aos poucos,
+cuidar dos recursos e desfrutar do que já foi conquistado. A natureza e a beleza nutrem. O desafio
+é não confundir segurança com acúmulo nem resistir a mudanças que trariam mais conforto a longo
+prazo.
+"""
+gemini = """
+Com a Parte da Fortuna em Gêmeos, o bem-estar tende a vir da curiosidade, das conversas e da troca
+de ideias. As coisas costumam fluir melhor quando há variedade, aprendizado e contato com pessoas
+diferentes, e oportunidades podem surgir de uma conversa casual ou de uma mensagem. O desafio é
+não se dispersar em muitas direções ao mesmo tempo, escolhendo onde vale a pena aprofundar.
+"""
+cancer = """
+Com a Parte da Fortuna em Câncer, o bem-estar tende a vir do sentimento de pertencer, do lar e dos
+laços de cuidado. As coisas costumam fluir melhor quando há um porto seguro afetivo e espaço para
+acolher e receber acolhimento. A memória e a família, de origem ou escolhida, podem ser fontes de
+força. O desafio é não se fechar no conhecido por medo de mudanças nem depender do humor alheio
+para ter paz.
+"""
+leo = """
+Com a Parte da Fortuna em Leão, o bem-estar tende a vir da expressão criativa, da alegria e da
+coragem de se mostrar. As coisas costumam fluir melhor quando você faz algo com o coração, brinca,
+cria e compartilha o próprio talento com generosidade. O reconhecimento pode chegar como
+consequência natural desse brilho. O desafio é não depender de aplausos para sentir o próprio
+valor.
+"""
+virgo = """
+Com a Parte da Fortuna em Virgem, o bem-estar tende a vir da utilidade, da organização e do
+cuidado com os detalhes. As coisas costumam fluir melhor quando há uma rotina equilibrada, um
+trabalho bem-feito e a sensação de contribuir de forma concreta. Pequenos aperfeiçoamentos diários
+trazem satisfação. O desafio é não transformar a busca de melhoria em autocrítica constante,
+celebrando também o que já está bom.
+"""
+libra = """
+Com a Parte da Fortuna em Libra, o bem-estar tende a vir das parcerias, da harmonia e da beleza.
+As coisas costumam fluir melhor quando há diálogo, cooperação e um ambiente agradável, e as
+oportunidades muitas vezes chegam por meio de outras pessoas. O senso de justiça é um recurso
+valioso. O desafio é não abrir mão das próprias vontades para evitar conflitos nem depender do
+outro para decidir.
+"""
+scorpio = """
+Com a Parte da Fortuna em Escorpião, o bem-estar tende a vir da profundidade, da intimidade e da
+capacidade de se transformar. As coisas costumam fluir melhor quando há envolvimento verdadeiro,
+confiança e coragem de olhar para o que está escondido. Crises podem revelar recursos inesperados.
+O desafio é não se prender a ressentimentos nem tentar controlar o que precisa seguir o próprio
+curso.
+"""
+sagittarius = """
+Com a Parte da Fortuna em Sagitário, o bem-estar tende a vir da expansão de horizontes, do
+conhecimento e da fé no futuro. As coisas costumam fluir melhor quando há viagens, estudos, ideais
+e espaço para buscar sentido nas experiências. O otimismo abre portas. O desafio é não prometer
+além do possível nem procurar sempre a próxima aventura, valorizando também o que está perto e o
+que já foi alcançado.
+"""
+capricorn = """
+Com a Parte da Fortuna em Capricórnio, o bem-estar tende a vir da construção paciente, da
+responsabilidade e das conquistas sólidas. As coisas costumam fluir melhor quando há metas claras,
+estrutura e compromisso com o longo prazo, e o esforço tende a render frutos duradouros. A
+maturidade é uma aliada. O desafio é não adiar a satisfação indefinidamente nem medir a vida
+apenas por resultados.
+"""
+aquarius = """
+Com a Parte da Fortuna em Aquário, o bem-estar tende a vir da liberdade, da originalidade e da
+participação em grupos e causas. As coisas costumam fluir melhor quando há espaço para pensar
+diferente, experimentar e colaborar com pessoas que compartilham ideais, e as amizades podem
+trazer boas oportunidades. O desafio é não se distanciar das próprias emoções em nome da
+independência nem rejeitar o convencional só por rejeitar.
+"""
+pisces = """
+Com a Parte da Fortuna em Peixes, o bem-estar tende a vir da sensibilidade, da imaginação e da
+conexão com algo maior. As coisas costumam fluir melhor quando há espaço para a arte, a
+espiritualidade, a compaixão e momentos de silêncio, e a intuição costuma indicar bons caminhos. O
+desafio é não fugir das dificuldades práticas nem se diluir nas necessidades dos outros, mantendo
+contornos claros.
+"""
+h1 = """
+Com a Parte da Fortuna na casa 1, o bem-estar tende a depender de ser fiel a quem você é e de ter
+liberdade para agir por conta própria. As coisas costumam fluir melhor quando você investe na
+própria presença, cuida do corpo e assume as rédeas das escolhas. A vitalidade é um recurso
+importante. O desafio é lembrar que a boa sorte também cresce quando é compartilhada com outras
+pessoas.
+"""
+h2 = """
+Com a Parte da Fortuna na casa 2, o bem-estar tende a estar ligado aos recursos, aos talentos e à
+sensação de ter o suficiente. Há facilidade para gerar valor a partir do que você sabe fazer, e a
+estabilidade material tende a trazer tranquilidade. O desafio é não fazer da segurança material a
+única medida de satisfação, lembrando que os valores pessoais também são uma forma de riqueza.
+"""
+h3 = """
+Com a Parte da Fortuna na casa 3, o bem-estar tende a vir da comunicação, do aprendizado e da vida
+no entorno próximo. As coisas costumam fluir melhor com boas conversas, estudos, escrita,
+deslocamentos curtos e laços com irmãos, vizinhos ou colegas. A curiosidade abre oportunidades. O
+desafio é não espalhar a energia em tarefas demais, escolhendo bem onde colocar a atenção.
+"""
+h4 = """
+Com a Parte da Fortuna na casa 4, o bem-estar tende a nascer do lar, da família e das raízes. As
+coisas costumam fluir melhor quando há um espaço próprio acolhedor e laços afetivos firmes, e a
+sensação de pertencimento tende a crescer com o tempo. O desafio é não se refugiar no ambiente
+doméstico a ponto de evitar o mundo lá fora, levando essa segurança interior para outros lugares.
+"""
+h5 = """
+Com a Parte da Fortuna na casa 5, o bem-estar tende a vir da criatividade, do prazer e da alegria
+de viver. As coisas costumam fluir melhor quando há espaço para brincar, criar, namorar, praticar
+hobbies e conviver com crianças ou com a própria criança interior. A espontaneidade é uma aliada.
+O desafio é equilibrar diversão e responsabilidade, sem transformar a busca por prazer em fuga.
+"""
+h6 = """
+Com a Parte da Fortuna na casa 6, o bem-estar tende a vir do trabalho cotidiano, da rotina e do
+cuidado com o corpo. As coisas costumam fluir melhor quando os dias têm ritmo e propósito, e há
+satisfação em ser útil, resolver problemas e aperfeiçoar habilidades. Pequenos hábitos fazem
+grande diferença. O desafio é não acumular tarefas demais nem confundir valor pessoal com
+produtividade.
+"""
+h7 = """
+Com a Parte da Fortuna na casa 7, o bem-estar tende a vir das parcerias, sejam amorosas, de
+amizade ou de trabalho. As coisas costumam fluir melhor quando há alguém com quem dividir projetos
+e decisões, e oportunidades importantes podem chegar por meio do outro. O diálogo é um recurso
+valioso. O desafio é não depositar toda a satisfação na relação, cultivando também a própria
+autonomia.
+"""
+h8 = """
+Com a Parte da Fortuna na casa 8, o bem-estar tende a vir da intimidade, da confiança e da
+capacidade de atravessar transformações. As coisas costumam fluir melhor quando há envolvimento
+profundo, recursos compartilhados bem administrados e coragem de encarar o que é difícil. Os
+recomeços podem ser fonte de força. O desafio é não se apegar ao controle nem temer a
+vulnerabilidade que os vínculos profundos pedem.
+"""
+h9 = """
+Com a Parte da Fortuna na casa 9, o bem-estar tende a vir da busca de sentido, dos estudos, das
+viagens e do contato com outras culturas. As coisas costumam fluir melhor quando há um horizonte a
+perseguir, algo para aprender ou ensinar e uma fé que dê direção. O desafio é não ficar apenas nas
+ideias e nos planos distantes, trazendo a sabedoria para as escolhas do dia a dia.
+"""
+h10 = """
+Com a Parte da Fortuna na casa 10, o bem-estar tende a estar ligado à carreira, à vocação e ao
+papel que você ocupa no mundo. As coisas costumam fluir melhor quando há objetivos claros e um
+trabalho com o qual você se identifica, e a vida pública pode trazer boas oportunidades. O desafio
+é não medir a própria felicidade apenas pelo sucesso profissional nem pela opinião dos outros.
+"""
+h11 = """
+Com a Parte da Fortuna na casa 11, o bem-estar tende a vir das amizades, dos grupos e dos projetos
+para o futuro. As coisas costumam fluir melhor quando há uma rede de apoio, causas compartilhadas
+e espaço para sonhar com outras pessoas, e boas oportunidades podem chegar por meio de contatos. O
+desafio é não diluir os próprios desejos nas expectativas do grupo.
+"""
+h12 = """
+Com a Parte da Fortuna na casa 12, o bem-estar tende a vir do recolhimento, da vida interior e da
+conexão com algo maior. As coisas costumam fluir melhor quando há momentos de silêncio,
+espiritualidade, criação reservada ou serviço a quem precisa, longe dos holofotes. A intuição é um
+recurso precioso. O desafio é não se afastar demais do convívio nem esconder os próprios talentos
+por receio de exposição.
+"""

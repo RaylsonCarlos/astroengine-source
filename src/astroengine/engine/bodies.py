@@ -171,3 +171,18 @@ def calc_longitude(
         except swe.Error as exc:
             raise BodyUnavailableError(body, str(exc)) from exc
     return values[0] % 360.0, values[3], ephemeris_used(ret_flags)
+
+
+def moon_illumination(jd_ut: float, options: CalcOptions | None = None) -> float:
+    """Illuminated fraction (0-1) of the Moon's disc at ``jd_ut``, from ``swe_pheno_ut``.
+
+    Topocentric when ``options`` asks for it; the zodiac does not change it (ADR-0051).
+    """
+    options = options or CalcOptions()
+    with engine_lock():
+        flags = swe.FLG_SWIEPH | apply(options)
+        try:
+            attr = swe.pheno_ut(jd_ut, swe.MOON, flags)
+        except swe.Error as exc:
+            raise BodyUnavailableError(Body.MOON, str(exc)) from exc
+    return min(1.0, max(0.0, float(attr[1])))

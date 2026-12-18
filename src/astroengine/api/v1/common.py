@@ -248,6 +248,14 @@ class ChartOptions(Strict):
     node: NodeType = NodeType.TRUE
     lilith: LilithType = LilithType.MEAN
     observer: Observer = Observer.GEOCENTRIC
+    rulership: domain.Rulership = Field(
+        default=domain.Rulership.MODERN,
+        description="Sign rulers: dignities and house rulers (ADR-0047, ADR-0051)",
+    )
+    fortune: domain.FortuneFormula = Field(
+        default=domain.FortuneFormula.REVERSED,
+        description="Part of Fortune at night: reversed (Asc + Sun - Moon) or day_formula",
+    )
 
     @model_validator(mode="after")
     def _ayanamsa_needs_sidereal(self) -> Self:
@@ -264,6 +272,8 @@ class ChartOptions(Strict):
             lilith=self.lilith,
             observer=self.observer,
             aspects=aspects or domain.AspectConfig(),
+            rulership=self.rulership,
+            fortune=self.fortune,
         )
 
 
@@ -333,6 +343,8 @@ class OptionsOut(BaseModel):
     node: NodeType
     lilith: LilithType
     observer: Observer
+    rulership: domain.Rulership
+    fortune: domain.FortuneFormula
 
 
 def options_fields(s: domain.ChartSettings) -> dict[str, Any]:
@@ -344,6 +356,8 @@ def options_fields(s: domain.ChartSettings) -> dict[str, Any]:
         "node": s.node,
         "lilith": s.lilith,
         "observer": s.observer,
+        "rulership": s.rulership,
+        "fortune": s.fortune,
     }
 
 
@@ -442,6 +456,9 @@ class BodyOut(BaseModel):
     speed_longitude: float = Field(description="Degrees per day; negative when retrograde")
     retrograde: bool
     house: int
+    dignities: list[domain.Dignity] = Field(
+        description="Whole-sign essential dignities, possibly empty (ADR-0051)"
+    )
 
     @classmethod
     def of(cls, b: domain.BodyResult) -> BodyOut:
@@ -453,7 +470,16 @@ class BodyOut(BaseModel):
             speed_longitude=b.speed_longitude,
             retrograde=b.retrograde,
             house=b.house,
+            dignities=list(b.dignities),
         )
+
+
+class PointInHouseOut(ZodiacPoint):
+    house: int
+
+    @classmethod
+    def of_point(cls, p: domain.PointInHouse) -> PointInHouseOut:
+        return cls(**ZodiacPoint.of(p.position).model_dump(), house=p.house)
 
 
 class Angles(BaseModel):
@@ -461,10 +487,53 @@ class Angles(BaseModel):
     mc: ZodiacPoint
     descendant: ZodiacPoint
     ic: ZodiacPoint
+    vertex: PointInHouseOut = Field(
+        description="The anti-vertex is its opposite (ADR-0051); not in aspects"
+    )
 
     @classmethod
-    def of(cls, angles: tuple[domain.AngleResult, ...]) -> Angles:
-        return cls(**{a.point.value: ZodiacPoint.of(a.position) for a in angles})
+    def of(cls, angles: tuple[domain.AngleResult, ...], factors: domain.Factors) -> Angles:
+        return cls(
+            **{a.point.value: ZodiacPoint.of(a.position) for a in angles},
+            vertex=PointInHouseOut.of_point(factors.vertex),
+        )
+
+
+class SectOut(BaseModel):
+    chart: domain.SectName = Field(description="day or night")
+    test: domain.SectTest = Field(
+        description="ecliptic: Sun above the Ascendant-Descendant axis along the ecliptic"
+    )
+
+
+class LotOut(BaseModel):
+    name: domain.LotName
+    position: ZodiacPoint
+    house: int
+
+
+class LunarPhaseOut(BaseModel):
+    name: domain.LunarPhaseName = Field(description="One of eight 45-degree phases")
+    elongation: float = Field(description="Moon minus Sun, degrees [0, 360)")
+    illumination: float | None = Field(
+        description="Illuminated fraction of the disc, 0-1; null for composite and solar arc"
+    )
+
+
+def factors_fields(f: domain.Factors) -> dict[str, Any]:
+    """The ``sect``, ``lots`` and ``lunar_phase`` fields of every chart-like response (ADR-0051)."""
+    return {
+        "sect": SectOut(chart=f.sect.chart, test=f.sect.test),
+        "lots": [
+            LotOut(name=lot.name, position=ZodiacPoint.of(lot.position), house=lot.house)
+            for lot in f.lots
+        ],
+        "lunar_phase": LunarPhaseOut(
+            name=f.lunar_phase.name,
+            elongation=f.lunar_phase.elongation,
+            illumination=f.lunar_phase.illumination,
+        ),
+    }
 
 
 class Cusp(BaseModel):
@@ -576,6 +645,9 @@ class NatalOut(BaseModel):
     bodies: list[BodyOut]
     angles: Angles
     houses: HousesOut
+    sect: SectOut
+    lots: list[LotOut]
+    lunar_phase: LunarPhaseOut
 
     @classmethod
     def of(cls, chart: domain.Chart, resolved: geo.ResolvedTime, located: Located) -> NatalOut:
@@ -583,8 +655,9 @@ class NatalOut(BaseModel):
             time=TimeInfo.of(resolved, chart.jd_ut),
             location=LocationInfo.of(located),
             bodies=[BodyOut.of(b) for b in chart.bodies],
-            angles=Angles.of(chart.angles),
+            angles=Angles.of(chart.angles, chart.factors),
             houses=HousesOut.of(chart.houses),
+            **factors_fields(chart.factors),
         )
 
 

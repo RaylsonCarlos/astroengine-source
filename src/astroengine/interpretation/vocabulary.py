@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from astroengine.domain import AspectType, ChartPoint, Sign
+from astroengine.domain import AspectType, ChartPoint, Dignity, LunarPhaseName, SectName, Sign
 
 POINT_NAMES: dict[ChartPoint, str] = {
     ChartPoint.SUN: "Sol",
@@ -56,6 +56,25 @@ ASPECT_NAMES: dict[AspectType, str] = {
     AspectType.QUINTILE: "quintil",
     AspectType.BIQUINTILE: "biquintil",
 }
+DIGNITY_NAMES: dict[Dignity, str] = {
+    Dignity.DOMICILE: "domicílio",
+    Dignity.EXALTATION: "exaltação",
+    Dignity.DETRIMENT: "exílio",
+    Dignity.FALL: "queda",
+}
+LUNAR_PHASE_NAMES: dict[LunarPhaseName, str] = {
+    LunarPhaseName.NEW: "Lua Nova",
+    LunarPhaseName.CRESCENT: "Lua Crescente",
+    LunarPhaseName.FIRST_QUARTER: "Quarto Crescente",
+    LunarPhaseName.GIBBOUS: "Lua Gibosa",
+    LunarPhaseName.FULL: "Lua Cheia",
+    LunarPhaseName.DISSEMINATING: "Lua Disseminadora",
+    LunarPhaseName.LAST_QUARTER: "Quarto Minguante",
+    LunarPhaseName.BALSAMIC: "Lua Balsâmica",
+}
+LUNATION_NAMES = {"new": "Lua nova", "full": "Lua cheia"}
+FORTUNE = "Parte da Fortuna"
+VERTEX = "Vértice"
 ELEMENT_NAMES = {"fire": "Fogo", "earth": "Terra", "air": "Ar", "water": "Água"}
 MODALITY_NAMES = {"cardinal": "Cardinal", "fixed": "Fixa", "mutable": "Mutável"}
 
@@ -85,6 +104,32 @@ def aspect(first: ChartPoint, kind: AspectType, second: ChartPoint) -> str:
 
 def house_ruler(ruler: ChartPoint, house: int, ruler_house: int) -> str:
     return f"{POINT_NAMES[ruler]}, regente da casa {house}, na casa {ruler_house}"
+
+
+def dignity(point: ChartPoint, kind: Dignity) -> str:
+    return f"{POINT_NAMES[point]} em {DIGNITY_NAMES[kind]}"
+
+
+def sect(chart: SectName) -> str:
+    return "Mapa diurno" if chart is SectName.DAY else "Mapa noturno"
+
+
+def lunar_phase(name: LunarPhaseName) -> str:
+    return f"Nascimento na fase de {LUNAR_PHASE_NAMES[name]}"
+
+
+def lot_in_sign(lot: str, sign: Sign) -> str:
+    """``lot``: ``FORTUNE`` or ``VERTEX`` (named, not a ChartPoint)."""
+    return f"{lot} em {SIGN_NAMES[sign]}"
+
+
+def lot_in_house(lot: str, house: int) -> str:
+    return f"{lot} na casa {house}"
+
+
+def lunation(phase: str, sign: Sign, house: int) -> str:
+    """``phase``: ``new`` or ``full`` (ADR-0053)."""
+    return f"{LUNATION_NAMES[phase]} em {SIGN_NAMES[sign]} na casa {house}"
 
 
 def element_emphasis(element: str) -> str:

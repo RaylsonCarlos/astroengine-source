@@ -19,13 +19,17 @@ from astroengine.api.v1.common import (
     HousesOut,
     Location,
     LocationInfo,
+    LotOut,
+    LunarPhaseOut,
     NatalOut,
     OptionsOut,
+    SectOut,
     Subject,
     TimeInfo,
     WarningOut,
     aspect_settings_fields,
     check_year,
+    factors_fields,
     locate,
     natal,
     options_fields,
@@ -65,6 +69,9 @@ class ReturnChartOut(BaseModel):
     bodies: list[BodyOut]
     angles: Angles
     houses: HousesOut
+    sect: SectOut
+    lots: list[LotOut]
+    lunar_phase: LunarPhaseOut
     aspects: list[AspectOut]
 
 
@@ -120,8 +127,9 @@ def returns(
                 time=time_info_at(jd, located.zone),
                 location=LocationInfo.of(located),
                 bodies=[BodyOut.of(b) for b in chart.bodies],
-                angles=Angles.of(chart.angles),
+                angles=Angles.of(chart.angles, chart.factors),
                 houses=HousesOut.of(chart.houses),
+                **factors_fields(chart.factors),
                 aspects=[AspectOut.of(a) for a in chart.aspects],
             )
         },

@@ -201,7 +201,7 @@ class _Sampler:
         return lon, speed
 
 
-def _solve(
+def solve_root(
     f: Callable[[float], tuple[float, float]],
     ta: float,
     tb: float,
@@ -329,7 +329,7 @@ def _search_body(
                 entered = index if arc > 0 else (index - 1) % 12
                 add(EventKind.INGRESS, t, sign=_SIGNS[entered])
         if EventKind.STATION in kinds and (a.speed > 0.0 >= b.speed or a.speed < 0.0 <= b.speed):
-            t = _solve(lambda t: _speed_slope(at, t), a.t, b.t, a.speed, b.speed)
+            t = solve_root(lambda t: _speed_slope(at, t), a.t, b.t, a.speed, b.speed)
             add(
                 EventKind.STATION,
                 t,
@@ -354,7 +354,7 @@ def _solve_longitude(
         lon, speed = at(t)
         return signed_delta(lon, x), speed
 
-    return _solve(f, a.t, b.t, signed_delta(a.lon, x), signed_delta(b.lon, x))
+    return solve_root(f, a.t, b.t, signed_delta(a.lon, x), signed_delta(b.lon, x))
 
 
 def _speed_slope(at: Callable[[float], tuple[float, float]], t: float) -> tuple[float, float]:

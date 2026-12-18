@@ -12,7 +12,16 @@ from enum import StrEnum
 
 from astroengine import engine
 from astroengine.domain.aspects import Aspect, AspectConfig, AspectPoint, find_aspects
-from astroengine.domain.zodiac import ZodiacPosition, house_of, normalize, zodiac_position
+from astroengine.domain.factors import (
+    RULER_NAMES,
+    Dignity,
+    Factors,
+    FortuneFormula,
+    Rulership,
+    calc_factors,
+    dignities,
+)
+from astroengine.domain.zodiac import Sign, ZodiacPosition, house_of, normalize, zodiac_position
 from astroengine.engine import Ayanamsa, Body, GeoPoint, HouseSystem, Zodiac
 
 
@@ -56,6 +65,11 @@ class ChartPoint(StrEnum):
 
 LUMINARIES = frozenset({ChartPoint.SUN, ChartPoint.MOON})
 
+RULERS: dict[Rulership, dict[Sign, ChartPoint]] = {
+    scheme: {sign: ChartPoint(name) for sign, name in rulers.items()}
+    for scheme, rulers in RULER_NAMES.items()
+}
+
 _PLANETS: tuple[tuple[ChartPoint, Body], ...] = (
     (ChartPoint.SUN, Body.SUN),
     (ChartPoint.MOON, Body.MOON),
@@ -86,6 +100,8 @@ class ChartSettings:
     lilith: LilithType = LilithType.MEAN
     observer: Observer = Observer.GEOCENTRIC
     aspects: AspectConfig = field(default_factory=AspectConfig)
+    rulership: Rulership = Rulership.MODERN  # ADR-0047, ADR-0051
+    fortune: FortuneFormula = FortuneFormula.REVERSED  # ADR-0051
 
 
 @dataclass(frozen=True, slots=True)
@@ -97,6 +113,7 @@ class BodyResult:
     speed_longitude: float
     retrograde: bool
     house: int
+    dignities: tuple[Dignity, ...] = ()  # ADR-0051; set by ``dignified``
 
 
 @dataclass(frozen=True, slots=True)
@@ -129,6 +146,33 @@ class Chart:
     houses: HousesResult
     aspects: tuple[Aspect, ...]
     warnings: tuple[ChartWarning, ...]
+    factors: Factors  # sect, lots, Vertex, lunar phase (ADR-0051)
+
+
+def dignified(bodies: tuple[BodyResult, ...], rulership: Rulership) -> tuple[BodyResult, ...]:
+    """``bodies`` with their essential dignities (ADR-0051)."""
+    return tuple(
+        replace(b, dignities=dignities(b.point.value, b.position.sign, rulership)) for b in bodies
+    )
+
+
+def chart_factors(
+    bodies: tuple[BodyResult, ...],
+    ascendant: float,
+    vertex: float,
+    cusps: tuple[float, ...],
+    settings: ChartSettings,
+    illumination: float | None,
+) -> Factors:
+    """ADR-0051 factors of a chart whose points are ``bodies`` and ``ascendant``."""
+    return calc_factors(
+        {b.point.value: b.position.longitude for b in bodies},
+        ascendant,
+        vertex,
+        cusps,
+        settings.fortune,
+        illumination,
+    )
 
 
 def calc_chart(moment: datetime, place: GeoPoint, settings: ChartSettings | None = None) -> Chart:
@@ -208,10 +252,12 @@ def calc_chart_jd(jd_ut: float, place: GeoPoint, settings: ChartSettings | None 
         AngleResult(ChartPoint.DESCENDANT, zodiac_position(asc + 180.0), houses.ascendant_speed),
         AngleResult(ChartPoint.IC, zodiac_position(mc + 180.0), houses.mc_speed),
     )
+    rated = dignified(tuple(bodies), settings.rulership)
+    illumination = engine.moon_illumination(jd_ut, options)
     chart = Chart(
         jd_ut=jd_ut,
         settings=settings,
-        bodies=tuple(bodies),
+        bodies=rated,
         angles=angles,
         houses=HousesResult(
             requested_system=houses.requested_system,
@@ -221,6 +267,7 @@ def calc_chart_jd(jd_ut: float, place: GeoPoint, settings: ChartSettings | None 
         ),
         aspects=(),
         warnings=(*body_warnings, *(ChartWarning(w.code, w.message) for w in houses.warnings)),
+        factors=chart_factors(rated, asc, houses.vertex, cusps, settings, illumination),
     )
     return replace(chart, aspects=find_aspects(aspect_points(chart), settings.aspects))
 

@@ -20,6 +20,7 @@ from astroengine.domain.chart import (
     calc_chart_jd,
     calc_options,
 )
+from astroengine.domain.factors import Dignity, Factors, calc_factors, dignities
 from astroengine.domain.zodiac import ZodiacPosition, house_of, midpoint, zodiac_position
 from astroengine.engine import GeoPoint
 
@@ -74,6 +75,7 @@ class CompositeBody:
     point: ChartPoint
     position: ZodiacPosition
     house: int
+    dignities: tuple[Dignity, ...] = ()  # ADR-0051
 
 
 @dataclass(frozen=True, slots=True)
@@ -83,6 +85,7 @@ class Composite:
     houses: HousesResult
     aspects: tuple[Aspect, ...]  # motion is meaningless (ADR-0038)
     warnings: tuple[ChartWarning, ...]
+    factors: Factors  # no illumination: not a real sky (ADR-0055)
 
 
 def geo_midpoint(a: GeoPoint, b: GeoPoint, method: DavisonLocation) -> GeoPoint:
@@ -146,7 +149,7 @@ def calc_composite(
             engine.armc_of_mc(mc, jd, options), place.latitude, jd, settings.house_system, options
         )
         cusps = derived.cusps
-        asc, mc = derived.ascendant, derived.mc
+        asc, mc, vertex = derived.ascendant, derived.mc, derived.vertex
         houses = HousesResult(
             requested_system=derived.requested_system,
             system=derived.system,
@@ -160,6 +163,9 @@ def calc_composite(
             for a, b in zip(first.houses.cusps, second.houses.cusps, strict=True)
         )
         asc = midpoint(first_ang[ChartPoint.ASCENDANT], second_ang[ChartPoint.ASCENDANT])
+        vertex = midpoint(
+            first.factors.vertex.position.longitude, second.factors.vertex.position.longitude
+        )
         houses = HousesResult(
             requested_system=settings.house_system,
             system=first.houses.system
@@ -173,7 +179,9 @@ def calc_composite(
         if b.point is ChartPoint.SOUTH_NODE or b.point not in second_lon:
             continue
         lon = midpoint(first_lon[b.point], second_lon[b.point])
-        bodies.append(CompositeBody(b.point, zodiac_position(lon), house_of(lon, cusps)))
+        pos = zodiac_position(lon)
+        rating = dignities(b.point.value, pos.sign, settings.rulership)
+        bodies.append(CompositeBody(b.point, pos, house_of(lon, cusps), rating))
         if b.point is ChartPoint.NORTH_NODE:
             south = lon + 180.0
             bodies.append(
@@ -197,4 +205,12 @@ def calc_composite(
         houses=houses,
         aspects=find_aspects(aspect_input, settings.aspects),
         warnings=warnings,
+        factors=calc_factors(
+            {b.point.value: b.position.longitude for b in bodies},
+            asc,
+            vertex,
+            cusps,
+            settings.fortune,
+            None,
+        ),
     )

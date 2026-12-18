@@ -18,7 +18,10 @@ from astroengine.domain.chart import (
     aspect_points,
     calc_options,
     calc_points,
+    chart_factors,
+    dignified,
 )
+from astroengine.domain.factors import Factors
 from astroengine.domain.zodiac import house_of, normalize, zodiac_position
 from astroengine.engine import Body, GeoPoint
 
@@ -53,6 +56,7 @@ class Progression:
     houses: HousesResult
     aspects: tuple[Aspect, ...]  # first = progressed point, second = natal point
     warnings: tuple[ChartWarning, ...]
+    factors: Factors  # lots and Vertex in natal houses, like the bodies (ADR-0055)
 
 
 def progressed_jd(method: ProgressionMethod, natal_jd: float, target_jd: float) -> float:
@@ -123,6 +127,15 @@ def calc_progressions(
         armc=houses.armc,
     )
     warnings += tuple(ChartWarning(w.code, w.message) for w in houses.warnings)
+    rated = dignified(tuple(bodies), settings.rulership)
+    factors = chart_factors(
+        rated,
+        houses.ascendant,
+        houses.vertex,
+        natal_cusps,
+        settings,
+        engine.moon_illumination(jd_p, options),
+    )
     return _result(
         natal,
         method,
@@ -130,11 +143,12 @@ def calc_progressions(
         jd_p,
         years,
         arc,
-        bodies,
+        rated,
         angles,
         chart_houses,
         warnings,
         config,
+        factors,
     )
 
 
@@ -151,19 +165,31 @@ def _directed(
     config: AspectConfig,
 ) -> Progression:
     """Solar arc directions: every natal point advanced by ``arc`` (ADR-0036)."""
-    bodies = tuple(
-        BodyResult(
-            point=b.point,
-            position=zodiac_position(b.position.longitude + arc),
-            latitude=b.latitude,
-            distance_au=b.distance_au,
-            speed_longitude=sun_speed,  # every directed point moves at the solar arc rate
-            retrograde=False,
-            house=house_of(b.position.longitude + arc, natal_cusps),
-        )
-        for b in natal.bodies
+    bodies = dignified(
+        tuple(
+            BodyResult(
+                point=b.point,
+                position=zodiac_position(b.position.longitude + arc),
+                latitude=b.latitude,
+                distance_au=b.distance_au,
+                speed_longitude=sun_speed,  # every directed point moves at the solar arc rate
+                retrograde=False,
+                house=house_of(b.position.longitude + arc, natal_cusps),
+            )
+            for b in natal.bodies
+        ),
+        natal.settings.rulership,
     )
     asc = next(a for a in natal.angles if a.point is ChartPoint.ASCENDANT).position.longitude
+    # Directed points form no sky of their own: no illumination (ADR-0055).
+    factors = chart_factors(
+        bodies,
+        asc + arc,
+        natal.factors.vertex.position.longitude + arc,
+        natal_cusps,
+        natal.settings,
+        None,
+    )
     angles = _angles(asc + arc, natal_mc(natal) + arc, sun_speed, sun_speed)
     houses = HousesResult(
         requested_system=natal.houses.requested_system,
@@ -178,11 +204,12 @@ def _directed(
         None,
         years,
         arc,
-        list(bodies),
+        bodies,
         angles,
         houses,
         (),
         config,
+        factors,
     )
 
 
@@ -220,20 +247,22 @@ def _result(
     jd_p: float | None,
     years: float,
     arc: float,
-    bodies: list[BodyResult],
+    bodies: tuple[BodyResult, ...],
     angles: tuple[AngleResult, ...],
     houses: HousesResult,
     warnings: tuple[ChartWarning, ...],
     config: AspectConfig,
+    factors: Factors,
 ) -> Progression:
     progressed = Chart(
         jd_ut=jd_p if jd_p is not None else natal.jd_ut,
         settings=natal.settings,
-        bodies=tuple(bodies),
+        bodies=bodies,
         angles=angles,
         houses=houses,
         aspects=(),
         warnings=warnings,
+        factors=factors,
     )
     aspects = find_cross_aspects(
         aspect_points(progressed), aspect_points(natal, fixed=True), config
@@ -244,9 +273,10 @@ def _result(
         progressed_jd=jd_p,
         years=years,
         arc=arc,
-        bodies=tuple(bodies),
+        bodies=bodies,
         angles=angles,
         houses=houses,
         aspects=aspects,
         warnings=warnings,
+        factors=factors,
     )

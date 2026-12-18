@@ -113,7 +113,13 @@ def chart(
     n = natal(request, body, settings)
     c = n.chart
     wheel = drawing.single(
-        drawing.TITLES["chart"], c.bodies, c.angles, c.houses, c.aspects, body.draw_aspects
+        drawing.TITLES["chart"],
+        c.bodies,
+        c.angles,
+        c.houses,
+        c.aspects,
+        body.draw_aspects,
+        factors=c.factors,
     )
     return _respond(
         response,
@@ -143,13 +149,25 @@ def composite(
     if c.midpoint is not None:
         m = c.midpoint
         wheel = drawing.single(
-            drawing.TITLES["composite"], m.bodies, m.angles, m.houses, m.aspects, body.draw_aspects
+            drawing.TITLES["composite"],
+            m.bodies,
+            m.angles,
+            m.houses,
+            m.aspects,
+            body.draw_aspects,
+            factors=m.factors,
         )
     else:
         assert c.davison is not None
         d = c.davison[1]
         wheel = drawing.single(
-            drawing.TITLES["davison"], d.bodies, d.angles, d.houses, d.aspects, body.draw_aspects
+            drawing.TITLES["davison"],
+            d.bodies,
+            d.angles,
+            d.houses,
+            d.aspects,
+            body.draw_aspects,
+            factors=d.factors,
         )
     return _respond(response, body, c.settings_out(), wheel, c.warnings())
 
@@ -181,7 +199,9 @@ def returns(
         returns_api.ReturnSettings(
             **options_fields(settings), **aspect_settings_fields(config), body=body.body
         ),
-        drawing.single(title, c.bodies, c.angles, c.houses, c.aspects, body.draw_aspects),
+        drawing.single(
+            title, c.bodies, c.angles, c.houses, c.aspects, body.draw_aspects, factors=c.factors
+        ),
         warnings_out((n.resolved, after), (*n.chart.warnings, *c.warnings)),
     )
 
@@ -219,6 +239,7 @@ def transits(
         result.aspects,
         first_is_outer=True,
         draw_aspects=body.draw_aspects,
+        factors=c.factors,
     )
     return _respond(
         response,
@@ -267,6 +288,7 @@ def progressions(
         p.aspects,
         first_is_outer=True,
         draw_aspects=body.draw_aspects,
+        factors=c.factors,
     )
     return _respond(
         response,
@@ -313,8 +335,9 @@ def synastry(
         result.aspects,
         first_is_outer=False,
         draw_aspects=body.draw_aspects,
+        factors=a.chart.factors,
     )
-    houses = {o.point: o.house for o in result.second_in_first}
+    houses: dict[str, int] = {o.point: o.house for o in result.second_in_first}
     assert wheel.outer is not None
     wheel = dataclasses.replace(
         wheel,
