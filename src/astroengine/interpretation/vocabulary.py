@@ -242,8 +242,13 @@ def antiscion(first: ChartPoint, second: ChartPoint, kind: str) -> str:
     return f"{POINT_NAMES[first]} no {name} {_with_article(second, 'de')}"
 
 
+NO_HYLEG = "Nenhum ponto como hyleg"  # Bonatti (ADR-0088)
+
+
 def hyleg(point: str) -> str:
-    """'Sol como hyleg'; 'Parte da Fortuna como hyleg' (ADR-0075)."""
+    """'Sol como hyleg'; 'Parte da Fortuna como hyleg' (ADR-0075, ADR-0088)."""
+    if point == "syzygy":
+        return "Grau da lua nova pré-natal como hyleg"
     name = FORTUNE if point == "fortune" else POINT_NAMES[ChartPoint(point)]
     return f"{name} como hyleg"
 
@@ -493,3 +498,17 @@ def horary_quesited(house: int, ruler: ChartPoint) -> str:
 def horary_perfection(outcome: str, first: ChartPoint, second: ChartPoint) -> str:
     """'Perfeição entre Marte e Vênus' (ADR-0082)."""
     return f"{HORARY_OUTCOMES[outcome]} entre {POINT_NAMES[first]} e {POINT_NAMES[second]}"
+
+
+def ingress(body: ChartPoint, sign: Sign, ascendant: Sign) -> str:
+    """'Ingresso do Sol em Áries: Ascendente em Leão' (ADR-0085)."""
+    where = f"{_with_article(body, 'de')} em {SIGN_NAMES[sign]}"
+    return f"Ingresso {where}: Ascendente em {SIGN_NAMES[ascendant]}"
+
+
+LINE_NAMES = {"asc": "Ascendente", "dsc": "Descendente", "mc": "Meio do Céu", "ic": "Fundo do Céu"}
+
+
+def astrocartography_line(point: ChartPoint, line: str, km: float) -> str:
+    """'Linha de Vênus no Meio do Céu, a 120 km' (ADR-0086)."""
+    return f"Linha {_with_article(point, 'de')} no {LINE_NAMES[line]}, a {km:.0f} km"

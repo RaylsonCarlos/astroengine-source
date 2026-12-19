@@ -1,0 +1,263 @@
+# Linhas de astrocartografia perto de um lugar (ADR-0086): o planeta num ângulo naquele lugar.
+# Textos originais; descrevem tendências de viver ou passar tempo ali, nunca previsões.
+
+[sun]
+asc = """
+Perto da linha do Sol no Ascendente, a tradição da astrocartografia associa o lugar a mais
+presença, vitalidade e confiança. É um lugar que tende a favorecer iniciativa, reconhecimento
+pessoal e a sensação de estar no centro da própria vida. Muitas pessoas relatam ali mais energia
+e coragem para se mostrar. O cuidado é com o excesso de foco em si e com a exaustão de querer
+brilhar o tempo todo.
+"""
+dsc = """
+Perto da linha do Sol no Descendente, o lugar tende a destacar parcerias, contratos e pessoas
+marcantes que entram na vida. Relações ganham importância e podem trazer apoio, visibilidade ou
+aprendizados por meio do outro. É um lugar propício a sociedades e encontros significativos. O
+desafio é não depender da aprovação alheia nem se apagar diante de parceiros mais fortes.
+"""
+mc = """
+Perto da linha do Sol no Meio do Céu, a tradição associa o lugar a carreira, reputação e
+reconhecimento público. É um dos lugares mais procurados para crescer profissionalmente,
+assumir posições de liderança e ganhar visibilidade. O trabalho tende a ficar no centro da vida
+ali. O cuidado é com a pressão por desempenho e com a confusão entre identidade e cargo.
+"""
+ic = """
+Perto da linha do Sol no Fundo do Céu, o lugar tende a favorecer raízes, lar, família e vida
+interior. É propício para criar uma base, cuidar da casa e se reconectar com a própria história.
+A vitalidade se volta mais para o privado do que para o público. O desafio é não se isolar demais
+nem deixar de lado projetos que pedem exposição.
+"""
+
+[moon]
+asc = """
+Perto da linha da Lua no Ascendente, a tradição associa o lugar a sensibilidade, acolhimento e
+emoções à flor da pele. É um lugar onde as pessoas costumam se sentir em casa e mais receptivas
+aos outros e ao ambiente. A popularidade e o contato com o público tendem a crescer. O cuidado é
+com a oscilação de humor e com a dificuldade de separar os próprios sentimentos dos alheios.
+"""
+dsc = """
+Perto da linha da Lua no Descendente, o lugar tende a trazer relações de cuidado, intimidade e
+dependência emocional. Parcerias podem nascer de afinidade afetiva e de necessidades
+compartilhadas. É propício a vínculos que acolhem. O desafio é equilibrar dar e receber cuidado
+e não buscar no outro a segurança que precisa vir também de dentro.
+"""
+mc = """
+Perto da linha da Lua no Meio do Céu, a tradição associa o lugar a uma vida pública ligada ao
+cuidado, ao público e às emoções coletivas. Carreiras em atendimento, alimentação, saúde,
+educação ou comunicação popular tendem a se destacar. A reputação depende muito da empatia. O
+cuidado é com a instabilidade profissional e com a exposição das emoções.
+"""
+ic = """
+Perto da linha da Lua no Fundo do Céu, o lugar tende a ser sentido como um lar verdadeiro, com
+forte ligação à família, às memórias e às raízes. É um dos lugares mais propícios para se
+estabelecer e criar intimidade. A vida doméstica ganha centralidade. O desafio é não se prender
+ao passado nem evitar mudanças necessárias por apego ao conforto.
+"""
+
+[mercury]
+asc = """
+Perto da linha de Mercúrio no Ascendente, a tradição associa o lugar a curiosidade, comunicação
+e mente ágil. É propício para estudar, escrever, negociar e trocar ideias, com mais facilidade
+para se expressar e fazer contatos. O ritmo tende a ser rápido. O cuidado é com a dispersão, a
+ansiedade e o excesso de compromissos que impedem aprofundar qualquer coisa.
+"""
+dsc = """
+Perto da linha de Mercúrio no Descendente, o lugar tende a trazer parcerias intelectuais,
+contratos e conversas importantes. Relações baseadas em diálogo, comércio ou projetos em comum
+ganham espaço. É propício a acordos e colaborações. O desafio é cuidar da clareza dos combinados
+e evitar relações que fiquem só na superfície das palavras.
+"""
+mc = """
+Perto da linha de Mercúrio no Meio do Céu, a tradição associa o lugar a carreiras ligadas à
+comunicação, ao ensino, ao comércio, à escrita e à tecnologia. A reputação tende a vir das ideias
+e da capacidade de explicar e conectar pessoas. É propício para projetos intelectuais. O cuidado
+é com a sobrecarga de tarefas e com mudanças profissionais frequentes demais.
+"""
+ic = """
+Perto da linha de Mercúrio no Fundo do Céu, o lugar tende a favorecer estudo em casa, trabalho
+remoto, escrita e conversas familiares. A vida doméstica fica mais movimentada, com livros,
+visitas e trocas. É propício para organizar a própria história e as ideias. O desafio é encontrar
+silêncio e descanso num ambiente que tende à agitação.
+"""
+
+[venus]
+asc = """
+Perto da linha de Vênus no Ascendente, a tradição associa o lugar a charme, beleza, prazer e
+facilidade nas relações. É um lugar onde as pessoas costumam se sentir mais atraentes, sociáveis
+e bem recebidas. A vida ganha leveza e estética. O cuidado é com a acomodação, os excessos de
+prazer e a tendência a evitar conflitos necessários.
+"""
+dsc = """
+Perto da linha de Vênus no Descendente, o lugar é tradicionalmente associado ao amor, ao
+casamento e a parcerias harmoniosas. É um dos lugares mais lembrados para encontrar alguém ou
+fortalecer uma relação, e também favorece sociedades e acordos. O desafio é não idealizar o outro
+nem ceder demais para manter a paz.
+"""
+mc = """
+Perto da linha de Vênus no Meio do Céu, a tradição associa o lugar a uma carreira ligada à arte,
+à beleza, à moda, à diplomacia ou às relações públicas. A reputação tende a ser agradável e o
+reconhecimento vem pela gentileza e pelo talento estético. É propício para ganhos pelo trabalho. O
+cuidado é com a superficialidade e com a busca de aprovação.
+"""
+ic = """
+Perto da linha de Vênus no Fundo do Céu, o lugar tende a favorecer um lar bonito, confortável e
+afetuoso, com boa convivência familiar. É propício para decorar, receber pessoas e criar um
+ambiente de paz. A vida privada ganha doçura. O desafio é não se fechar no conforto e manter
+também projetos que pedem esforço fora de casa.
+"""
+
+[mars]
+asc = """
+Perto da linha de Marte no Ascendente, a tradição associa o lugar a energia, coragem, iniciativa
+e competitividade. É propício para esportes, projetos que exigem ação e para enfrentar desafios
+de frente. A vitalidade tende a crescer. O cuidado é com a impaciência, os conflitos, os
+acidentes por pressa e a tendência a reagir com agressividade.
+"""
+dsc = """
+Perto da linha de Marte no Descendente, o lugar tende a trazer relações intensas, apaixonadas ou
+conflituosas, e também adversários declarados. Parcerias podem ser estimulantes e competitivas ao
+mesmo tempo. É propício a associações com quem tem iniciativa. O desafio é lidar com disputas sem
+transformar cada relação num campo de batalha.
+"""
+mc = """
+Perto da linha de Marte no Meio do Céu, a tradição associa o lugar a uma carreira de ação,
+liderança, empreendedorismo, esporte ou áreas técnicas e militares. A ambição tende a crescer, com
+disposição para lutar por resultados. É propício para conquistar espaço. O cuidado é com
+conflitos com autoridades e com o desgaste da competição constante.
+"""
+ic = """
+Perto da linha de Marte no Fundo do Céu, o lugar tende a trazer agitação à vida doméstica:
+reformas, mudanças, discussões familiares ou muita energia dentro de casa. Pode favorecer
+construir e consertar coisas. O desafio é canalizar essa força para projetos concretos e evitar
+tensões e brigas no ambiente familiar.
+"""
+
+[jupiter]
+asc = """
+Perto da linha de Júpiter no Ascendente, a tradição associa o lugar a otimismo, generosidade,
+oportunidades e crescimento pessoal. É um dos lugares mais favoráveis da astrocartografia, com
+sensação de abundância e boa vontade das pessoas. É propício para estudar, viajar e expandir. O
+cuidado é com os exageros, o peso e as promessas grandes demais.
+"""
+dsc = """
+Perto da linha de Júpiter no Descendente, o lugar tende a trazer parceiros generosos, mentores e
+sócios que ampliam horizontes. Relações e contratos tendem a ser proveitosos. É propício para
+casamento, sociedades e acordos jurídicos. O desafio é não esperar que o outro resolva tudo nem
+entrar em compromissos por excesso de confiança.
+"""
+mc = """
+Perto da linha de Júpiter no Meio do Céu, a tradição associa o lugar a sucesso profissional,
+prestígio, expansão da carreira e boa reputação. É propício para ensino, direito, publicações,
+negócios internacionais e cargos de destaque. O reconhecimento tende a vir com facilidade. O
+cuidado é com a acomodação e com assumir responsabilidades demais.
+"""
+ic = """
+Perto da linha de Júpiter no Fundo do Céu, o lugar tende a favorecer um lar espaçoso, família
+acolhedora e sensação de proteção. É propício para comprar imóveis, ter filhos ou criar uma base
+sólida e generosa. A vida privada ganha fartura. O desafio é não exagerar nos gastos com a casa
+nem se acomodar no conforto.
+"""
+
+[saturn]
+asc = """
+Perto da linha de Saturno no Ascendente, a tradição associa o lugar a responsabilidade,
+disciplina e amadurecimento. A vida tende a pedir mais esforço e seriedade, e as conquistas vêm
+devagar, mas costumam durar. É propício para projetos de longo prazo. O cuidado é com o desânimo,
+o cansaço, a solidão e a rigidez com os próprios erros e com os outros.
+"""
+dsc = """
+Perto da linha de Saturno no Descendente, o lugar tende a trazer relações sérias, compromissos
+duradouros e parceiros mais velhos ou exigentes. As parcerias pedem paciência e responsabilidade.
+É propício para contratos estáveis. O desafio é não transformar a relação num dever pesado nem
+aceitar frieza e distância como normais.
+"""
+mc = """
+Perto da linha de Saturno no Meio do Céu, a tradição associa o lugar a uma carreira construída
+com esforço, autoridade e reconhecimento tardio, mas sólido. É propício para assumir
+responsabilidades, cargos de gestão e trabalhos que exigem rigor. O cuidado é com a pressão
+excessiva, os obstáculos burocráticos e o medo de falhar.
+"""
+ic = """
+Perto da linha de Saturno no Fundo do Céu, o lugar tende a trazer questões de família,
+responsabilidades com a casa e um peso ligado às raízes. Pode ser propício para estruturar a vida
+privada e resolver pendências antigas. O desafio é evitar a sensação de frieza, isolamento ou
+dever constante no ambiente doméstico.
+"""
+
+[uranus]
+asc = """
+Perto da linha de Urano no Ascendente, a tradição associa o lugar a independência, mudanças
+súbitas e vontade de romper com o habitual. É propício para reinventar a própria imagem, inovar e
+viver de forma mais livre. A vida tende a ficar imprevisível. O cuidado é com a instabilidade, o
+nervosismo e decisões tomadas só pelo prazer de mudar.
+"""
+dsc = """
+Perto da linha de Urano no Descendente, o lugar tende a trazer relações incomuns, encontros
+repentinos e parceiros que valorizam liberdade. As parcerias podem ser estimulantes e
+instáveis. É propício a vínculos que respeitam a autonomia. O desafio é conciliar a necessidade
+de espaço com o compromisso.
+"""
+mc = """
+Perto da linha de Urano no Meio do Céu, a tradição associa o lugar a uma carreira inovadora,
+ligada à tecnologia, à ciência, a causas coletivas ou a caminhos fora do convencional. Mudanças
+profissionais súbitas são frequentes. É propício para empreender e se destacar pela
+originalidade. O cuidado é com rupturas bruscas e com a falta de continuidade.
+"""
+ic = """
+Perto da linha de Urano no Fundo do Céu, o lugar tende a trazer mudanças na vida doméstica:
+mudanças de casa, arranjos familiares incomuns ou um lar pouco convencional. Pode ser propício
+para se libertar de padrões familiares. O desafio é construir alguma estabilidade em meio a tanta
+novidade.
+"""
+
+[neptune]
+asc = """
+Perto da linha de Netuno no Ascendente, a tradição associa o lugar a sensibilidade, imaginação,
+espiritualidade e inspiração artística. É um lugar que pode parecer encantado ou difuso, com
+limites menos nítidos. É propício para arte e práticas espirituais. O cuidado é com a confusão, o
+cansaço, a idealização e a vulnerabilidade a enganos.
+"""
+dsc = """
+Perto da linha de Netuno no Descendente, o lugar tende a trazer relações românticas, idealizadas
+ou espirituais, e às vezes confusas. Parcerias podem envolver compaixão, sacrifício ou
+inspiração mútua. É propício a vínculos criativos. O desafio é enxergar o outro como ele é e
+cuidar da clareza em contratos e acordos.
+"""
+mc = """
+Perto da linha de Netuno no Meio do Céu, a tradição associa o lugar a carreiras ligadas à arte,
+ao cinema, à música, à saúde, à espiritualidade ou ao cuidado. A reputação pode ter um ar de
+inspiração ou de mistério. É propício para vocações criativas. O cuidado é com a falta de rumo
+profissional e com mal-entendidos públicos.
+"""
+ic = """
+Perto da linha de Netuno no Fundo do Céu, o lugar tende a favorecer um lar como refúgio, perto da
+água, da natureza ou de práticas espirituais. A vida interior se aprofunda. É propício para
+descanso, retiro e criação. O desafio é cuidar dos aspectos práticos da casa e evitar segredos ou
+confusões familiares.
+"""
+
+[pluto]
+asc = """
+Perto da linha de Plutão no Ascendente, a tradição associa o lugar a transformação profunda,
+intensidade e poder pessoal. Viver ali tende a provocar mudanças radicais e o contato com temas
+difíceis. É propício para recomeços e processos de cura. O cuidado é com crises, disputas de
+poder e a tendência a controlar tudo ao redor.
+"""
+dsc = """
+Perto da linha de Plutão no Descendente, o lugar tende a trazer relações intensas e
+transformadoras, com forte atração e questões de poder e controle. Parcerias podem mudar a vida
+por completo. É propício a vínculos profundos. O desafio é evitar relações possessivas e lidar
+com ciúme e manipulação de forma honesta.
+"""
+mc = """
+Perto da linha de Plutão no Meio do Céu, a tradição associa o lugar a ambição, influência e
+transformação da carreira. É propício para cargos de poder, investigação, finanças, psicologia ou
+áreas que lidam com crises. A reputação tende a ser forte e marcante. O cuidado é com conflitos
+com autoridades e com a obsessão pelo sucesso.
+"""
+ic = """
+Perto da linha de Plutão no Fundo do Céu, o lugar tende a trazer transformações nas raízes, na
+família e na vida privada, com temas antigos vindo à tona. Pode ser propício para processos de
+cura familiar e terapia. O desafio é atravessar essas mudanças sem se fechar e sem tentar
+controlar o ambiente doméstico.
+"""

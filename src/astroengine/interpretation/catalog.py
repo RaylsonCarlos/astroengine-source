@@ -99,7 +99,7 @@ SCHEMA: dict[str, dict[str, tuple[str, ...]]] = {
     "composite/aspects": {f"{a.value}-{b.value}": FAMILIES for a, b in combinations(PLANETS, 2)},
     "progressions/progressed": {"moon": SIGNS + H_HOUSES, "sun": SIGNS},
     "natal/hyleg": {  # ADR-0075
-        "hyleg": ("sun", "moon", "ruler", "ascendant", "fortune"),
+        "hyleg": ("sun", "moon", "ruler", "ascendant", "fortune", "syzygy", "none"),  # 0088
         "alcocoden": tuple(p.value for p in PLANETS[:7]),
     },
     "natal/receptions": {  # ADR-0074
@@ -146,6 +146,8 @@ SCHEMA: dict[str, dict[str, tuple[str, ...]]] = {
     "horary/considerations": {"consideration": tuple(c.value for c in Consideration)},
     "horary/houses": {"house": H_HOUSES},
     "horary/perfection": {"outcome": tuple(o.value for o in Outcome)},
+    "ingresses/ascendant": {"ascendant": SIGNS},  # ADR-0085
+    "astrocartography/lines": {p.value: ("asc", "dsc", "mc", "ic") for p in PLANETS},  # 0086
 }
 
 

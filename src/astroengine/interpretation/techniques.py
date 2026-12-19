@@ -10,13 +10,17 @@ from astroengine.domain import (
     AngleResult,
     Aspect,
     AspectType,
+    Chart,
     ChartPoint,
     DeclinationAspect,
     DeclinationType,
+    Rulership,
     ZodiacPosition,
 )
+from astroengine.domain import astrocartography as acg
 from astroengine.domain import directions as pd
 from astroengine.domain import horary as hz
+from astroengine.domain import ingresses as ing
 from astroengine.domain import lunations as lun
 from astroengine.domain import planetary_hours as ph
 from astroengine.domain import profections as prof
@@ -715,3 +719,43 @@ def interpret_horary(h: hz.Horary, catalog: Catalog) -> tuple[Section, ...]:
             )
         )
     return tuple(out)
+
+
+def interpret_ingresses(
+    pairs: Sequence[tuple[ing.Ingress, Chart]], catalog: Catalog
+) -> tuple[Section, ...]:
+    """The Ascendant of each ingress chart, with the lord of the year (ADR-0085)."""
+    out: list[Section] = []
+    for x, chart in pairs:
+        asc = next(a for a in chart.angles if a.point is ChartPoint.ASCENDANT).position.sign
+        out.append(
+            Section(
+                SectionKind.INGRESS,
+                v.ingress(x.body, x.sign, asc),
+                catalog.text("ingresses/ascendant", "ascendant", asc.value),
+                point=x.body,
+                sign=asc,
+                ruler=hz.ruler(asc, Rulership.TRADITIONAL),
+                jd_ut=x.jd_ut,
+            )
+        )
+    return tuple(out)
+
+
+def interpret_astrocartography(
+    near: Sequence[acg.NearLine], catalog: Catalog
+) -> tuple[Section, ...]:
+    """A section per line near the place, nearest first (ADR-0086); the node and Chiron have
+    no texts."""
+    return tuple(
+        Section(
+            SectionKind.ASTROCARTOGRAPHY_LINE,
+            v.astrocartography_line(x.point, x.angle.value, x.distance_km),
+            catalog.text("astrocartography/lines", x.point.value, x.angle.value),
+            point=x.point,
+            line=x.angle.value,
+            distance_km=round(x.distance_km, 1),
+        )
+        for x in near
+        if x.point in PLANETS
+    )

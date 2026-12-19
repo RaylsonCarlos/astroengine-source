@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends
 
 from astroengine.api.auth import require_client
 from astroengine.api.v1 import (
+    astrocartography,
     chart,
     directions,
     drawing,
@@ -12,6 +13,7 @@ from astroengine.api.v1 import (
     ephemeris,
     geo,
     horary,
+    ingresses,
     interpretation,
     interpretation_techniques,
     lunations,
@@ -25,6 +27,7 @@ from astroengine.api.v1 import (
     synastry,
     timelords,
     transits,
+    variants,
     void_of_course,
 )
 
@@ -45,6 +48,9 @@ for module in (
     planetary_hours,
     horary,
     electional,
+    ingresses,
+    astrocartography,
+    variants,
     profections,
     midpoints,
     timelords,

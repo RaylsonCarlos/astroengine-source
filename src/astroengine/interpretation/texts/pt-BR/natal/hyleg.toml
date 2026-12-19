@@ -35,6 +35,19 @@ corpo e nas circunstâncias que tornam a vida mais leve. A energia tende a cresc
 conforto, recursos e um ambiente favorável. O desafio é cuidar dessas condições sem depender só
 delas.
 """
+syzygy = """
+Com o grau da lua nova anterior ao nascimento como hyleg, pelo método de Bonatti, nem os
+luminares, nem o Ascendente, nem a Parte da Fortuna cumpriam as condições, e a função passa ao
+ponto onde o Sol e a Lua se encontraram antes do nascimento. Na leitura antiga, a vitalidade se
+apoia em começos e renovações: a energia tende a voltar quando um novo ciclo é aberto com
+intenção.
+"""
+none = """
+Pelo método de Bonatti, nenhum dos pontos que a tradição examina cumpria as condições para ser o
+doador da vida, e o mapa fica sem hyleg. Nos textos antigos, isso era lido com cautela; hoje
+cabe lê-lo apenas como um mapa em que a vitalidade não se concentra num ponto só, e se apoia
+no equilíbrio do todo: hábitos, descanso e cuidado distribuídos pela vida.
+"""
 
 [alcocoden]
 sun = """

@@ -114,6 +114,8 @@ class SectionKind(StrEnum):
     HORARY_CONSIDERATION = "horary_consideration"  # ADR-0081
     HORARY_QUESITED = "horary_quesited"
     HORARY_PERFECTION = "horary_perfection"  # ADR-0082
+    INGRESS = "ingress"  # ADR-0085
+    ASTROCARTOGRAPHY_LINE = "astrocartography_line"  # ADR-0086
 
 
 class Owner(StrEnum):
@@ -183,6 +185,8 @@ class Section:
     antiscia: AntisciaType | None = None
     consideration: str | None = None  # ADR-0081: horary_consideration code
     outcome: str | None = None  # ADR-0082: horary_perfection outcome
+    line: str | None = None  # ADR-0086: asc, dsc, mc or ic
+    distance_km: float | None = None
 
 
 ELEMENT_OF: dict[Sign, str] = {s: ELEMENTS[i % 4] for i, s in enumerate(Sign)}
@@ -509,7 +513,11 @@ def void_section(void: VoidPeriod, catalog: Catalog, *, natal: bool = False) -> 
 def hyleg_sections(giver: HylegResult, catalog: Catalog) -> list[Section]:
     """The hyleg, then each alcocoden planet (ADR-0075)."""
     h = giver.hyleg
-    point = None if h.point == "fortune" else ChartPoint(h.point)
+    if h is None:  # Bonatti: no candidate qualifies (ADR-0088)
+        return [
+            Section(SectionKind.HYLEG, v.NO_HYLEG, catalog.text("natal/hyleg", "hyleg", "none"))
+        ]
+    point = None if h.point in ("fortune", "syzygy") else ChartPoint(h.point)
     out = [
         Section(
             SectionKind.HYLEG,

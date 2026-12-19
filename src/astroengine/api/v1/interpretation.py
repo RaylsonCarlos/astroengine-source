@@ -222,6 +222,12 @@ class SectionOut(BaseModel):
         description="horary_perfection: perfection, translation, collection, prohibition, "
         "refranation or none (ADR-0082)",
     )
+    line: str | None = Field(
+        default=None, description="astrocartography_line: asc, dsc, mc or ic (ADR-0086)"
+    )
+    distance_km: float | None = Field(
+        default=None, description="astrocartography_line: distance from the place"
+    )
 
     @classmethod
     def of(cls, s: interpretation.Section, zone: str | None = None) -> SectionOut:
@@ -275,6 +281,8 @@ class SectionOut(BaseModel):
             antiscia=s.antiscia,
             consideration=s.consideration,
             outcome=s.outcome,
+            line=s.line,
+            distance_km=s.distance_km,
         )
 
 

@@ -1,0 +1,87 @@
+# Ascendente do mapa de ingresso do Sol num signo cardeal, lido para o lugar (ADR-0085). Textos
+# originais de astrologia mundana: o tom coletivo da estação ou do ano, nunca uma previsão.
+
+[ascendant]
+aries = """
+Com Áries no Ascendente do ingresso, a tradição mundana lê uma estação de iniciativa e pressa
+para o lugar. O clima coletivo tende a favorecer decisões rápidas, disputas abertas e começos
+ousados, com líderes que agem antes de consultar. Marte, regente do período, mostra onde essa
+energia se concentra. O risco é a impaciência: conflitos que crescem por impulso e projetos
+iniciados sem fôlego para continuar.
+"""
+taurus = """
+Com Touro no Ascendente do ingresso, a estação tende a girar em torno de recursos, produção,
+preços e segurança material no lugar. O ritmo coletivo é mais lento e prático, com atenção à
+terra, ao trabalho e ao que dá estabilidade. Vênus, regente do período, mostra onde o conforto e
+o valor se concentram. O desafio é a resistência a mudanças necessárias e o apego ao que já não
+funciona.
+"""
+gemini = """
+Com Gêmeos no Ascendente do ingresso, a tradição mundana destaca comunicação, comércio,
+transportes, imprensa e debates. O período tende a ser movimentado, com muitas notícias,
+negociações e mudanças de opinião no lugar. Mercúrio, regente do período, indica por onde a
+informação circula. O cuidado é com boatos, decisões dispersas e acordos feitos às pressas, que
+pedem confirmação antes de valerem.
+"""
+cancer = """
+Com Câncer no Ascendente do ingresso, a estação volta a atenção do lugar para moradia, família,
+alimentação, tradição e o sentimento de pertencimento. O clima coletivo tende a ser mais
+emocional e protetor, sensível ao custo de vida e ao que afeta o dia a dia das casas. A Lua,
+regente do período, mostra onde as pessoas buscam abrigo. O desafio é não se fechar ao que vem
+de fora.
+"""
+leo = """
+Com Leão no Ascendente do ingresso, a tradição mundana lê um período de visibilidade para quem
+governa, celebra ou cria no lugar. Figuras de liderança, eventos públicos, cultura e
+entretenimento tendem a ganhar destaque. O Sol, regente do período, indica onde o orgulho
+coletivo se concentra. O risco é a vaidade das autoridades e decisões tomadas mais para a
+plateia do que para o bem comum.
+"""
+virgo = """
+Com Virgem no Ascendente do ingresso, a estação tende a destacar saúde pública, serviços,
+trabalho, organização e ajustes práticos no lugar. O clima coletivo favorece revisar processos,
+corrigir falhas e cuidar dos detalhes que sustentam a rotina. Mercúrio, regente do período,
+mostra onde esse esforço se concentra. O desafio é não se perder em críticas e burocracia
+enquanto questões maiores esperam.
+"""
+libra = """
+Com Libra no Ascendente do ingresso, a tradição mundana destaca acordos, alianças, diplomacia,
+justiça e relações com outros grupos ou lugares. O período tende a favorecer negociações e a
+busca de equilíbrio entre interesses. Vênus, regente do período, indica onde a harmonia é
+procurada. O cuidado é com a indecisão coletiva e com acordos de fachada que adiam conflitos em
+vez de resolvê-los.
+"""
+scorpio = """
+Com Escorpião no Ascendente do ingresso, a estação tende a trazer à tona questões ocultas,
+crises, dívidas, recursos compartilhados e jogos de poder no lugar. O clima coletivo é mais
+intenso e desconfiado, propício a investigações e transformações profundas. Marte, regente
+tradicional do período, mostra onde a pressão se concentra. O desafio é atravessar as tensões
+sem alimentar ressentimentos.
+"""
+sagittarius = """
+Com Sagitário no Ascendente do ingresso, a tradição mundana lê um período voltado a ideias,
+crenças, educação, leis, viagens e relações com o exterior. O clima coletivo tende ao otimismo e
+à expansão, com debates sobre valores e rumos. Júpiter, regente do período, indica onde há
+crescimento. O risco é o exagero: promessas grandes demais e certezas que dispensam os fatos.
+"""
+capricorn = """
+Com Capricórnio no Ascendente do ingresso, a estação tende a destacar governo, instituições,
+economia, estruturas e responsabilidades de longo prazo no lugar. O clima coletivo é sério e
+pragmático, com ênfase em disciplina, regras e resultados concretos. Saturno, regente do
+período, mostra onde há peso e exigência. O desafio é evitar rigidez e dureza com quem tem menos
+recursos.
+"""
+aquarius = """
+Com Aquário no Ascendente do ingresso, a tradição mundana destaca coletividades, movimentos
+sociais, ciência, tecnologia e reformas no lugar. O período tende a favorecer ideias novas,
+mobilizações e a revisão de regras antigas. Saturno, regente tradicional do período, mostra onde
+a mudança encontra estrutura ou resistência. O cuidado é com rupturas bruscas e com a distância
+entre os ideais e a vida real.
+"""
+pisces = """
+Com Peixes no Ascendente do ingresso, a estação tende a voltar a atenção do lugar para
+assistência, saúde, espiritualidade, artes e os grupos mais vulneráveis. O clima coletivo é mais
+sensível e difuso, propício à compaixão e à imaginação. Júpiter, regente tradicional do período,
+indica onde a ajuda pode vir. O desafio é a confusão: informações pouco claras e decisões
+adiadas por falta de foco.
+"""

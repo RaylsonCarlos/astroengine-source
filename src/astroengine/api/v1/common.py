@@ -490,12 +490,13 @@ class HylegOptions(Strict):
     """Hyleg and alcocoden (ADR-0075)."""
 
     hyleg_method: hy.HylegMethod = Field(
-        default=hy.HylegMethod.PTOLEMY, description="Only ptolemy for now (Tetrabiblos III.10)"
+        default=hy.HylegMethod.PTOLEMY,
+        description="ptolemy (Tetrabiblos III.10, ADR-0075) or bonatti (ADR-0088)",
     )
 
 
 class HylegOut(BaseModel):
-    point: str = Field(description="sun, moon, ascendant, fortune or a planet")
+    point: str = Field(description="sun, moon, ascendant, fortune, syzygy or a planet")
     step: hy.HylegStep = Field(description="The rule that chose it")
     aphetic_place: int | None = Field(description="1, 7, 9, 10 or 11; null if outside them")
     longitude: float
@@ -514,7 +515,8 @@ class AlcocodenScoreOut(BaseModel):
 
 class AlcocodenOut(BaseModel):
     planets: list[domain.ChartPoint] = Field(
-        description="Most dignity points at the hyleg's degree; several on a tie"
+        description="Most dignity points at the hyleg's degree; several on a tie (ptolemy); "
+        "the best-scoring planet aspecting the hyleg, or none (bonatti)"
     )
     scores: list[AlcocodenScoreOut]
     aspects_hyleg: list[bool] = Field(
@@ -525,7 +527,9 @@ class AlcocodenOut(BaseModel):
 def hyleg_fields(r: hy.HylegResult) -> dict[str, Any]:
     h, a = r.hyleg, r.alcocoden
     return {
-        "hyleg": HylegOut(
+        "hyleg": None
+        if h is None
+        else HylegOut(
             point=h.point,
             step=h.step,
             aphetic_place=h.aphetic_place,

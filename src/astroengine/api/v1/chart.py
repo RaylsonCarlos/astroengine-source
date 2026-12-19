@@ -148,7 +148,10 @@ class ChartResponse(BaseModel):
         description="Points on another point's antiscion or contra-antiscion, by orb; empty "
         "when off (ADR-0074)"
     )
-    hyleg: HylegOut = Field(description="The hyleg, by Ptolemy (ADR-0075); no lifespan")
+    hyleg: HylegOut | None = Field(
+        description="The hyleg (ADR-0075, ADR-0088); no lifespan. Null only when Bonatti's "
+        "method finds none"
+    )
     alcocoden: AlcocodenOut = Field(description="The planet ruling the hyleg (ADR-0075)")
     warnings: list[WarningOut]
 

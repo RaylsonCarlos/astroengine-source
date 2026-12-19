@@ -210,6 +210,77 @@ def calc_declination(
     return values[1], values[4], ephemeris_used(ret_flags)
 
 
+def calc_equatorial(jd_ut: float, body: Body) -> tuple[float, float, EphemerisMode]:
+    """Right ascension and declination (true equator of date, degrees) and the ephemeris used:
+    astrocartography lines (ADR-0086). Geocentric and tropical by definition.
+
+    Raises ``BodyUnavailableError`` when the body cannot be computed.
+    """
+    with engine_lock():
+        flags = swe.FLG_SWIEPH | swe.FLG_EQUATORIAL
+        try:
+            values, ret_flags = swe.calc_ut(jd_ut, body.se_id, flags)
+        except swe.Error as exc:
+            raise BodyUnavailableError(body, str(exc)) from exc
+    return values[0] % 360.0, values[1], ephemeris_used(ret_flags)
+
+
+HELIOCENTRIC: tuple[tuple[str, int], ...] = (
+    ("mercury", swe.MERCURY),
+    ("venus", swe.VENUS),
+    ("earth", swe.EARTH),
+    ("mars", swe.MARS),
+    ("jupiter", swe.JUPITER),
+    ("saturn", swe.SATURN),
+    ("uranus", swe.URANUS),
+    ("neptune", swe.NEPTUNE),
+    ("pluto", swe.PLUTO),
+)
+
+
+@dataclass(frozen=True, slots=True)
+class HelioPosition:
+    """Heliocentric ecliptic position (ADR-0087). Degrees, AU, degrees/day."""
+
+    name: str
+    longitude: float
+    latitude: float
+    distance_au: float
+    speed_longitude: float
+    ephemeris: EphemerisMode
+
+
+def calc_heliocentric(
+    jd_ut: float, options: CalcOptions | None = None
+) -> tuple[HelioPosition, ...]:
+    """Mercury to Pluto and the Earth seen from the Sun; the zodiac and ayanamsa of
+    ``options`` apply, the observer does not."""
+    base = CalcOptions() if options is None else options
+    plain = CalcOptions(zodiac=base.zodiac, ayanamsa=base.ayanamsa)
+    out: list[HelioPosition] = []
+    with engine_lock():
+        flags = swe.FLG_SWIEPH | swe.FLG_SPEED | swe.FLG_HELCTR | apply(plain)
+        for name, se_id in HELIOCENTRIC:
+            values, ret_flags = swe.calc_ut(jd_ut, se_id, flags)
+            out.append(
+                HelioPosition(
+                    name,
+                    values[0] % 360.0,
+                    values[1],
+                    values[2],
+                    values[3],
+                    ephemeris_used(ret_flags),
+                )
+            )
+    return tuple(out)
+
+
+def sidereal_time(jd_ut: float) -> float:
+    """Greenwich apparent sidereal time as an angle in degrees [0, 360) (ADR-0086)."""
+    with engine_lock():
+        return (float(swe.sidtime(jd_ut)) * 15.0) % 360.0
+
+
 def moon_illumination(jd_ut: float, options: CalcOptions | None = None) -> float:
     """Illuminated fraction (0-1) of the Moon's disc at ``jd_ut``, from ``swe_pheno_ut``.
 
