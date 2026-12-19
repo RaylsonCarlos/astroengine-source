@@ -17,11 +17,14 @@ from astroengine.domain import (
 )
 from astroengine.domain import directions as pd
 from astroengine.domain import lunations as lun
+from astroengine.domain import planetary_hours as ph
 from astroengine.domain import profections as prof
+from astroengine.domain import progressed_moon as pm
 from astroengine.domain import progressions as prog
 from astroengine.domain import synastry as syn
 from astroengine.domain import timelords as tl
 from astroengine.domain import transits as tr
+from astroengine.domain.void_of_course import VoidPeriod
 from astroengine.interpretation import vocabulary as v
 from astroengine.interpretation.catalog import ANGLES, PLANETS, SLOW, Catalog, Family
 from astroengine.interpretation.natal import (
@@ -30,6 +33,7 @@ from astroengine.interpretation.natal import (
     Owner,
     Section,
     SectionKind,
+    void_section,
 )
 
 _ORDER = {p: i for i, p in enumerate(PLANETS + ANGLES)}
@@ -190,6 +194,13 @@ def _transit_text(
 
 
 # --- lunations (ADR-0053) ------------------------------------------------------------------
+
+
+def interpret_void_of_course(
+    periods: Sequence[VoidPeriod], catalog: Catalog
+) -> tuple[Section, ...]:
+    """One text per void period, by the sign the Moon is void in, in time order (ADR-0069)."""
+    return tuple(void_section(p, catalog) for p in periods)
 
 
 def interpret_lunations(events: Sequence[lun.Lunation], catalog: Catalog) -> tuple[Section, ...]:
@@ -383,6 +394,49 @@ def interpret_composite(
 # --- progressions and returns --------------------------------------------------------------
 
 
+def interpret_progressed_moon_timeline(
+    events: Sequence[pm.MoonEvent], catalog: Catalog
+) -> tuple[Section, ...]:
+    """Secondary progressed Moon events in time order (ADR-0071): sign and house ingresses
+    reuse the progressed Moon texts; progressed lunar phases have their own."""
+    moon = ChartPoint.MOON
+    out: list[Section] = []
+    for e in events:
+        if e.sign is not None:
+            out.append(
+                Section(
+                    SectionKind.PROGRESSED_IN_SIGN,
+                    v.progressed_in_sign(moon, e.sign),
+                    catalog.text("progressions/progressed", "moon", e.sign.value),
+                    point=moon,
+                    sign=e.sign,
+                    jd_ut=e.jd_ut,
+                )
+            )
+        elif e.house is not None:
+            out.append(
+                Section(
+                    SectionKind.PROGRESSED_IN_HOUSE,
+                    v.progressed_in_house(moon, e.house),
+                    catalog.text("progressions/progressed", "moon", f"h{e.house}"),
+                    point=moon,
+                    house=e.house,
+                    jd_ut=e.jd_ut,
+                )
+            )
+        elif e.phase is not None:
+            out.append(
+                Section(
+                    SectionKind.PROGRESSED_LUNAR_PHASE,
+                    v.progressed_lunar_phase(e.phase),
+                    catalog.text("progressions/lunar_phase", "phase", e.phase.value),
+                    phase=e.phase,
+                    jd_ut=e.jd_ut,
+                )
+            )
+    return tuple(out)
+
+
 def interpret_progressions(result: prog.Progression, catalog: Catalog) -> tuple[Section, ...]:
     """Secondary progressions: progressed Moon in sign and natal house, progressed Sun in sign."""
     bodies = {b.point: b for b in result.bodies}
@@ -440,11 +494,87 @@ def interpret_solar_return(
     return tuple(out)
 
 
+def interpret_planet_return(
+    planet: ChartPoint, bodies: Sequence[_Placed], catalog: Catalog
+) -> tuple[Section, ...]:
+    """The returning planet (Mercury to Uranus) in the return houses (ADR-0070)."""
+    house = next(b.house for b in bodies if b.point is planet)
+    return (
+        Section(
+            SectionKind.RETURN_IN_HOUSE,
+            v.planet_return_in_house(planet, house),
+            catalog.text("returns/planets", planet.value, f"h{house}"),
+            point=planet,
+            house=house,
+        ),
+    )
+
+
+def interpret_half_solar_return(bodies: Sequence[_Placed], catalog: Catalog) -> tuple[Section, ...]:
+    """The Sun in the houses of the solar half return (ADR-0070)."""
+    house = next(b.house for b in bodies if b.point is ChartPoint.SUN)
+    return (
+        Section(
+            SectionKind.RETURN_IN_HOUSE,
+            v.half_return_in_house(house),
+            catalog.text("returns/half_solar", "sun", f"h{house}"),
+            point=ChartPoint.SUN,
+            house=house,
+        ),
+    )
+
+
 # --- profections (ADR-0058) ----------------------------------------------------------------
 
 
-def interpret_profection(p: prof.Profection, catalog: Catalog) -> tuple[Section, ...]:
-    """The activated house of the year, then the lord of the year."""
+def interpret_planetary_hours(
+    day: ph.PlanetaryDay, hour: ph.PlanetaryHour | None, catalog: Catalog
+) -> tuple[Section, ...]:
+    """The day ruler, then the hour in force when one is given (ADR-0077)."""
+    out = [
+        Section(
+            SectionKind.PLANETARY_DAY,
+            v.planetary_day(day.day_ruler),
+            catalog.text("planetary_hours/planet", "planet", day.day_ruler.value),
+            point=day.day_ruler,
+            start_jd=day.sunrise,
+            end_jd=day.next_sunrise,
+        )
+    ]
+    if hour is not None:
+        out.append(
+            Section(
+                SectionKind.PLANETARY_HOUR,
+                v.planetary_hour(hour.number, hour.ruler),
+                catalog.text("planetary_hours/planet", "planet", hour.ruler.value),
+                point=hour.ruler,
+                start_jd=hour.start_jd,
+                end_jd=hour.end_jd,
+            )
+        )
+    return tuple(out)
+
+
+def interpret_profection(
+    p: prof.Profection, catalog: Catalog, month: prof.ProfectedMonth | None = None
+) -> tuple[Section, ...]:
+    """The activated house of the year, then the lord of the year, then the month (ADR-0076)."""
+    months = (
+        ()
+        if month is None
+        else (
+            Section(
+                SectionKind.PROFECTION_MONTH,
+                v.profection_month(month.number, month.house, month.sign, month.lord),
+                catalog.text("profections/month", "house", f"h{month.house}"),
+                point=month.lord,
+                sign=month.sign,
+                house=month.house,
+                start_jd=month.start_jd,
+                end_jd=month.end_jd,
+            ),
+        )
+    )
     return (
         Section(
             SectionKind.PROFECTION_HOUSE,
@@ -461,6 +591,7 @@ def interpret_profection(p: prof.Profection, catalog: Catalog) -> tuple[Section,
             sign=p.lord_body.position.sign,
             house=p.lord_body.house,
         ),
+        *months,
     )
 
 

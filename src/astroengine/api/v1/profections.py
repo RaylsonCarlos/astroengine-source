@@ -47,6 +47,11 @@ class ProfectionsRequest(ChartOptions):
         default=prof.YearStart.SOLAR_RETURN,
         description="When each year of life begins: solar_return or birthday",
     )
+    month_start: prof.MonthStart = Field(
+        default=prof.MonthStart.EQUAL,
+        description="Monthly profections (ADR-0076): equal twelfths of the year of life, or "
+        "solar (the Sun reaching the natal Sun plus 30, 60... degrees)",
+    )
     # Profections are read with the seven traditional rulers (ADR-0058).
     rulership: domain.Rulership = Field(
         default=domain.Rulership.TRADITIONAL,
@@ -61,6 +66,7 @@ class ProfectionsRequest(ChartOptions):
 
 class ProfectionSettings(OptionsOut):
     year_start: prof.YearStart
+    month_start: prof.MonthStart
 
 
 class YearOut(BaseModel):
@@ -78,6 +84,29 @@ class LordOut(BaseModel):
     dignities: list[domain.Dignity]
 
 
+class MonthOut(BaseModel):
+    """The month of the year of life (ADR-0076)."""
+
+    number: int = Field(description="1-12; the first month has the year's sign")
+    start: Instant
+    end: Instant
+    profected_sign: domain.Sign
+    house: int = Field(description="Whole signs from the Ascendant")
+    lord: LordOut = Field(description="Lord of the month: the ruler of its sign")
+
+
+def lord_out(lord: domain.BodyResult) -> LordOut:
+    return LordOut(
+        name=lord.point,
+        longitude=lord.position.longitude,
+        sign=lord.position.sign,
+        degree_in_sign=lord.position.degree_in_sign,
+        house=lord.house,
+        retrograde=lord.retrograde,
+        dignities=list(lord.dignities),
+    )
+
+
 class ProfectionsResponse(BaseModel):
     settings: ProfectionSettings
     natal: NatalOut
@@ -88,6 +117,7 @@ class ProfectionsResponse(BaseModel):
     house: int = Field(description="Activated house, whole signs from the Ascendant")
     lord: LordOut = Field(description="Lord of the year: the ruler of the profected sign")
     natal_points_in_sign: list[domain.ChartPoint]
+    month: MonthOut = Field(description="The month of the year `at` falls in (ADR-0076)")
     warnings: list[WarningOut]
 
 
@@ -139,6 +169,7 @@ class ProfectionCalc:
     at: geo.ResolvedTime
     located: Located
     profection: prof.Profection
+    month: prof.ProfectedMonth
 
 
 def calc(request: Request, body: ProfectionsRequest) -> ProfectionCalc:
@@ -151,8 +182,10 @@ def calc(request: Request, body: ProfectionsRequest) -> ProfectionCalc:
         start_of = prof.solar_return_starts(n.chart, n.located.point)
     else:
         start_of = birthday_starts(n)
-    p = prof.calc_profection(n.chart, engine.julian_day_ut(at.utc), start_of, settings.rulership)
-    return ProfectionCalc(n, at, located, p)
+    at_jd = engine.julian_day_ut(at.utc)
+    p = prof.calc_profection(n.chart, at_jd, start_of, settings.rulership)
+    m = prof.calc_month(n.chart, p, at_jd, body.month_start, settings.rulership, n.located.point)
+    return ProfectionCalc(n, at, located, p, m)
 
 
 @router.post("/profections", response_model=ProfectionsResponse, summary="Annual profections")
@@ -166,25 +199,29 @@ def profections(
     response.headers["Cache-Control"] = "no-store"
     c = calc(request, body)
     n, at, located, p = c.natal, c.at, c.located, c.profection
-    lord = p.lord_body
+    m = c.month
     zone = located.zone
     return ProfectionsResponse(
-        settings=ProfectionSettings(**options_fields(n.chart.settings), year_start=body.year_start),
+        settings=ProfectionSettings(
+            **options_fields(n.chart.settings),
+            year_start=body.year_start,
+            month_start=body.month_start,
+        ),
         natal=n.out(),
         at=Instant.of(engine.julian_day_ut(at.utc), zone),
         age=p.age,
         year=YearOut(start=Instant.of(p.start_jd, zone), end=Instant.of(p.end_jd, zone)),
         profected_sign=p.sign,
         house=p.house,
-        lord=LordOut(
-            name=lord.point,
-            longitude=lord.position.longitude,
-            sign=lord.position.sign,
-            degree_in_sign=lord.position.degree_in_sign,
-            house=lord.house,
-            retrograde=lord.retrograde,
-            dignities=list(lord.dignities),
-        ),
+        lord=lord_out(p.lord_body),
         natal_points_in_sign=list(p.natal_points),
+        month=MonthOut(
+            number=m.number,
+            start=Instant.of(m.start_jd, zone),
+            end=Instant.of(m.end_jd, zone),
+            profected_sign=m.sign,
+            house=m.house,
+            lord=lord_out(m.lord_body),
+        ),
         warnings=warnings_out((n.resolved, at), n.chart.warnings),
     )

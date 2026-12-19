@@ -1,0 +1,50 @@
+# Planeta peregrino: sem domicílio, exaltação, triplicidade, termo ou face (ADR-0072). Textos
+# originais; rascunho aguardando revisão. Descrevem tendências, nunca previsões; tratamento por
+# "você", sem palavras flexionadas pelo gênero de quem lê.
+
+[peregrine]
+sun = """
+Com o Sol peregrino, sem nenhuma dignidade essencial no grau em que está, a identidade não encontra
+no signo um apoio pronto. Na tradição, isso descreve um planeta que precisa buscar recursos fora de
+casa: o senso de propósito tende a se formar aos poucos, por experiências e influências diversas. O
+desafio é não se moldar demais ao ambiente; a força está em construir uma direção própria pelo
+caminho.
+"""
+moon = """
+Com a Lua peregrina, sem nenhuma dignidade essencial no grau em que está, as necessidades emocionais
+não encontram no signo um abrigo pronto. Na tradição, isso descreve um planeta que vagueia em busca
+de apoio: o conforto tende a vir de lugares, pessoas e hábitos variados. O desafio é não depender do
+ambiente para se acalmar; a força está em aprender a criar a própria sensação de casa.
+"""
+mercury = """
+Com Mercúrio peregrino, sem nenhuma dignidade essencial no grau em que está, o pensamento não
+encontra no signo um método pronto. Na tradição, isso descreve um planeta que se adapta a quem o
+cerca: a mente tende a absorver ideias de muitas fontes, nem sempre com um critério claro. O desafio
+é filtrar o que recebe; a força está na flexibilidade e na capacidade de aprender com tudo.
+"""
+venus = """
+Com Vênus peregrina, sem nenhuma dignidade essencial no grau em que está, o afeto e o gosto não
+encontram no signo uma referência pronta. Na tradição, isso descreve um planeta que busca fora o que
+valoriza: os vínculos tendem a se formar por tentativa e descoberta. O desafio é não aceitar
+qualquer laço pela necessidade de agradar; a força está em descobrir, pela experiência, o que de
+fato traz alegria.
+"""
+mars = """
+Com Marte peregrino, sem nenhuma dignidade essencial no grau em que está, a energia de ação não
+encontra no signo um rumo pronto. Na tradição, isso descreve um planeta que age sem uma base firme:
+a iniciativa tende a oscilar entre impulsos e hesitações, conforme as circunstâncias. O desafio é
+dar direção à força que existe; a força está em escolher causas que justifiquem o esforço.
+"""
+jupiter = """
+Com Júpiter peregrino, sem nenhuma dignidade essencial no grau em que está, a confiança e as crenças
+não encontram no signo um sistema pronto. Na tradição, isso descreve um planeta que procura sentido
+em muitos lugares: a visão de mundo tende a ser montada com peças de origens diferentes. O desafio é
+não se dispersar entre promessas; a força está numa fé construída pela própria experiência.
+"""
+saturn = """
+Com Saturno peregrino, sem nenhuma dignidade essencial no grau em que está, a disciplina e o senso
+de limite não encontram no signo uma estrutura pronta. Na tradição, isso descreve um planeta que
+precisa inventar as próprias regras: a responsabilidade tende a ser aprendida na prática, às vezes
+com esforço. O desafio é não oscilar entre rigidez e descuido; a força está numa ordem construída
+com paciência.
+"""

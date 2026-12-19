@@ -1,0 +1,49 @@
+# Almuten do mapa (almuten figuris): o planeta com mais dignidades nos pontos vitais (ADR-0072).
+# Textos originais; rascunho aguardando revisão. Descrevem tendências, nunca previsões; tratamento
+# por "você", sem palavras flexionadas pelo gênero de quem lê.
+
+[almuten]
+sun = """
+Com o Sol como almuten do mapa, o planeta com mais autoridade sobre os pontos vitais do nascimento é
+o que fala de propósito e de identidade. Há uma tendência a organizar a vida em torno de um centro
+claro, buscando sentido, dignidade e a chance de brilhar pelo que você é. A força está na vontade
+que dá direção; o desafio é não depender do reconhecimento alheio para se sentir em seu lugar.
+"""
+moon = """
+Com a Lua como almuten do mapa, o planeta com mais autoridade sobre os pontos vitais do nascimento é
+o que fala de cuidado, memória e necessidades. A vida tende a ser guiada pela sensibilidade e pela
+capacidade de acolher, com o humor e o ambiente pesando nas escolhas. A força está na intuição sobre
+o que as pessoas sentem; o desafio é dar estabilidade às próprias emoções sem se fechar.
+"""
+mercury = """
+Com Mercúrio como almuten do mapa, o planeta com mais autoridade sobre os pontos vitais do
+nascimento é o da mente, da palavra e das trocas. Há uma tendência a viver pelo entendimento:
+aprender, explicar, negociar e conectar ideias e pessoas. A força está na versatilidade e na
+inteligência prática; o desafio é aprofundar em vez de apenas circular e transformar informação em
+escolhas.
+"""
+venus = """
+Com Vênus como almuten do mapa, o planeta com mais autoridade sobre os pontos vitais do nascimento é
+o dos vínculos, do prazer e da harmonia. A vida tende a girar em torno de relações, beleza e da
+busca por acordos que tragam bem-estar. A força está no encanto e na capacidade de aproximar; o
+desafio é não evitar conflitos necessários nem medir o próprio valor pela aprovação de quem se ama.
+"""
+mars = """
+Com Marte como almuten do mapa, o planeta com mais autoridade sobre os pontos vitais do nascimento é
+o da ação, da coragem e do desejo. Há uma tendência a viver pela iniciativa, enfrentando obstáculos
+e defendendo o que importa com energia. A força está na determinação e na capacidade de começar; o
+desafio é canalizar a combatividade para metas claras e não gastá-la em disputas inúteis.
+"""
+jupiter = """
+Com Júpiter como almuten do mapa, o planeta com mais autoridade sobre os pontos vitais do nascimento
+é o da confiança, do sentido e do crescimento. A vida tende a ser orientada por valores, pela busca
+de conhecimento e pela vontade de ampliar horizontes e ajudar. A força está na fé e na generosidade;
+o desafio é manter a medida, sem prometer mais do que cabe nem confundir otimismo com garantia.
+"""
+saturn = """
+Com Saturno como almuten do mapa, o planeta com mais autoridade sobre os pontos vitais do nascimento
+é o do tempo, da estrutura e da responsabilidade. Há uma tendência a construir a vida com paciência,
+levando compromissos a sério e amadurecendo pela experiência. A força está na disciplina e na
+persistência; o desafio é não deixar que o rigor vire medo ou peso e reconhecer as próprias
+conquistas.
+"""

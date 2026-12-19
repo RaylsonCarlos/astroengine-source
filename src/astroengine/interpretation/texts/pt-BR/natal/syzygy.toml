@@ -1,0 +1,151 @@
+# Sizígia pré-natal: a última lua nova ou cheia antes do nascimento (ADR-0078). Textos
+# originais; rascunho aguardando revisão. Tendências, nunca previsões; tratamento por "você", sem
+# palavras flexionadas pelo gênero de quem lê.
+
+[new]
+aries = """
+A lua nova que antecedeu o seu nascimento caiu em Áries. Na tradição, essa sizígia mostra o tom do
+ciclo lunar em que você chegou. Aqui ele fala de começos: a tendência é aprender fazendo, tomar a
+iniciativa e ganhar energia diante de um desafio novo. O ponto de atenção é a pressa, que às vezes
+atropela o que pede mais tempo para amadurecer.
+"""
+taurus = """
+A lua nova que antecedeu o seu nascimento caiu em Touro. Na tradição, essa sizígia mostra o tom do
+ciclo lunar em que você chegou. Aqui ele fala de semear com paciência: a tendência é construir aos
+poucos, valorizar o que é concreto e buscar estabilidade antes de arriscar. O ponto de atenção é o
+apego ao conhecido, que pode adiar mudanças úteis.
+"""
+gemini = """
+A lua nova que antecedeu o seu nascimento caiu em Gêmeos. Na tradição, essa sizígia mostra o tom do
+ciclo lunar em que você chegou. Aqui ele fala de curiosidade: a tendência é começar pelas perguntas,
+pelas conversas e pela troca de ideias, e encontrar caminhos novos ao conectar assuntos diferentes.
+O ponto de atenção é a dispersão, que espalha a energia em direções demais.
+"""
+cancer = """
+A lua nova que antecedeu o seu nascimento caiu em Câncer. Na tradição, essa sizígia mostra o tom do
+ciclo lunar em que você chegou. Aqui ele fala de raízes: a tendência é começar pelo cuidado,
+procurar um lugar de pertencimento e dar valor à memória e à família. O ponto de atenção é a cautela
+excessiva, que às vezes faz você se recolher antes de tentar.
+"""
+leo = """
+A lua nova que antecedeu o seu nascimento caiu em Leão. Na tradição, essa sizígia mostra o tom do
+ciclo lunar em que você chegou. Aqui ele fala de expressão: a tendência é colocar o coração no que
+começa, criar com entusiasmo e buscar um lugar onde o seu talento apareça. O ponto de atenção é
+depender demais do aplauso para seguir adiante.
+"""
+virgo = """
+A lua nova que antecedeu o seu nascimento caiu em Virgem. Na tradição, essa sizígia mostra o tom do
+ciclo lunar em que você chegou. Aqui ele fala de aperfeiçoamento: a tendência é começar pelos
+detalhes, aprender pela prática e encontrar sentido em ser útil. O ponto de atenção é a autocrítica,
+que pode transformar o cuidado com a qualidade em cobrança sem fim.
+"""
+libra = """
+A lua nova que antecedeu o seu nascimento caiu em Libra. Na tradição, essa sizígia mostra o tom do
+ciclo lunar em que você chegou. Aqui ele fala de encontro: a tendência é começar ao lado de alguém,
+buscar harmonia e aprender sobre si nas relações. O ponto de atenção é a indecisão, que aparece
+quando agradar a todos pesa mais do que escolher.
+"""
+scorpio = """
+A lua nova que antecedeu o seu nascimento caiu em Escorpião. Na tradição, essa sizígia mostra o tom
+do ciclo lunar em que você chegou. Aqui ele fala de profundidade: a tendência é se dedicar com
+intensidade ao que começa, investigar o que está escondido e renascer depois das crises. O ponto de
+atenção é a desconfiança, que pode fechar portas antes da hora.
+"""
+sagittarius = """
+A lua nova que antecedeu o seu nascimento caiu em Sagitário. Na tradição, essa sizígia mostra o tom
+do ciclo lunar em que você chegou. Aqui ele fala de horizontes: a tendência é começar por uma ideia
+que inspira, buscar sentido e aprender com viagens, leituras e pessoas diferentes. O ponto de
+atenção é o excesso de otimismo, que às vezes promete mais do que cabe.
+"""
+capricorn = """
+A lua nova que antecedeu o seu nascimento caiu em Capricórnio. Na tradição, essa sizígia mostra o
+tom do ciclo lunar em que você chegou. Aqui ele fala de construção: a tendência é começar com um
+plano, assumir responsabilidades cedo e valorizar resultados que duram. O ponto de atenção é a
+seriedade em excesso, que pode deixar pouco espaço para o descanso e a leveza.
+"""
+aquarius = """
+A lua nova que antecedeu o seu nascimento caiu em Aquário. Na tradição, essa sizígia mostra o tom do
+ciclo lunar em que você chegou. Aqui ele fala de originalidade: a tendência é começar por um caminho
+próprio, pensar no coletivo e propor ideias que fogem do comum. O ponto de atenção é o
+distanciamento, que pode fazer você explicar o que sente em vez de sentir.
+"""
+pisces = """
+A lua nova que antecedeu o seu nascimento caiu em Peixes. Na tradição, essa sizígia mostra o tom do
+ciclo lunar em que você chegou. Aqui ele fala de sensibilidade: a tendência é começar pela intuição,
+pela imaginação e pela compaixão, percebendo o que nem sempre é dito. O ponto de atenção são os
+limites, porque absorver o clima à sua volta pode cansar.
+"""
+
+[full]
+aries = """
+A lua cheia que antecedeu o seu nascimento caiu em Áries. Na tradição, essa sizígia mostra o clima
+do ciclo lunar em que você chegou. A lua cheia é um momento de culminância, e em Áries ela fala de
+afirmação: a tendência é perceber cedo o que você quer e aprender a equilibrar a vontade própria com
+a dos outros. O desafio é agir com firmeza sem transformar cada diferença em disputa.
+"""
+taurus = """
+A lua cheia que antecedeu o seu nascimento caiu em Touro. Na tradição, essa sizígia mostra o clima
+do ciclo lunar em que você chegou. A lua cheia é um momento de culminância, e em Touro ela fala de
+colheita: a tendência é valorizar o que é seu e aprender a equilibrar segurança e desejo de
+transformação. O desafio é cuidar do que foi conquistado sem se prender a isso.
+"""
+gemini = """
+A lua cheia que antecedeu o seu nascimento caiu em Gêmeos. Na tradição, essa sizígia mostra o clima
+do ciclo lunar em que você chegou. A lua cheia é um momento de culminância, e em Gêmeos ela fala de
+diálogo: a tendência é ver mais de um lado de cada questão e aprender a equilibrar fatos e
+convicções. O desafio é chegar a uma conclusão sem perder a curiosidade.
+"""
+cancer = """
+A lua cheia que antecedeu o seu nascimento caiu em Câncer. Na tradição, essa sizígia mostra o clima
+do ciclo lunar em que você chegou. A lua cheia é um momento de culminância, e em Câncer ela fala de
+emoção: a tendência é sentir com intensidade e aprender a equilibrar a vida íntima e as exigências
+do mundo. O desafio é proteger o que ama sem se fechar.
+"""
+leo = """
+A lua cheia que antecedeu o seu nascimento caiu em Leão. Na tradição, essa sizígia mostra o clima do
+ciclo lunar em que você chegou. A lua cheia é um momento de culminância, e em Leão ela fala de
+brilho: a tendência é buscar visibilidade e aprender a equilibrar a expressão pessoal e o bem do
+grupo. O desafio é compartilhar o palco sem apagar a própria luz.
+"""
+virgo = """
+A lua cheia que antecedeu o seu nascimento caiu em Virgem. Na tradição, essa sizígia mostra o clima
+do ciclo lunar em que você chegou. A lua cheia é um momento de culminância, e em Virgem ela fala de
+discernimento: a tendência é perceber o que precisa de ajuste e aprender a equilibrar análise e
+entrega. O desafio é aceitar que nem tudo cabe num método.
+"""
+libra = """
+A lua cheia que antecedeu o seu nascimento caiu em Libra. Na tradição, essa sizígia mostra o clima
+do ciclo lunar em que você chegou. A lua cheia é um momento de culminância, e em Libra ela fala de
+parceria: a tendência é se conhecer melhor através do outro e aprender a equilibrar autonomia e
+convivência. O desafio é ceder quando faz sentido sem desaparecer na relação.
+"""
+scorpio = """
+A lua cheia que antecedeu o seu nascimento caiu em Escorpião. Na tradição, essa sizígia mostra o
+clima do ciclo lunar em que você chegou. A lua cheia é um momento de culminância, e em Escorpião ela
+fala de revelação: a tendência é perceber o que está por baixo das aparências e aprender a
+equilibrar intensidade e calma. O desafio é soltar o que já terminou.
+"""
+sagittarius = """
+A lua cheia que antecedeu o seu nascimento caiu em Sagitário. Na tradição, essa sizígia mostra o
+clima do ciclo lunar em que você chegou. A lua cheia é um momento de culminância, e em Sagitário ela
+fala de convicção: a tendência é buscar uma visão ampla da vida e aprender a equilibrar grandes
+ideias e detalhes práticos. O desafio é ouvir quem pensa diferente.
+"""
+capricorn = """
+A lua cheia que antecedeu o seu nascimento caiu em Capricórnio. Na tradição, essa sizígia mostra o
+clima do ciclo lunar em que você chegou. A lua cheia é um momento de culminância, e em Capricórnio
+ela fala de realização: a tendência é dar valor ao que se constrói com esforço e aprender a
+equilibrar carreira e vida pessoal. O desafio é reconhecer as conquistas sem exigir sempre mais.
+"""
+aquarius = """
+A lua cheia que antecedeu o seu nascimento caiu em Aquário. Na tradição, essa sizígia mostra o clima
+do ciclo lunar em que você chegou. A lua cheia é um momento de culminância, e em Aquário ela fala de
+consciência coletiva: a tendência é perceber o lugar de cada um no grupo e aprender a equilibrar
+liberdade e afeto. O desafio é se aproximar sem perder a independência.
+"""
+pisces = """
+A lua cheia que antecedeu o seu nascimento caiu em Peixes. Na tradição, essa sizígia mostra o clima
+do ciclo lunar em que você chegou. A lua cheia é um momento de culminância, e em Peixes ela fala de
+entrega: a tendência é sentir o que está à sua volta e aprender a equilibrar sonho e rotina. O
+desafio é dar forma prática à sensibilidade, sem fugir das tarefas do dia a dia.
+"""

@@ -1,0 +1,65 @@
+# Configurações de aspectos, um texto por configuração (ADR-0068). Textos originais; rascunho
+# aguardando revisão. Tratamento por "você", sem palavras flexionadas pelo gênero de quem lê. O
+# título da seção nomeia os pontos envolvidos; o texto descreve a configuração em geral.
+
+[pattern]
+grand_trine = """
+Um grande trígono liga três pontos do mapa num circuito fechado de harmonia, quase sempre dentro
+de um mesmo elemento. As qualidades desses pontos se apoiam com naturalidade, e você tende a ter
+ali talentos que fluem sem esforço, como se já viessem prontos. A força está na facilidade e na
+confiança que isso traz. O desafio é não se acomodar: o que é fácil demais pode ficar sem uso,
+e esses dons rendem mais quando recebem disciplina e propósito.
+"""
+t_square = """
+Uma T-quadrada junta uma oposição a um terceiro ponto em quadratura com as duas pontas, o ápice.
+Duas forças puxam para lados contrários e a tensão se descarrega no ápice, que se torna o lugar
+onde você mais se cobra e mais age. É uma configuração de energia e de esforço constante. A
+força está na capacidade de realizar sob pressão e de transformar conflito em movimento. O
+desafio é não viver em estado de urgência e buscar, no ponto oposto ao ápice, o equilíbrio que
+falta.
+"""
+grand_cross = """
+Uma grande cruz forma um quadrado de quatro pontos, com duas oposições e quatro quadraturas,
+geralmente numa mesma modalidade. Você tende a sentir demandas vindas de várias direções ao mesmo
+tempo, sem uma saída óbvia para a tensão. Isso pede firmeza, resistência e muita capacidade de
+sustentar compromissos. A força está na solidez de quem aprende a manter o centro no meio de
+pressões; o desafio é não se paralisar diante de tantas exigências e escolher uma frente de cada
+vez.
+"""
+yod = """
+Um yod liga dois pontos em sextil a um terceiro, o ápice, que forma quincúncio com ambos. Os dois
+pontos da base colaboram entre si, mas precisam de ajustes contínuos para chegar ao ápice, que
+concentra uma sensação de tarefa especial ou de algo a ser desenvolvido com paciência. Você pode
+sentir esse tema como um chamado que nunca se resolve de uma vez. A força está na capacidade de
+adaptação e no senso de propósito; o desafio é aceitar que o caminho se faz de pequenas
+correções.
+"""
+kite = """
+Uma pipa é um grande trígono com um quarto ponto em oposição a um dos vértices e em sextil aos
+outros dois. A harmonia do trígono ganha direção: a oposição dá um eixo de tensão que mobiliza os
+talentos e o vértice oposto ao quarto ponto vira o foco por onde eles se expressam. Você tende a
+transformar facilidade em realização concreta. A força está em unir dom e objetivo; o desafio é
+lidar com a tensão do eixo sem perder a leveza que o trígono oferece.
+"""
+mystic_rectangle = """
+Um retângulo místico liga quatro pontos por duas oposições, dois trígonos e dois sextis. A tensão
+das oposições é amparada pelos aspectos harmoniosos, que oferecem caminhos práticos para lidar
+com ela. Você tende a encontrar soluções criativas para conflitos e a perceber como polos opostos
+podem se completar. A força está no equilíbrio entre desafio e recurso, que favorece um
+crescimento estável; o desafio é usar essa habilidade de mediar também a seu favor, e não só para
+manter a paz ao redor.
+"""
+grand_sextile = """
+Um grande sextil é raro: seis pontos distribuídos a cada 60° do zodíaco, formando dois grandes
+trígonos entrelaçados e três oposições. A configuração reúne harmonia e tensão em equilíbrio, com
+recursos circulando por todo o mapa. Você tende a ter uma visão ampla e uma capacidade incomum de
+integrar áreas diferentes da vida. A força está na versatilidade e no potencial de colaboração;
+o desafio é escolher onde investir, já que tantas portas abertas podem dispersar a energia.
+"""
+stellium = """
+Um stellium reúne vários planetas num mesmo signo ou numa mesma casa, concentrando ali boa parte
+da energia do mapa. Os temas desse signo ou dessa casa ganham peso especial na sua vida e tendem
+a aparecer com intensidade, como uma assinatura pessoal. A força está na profundidade e no
+domínio que você pode alcançar nessa área. O desafio é não deixar que essa ênfase ocupe todo o
+espaço e cuidar também das áreas do mapa que recebem menos atenção.
+"""

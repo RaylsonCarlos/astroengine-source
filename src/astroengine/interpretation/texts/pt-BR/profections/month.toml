@@ -1,0 +1,70 @@
+# Profecção mensal: a casa ativada no mês (ADR-0076). Textos originais; rascunho aguardando
+# revisão. Falam de um mês que começa, nunca de um acontecimento certo; tratamento por "você",
+# sem palavras flexionadas pelo gênero de quem lê.
+
+[house]
+h1 = """
+No mês de profecção da casa 1, a atenção das próximas semanas tende a se voltar para você: o corpo,
+a aparência, a energia e a forma de começar as coisas. É um bom momento para tomar iniciativas
+pessoais e ajustar a maneira de se apresentar. O desafio é cuidar das próprias necessidades sem
+perder de vista o que o ano inteiro está pedindo.
+"""
+h2 = """
+No mês de profecção da casa 2, as próximas semanas tendem a destacar dinheiro, recursos e aquilo que
+você valoriza. É um período propício para revisar gastos, organizar as finanças e reconhecer os
+próprios talentos. O desafio é decidir com calma, sem deixar que preocupações materiais ocupem todo
+o espaço do mês.
+"""
+h3 = """
+No mês de profecção da casa 3, as próximas semanas tendem a movimentar conversas, mensagens, estudos
+curtos e deslocamentos. Irmãos, vizinhos e colegas podem ganhar presença. É um bom momento para
+aprender, escrever e resolver pendências do dia a dia. O desafio é não se dispersar entre tantos
+assuntos.
+"""
+h4 = """
+No mês de profecção da casa 4, as próximas semanas tendem a trazer o foco para a casa, a família e
+as raízes. Cuidar do lar, resolver assuntos domésticos e se recolher um pouco pode fazer sentido. O
+desafio é encontrar descanso no que é seu sem se fechar ao que acontece lá fora.
+"""
+h5 = """
+No mês de profecção da casa 5, as próximas semanas tendem a favorecer o prazer, a criatividade e o
+romance. Projetos pessoais, lazer e momentos com filhos ou com quem você ama ganham espaço. É um bom
+mês para se expressar. O desafio é aproveitar sem descuidar dos compromissos.
+"""
+h6 = """
+No mês de profecção da casa 6, as próximas semanas tendem a concentrar a atenção no trabalho diário,
+nas rotinas e na saúde. É um período útil para organizar tarefas, ajustar hábitos e cuidar do corpo.
+O desafio é não se sobrecarregar e lembrar que pausas também fazem parte de uma rotina saudável.
+"""
+h7 = """
+No mês de profecção da casa 7, as próximas semanas tendem a colocar as relações e as parcerias no
+centro. Acordos, conversas a dois e a presença de pessoas importantes ganham peso. É um bom momento
+para negociar e cuidar dos vínculos. O desafio é cooperar sem abrir mão da própria voz.
+"""
+h8 = """
+No mês de profecção da casa 8, as próximas semanas tendem a trazer assuntos profundos: intimidade,
+recursos compartilhados, dívidas ou mudanças que pedem coragem. É um período para encerrar o que já
+cumpriu seu papel. O desafio é atravessar o que for intenso com calma, sem decisões precipitadas.
+"""
+h9 = """
+No mês de profecção da casa 9, as próximas semanas tendem a abrir horizontes por meio de estudos,
+viagens, leituras e novas ideias. É um bom momento para buscar sentido e conhecer outras
+perspectivas. O desafio é trazer a inspiração para a prática, sem se perder em planos grandes demais
+para o mês.
+"""
+h10 = """
+No mês de profecção da casa 10, as próximas semanas tendem a destacar a carreira, as
+responsabilidades e a imagem pública. Resultados, cobranças e oportunidades profissionais podem
+ganhar visibilidade. É um bom momento para mostrar o seu trabalho. O desafio é não deixar a ambição
+tomar todo o espaço da vida.
+"""
+h11 = """
+No mês de profecção da casa 11, as próximas semanas tendem a movimentar amizades, grupos e planos
+para o futuro. Contatos e apoios podem abrir portas. É um bom momento para somar forças e retomar
+projetos coletivos. O desafio é manter o foco nas próprias metas em meio a tantas pessoas e ideias.
+"""
+h12 = """
+No mês de profecção da casa 12, as próximas semanas tendem a pedir recolhimento, descanso e
+reflexão. É um período para fechar pendências, cuidar do mundo interior e preparar, sem pressa, o
+próximo ciclo. O desafio é não se isolar demais e aceitar ajuda quando precisar.
+"""

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass
 from enum import StrEnum
 
@@ -16,12 +17,18 @@ from astroengine.domain import (
     DeclinationType,
     Dignity,
     FixedStar,
+    Lot,
     LotName,
     LunarPhaseName,
+    PatternType,
     SectName,
     Sign,
 )
+from astroengine.domain.dignities import EssentialDignities, syzygy_house
+from astroengine.domain.hyleg import HylegResult
 from astroengine.domain.lunations import LunationPhase
+from astroengine.domain.receptions import AntisciaType, ReceptionKind, ReceptionsAndAntiscia
+from astroengine.domain.void_of_course import VoidPeriod
 from astroengine.interpretation import vocabulary as v
 from astroengine.interpretation.catalog import (
     ANGLES,
@@ -80,6 +87,30 @@ class SectionKind(StrEnum):
     RELEASING_PERIOD = "releasing_period"
     # ADR-0066
     DIRECTION = "direction"
+    # ADR-0068
+    ASPECT_PATTERN = "aspect_pattern"
+    # ADR-0069
+    VOID_OF_COURSE = "void_of_course"
+    # ADR-0071
+    PROGRESSED_LUNAR_PHASE = "progressed_lunar_phase"
+    # ADR-0072
+    ALMUTEN = "almuten"
+    PEREGRINE = "peregrine"
+    # ADR-0073
+    LOT_IN_HOUSE = "lot_in_house"
+    # ADR-0074
+    MUTUAL_RECEPTION = "mutual_reception"
+    ANTISCION = "antiscion"
+    # ADR-0075
+    HYLEG = "hyleg"
+    ALCOCODEN = "alcocoden"
+    # ADR-0076
+    PROFECTION_MONTH = "profection_month"
+    # ADR-0077
+    PLANETARY_DAY = "planetary_day"
+    PLANETARY_HOUR = "planetary_hour"
+    # ADR-0078
+    PRENATAL_SYZYGY = "prenatal_syzygy"
 
 
 class Owner(StrEnum):
@@ -139,6 +170,14 @@ class Section:
     direction_motion: str | None = None
     arc: float | None = None
     age: float | None = None
+    # ADR-0068: aspect patterns (sign or house for a stellium)
+    pattern: PatternType | None = None
+    points: tuple[ChartPoint, ...] | None = None
+    apex: ChartPoint | None = None
+    # ADR-0069: void-of-course Moon (start_jd/end_jd give the period; aspect the last aspect)
+    last_body: ChartPoint | None = None
+    reception: ReceptionKind | None = None  # ADR-0074
+    antiscia: AntisciaType | None = None
 
 
 ELEMENT_OF: dict[Sign, str] = {s: ELEMENTS[i % 4] for i, s in enumerate(Sign)}
@@ -163,16 +202,45 @@ _WEIGHTS: dict[ChartPoint, int] = {p: 1 for p in PLANETS} | {
 _ORDER = {p: i for i, p in enumerate(PLANETS + ANGLES + SENSITIVE)}
 
 
-def interpret(chart: Chart, catalog: Catalog) -> tuple[Section, ...]:
+def _lot_sections(lots: Iterable[Lot], catalog: Catalog) -> list[Section]:
+    """The lots of Paulus besides Fortune, each in its house (ADR-0073)."""
+    return [
+        Section(
+            SectionKind.LOT_IN_HOUSE,
+            v.paulus_lot(lot.name, lot.position.sign, lot.house),
+            catalog.text("natal/lots", lot.name.value, f"h{lot.house}"),
+            sign=lot.position.sign,
+            house=lot.house,
+            lot=lot.name.value,
+        )
+        for lot in lots
+        if lot.name is not LotName.FORTUNE
+    ]
+
+
+def interpret(
+    chart: Chart,
+    catalog: Catalog,
+    void: VoidPeriod | None = None,
+    essential: EssentialDignities | None = None,
+    linked: ReceptionsAndAntiscia | None = None,
+    giver: HylegResult | None = None,
+) -> tuple[Section, ...]:
     """Sections in ADR-0047's order with ADR-0053's and phase 10's additions: balance, sect,
     lunar phase, angles, each planet in sign, in house, its dignities and whether it is out of
     bounds, the north node, Chiron, Lilith, the requested asteroids, the Part of Fortune and the
     Vertex, fixed stars on points, house rulers, aspects by increasing orb, then parallels and
-    contraparallels by increasing orb."""
+    contraparallels by increasing orb, then aspect patterns (ADR-0068). ``void``, the void
+    period containing the birth, adds a section after the lunar phase (ADR-0069). ``essential``
+    adds a peregrine section after each peregrine planet's dignities, and the almuten after
+    the planets (ADR-0072). ``linked`` ends the reading with the mutual receptions and the
+    antiscia (ADR-0074). ``giver`` adds the hyleg and the alcocoden after the almuten
+    (ADR-0075), and ``essential`` the prenatal syzygy after them (ADR-0078)."""
     signs = {b.point: b.position.sign for b in chart.bodies}
     houses = {b.point: b.house for b in chart.bodies}
     dignities = {b.point: b.dignities for b in chart.bodies}
     out_of_bounds = {b.point for b in chart.bodies if b.out_of_bounds}
+    peregrine = set() if essential is None else {p.point for p in essential.planets if p.peregrine}
     signs |= {a.point: a.position.sign for a in chart.angles}
     factors = chart.factors
 
@@ -194,6 +262,8 @@ def interpret(chart: Chart, catalog: Catalog) -> tuple[Section, ...]:
             phase=phase,
         )
     )
+    if void is not None:
+        out.append(void_section(void, catalog, natal=True))
     for angle in ANGLES:
         out.append(
             Section(
@@ -235,6 +305,16 @@ def interpret(chart: Chart, catalog: Catalog) -> tuple[Section, ...]:
                     dignity=kind,
                 )
             )
+        if planet in peregrine:
+            out.append(
+                Section(
+                    SectionKind.PEREGRINE,
+                    v.peregrine(planet),
+                    catalog.text("natal/peregrine", "peregrine", planet.value),
+                    point=planet,
+                    sign=sign,
+                )
+            )
         if planet in out_of_bounds and planet is not ChartPoint.SUN:
             out.append(
                 Section(
@@ -244,6 +324,30 @@ def interpret(chart: Chart, catalog: Catalog) -> tuple[Section, ...]:
                     point=planet,
                 )
             )
+    for planet in () if essential is None else essential.almuten.planets:
+        out.append(
+            Section(
+                SectionKind.ALMUTEN,
+                v.almuten(planet),
+                catalog.text("natal/almuten", "almuten", planet.value),
+                point=planet,
+            )
+        )
+    if giver is not None:
+        out.extend(hyleg_sections(giver, catalog))
+    if essential is not None:
+        s = essential.almuten.syzygy
+        out.append(
+            Section(
+                SectionKind.PRENATAL_SYZYGY,
+                v.prenatal_syzygy(s.phase, s.position.sign),
+                catalog.text("natal/syzygy", s.phase.value, s.position.sign.value),
+                sign=s.position.sign,
+                house=syzygy_house(s, chart),
+                phase=s.phase,
+                start_jd=s.jd_ut,
+            )
+        )
     node = ChartPoint.NORTH_NODE
     if node in signs:
         out.append(
@@ -341,6 +445,8 @@ def interpret(chart: Chart, catalog: Catalog) -> tuple[Section, ...]:
                 house=house,
             )
         )
+        if name == v.FORTUNE:
+            out.extend(_lot_sections(factors.lots, catalog))
     for star in chart.fixed_stars:
         for contact in star.conjunctions:
             out.append(
@@ -369,7 +475,105 @@ def interpret(chart: Chart, catalog: Catalog) -> tuple[Section, ...]:
         )
     out.extend(_aspects(chart, catalog))
     out.extend(declination_sections(chart.declination_aspects, catalog))
+    out.extend(pattern_sections(chart, catalog))
+    if linked is not None:
+        out.extend(reception_sections(linked, catalog))
     return tuple(out)
+
+
+def void_section(void: VoidPeriod, catalog: Catalog, *, natal: bool = False) -> Section:
+    """A void-of-course Moon: at birth (one text) or as a period (a text per sign, ADR-0069)."""
+    if natal:
+        title = v.natal_void_of_course(void.sign)
+        text = catalog.text("natal/void_of_course", "moon", "void_of_course")
+    else:
+        title = v.void_of_course(void.sign, void.next_sign)
+        text = catalog.text("void_of_course/sign", "sign", void.sign.value)
+    return Section(
+        SectionKind.VOID_OF_COURSE,
+        title,
+        text,
+        sign=void.sign,
+        aspect=void.last_aspect,
+        start_jd=void.start_jd,
+        end_jd=void.end_jd,
+        last_body=void.last_body,
+    )
+
+
+def hyleg_sections(giver: HylegResult, catalog: Catalog) -> list[Section]:
+    """The hyleg, then each alcocoden planet (ADR-0075)."""
+    h = giver.hyleg
+    point = None if h.point == "fortune" else ChartPoint(h.point)
+    out = [
+        Section(
+            SectionKind.HYLEG,
+            v.hyleg(h.point),
+            catalog.text("natal/hyleg", "hyleg", h.step.value),
+            point=point,
+            sign=h.sign,
+            house=h.aphetic_place,
+        )
+    ]
+    out.extend(
+        Section(
+            SectionKind.ALCOCODEN,
+            v.alcocoden(planet),
+            catalog.text("natal/hyleg", "alcocoden", planet.value),
+            point=planet,
+        )
+        for planet in giver.alcocoden.planets
+    )
+    return out
+
+
+def reception_sections(linked: ReceptionsAndAntiscia, catalog: Catalog) -> list[Section]:
+    """Mutual receptions in chart order, then antiscia by increasing orb (ADR-0074)."""
+    out = [
+        Section(
+            SectionKind.MUTUAL_RECEPTION,
+            v.mutual_reception(r.first, r.second, r.kind),
+            catalog.text("natal/receptions", "reception", r.kind.value),
+            first=r.first,
+            second=r.second,
+            reception=r.kind,
+        )
+        for r in linked.receptions
+    ]
+    out.extend(
+        Section(
+            SectionKind.ANTISCION,
+            v.antiscion(a.first, a.second, a.type),
+            catalog.text("natal/receptions", "antiscia", a.type.value),
+            first=a.first,
+            second=a.second,
+            orb=a.orb,
+            antiscia=a.type,
+        )
+        for a in linked.antiscia
+    )
+    return out
+
+
+def pattern_sections(chart: Chart, catalog: Catalog) -> list[Section]:
+    """One section per aspect pattern, in the chart's pattern order (ADR-0068)."""
+    out: list[Section] = []
+    for p in chart.aspect_patterns:
+        points = tuple(ChartPoint(n) for n in p.points)
+        apex = None if p.apex is None else ChartPoint(p.apex)
+        out.append(
+            Section(
+                SectionKind.ASPECT_PATTERN,
+                v.aspect_pattern(p.type, points, apex, p.sign, p.house),
+                catalog.text("natal/patterns", "pattern", p.type.value),
+                sign=p.sign,
+                house=p.house,
+                pattern=p.type,
+                points=points,
+                apex=apex,
+            )
+        )
+    return out
 
 
 # ADR-0059: a parallel reads as a conjunction, a contraparallel as an opposition.

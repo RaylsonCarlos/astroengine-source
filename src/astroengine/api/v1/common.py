@@ -24,6 +24,11 @@ from pydantic import (
 from astroengine import domain, engine, geo, metrics
 from astroengine.api.v1.geo import Candidate
 from astroengine.domain import AspectType, LilithType, NodeType, Observer
+from astroengine.domain import dignities as dg
+from astroengine.domain import hyleg as hy
+from astroengine.domain import lunations as lun
+from astroengine.domain import receptions as rc
+from astroengine.domain import void_of_course as vc
 from astroengine.engine import Ayanamsa, HouseSystem, Zodiac
 
 _OFFSET = re.compile(r"^([+-])(\d{2}):(\d{2})(?::(\d{2}))?$")
@@ -256,6 +261,20 @@ class ChartOptions(Strict):
         default=domain.FortuneFormula.REVERSED,
         description="Part of Fortune at night: reversed (Asc + Sun - Moon) or day_formula",
     )
+    lots: list[domain.LotName] = Field(
+        default_factory=lambda: list(domain.EXTRA_LOTS),
+        description="Lots of Paulus besides Fortune, which is always first (ADR-0073); default "
+        "all six, [] for Fortune only. Reversed at night when `fortune` is reversed",
+    )
+
+    @field_validator("lots")
+    @classmethod
+    def _extra_lots(cls, value: list[domain.LotName]) -> list[domain.LotName]:
+        if domain.LotName.FORTUNE in value:
+            raise ValueError("the Part of Fortune is always computed; do not list it")
+        if len(set(value)) != len(value):
+            raise ValueError("lots must not repeat")
+        return value
 
     @model_validator(mode="after")
     def _ayanamsa_needs_sidereal(self) -> Self:
@@ -274,6 +293,7 @@ class ChartOptions(Strict):
             aspects=aspects or domain.AspectConfig(),
             rulership=self.rulership,
             fortune=self.fortune,
+            lots=tuple(n for n in domain.EXTRA_LOTS if n in self.lots),
         )
 
 
@@ -413,6 +433,363 @@ def natal_extra_settings_fields(s: domain.ChartSettings) -> dict[str, Any]:
     }
 
 
+class VoidOptions(Strict):
+    """Which planets end a void-of-course Moon (ADR-0069)."""
+
+    void_definition: vc.VoidDefinition = Field(
+        default=vc.VoidDefinition.MODERN,
+        description="modern (Sun to Pluto) or traditional (Sun to Saturn): the planets whose "
+        "exact Ptolemaic aspects end a void-of-course Moon",
+    )
+
+
+class LastAspectOut(BaseModel):
+    body: domain.ChartPoint
+    type: AspectType
+
+
+class VoidPeriodOut(BaseModel):
+    """A void-of-course Moon (ADR-0069)."""
+
+    start: Instant = Field(description="The last exact aspect, or the ingress into `sign`")
+    end: Instant = Field(description="The ingress into `next_sign`")
+    sign: domain.Sign = Field(description="The sign the Moon is void in")
+    next_sign: domain.Sign
+    last_aspect: LastAspectOut | None = Field(
+        description="The Moon's last exact aspect in `sign`; null if it made none there"
+    )
+    hours: float
+
+    @classmethod
+    def of(cls, p: vc.VoidPeriod, zone: str | None) -> VoidPeriodOut:
+        return cls(
+            start=Instant.of(p.start_jd, zone),
+            end=Instant.of(p.end_jd, zone),
+            sign=p.sign,
+            next_sign=p.next_sign,
+            last_aspect=None
+            if p.last_body is None or p.last_aspect is None
+            else LastAspectOut(body=p.last_body, type=p.last_aspect),
+            hours=(p.end_jd - p.start_jd) * 24.0,
+        )
+
+
+def natal_void(
+    chart: domain.Chart, definition: vc.VoidDefinition
+) -> tuple[vc.VoidPeriod | None, tuple[domain.ChartWarning, ...]]:
+    """The void period containing a birth, in the chart's zodiac (ADR-0069), with the search's
+    warnings whose code the chart does not already report."""
+    s = chart.settings
+    options = engine.CalcOptions(zodiac=s.zodiac, ayanamsa=s.ayanamsa)
+    period, warnings = vc.void_at(chart.jd_ut, definition, options)
+    known = {w.code for w in chart.warnings}
+    return period, tuple(w for w in warnings if w.code not in known)
+
+
+class HylegOptions(Strict):
+    """Hyleg and alcocoden (ADR-0075)."""
+
+    hyleg_method: hy.HylegMethod = Field(
+        default=hy.HylegMethod.PTOLEMY, description="Only ptolemy for now (Tetrabiblos III.10)"
+    )
+
+
+class HylegOut(BaseModel):
+    point: str = Field(description="sun, moon, ascendant, fortune or a planet")
+    step: hy.HylegStep = Field(description="The rule that chose it")
+    aphetic_place: int | None = Field(description="1, 7, 9, 10 or 11; null if outside them")
+    longitude: float
+    sign: domain.Sign
+    tie_broken: bool = Field(description="A tie for the ruler, broken in Chaldean order")
+
+
+class HylegSettingsOut(BaseModel):
+    hyleg_method: hy.HylegMethod
+
+
+class AlcocodenScoreOut(BaseModel):
+    name: domain.ChartPoint
+    score: int
+
+
+class AlcocodenOut(BaseModel):
+    planets: list[domain.ChartPoint] = Field(
+        description="Most dignity points at the hyleg's degree; several on a tie"
+    )
+    scores: list[AlcocodenScoreOut]
+    aspects_hyleg: list[bool] = Field(
+        description="Per planet: whether it aspects the hyleg by whole-sign Ptolemaic aspect"
+    )
+
+
+def hyleg_fields(r: hy.HylegResult) -> dict[str, Any]:
+    h, a = r.hyleg, r.alcocoden
+    return {
+        "hyleg": HylegOut(
+            point=h.point,
+            step=h.step,
+            aphetic_place=h.aphetic_place,
+            longitude=h.longitude,
+            sign=h.sign,
+            tie_broken=h.tie_broken,
+        ),
+        "alcocoden": AlcocodenOut(
+            planets=list(a.planets),
+            scores=[AlcocodenScoreOut(name=p, score=n) for p, n in a.scores],
+            aspects_hyleg=list(a.aspects_hyleg),
+        ),
+    }
+
+
+class AntisciaOptions(Strict):
+    """Antiscia and contra-antiscia of the chart (ADR-0074)."""
+
+    antiscia: bool = Field(default=True, description="Look for antiscia and contra-antiscia")
+    antiscia_orb: float = Field(
+        default=rc.DEFAULT_ANTISCIA_ORB,
+        ge=rc.MIN_ANTISCIA_ORB,
+        le=rc.MAX_ANTISCIA_ORB,
+        description="Degrees between a point and another point's reflection",
+    )
+
+    def antiscia_orb_or_none(self) -> float | None:
+        return self.antiscia_orb if self.antiscia else None
+
+
+class AntisciaSettingsOut(BaseModel):
+    antiscia: bool
+    antiscia_orb: float
+
+
+class ReceptionOut(BaseModel):
+    first: domain.ChartPoint
+    second: domain.ChartPoint
+    kind: rc.ReceptionKind = Field(
+        description="domicile, exaltation or mixed (one by domicile, the other by exaltation)"
+    )
+
+
+class AntisciaOut(BaseModel):
+    first: domain.ChartPoint
+    second: domain.ChartPoint
+    type: rc.AntisciaType = Field(
+        description="antiscion (across Cancer-Capricorn) or contra_antiscion (Aries-Libra)"
+    )
+    orb: float
+
+
+def receptions_fields(r: rc.ReceptionsAndAntiscia) -> dict[str, Any]:
+    return {
+        "receptions": [
+            ReceptionOut(first=x.first, second=x.second, kind=x.kind) for x in r.receptions
+        ],
+        "antiscia": [
+            AntisciaOut(first=x.first, second=x.second, type=x.type, orb=x.orb) for x in r.antiscia
+        ],
+    }
+
+
+class DignityOptions(Strict):
+    """Tables of the traditional essential dignities (ADR-0072)."""
+
+    triplicities: dg.TriplicityScheme = Field(
+        default=dg.TriplicityScheme.DOROTHEAN,
+        description="Triplicity rulers: dorothean (day, night, participating) or ptolemaic",
+    )
+    terms: dg.TermScheme = Field(
+        default=dg.TermScheme.EGYPTIAN, description="Terms (bounds): egyptian or ptolemaic"
+    )
+
+    syzygy_degree: dg.SyzygyDegree = Field(
+        default=dg.SyzygyDegree.MOON,
+        description="Degree of a prenatal full moon (ADR-0078): the Moon's, or the luminary's "
+        "above the horizon at the birth place (above_horizon, Ptolemy)",
+    )
+
+    def dignity_scheme(self) -> dg.DignityScheme:
+        return dg.DignityScheme(self.triplicities, self.terms, self.syzygy_degree)
+
+
+class EssentialDignityOut(BaseModel):
+    """A traditional planet's five-fold essential dignities and Lilly's score (ADR-0072)."""
+
+    name: domain.ChartPoint
+    triplicity: bool = Field(description="Ruler of its sign's triplicity for the chart's sect")
+    triplicity_rulers: list[domain.ChartPoint | None] = Field(
+        description="Day, night and participating ruler (null in the ptolemaic scheme)"
+    )
+    term: domain.ChartPoint = Field(description="Ruler of the term (bound) at its degree")
+    face: domain.ChartPoint = Field(description="Ruler of the face (decan), Chaldean order")
+    dignities: list[dg.EssentialDignity] = Field(
+        description="Held dignities and debilities, traditional rulers"
+    )
+    peregrine: bool = Field(description="No domicile, exaltation, triplicity, term or face")
+    score: int = Field(
+        description="Lilly: +5 domicile, +4 exaltation, +3 triplicity, +2 term, +1 face, "
+        "-5 detriment, -4 fall, -5 peregrine"
+    )
+
+    @classmethod
+    def of(cls, p: dg.PlanetDignities) -> EssentialDignityOut:
+        return cls(
+            name=p.point,
+            triplicity=dg.EssentialDignity.TRIPLICITY in p.dignities,
+            triplicity_rulers=list(p.triplicity_rulers),
+            term=p.term,
+            face=p.face,
+            dignities=list(p.dignities),
+            peregrine=p.peregrine,
+            score=p.score,
+        )
+
+
+class AlmutenScoreOut(BaseModel):
+    name: domain.ChartPoint
+    score: int
+
+
+class SyzygyOut(BaseModel):
+    phase: lun.LunationPhase = Field(description="new or full")
+    longitude: float = Field(description="The syzygy degree; see `syzygy_degree` (ADR-0078)")
+    sign: domain.Sign
+    time: Instant
+
+
+class PrenatalSyzygyOut(BaseModel):
+    """The last new or full moon before the birth (ADR-0078)."""
+
+    phase: lun.LunationPhase = Field(description="new or full")
+    time: Instant
+    luminary: domain.ChartPoint = Field(
+        description="Whose degree is used: moon, or sun for a full moon under above_horizon"
+    )
+    longitude: float
+    sign: domain.Sign
+    degree_in_sign: float
+    house: int = Field(description="Natal house, in the request's house system")
+    eclipse: bool = Field(description="An eclipse of the matching kind")
+
+    @classmethod
+    def of(cls, s: dg.PrenatalSyzygy, chart: domain.Chart, zone: str | None) -> PrenatalSyzygyOut:
+        return cls(
+            phase=s.phase,
+            time=Instant.of(s.jd_ut, zone),
+            luminary=s.luminary,
+            longitude=s.position.longitude,
+            sign=s.position.sign,
+            degree_in_sign=s.position.degree_in_sign,
+            house=dg.syzygy_house(s, chart),
+            eclipse=s.eclipse,
+        )
+
+
+class AlmutenOut(BaseModel):
+    """Almuten of the chart (almuten figuris, Ibn Ezra; ADR-0072)."""
+
+    planets: list[domain.ChartPoint] = Field(description="The highest sum; several on a tie")
+    scores: list[AlmutenScoreOut] = Field(
+        description="Each planet's dignity points over the Sun, Moon, Ascendant, Part of "
+        "Fortune and prenatal syzygy"
+    )
+    syzygy: SyzygyOut = Field(description="The last new or full moon before the birth")
+
+    @classmethod
+    def of(cls, a: dg.Almuten, zone: str | None) -> AlmutenOut:
+        s = a.syzygy
+        return cls(
+            planets=list(a.planets),
+            scores=[AlmutenScoreOut(name=p, score=n) for p, n in a.scores],
+            syzygy=SyzygyOut(
+                phase=s.phase,
+                longitude=s.position.longitude,
+                sign=s.position.sign,
+                time=Instant.of(s.jd_ut, zone),
+            ),
+        )
+
+
+class DignitySettingsOut(BaseModel):
+    triplicities: dg.TriplicityScheme
+    terms: dg.TermScheme
+    syzygy_degree: dg.SyzygyDegree
+
+
+class PatternOptions(Strict):
+    """Aspect patterns, on by default (ADR-0068)."""
+
+    aspect_patterns: list[domain.PatternType] = Field(
+        default_factory=lambda: list(domain.PatternType),
+        description="Patterns to look for, built from the chart's own aspects; default all, "
+        "[] turns them off",
+    )
+    pattern_points: domain.PatternPoints = Field(
+        default=domain.PatternPoints.PLANETS,
+        description="planets (Sun to Pluto) or extended (also node, Chiron, Lilith, Ascendant, "
+        "MC); stellia always count planets only",
+    )
+    stellium_min: int = Field(
+        default=domain.patterns.DEFAULT_STELLIUM_MIN,
+        ge=domain.patterns.MIN_STELLIUM_MIN,
+        le=domain.patterns.MAX_STELLIUM_MIN,
+        description="Planets in one sign or house that make a stellium",
+    )
+
+    @field_validator("aspect_patterns")
+    @classmethod
+    def _no_repeated_patterns(cls, value: list[domain.PatternType]) -> list[domain.PatternType]:
+        return unique(value, "aspect_patterns") or []
+
+    def with_patterns(self, settings: domain.ChartSettings) -> domain.ChartSettings:
+        chosen = set(self.aspect_patterns)
+        return replace(
+            settings,
+            patterns=domain.PatternSettings(
+                types=tuple(t for t in domain.PatternType if t in chosen),
+                points=self.pattern_points,
+                stellium_min=self.stellium_min,
+            ),
+        )
+
+
+class PatternSettingsOut(BaseModel):
+    aspect_patterns: list[domain.PatternType]
+    pattern_points: domain.PatternPoints
+    stellium_min: int
+
+
+def pattern_settings_fields(s: domain.ChartSettings) -> dict[str, Any]:
+    return {
+        "aspect_patterns": list(s.patterns.types),
+        "pattern_points": s.patterns.points,
+        "stellium_min": s.patterns.stellium_min,
+    }
+
+
+class AspectPatternOut(BaseModel):
+    type: domain.PatternType
+    points: list[domain.ChartPoint] = Field(description="In chart order")
+    apex: domain.ChartPoint | None = Field(
+        description="t_square, yod: the point aspecting both ends; kite: the grand-trine "
+        "vertex opposite the fourth point"
+    )
+    max_orb: float | None = Field(description="Widest orb among its aspects; null for a stellium")
+    basis: domain.StelliumBasis | None = Field(default=None, description="stellium: sign or house")
+    sign: domain.Sign | None = Field(default=None, description="stellium by sign")
+    house: int | None = Field(default=None, description="stellium by house")
+
+    @classmethod
+    def of(cls, p: domain.AspectPattern) -> AspectPatternOut:
+        return cls(
+            type=p.type,
+            points=[domain.ChartPoint(n) for n in p.points],
+            apex=None if p.apex is None else domain.ChartPoint(p.apex),
+            max_orb=p.max_orb,
+            basis=p.basis,
+            sign=p.sign,
+            house=p.house,
+        )
+
+
 class DeclinationAspectOut(BaseModel):
     first: domain.ChartPoint
     second: domain.ChartPoint
@@ -455,6 +832,7 @@ class OptionsOut(BaseModel):
     observer: Observer
     rulership: domain.Rulership
     fortune: domain.FortuneFormula
+    lots: list[domain.LotName]
 
 
 def options_fields(s: domain.ChartSettings) -> dict[str, Any]:
@@ -468,6 +846,7 @@ def options_fields(s: domain.ChartSettings) -> dict[str, Any]:
         "observer": s.observer,
         "rulership": s.rulership,
         "fortune": s.fortune,
+        "lots": list(s.lots),
     }
 
 
@@ -838,9 +1217,12 @@ def utc_moment(value: dt.datetime) -> dt.datetime:
     return value if value.tzinfo is not None else value.replace(tzinfo=UTC)
 
 
-def cached_json(body: BaseModel, if_none_match: str | None) -> Response:
-    """JSON with ETag and the astronomy Cache-Control; 304 on a matching If-None-Match."""
-    content = body.model_dump_json()
+def cached_json(
+    body: BaseModel, if_none_match: str | None, *, exclude_none: bool = False
+) -> Response:
+    """JSON with ETag and the astronomy Cache-Control; 304 on a matching If-None-Match.
+    ``exclude_none`` drops null fields, as the interpretation routes do."""
+    content = body.model_dump_json(exclude_none=exclude_none)
     etag = '"' + hashlib.sha256(content.encode()).hexdigest()[:32] + '"'
     headers = {"ETag": etag, "Cache-Control": ASTRONOMY_CACHE_CONTROL}
     if if_none_match and etag_matches(if_none_match, etag):

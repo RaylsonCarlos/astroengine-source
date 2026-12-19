@@ -1,0 +1,82 @@
+# Lua fora de curso, um texto por signo em que a Lua está fora de curso (ADR-0069). Textos
+# originais; rascunho aguardando revisão. Descrevem o período, nunca um resultado. Touro, Câncer,
+# Sagitário e Peixes seguem a exceção de Lilly: ali a Lua fora de curso ainda rende alguma coisa.
+
+[sign]
+aries = """
+Enquanto a Lua estiver fora de curso em Áries, a pressa continua no ar, mas o impulso tende a se
+dispersar antes de chegar longe. É um intervalo pouco propício para começar projetos ou tomar
+decisões de cabeça quente. Vale mais terminar o que já está em andamento, gastar energia em
+atividade física ou em tarefas curtas e deixar as novas iniciativas para depois que a Lua entrar
+em Touro.
+"""
+taurus = """
+Enquanto a Lua estiver fora de curso em Touro, o ritmo desacelera e o corpo pede conforto. A
+tradição considera este um dos signos em que a Lua fora de curso ainda rende alguma coisa: o que
+é simples e concreto tende a fluir. Cuidar da casa, cozinhar, descansar e organizar finanças
+combinam com o momento. Compromissos de longo prazo e mudanças importantes podem esperar a Lua
+entrar em Gêmeos.
+"""
+gemini = """
+Enquanto a Lua estiver fora de curso em Gêmeos, as conversas se multiplicam, mas nem sempre levam
+a algum lugar. Mensagens se cruzam, detalhes escapam e planos mudam no meio do caminho. É um bom
+intervalo para ler, revisar textos e trocar ideias sem compromisso. Assinaturas, contratos e
+decisões que dependem de informação precisa pedem cautela até a Lua entrar em Câncer.
+"""
+cancer = """
+Enquanto a Lua estiver fora de curso em Câncer, as emoções ficam à flor da pele e a vontade é de
+recolhimento. A Lua está no próprio signo, e a tradição o inclui entre aqueles em que ela fora de
+curso ainda rende alguma coisa: o cuidado com a casa, com a família e consigo tende a fluir.
+Decisões tomadas só pelo sentimento do momento merecem uma segunda olhada depois que a Lua entrar
+em Leão.
+"""
+leo = """
+Enquanto a Lua estiver fora de curso em Leão, o desejo de aparecer e de receber reconhecimento
+continua forte, mas o retorno tende a ser menor do que o esperado. É um intervalo melhor para o lazer, a
+criação por prazer e a convivência do que para lançamentos e apresentações importantes. Vale não
+levar para o lado pessoal a falta de resposta e guardar o grande gesto para quando a Lua entrar em
+Virgem.
+"""
+virgo = """
+Enquanto a Lua estiver fora de curso em Virgem, a mente quer organizar tudo, mas o esforço pode
+virar perfeccionismo sem fim. É um intervalo útil para revisar, arrumar, limpar e cuidar de
+rotinas que já existem. Começar um método novo ou contratar um serviço importante tende a render
+menos agora. Aceitar o bom o bastante ajuda até a Lua entrar em Libra.
+"""
+libra = """
+Enquanto a Lua estiver fora de curso em Libra, a vontade de agradar e de chegar a um acordo
+continua, mas as negociações tendem a ficar no meio do caminho. É um bom intervalo para a
+convivência leve, a arte e a beleza, e menos indicado para fechar parcerias ou decidir questões
+de relacionamento. Indecisão é comum; vale dar tempo ao tempo até a Lua entrar em Escorpião.
+"""
+scorpio = """
+Enquanto a Lua estiver fora de curso em Escorpião, a intensidade emocional continua, mas a
+energia tende a girar em torno de desconfianças e de assuntos antigos. É um intervalo favorável
+à introspecção, à pesquisa e ao descanso profundo, e menos a confrontos, investimentos e
+decisões radicais. Deixar as suspeitas assentarem ajuda até a Lua entrar em Sagitário.
+"""
+sagittarius = """
+Enquanto a Lua estiver fora de curso em Sagitário, o otimismo e a vontade de ampliar horizontes
+continuam presentes. A tradição inclui este signo entre aqueles em que a Lua fora de curso ainda
+rende alguma coisa: estudos, viagens já planejadas e conversas sobre ideias tendem a fluir. O
+cuidado é não prometer além do que dá para cumprir; compromissos grandes podem esperar a Lua
+entrar em Capricórnio.
+"""
+capricorn = """
+Enquanto a Lua estiver fora de curso em Capricórnio, o senso de dever continua, mas o esforço
+pode render menos do que o planejado. É um bom intervalo para tarefas de rotina, revisão de metas
+e trabalho que não depende de aprovação alheia. Estruturas novas, contratos e pedidos a
+autoridades tendem a encontrar mais resistência agora; vale aguardar a Lua entrar em Aquário.
+"""
+aquarius = """
+Enquanto a Lua estiver fora de curso em Aquário, as ideias surgem soltas e o clima fica mais
+impessoal. É um intervalo bom para pensar diferente, conversar em grupo sem compromisso e deixar
+a criatividade correr. Planos coletivos e mudanças bruscas tendem a não sair do papel como
+imaginado. Anotar as ideias para retomá-las depois que a Lua entrar em Peixes é uma boa saída.
+"""
+pisces = """
+Enquanto a Lua estiver fora de curso em Peixes, a sensibilidade aumenta e os limites ficam
+difusos. A tradição considera este um dos signos em que a Lua fora de curso ainda rende alguma
+coisa: a imaginação, a espiritualidade, a música e o descanso tendem a fluir bem. Assuntos
+práticos e acordos que pedem clareza merecem atenção redobrada até a Lua entrar em Áries.
+"""

@@ -1,0 +1,54 @@
+# Fases da lunação progredida: a fase que começa entre o Sol e a Lua progredidos (ADR-0071).
+# Textos originais; rascunho aguardando revisão. Falam de um período de cerca de três anos e meio
+# que começa, nunca de um acontecimento certo; tratamento por "você", sem palavras flexionadas
+# pelo gênero de quem lê.
+
+[phase]
+new = """
+Com a lunação progredida na fase de Lua Nova, começa um período de cerca de três anos e meio que
+abre um novo ciclo de quase trinta anos. É um tempo de sementes: intenções ainda pouco definidas,
+vontade de recomeçar e de seguir a intuição antes de ter um plano claro. O desafio é agir mesmo sem
+enxergar o caminho inteiro e deixar para trás formas de viver que já se esgotaram.
+"""
+crescent = """
+Com a lunação progredida na fase de Lua Crescente, começa um período de cerca de três anos e meio em
+que as intenções do novo ciclo pedem esforço para criar raízes. Você tende a sentir o peso do
+passado puxando para trás e, ao mesmo tempo, a vontade de avançar. O desafio é persistir nas
+escolhas recentes e conquistar espaço para o que está nascendo.
+"""
+first_quarter = """
+Com a lunação progredida na fase de Quarto Crescente, começa um período de cerca de três anos e meio
+de ação e de decisões. O ciclo iniciado anos atrás precisa ganhar estrutura, e as dificuldades
+tendem a funcionar como testes da sua vontade. A força está na coragem de construir; o desafio é
+enfrentar crises sem desistir do que vale a pena e abandonar o que não se sustenta.
+"""
+gibbous = """
+Com a lunação progredida na fase de Lua Gibosa, começa um período de cerca de três anos e meio de
+aperfeiçoamento. O que foi construído pede análise, ajustes e aprendizado, como quem prepara um
+trabalho para ser mostrado. Você tende a buscar mais competência e sentido no que faz. O desafio é
+não cair no perfeccionismo e confiar no que já está quase pronto.
+"""
+full = """
+Com a lunação progredida na fase de Lua Cheia, começa um período de cerca de três anos e meio de
+culminação e de clareza. O que foi plantado no início do ciclo tende a se mostrar, e as relações
+ganham importância como espelho. A força está em enxergar o sentido do caminho; o desafio é aceitar
+o que se revela e equilibrar as próprias metas com as de quem está ao seu lado.
+"""
+disseminating = """
+Com a lunação progredida na fase de Lua Disseminadora, começa um período de cerca de três anos e
+meio de partilha. A experiência acumulada no ciclo pede para ser comunicada, ensinada ou colocada a
+serviço de outras pessoas. Você tende a querer transmitir o que aprendeu. O desafio é compartilhar
+sem impor e manter a abertura para aprender com quem escuta.
+"""
+last_quarter = """
+Com a lunação progredida na fase de Quarto Minguante, começa um período de cerca de três anos e meio
+de revisão de crenças e de reorientação. Estruturas que serviram ao ciclo podem perder sentido, e
+surge a necessidade de mudar por dentro antes de mudar por fora. O desafio é soltar o que já cumpriu
+o seu papel sem perder o que foi aprendido.
+"""
+balsamic = """
+Com a lunação progredida na fase de Lua Balsâmica, começa um período de cerca de três anos e meio de
+encerramento e de preparação. O ciclo de quase trinta anos se completa, e você tende a buscar
+recolhimento, a fechar pendências e a pressentir o que virá. A força está na sabedoria do fim; o
+desafio é confiar no vazio fértil que antecede a próxima Lua Nova.
+"""

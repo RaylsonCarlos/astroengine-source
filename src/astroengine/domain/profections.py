@@ -1,4 +1,4 @@
-"""Annual profections (ADR-0058).
+"""Annual and monthly profections (ADR-0058, ADR-0076).
 
 The year of life N starts at the Nth solar return (default) or birthday; the profected sign is
 the Ascendant's sign plus N signs and its ruler is the lord of the year. How a birthday falls on
@@ -13,13 +13,19 @@ from dataclasses import dataclass
 from enum import StrEnum
 from functools import cache
 
-from astroengine.domain.chart import RULERS, BodyResult, Chart, ChartPoint
+from astroengine import engine
+from astroengine.domain.chart import RULERS, BodyResult, Chart, ChartPoint, calc_options
 from astroengine.domain.factors import Rulership
 from astroengine.domain.returns import ReturnBody, find_return
-from astroengine.domain.zodiac import Sign
+from astroengine.domain.zodiac import Sign, normalize
 from astroengine.engine import GeoPoint, InvalidDateError
 
 TROPICAL_YEAR = 365.24219
+
+
+class MonthStart(StrEnum):
+    EQUAL = "equal"  # default (ADR-0076): twelve equal parts of the year of life
+    SOLAR = "solar"  # the Sun reaching the natal Sun plus 30 degrees, 60 degrees, ...
 
 
 class YearStart(StrEnum):
@@ -49,7 +55,9 @@ def solar_return_starts(natal: Chart, place: GeoPoint) -> Callable[[int], float]
     def start(n: int) -> float:
         if n == 0:
             return natal.jd_ut
-        return find_return(natal, ReturnBody.SUN, natal.jd_ut + (n - 0.5) * TROPICAL_YEAR, place)
+        return find_return(
+            natal, ReturnBody.SUN, natal.jd_ut + (n - 0.5) * TROPICAL_YEAR, place
+        ).jd_ut
 
     return start
 
@@ -83,4 +91,57 @@ def calc_profection(
         lord=lord,
         lord_body=next(b for b in natal.bodies if b.point is lord),
         natal_points=points,
+    )
+
+
+@dataclass(frozen=True, slots=True)
+class ProfectedMonth:
+    number: int  # 1-12
+    start_jd: float
+    end_jd: float
+    sign: Sign
+    house: int
+    lord: ChartPoint
+    lord_body: BodyResult
+
+
+def calc_month(
+    natal: Chart,
+    year: Profection,
+    at_jd: float,
+    month_start: MonthStart,
+    rulership: Rulership,
+    place: GeoPoint,
+) -> ProfectedMonth:
+    """The month of ``year`` in force at ``at_jd`` (ADR-0076)."""
+    if month_start is MonthStart.EQUAL:
+        length = (year.end_jd - year.start_jd) / 12.0
+        bounds = [year.start_jd + i * length for i in range(12)] + [year.end_jd]
+        k = next((i for i in range(11) if at_jd < bounds[i + 1]), 11)
+        start, end = bounds[k], bounds[k + 1]
+    else:
+        options = calc_options(natal.settings, place)
+        sun = next(b for b in natal.bodies if b.point is ChartPoint.SUN).position.longitude
+        k, start = 0, year.start_jd
+        while True:
+            if k == 11:
+                end = year.end_jd
+                break
+            target = normalize(sun + 30.0 * (k + 1))
+            end = min(
+                engine.next_crossing(engine.Body.SUN, target, start + 1.0, options), year.end_jd
+            )
+            if at_jd < end:
+                break
+            k, start = k + 1, end
+    sign = _SIGNS[(_SIGNS.index(year.sign) + k) % 12]
+    lord = RULERS[rulership][sign]
+    return ProfectedMonth(
+        number=k + 1,
+        start_jd=start,
+        end_jd=end,
+        sign=sign,
+        house=(year.house - 1 + k) % 12 + 1,
+        lord=lord,
+        lord_body=next(b for b in natal.bodies if b.point is lord),
     )

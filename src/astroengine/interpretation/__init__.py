@@ -21,8 +21,12 @@ from astroengine.interpretation.techniques import (
     interpret_composite,
     interpret_directions,
     interpret_firdaria,
+    interpret_half_solar_return,
     interpret_lunations,
+    interpret_planet_return,
+    interpret_planetary_hours,
     interpret_profection,
+    interpret_progressed_moon_timeline,
     interpret_progressions,
     interpret_releasing,
     interpret_solar_return,
@@ -30,6 +34,7 @@ from astroengine.interpretation.techniques import (
     interpret_transit_events,
     interpret_transit_windows,
     interpret_transits,
+    interpret_void_of_course,
 )
 
 __all__ = [
@@ -48,8 +53,12 @@ __all__ = [
     "interpret_composite",
     "interpret_directions",
     "interpret_firdaria",
+    "interpret_half_solar_return",
     "interpret_lunations",
+    "interpret_planet_return",
+    "interpret_planetary_hours",
     "interpret_profection",
+    "interpret_progressed_moon_timeline",
     "interpret_progressions",
     "interpret_releasing",
     "interpret_solar_return",
@@ -57,5 +66,6 @@ __all__ = [
     "interpret_transit_events",
     "interpret_transit_windows",
     "interpret_transits",
+    "interpret_void_of_course",
     "load_catalog",
 ]

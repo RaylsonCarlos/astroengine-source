@@ -1,0 +1,70 @@
+# Meia revolução solar: o Sol em cada casa do mapa da meia revolução (ADR-0070). Textos
+# originais; rascunho aguardando revisão. Falam da segunda metade do ano solar, nunca de um
+# acontecimento certo; tratamento por "você", sem palavras flexionadas pelo gênero de quem lê.
+
+
+[sun]
+h1 = """
+Com o Sol na casa 1 da meia revolução solar, a segunda metade do ano solar tende a pedir que você se
+coloque em primeiro plano e reveja a própria direção. É um bom momento para ajustar a imagem e
+retomar iniciativas que ficaram pela metade. O desafio é equilibrar os próprios interesses com os de
+quem está por perto.
+"""
+h2 = """
+Com o Sol na casa 2 da meia revolução solar, a segunda metade do ano solar tende a concentrar a
+atenção em dinheiro, recursos e valores. É um bom momento para revisar o orçamento e reforçar a
+segurança material. O desafio é não medir o próprio valor apenas pelo que possui e investir com
+prudência.
+"""
+h3 = """
+Com o Sol na casa 3 da meia revolução solar, a segunda metade do ano solar tende a movimentar
+conversas, estudos e deslocamentos. É um período bom para aprender, escrever e retomar contatos
+próximos. O desafio é não se dispersar entre muitos assuntos e concluir o que já está em andamento.
+"""
+h4 = """
+Com o Sol na casa 4 da meia revolução solar, a segunda metade do ano solar tende a trazer o foco
+para a casa e a família. É um momento para cuidar do lar, fortalecer a base emocional e rever
+vínculos familiares. O desafio é não se recolher demais e usar essa segurança para seguir adiante.
+"""
+h5 = """
+Com o Sol na casa 5 da meia revolução solar, a segunda metade do ano solar tende a favorecer a
+criatividade, o lazer e o romance. É um período para se expressar e fazer o que dá prazer. O desafio
+é manter o entusiasmo sem descuidar dos compromissos que sustentam o resto do ano.
+"""
+h6 = """
+Com o Sol na casa 6 da meia revolução solar, a segunda metade do ano solar tende a concentrar
+energia no trabalho diário, nas rotinas e na saúde. É um bom momento para ajustar hábitos e
+organizar tarefas. O desafio é não se cobrar demais e lembrar que descanso também faz parte da
+produtividade.
+"""
+h7 = """
+Com o Sol na casa 7 da meia revolução solar, a segunda metade do ano solar tende a colocar as
+relações e parcerias em destaque. É um período para rever acordos e dar atenção a quem caminha ao
+seu lado. O desafio é cooperar sem abrir mão da própria voz.
+"""
+h8 = """
+Com o Sol na casa 8 da meia revolução solar, a segunda metade do ano solar tende a pedir mergulho em
+assuntos profundos, intimidade e recursos compartilhados. É um momento para encerrar ciclos e
+transformar o que não serve mais. O desafio é encarar mudanças sem resistência excessiva.
+"""
+h9 = """
+Com o Sol na casa 9 da meia revolução solar, a segunda metade do ano solar tende a abrir horizontes
+por meio de viagens, estudos e novas ideias. É um período para buscar sentido e ampliar a visão. O
+desafio é transformar a inspiração em planos concretos para o próximo aniversário.
+"""
+h10 = """
+Com o Sol na casa 10 da meia revolução solar, a segunda metade do ano solar tende a destacar a
+carreira e os objetivos públicos. É um bom momento para mostrar resultados, assumir
+responsabilidades e rever metas profissionais. O desafio é não deixar o trabalho ocupar todo o
+espaço da vida.
+"""
+h11 = """
+Com o Sol na casa 11 da meia revolução solar, a segunda metade do ano solar tende a movimentar
+amizades, grupos e planos de futuro. É um período para somar forças e retomar projetos coletivos. O
+desafio é manter o foco nos próprios objetivos em meio a tantas pessoas e ideias.
+"""
+h12 = """
+Com o Sol na casa 12 da meia revolução solar, a segunda metade do ano solar tende a pedir
+recolhimento, descanso e reflexão. É um bom momento para fechar pendências e preparar, em silêncio,
+o ciclo que virá no próximo aniversário. O desafio é não se isolar e aceitar ajuda quando precisar.
+"""

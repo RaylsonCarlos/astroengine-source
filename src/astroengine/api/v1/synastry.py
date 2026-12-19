@@ -13,6 +13,7 @@ from astroengine.api.v1.common import (
     Angles,
     AspectOptions,
     AspectOut,
+    AspectPatternOut,
     AspectSettingsOut,
     BodyOut,
     ChartOptions,
@@ -28,6 +29,8 @@ from astroengine.api.v1.common import (
     NatalExtraSettingsOut,
     NatalOut,
     OptionsOut,
+    PatternOptions,
+    PatternSettingsOut,
     SectOut,
     StaticAspectOut,
     Subject,
@@ -40,6 +43,7 @@ from astroengine.api.v1.common import (
     natal,
     natal_extra_settings_fields,
     options_fields,
+    pattern_settings_fields,
     time_info_at,
     warnings_out,
 )
@@ -137,7 +141,9 @@ def synastry(
 # --- composite -----------------------------------------------------------------------------
 
 
-class CompositeRequest(NatalExtraOptions, AspectOptions, ChartOptions):
+class CompositeBaseRequest(NatalExtraOptions, AspectOptions, ChartOptions):
+    """The composite request without aspect patterns: its drawing and reading (ADR-0068)."""
+
     first: Subject
     second: Subject
     method: syn.CompositeMethod = syn.CompositeMethod.MIDPOINT
@@ -157,10 +163,18 @@ class CompositeRequest(NatalExtraOptions, AspectOptions, ChartOptions):
         return self
 
 
-class CompositeSettings(NatalExtraSettingsOut, AspectSettingsOut, OptionsOut):
+class CompositeRequest(PatternOptions, CompositeBaseRequest):
+    """Two births, the composite method and its options, and aspect patterns (ADR-0068)."""
+
+
+class CompositeBaseSettings(NatalExtraSettingsOut, AspectSettingsOut, OptionsOut):
     method: syn.CompositeMethod
     composite_houses: syn.CompositeHouses | None
     davison_location: syn.DavisonLocation | None
+
+
+class CompositeSettings(PatternSettingsOut, CompositeBaseSettings):
+    pass
 
 
 class SubjectInfo(BaseModel):
@@ -196,6 +210,9 @@ class MidpointCompositeOut(BaseModel):
     declination_aspects: list[DeclinationAspectOut] = Field(
         description="Always empty: composite points have no declination (ADR-0063)"
     )
+    aspect_patterns: list[AspectPatternOut] = Field(
+        description="As in /v1/chart, over the composite points (ADR-0068)"
+    )
 
 
 class DavisonOut(BaseModel):
@@ -213,6 +230,7 @@ class DavisonOut(BaseModel):
     declination_aspects: list[DeclinationAspectOut] = Field(
         description="As in /v1/chart; empty unless requested (ADR-0063)"
     )
+    aspect_patterns: list[AspectPatternOut] = Field(description="As in /v1/chart (ADR-0068)")
 
 
 class CompositeResponse(BaseModel):
@@ -258,6 +276,7 @@ def composite(
             aspects=[StaticAspectOut.of(x) for x in m.aspects],
             fixed_stars=[FixedStarOut.of(s) for s in m.fixed_stars],
             declination_aspects=[],
+            aspect_patterns=[AspectPatternOut.of(p) for p in m.aspect_patterns],
         )
     else:
         assert c.davison is not None and c.davison_place is not None
@@ -272,9 +291,12 @@ def composite(
             aspects=[AspectOut.of(x) for x in chart.aspects],
             fixed_stars=[FixedStarOut.of(s) for s in chart.fixed_stars],
             declination_aspects=[DeclinationAspectOut.of(x) for x in chart.declination_aspects],
+            aspect_patterns=[AspectPatternOut.of(p) for p in chart.aspect_patterns],
         )
+    settings = c.settings_out()
+    assert isinstance(settings, CompositeSettings)  # a CompositeRequest has pattern options
     return CompositeResponse(
-        settings=c.settings_out(),
+        settings=settings,
         first=SubjectInfo.of(a),
         second=SubjectInfo.of(b),
         composite=out,
@@ -286,7 +308,7 @@ def composite(
 class CompositeCalc:
     """A composite request resolved and calculated, shared with its interpretation (ADR-0048)."""
 
-    body: CompositeRequest
+    body: CompositeBaseRequest
     config: domain.AspectConfig
     settings: domain.ChartSettings
     first: Natal
@@ -297,13 +319,16 @@ class CompositeCalc:
     davison: tuple[float, domain.Chart] | None = None
     davison_place: Located | None = None
 
-    def settings_out(self) -> CompositeSettings:
-        return CompositeSettings(
+    def settings_out(self) -> CompositeBaseSettings:
+        fields = {
             **pair_settings_fields(self.settings, self.config),
-            method=self.body.method,
-            composite_houses=self.houses_method,
-            davison_location=self.davison_location,
-        )
+            "method": self.body.method,
+            "composite_houses": self.houses_method,
+            "davison_location": self.davison_location,
+        }
+        if isinstance(self.body, PatternOptions):
+            return CompositeSettings(**fields, **pattern_settings_fields(self.settings))
+        return CompositeBaseSettings(**fields)
 
     def warnings(self) -> list[WarningOut]:
         if self.midpoint is not None:
@@ -317,9 +342,11 @@ class CompositeCalc:
         )
 
 
-def calc_composite(request: Request, body: CompositeRequest) -> CompositeCalc:
+def calc_composite(request: Request, body: CompositeBaseRequest) -> CompositeCalc:
     config = body.aspect_config()
     settings = body.with_extras(body.chart_settings(config))
+    if isinstance(body, PatternOptions):
+        settings = body.with_patterns(settings)
     a, b = natal(request, body.first, settings), natal(request, body.second, settings)
     if body.method is syn.CompositeMethod.MIDPOINT:
         houses_method = body.composite_houses or syn.CompositeHouses.DERIVED

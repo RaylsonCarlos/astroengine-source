@@ -1,0 +1,442 @@
+# Revoluções planetárias: o planeta que retorna em cada casa do mapa da revolução (ADR-0070).
+# Textos originais; rascunho aguardando revisão. Falam do ciclo que começa com a revolução, nunca
+# de um acontecimento certo; tratamento por "você", sem palavras flexionadas pelo gênero de quem lê.
+
+
+[mercury]
+h1 = """
+Com Mercúrio na casa 1 da revolução de Mercúrio, o ciclo de cerca de um ano que começa agora coloca
+a sua forma de pensar e de falar em evidência. Você tende a querer expressar opiniões, aprender
+coisas novas e se apresentar com mais clareza. A força está na agilidade mental; o desafio é ouvir
+tanto quanto fala e não confundir pressa com decisão.
+"""
+h2 = """
+Com Mercúrio na casa 2 da revolução de Mercúrio, o ciclo de cerca de um ano que começa agora leva o
+pensamento para o dinheiro, os recursos e aquilo que você valoriza. É um período propício para
+planejar gastos, negociar e transformar conhecimento em renda. O desafio é não deixar que cálculos e
+preocupações práticas ocupem todo o espaço da mente.
+"""
+h3 = """
+Com Mercúrio na casa 3 da revolução de Mercúrio, o ciclo de cerca de um ano que começa agora
+intensifica conversas, estudos curtos, deslocamentos e trocas com irmãos e vizinhos. A mente fica
+curiosa e inquieta, pronta para absorver informações. A força está na comunicação fluida; o desafio
+é escolher o que merece atenção em meio a tantos estímulos.
+"""
+h4 = """
+Com Mercúrio na casa 4 da revolução de Mercúrio, o ciclo de cerca de um ano que começa agora volta o
+pensamento para a casa, a família e as próprias raízes. Conversas familiares, reorganização do lar e
+reflexões sobre o passado ganham espaço. O desafio é não ficar remoendo lembranças e usar o que
+aprende sobre a origem para decidir com mais calma.
+"""
+h5 = """
+Com Mercúrio na casa 5 da revolução de Mercúrio, o ciclo de cerca de um ano que começa agora
+estimula a criatividade, o jogo e a expressão pessoal. Escrever, ensinar, brincar com ideias e
+conversar sobre paixões tende a dar prazer. A força está na inventividade; o desafio é transformar
+parte desse entusiasmo em algo que fique pronto.
+"""
+h6 = """
+Com Mercúrio na casa 6 da revolução de Mercúrio, o ciclo de cerca de um ano que começa agora foca a
+mente no trabalho diário, nas rotinas e nos cuidados com a saúde. É um período bom para organizar
+tarefas, aprender técnicas e melhorar processos. O desafio é não transformar atenção aos detalhes em
+preocupação constante.
+"""
+h7 = """
+Com Mercúrio na casa 7 da revolução de Mercúrio, o ciclo de cerca de um ano que começa agora coloca
+o diálogo com o outro no centro. Parcerias, acordos e conversas francas com pessoas próximas ganham
+importância. A força está na capacidade de negociar; o desafio é não ceder sempre ao argumento
+alheio nem transformar cada conversa em disputa.
+"""
+h8 = """
+Com Mercúrio na casa 8 da revolução de Mercúrio, o ciclo de cerca de um ano que começa agora leva o
+pensamento para o que está escondido: assuntos íntimos, recursos compartilhados e temas profundos.
+Pesquisa, investigação e conversas difíceis tendem a render. O desafio é não ficar preso a suspeitas
+e saber o que vale a pena trazer à tona.
+"""
+h9 = """
+Com Mercúrio na casa 9 da revolução de Mercúrio, o ciclo de cerca de um ano que começa agora abre a
+mente para estudos longos, viagens, culturas e grandes ideias. Você tende a buscar sentido e a
+questionar crenças. A força está na curiosidade que amplia horizontes; o desafio é não se perder em
+teorias e aplicar o que aprende.
+"""
+h10 = """
+Com Mercúrio na casa 10 da revolução de Mercúrio, o ciclo de cerca de um ano que começa agora leva a
+comunicação para a carreira e a vida pública. Apresentações, negociações profissionais e
+planejamento de objetivos ganham destaque. A força está na clareza com que você pode mostrar o seu
+trabalho; o desafio é cuidar das palavras diante de quem decide.
+"""
+h11 = """
+Com Mercúrio na casa 11 da revolução de Mercúrio, o ciclo de cerca de um ano que começa agora
+movimenta amizades, grupos e projetos coletivos. Trocar ideias com pessoas diferentes tende a abrir
+caminhos e planos para o futuro. O desafio é não espalhar a atenção por tantos contatos que nenhum
+projeto ganhe forma.
+"""
+h12 = """
+Com Mercúrio na casa 12 da revolução de Mercúrio, o ciclo de cerca de um ano que começa agora volta
+a mente para dentro. Reflexão, escrita íntima, sonhos e silêncio tendem a trazer mais respostas do
+que o debate. A força está na escuta interior; o desafio é não guardar tudo para si e encontrar o
+momento de dizer o que pensa.
+"""
+
+[venus]
+h1 = """
+Com Vênus na casa 1 da revolução de Vênus, o ciclo de cerca de um ano que começa agora realça o
+charme, a vontade de agradar e o cuidado com a aparência. Você tende a atrair pessoas e a se
+aproximar delas com mais facilidade. A força está na simpatia; o desafio é gostar de si sem depender
+da aprovação alheia.
+"""
+h2 = """
+Com Vênus na casa 2 da revolução de Vênus, o ciclo de cerca de um ano que começa agora liga o prazer
+ao dinheiro, aos bens e ao conforto material. É um período em que você tende a valorizar o que tem e
+a buscar mais qualidade de vida. O desafio é não confundir bem-estar com consumo e cuidar das
+finanças com equilíbrio.
+"""
+h3 = """
+Com Vênus na casa 3 da revolução de Vênus, o ciclo de cerca de um ano que começa agora suaviza
+conversas, aproxima irmãos, vizinhos e colegas e favorece a gentileza no dia a dia. Escrever,
+aprender artes e circular pela cidade tende a dar prazer. O desafio é falar com sinceridade sem
+perder a delicadeza que o momento oferece.
+"""
+h4 = """
+Com Vênus na casa 4 da revolução de Vênus, o ciclo de cerca de um ano que começa agora leva o afeto
+para dentro de casa. Embelezar o lar, receber pessoas queridas e cuidar da família ganham
+importância. A força está na harmonia doméstica; o desafio é não evitar conversas necessárias só
+para manter a paz.
+"""
+h5 = """
+Com Vênus na casa 5 da revolução de Vênus, o ciclo de cerca de um ano que começa agora convida ao
+romance, à diversão e à criação. Você tende a buscar alegria, arte e encontros que tragam leveza. A
+força está na capacidade de aproveitar a vida; o desafio é não buscar prazer apenas para fugir das
+responsabilidades.
+"""
+h6 = """
+Com Vênus na casa 6 da revolução de Vênus, o ciclo de cerca de um ano que começa agora traz mais
+harmonia ao trabalho diário e às rotinas. Relações com colegas tendem a melhorar, e cuidar do corpo
+com prazer fica mais fácil. O desafio é não aceitar tarefas demais só para agradar e manter limites
+saudáveis.
+"""
+h7 = """
+Com Vênus na casa 7 da revolução de Vênus, o ciclo de cerca de um ano que começa agora coloca as
+parcerias no centro. Relacionamentos amorosos e acordos tendem a pedir mais atenção, cuidado e
+reciprocidade. A força está na disposição para compartilhar; o desafio é não se anular para manter a
+harmonia com o outro.
+"""
+h8 = """
+Com Vênus na casa 8 da revolução de Vênus, o ciclo de cerca de um ano que começa agora aprofunda a
+intimidade e mexe com recursos compartilhados. Os vínculos tendem a ficar mais intensos e
+transformadores. O desafio é não confundir intensidade com controle e cuidar com transparência das
+questões financeiras feitas a dois.
+"""
+h9 = """
+Com Vênus na casa 9 da revolução de Vênus, o ciclo de cerca de um ano que começa agora desperta o
+gosto por viagens, culturas, estudos e experiências que ampliam a visão. Relações com pessoas de
+outros lugares podem encantar. A força está na abertura ao novo; o desafio é não idealizar o que
+está longe e esquecer o que está perto.
+"""
+h10 = """
+Com Vênus na casa 10 da revolução de Vênus, o ciclo de cerca de um ano que começa agora favorece a
+diplomacia na carreira e a imagem pública. Você tende a ter mais facilidade para conquistar apoio e
+reconhecimento pelo seu trabalho. O desafio é sustentar a simpatia com consistência, sem depender só
+do encanto.
+"""
+h11 = """
+Com Vênus na casa 11 da revolução de Vênus, o ciclo de cerca de um ano que começa agora aquece
+amizades e a vida em grupo. Novos laços, encontros sociais e projetos coletivos tendem a trazer
+alegria. A força está na capacidade de unir pessoas; o desafio é escolher bem as companhias e não
+confundir popularidade com afeto.
+"""
+h12 = """
+Com Vênus na casa 12 da revolução de Vênus, o ciclo de cerca de um ano que começa agora volta o
+afeto para o mundo interior. Amores discretos, compaixão, arte e retiro tendem a ganhar sentido. A
+força está na sensibilidade; o desafio é não se sacrificar por quem não retribui e trazer à luz o
+que deseja de verdade.
+"""
+
+[mars]
+h1 = """
+Com Marte na casa 1 da revolução de Marte, o ciclo de cerca de dois anos que começa agora aumenta a
+energia, a iniciativa e a vontade de se afirmar. Você tende a agir com mais coragem e independência.
+A força está no impulso para começar; o desafio é dosar a impaciência e não transformar cada
+obstáculo em briga.
+"""
+h2 = """
+Com Marte na casa 2 da revolução de Marte, o ciclo de cerca de dois anos que começa agora direciona
+a energia para ganhar dinheiro e defender os próprios recursos. Você tende a trabalhar com garra
+pelo que valoriza. O desafio é evitar gastos impulsivos e disputas por bens que custem mais do que
+valem.
+"""
+h3 = """
+Com Marte na casa 3 da revolução de Marte, o ciclo de cerca de dois anos que começa agora acelera
+conversas, deslocamentos e aprendizados. Você tende a falar com mais franqueza e a defender ideias
+com vigor. A força está na mente rápida; o desafio é não entrar em discussões desnecessárias e
+cuidar da atenção no trânsito do dia a dia.
+"""
+h4 = """
+Com Marte na casa 4 da revolução de Marte, o ciclo de cerca de dois anos que começa agora leva a
+energia para a casa e a família. Reformas, mudanças e decisões domésticas tendem a ganhar força. O
+desafio é lidar com tensões familiares sem explosões e usar essa energia para construir uma base
+mais firme.
+"""
+h5 = """
+Com Marte na casa 5 da revolução de Marte, o ciclo de cerca de dois anos que começa agora inflama a
+paixão, a criatividade e a vontade de se divertir. Esportes, romances e projetos criativos tendem a
+ganhar intensidade. A força está no entusiasmo; o desafio é não correr riscos desnecessários só pela
+emoção.
+"""
+h6 = """
+Com Marte na casa 6 da revolução de Marte, o ciclo de cerca de dois anos que começa agora coloca
+energia no trabalho diário e nos cuidados com o corpo. Você tende a produzir muito e a querer
+resolver tudo rapidamente. O desafio é respeitar os próprios limites físicos e evitar atritos com
+colegas.
+"""
+h7 = """
+Com Marte na casa 7 da revolução de Marte, o ciclo de cerca de dois anos que começa agora ativa as
+relações e as parcerias. Pode haver mais iniciativa a dois e também mais confronto. A força está na
+coragem de dizer o que quer na relação; o desafio é não transformar diferenças em disputa de poder.
+"""
+h8 = """
+Com Marte na casa 8 da revolução de Marte, o ciclo de cerca de dois anos que começa agora
+intensifica desejos, intimidade e questões de recursos compartilhados. Você tende a enfrentar temas
+profundos com determinação. O desafio é agir sem impulsividade em assuntos financeiros a dois e
+transformar a intensidade em renovação.
+"""
+h9 = """
+Com Marte na casa 9 da revolução de Marte, o ciclo de cerca de dois anos que começa agora impulsiona
+viagens, estudos e a defesa de crenças. Você tende a buscar aventuras e a lutar pelo que acredita. A
+força está no entusiasmo por crescer; o desafio é não impor opiniões e respeitar quem pensa
+diferente.
+"""
+h10 = """
+Com Marte na casa 10 da revolução de Marte, o ciclo de cerca de dois anos que começa agora coloca
+ambição e energia na carreira. Você tende a assumir desafios, liderar e buscar resultados visíveis.
+O desafio é lidar com a competição e com figuras de autoridade sem confronto desnecessário.
+"""
+h11 = """
+Com Marte na casa 11 da revolução de Marte, o ciclo de cerca de dois anos que começa agora mobiliza
+amizades, grupos e causas coletivas. Você tende a liderar iniciativas e a lutar por objetivos de
+longo prazo. A força está na capacidade de engajar pessoas; o desafio é evitar conflitos dentro dos
+grupos.
+"""
+h12 = """
+Com Marte na casa 12 da revolução de Marte, o ciclo de cerca de dois anos que começa agora pede que
+a energia trabalhe nos bastidores. Raivas guardadas e desejos pouco assumidos tendem a pedir
+atenção. A força está em agir com discrição e estratégia; o desafio é não engolir a raiva e
+encontrar canais saudáveis para ela.
+"""
+
+[jupiter]
+h1 = """
+Com Júpiter na casa 1 da revolução de Júpiter, o ciclo de cerca de doze anos que começa agora tende
+a trazer confiança, otimismo e vontade de crescer como pessoa. Você pode se sentir com mais fé em si
+e nos próprios caminhos. O desafio é não exagerar nas promessas e manter os pés no chão enquanto se
+expande.
+"""
+h2 = """
+Com Júpiter na casa 2 da revolução de Júpiter, o ciclo de cerca de doze anos que começa agora volta
+o crescimento para os recursos, o dinheiro e os talentos. É um período para ampliar fontes de renda
+e valorizar o que você sabe fazer. O desafio é não gastar na mesma medida do otimismo e construir
+prosperidade com paciência.
+"""
+h3 = """
+Com Júpiter na casa 3 da revolução de Júpiter, o ciclo de cerca de doze anos que começa agora amplia
+o aprendizado, a comunicação e as trocas do cotidiano. Estudos, escrita e contatos próximos tendem a
+abrir portas. A força está na curiosidade generosa; o desafio é aprofundar alguns assuntos em vez de
+passar por muitos.
+"""
+h4 = """
+Com Júpiter na casa 4 da revolução de Júpiter, o ciclo de cerca de doze anos que começa agora
+fortalece a casa, a família e o sentimento de pertencimento. Pode haver vontade de ampliar o lar ou
+de reconstruir raízes. O desafio é não se acomodar no conforto e usar essa base segura para crescer.
+"""
+h5 = """
+Com Júpiter na casa 5 da revolução de Júpiter, o ciclo de cerca de doze anos que começa agora
+favorece a criatividade, o prazer e a expressão pessoal. Projetos criativos, filhos, romances e
+lazer tendem a ganhar espaço. A força está na alegria de viver; o desafio é não exagerar nos
+excessos e manter a generosidade com equilíbrio.
+"""
+h6 = """
+Com Júpiter na casa 6 da revolução de Júpiter, o ciclo de cerca de doze anos que começa agora tende
+a ampliar oportunidades no trabalho diário e a melhorar rotinas. É um bom período para investir em
+saúde e em hábitos que sustentam o crescimento. O desafio é não assumir compromissos demais por
+excesso de confiança.
+"""
+h7 = """
+Com Júpiter na casa 7 da revolução de Júpiter, o ciclo de cerca de doze anos que começa agora
+favorece parcerias, casamentos, sociedades e acordos. Pessoas generosas tendem a cruzar o seu
+caminho. A força está na confiança no outro; o desafio é escolher parceiros com discernimento e não
+esperar que o outro resolva tudo.
+"""
+h8 = """
+Com Júpiter na casa 8 da revolução de Júpiter, o ciclo de cerca de doze anos que começa agora amplia
+a intimidade, os recursos compartilhados e a capacidade de transformação. Heranças, investimentos e
+vínculos profundos podem ganhar peso. O desafio é lidar com dívidas e riscos com prudência e crescer
+a partir das crises.
+"""
+h9 = """
+Com Júpiter na casa 9 da revolução de Júpiter, o ciclo de cerca de doze anos que começa agora abre
+horizontes por meio de viagens, estudos superiores, filosofia e espiritualidade. Você tende a buscar
+sentido e a expandir a visão de mundo. O desafio é não se fechar em certezas e continuar aprendendo
+com humildade.
+"""
+h10 = """
+Com Júpiter na casa 10 da revolução de Júpiter, o ciclo de cerca de doze anos que começa agora
+favorece o crescimento profissional e a visibilidade. Oportunidades de liderança e reconhecimento
+tendem a aparecer. A força está na ambição generosa; o desafio é sustentar as conquistas com ética e
+não prometer além do que pode entregar.
+"""
+h11 = """
+Com Júpiter na casa 11 da revolução de Júpiter, o ciclo de cerca de doze anos que começa agora
+amplia amizades, redes de contato e projetos de futuro. Grupos e causas coletivas tendem a trazer
+apoio e realização. O desafio é transformar os sonhos em metas concretas e escolher bem onde
+investir energia.
+"""
+h12 = """
+Com Júpiter na casa 12 da revolução de Júpiter, o ciclo de cerca de doze anos que começa agora
+favorece o crescimento interior, a espiritualidade e a compaixão. Ajudas discretas e momentos de
+retiro podem ter grande valor. O desafio é não se isolar demais e trazer para a vida prática o que
+descobre por dentro.
+"""
+
+[saturn]
+h1 = """
+Com Saturno na casa 1 da revolução de Saturno, o ciclo de cerca de vinte e nove anos que começa
+agora pede maturidade e responsabilidade sobre quem você é. Você tende a rever a própria identidade
+e a assumir o comando da vida com mais seriedade. O desafio é não se cobrar demais enquanto constrói
+uma nova estrutura pessoal.
+"""
+h2 = """
+Com Saturno na casa 2 da revolução de Saturno, o ciclo de cerca de vinte e nove anos que começa
+agora pede estrutura para os recursos, o dinheiro e os valores. É hora de planejar a segurança
+material com paciência e disciplina. O desafio é não viver com medo de faltar e construir
+estabilidade passo a passo.
+"""
+h3 = """
+Com Saturno na casa 3 da revolução de Saturno, o ciclo de cerca de vinte e nove anos que começa
+agora pede seriedade no modo de pensar, estudar e se comunicar. Aprendizados consistentes e
+compromissos com a palavra ganham peso. O desafio é não se calar por insegurança e confiar no
+próprio raciocínio.
+"""
+h4 = """
+Com Saturno na casa 4 da revolução de Saturno, o ciclo de cerca de vinte e nove anos que começa
+agora pede responsabilidade com a casa, a família e as raízes. Pode ser um período de assumir
+cuidados ou de reconstruir a própria base. O desafio é dividir o peso familiar em vez de carregar
+tudo e criar fundamentos duradouros.
+"""
+h5 = """
+Com Saturno na casa 5 da revolução de Saturno, o ciclo de cerca de vinte e nove anos que começa
+agora pede maturidade na criatividade, no amor e na relação com filhos. Projetos pessoais tendem a
+exigir dedicação antes de dar frutos. O desafio é não perder a alegria e permitir-se brincar mesmo
+com responsabilidades.
+"""
+h6 = """
+Com Saturno na casa 6 da revolução de Saturno, o ciclo de cerca de vinte e nove anos que começa
+agora pede disciplina no trabalho diário e nos cuidados com a saúde. Rotinas sólidas tendem a
+sustentar o resto da vida. O desafio é não se sobrecarregar de deveres e transformar a disciplina em
+cuidado, não em peso.
+"""
+h7 = """
+Com Saturno na casa 7 da revolução de Saturno, o ciclo de cerca de vinte e nove anos que começa
+agora coloca à prova as parcerias e os compromissos. Relações tendem a pedir definição, maturidade e
+responsabilidade mútua. O desafio é não escolher parcerias por medo da solidão e construir laços
+sobre bases reais.
+"""
+h8 = """
+Com Saturno na casa 8 da revolução de Saturno, o ciclo de cerca de vinte e nove anos que começa
+agora pede responsabilidade com recursos compartilhados, dívidas e intimidade. Questões profundas
+tendem a exigir coragem e paciência. O desafio é enfrentar medos antigos e aceitar as transformações
+que amadurecem você.
+"""
+h9 = """
+Com Saturno na casa 9 da revolução de Saturno, o ciclo de cerca de vinte e nove anos que começa
+agora pede seriedade nas crenças, nos estudos e na visão de mundo. Formações longas e compromissos
+com uma filosofia de vida ganham peso. O desafio é não endurecer as próprias convicções e manter a
+mente aberta.
+"""
+h10 = """
+Com Saturno na casa 10 da revolução de Saturno, o ciclo de cerca de vinte e nove anos que começa
+agora coloca a carreira e a vocação no centro. Você tende a assumir responsabilidades maiores e a
+construir uma reputação com esforço. O desafio é aceitar que os resultados levam tempo e não medir o
+próprio valor apenas pelo sucesso.
+"""
+h11 = """
+Com Saturno na casa 11 da revolução de Saturno, o ciclo de cerca de vinte e nove anos que começa
+agora pede maturidade nas amizades, nos grupos e nos planos de futuro. Poucos laços sólidos tendem a
+valer mais do que muitos superficiais. O desafio é transformar sonhos em metas realistas e assumir o
+próprio papel no coletivo.
+"""
+h12 = """
+Com Saturno na casa 12 da revolução de Saturno, o ciclo de cerca de vinte e nove anos que começa
+agora pede um trabalho interior paciente. Medos, culpas e padrões antigos tendem a pedir revisão em
+silêncio. A força está na disciplina espiritual; o desafio é não se isolar e buscar apoio quando o
+peso ficar grande.
+"""
+
+[uranus]
+h1 = """
+Com Urano na casa 1 da revolução de Urano, o ciclo que começa agora acontece uma vez na vida e marca
+a busca de uma identidade mais livre e autêntica. Você tende a querer romper com papéis antigos e se
+reinventar. O desafio é mudar com consciência, sem rejeitar tudo de uma vez apenas pelo desejo de
+novidade.
+"""
+h2 = """
+Com Urano na casa 2 da revolução de Urano, o ciclo que começa agora acontece uma vez na vida e traz
+renovação nos valores, no dinheiro e no uso dos talentos. Formas novas de ganhar e de lidar com bens
+tendem a surgir. O desafio é aceitar a instabilidade como parte da mudança e não arriscar o
+essencial.
+"""
+h3 = """
+Com Urano na casa 3 da revolução de Urano, o ciclo que começa agora acontece uma vez na vida e
+renova o modo de pensar e de se comunicar. Ideias inesperadas, novos aprendizados e contatos
+diferentes tendem a ganhar espaço. O desafio é organizar tantas ideias em projetos possíveis e
+manter a escuta.
+"""
+h4 = """
+Com Urano na casa 4 da revolução de Urano, o ciclo que começa agora acontece uma vez na vida e mexe
+com a casa, a família e as raízes. Mudanças de lar ou de relação com a origem podem marcar este
+momento. O desafio é encontrar segurança por dentro enquanto a base externa se transforma.
+"""
+h5 = """
+Com Urano na casa 5 da revolução de Urano, o ciclo que começa agora acontece uma vez na vida e
+libera a criatividade e a forma de amar e de se divertir. Você tende a buscar experiências originais
+e expressões mais livres. O desafio é não confundir liberdade com fuga dos compromissos afetivos.
+"""
+h6 = """
+Com Urano na casa 6 da revolução de Urano, o ciclo que começa agora acontece uma vez na vida e
+renova rotinas, hábitos de saúde e a forma de trabalhar. Métodos novos e tecnologia tendem a mudar o
+cotidiano. O desafio é manter alguma regularidade enquanto experimenta e cuidar do corpo nas fases
+de agitação.
+"""
+h7 = """
+Com Urano na casa 7 da revolução de Urano, o ciclo que começa agora acontece uma vez na vida e
+transforma a maneira de se relacionar. Parcerias tendem a pedir mais espaço, liberdade e
+autenticidade. O desafio é não romper vínculos por impulso e reinventar as relações que valem a
+pena.
+"""
+h8 = """
+Com Urano na casa 8 da revolução de Urano, o ciclo que começa agora acontece uma vez na vida e traz
+mudanças profundas na intimidade e nos recursos compartilhados. Crises podem virar libertação. O
+desafio é atravessar as transformações sem resistir a tudo e sem decisões precipitadas em questões
+financeiras a dois.
+"""
+h9 = """
+Com Urano na casa 9 da revolução de Urano, o ciclo que começa agora acontece uma vez na vida e
+revoluciona crenças, estudos e a visão de mundo. Viagens, culturas e ideias inesperadas tendem a
+ampliar a consciência. O desafio é trocar velhas certezas por convicções mais livres sem cair no
+outro extremo.
+"""
+h10 = """
+Com Urano na casa 10 da revolução de Urano, o ciclo que começa agora acontece uma vez na vida e pode
+reorientar a carreira e a imagem pública. Você tende a buscar uma vocação mais autêntica e
+independente. O desafio é planejar as mudanças profissionais com cuidado, sem abandonar o que
+construiu por impulso.
+"""
+h11 = """
+Com Urano na casa 11 da revolução de Urano, o ciclo que começa agora acontece uma vez na vida e
+renova amizades, grupos e projetos de futuro. Novas redes e causas tendem a refletir quem você está
+se tornando. O desafio é cultivar laços em meio às mudanças e transformar ideais em ações concretas.
+"""
+h12 = """
+Com Urano na casa 12 da revolução de Urano, o ciclo que começa agora acontece uma vez na vida e
+provoca despertares interiores. Intuições súbitas e libertação de padrões inconscientes tendem a
+marcar este momento. O desafio é integrar essas descobertas à vida prática e cuidar do descanso
+quando a mente ficar agitada.
+"""

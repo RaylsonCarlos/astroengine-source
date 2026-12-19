@@ -1,0 +1,12 @@
+# Lua fora de curso no nascimento (ADR-0069). Texto original; rascunho aguardando revisão.
+# Tratamento por "você", sem palavras flexionadas pelo gênero de quem lê.
+
+[moon]
+void_of_course = """
+No seu nascimento, a Lua já tinha feito o último aspecto exato no signo em que estava e seguia
+sozinha até o próximo. A tradição lê isso como uma vida emocional que corre por caminhos
+próprios, menos presa às expectativas de fora. Você tende a seguir o próprio ritmo e a encontrar
+respostas onde ninguém procurou. A força está na independência e na liberdade interior; o desafio
+é não esperar que os planos andem sozinhos e dar forma concreta ao que sente, para que as
+intenções não fiquem só na intenção.
+"""

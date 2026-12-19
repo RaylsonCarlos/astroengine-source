@@ -30,9 +30,11 @@ from astroengine.domain.chart import (
     calc_options,
     chart_aspects,
     declination_points,
+    pattern_points,
     star_contacts,
 )
 from astroengine.domain.factors import Dignity, Factors, calc_factors, dignities
+from astroengine.domain.patterns import AspectPattern, find_patterns
 from astroengine.domain.zodiac import ZodiacPosition, house_of, midpoint, zodiac_position
 from astroengine.engine import GeoPoint
 
@@ -110,6 +112,7 @@ class Composite:
     warnings: tuple[ChartWarning, ...]
     factors: Factors  # no illumination: not a real sky (ADR-0055)
     fixed_stars: tuple[StarResult, ...] = ()  # ADR-0063, stars at the mean of the two births
+    aspect_patterns: tuple[AspectPattern, ...] = ()  # ADR-0068
 
 
 def geo_midpoint(a: GeoPoint, b: GeoPoint, method: DavisonLocation) -> GeoPoint:
@@ -236,11 +239,22 @@ def calc_composite(
         warnings += star_warnings
     if settings.declination_aspects:
         warnings += (DECLINATIONS_UNAVAILABLE,)
+    aspects = chart_aspects(tuple(aspect_input), settings.aspects)
+    patterns = find_patterns(
+        pattern_points(
+            [(b.point, b.position.longitude, b.house) for b in bodies],
+            [(a.point, a.position.longitude) for a in angles],
+            cusps,
+        ),
+        aspects,
+        settings.patterns,
+    )
     return Composite(
         bodies=tuple(bodies),
         angles=angles,
         houses=houses,
-        aspects=chart_aspects(tuple(aspect_input), settings.aspects),
+        aspects=aspects,
+        aspect_patterns=patterns,
         fixed_stars=stars,
         warnings=warnings,
         factors=calc_factors(
@@ -250,5 +264,6 @@ def calc_composite(
             cusps,
             settings.fortune,
             None,
+            settings.lots,
         ),
     )

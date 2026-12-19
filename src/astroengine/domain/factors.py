@@ -45,6 +45,16 @@ class SectTest(StrEnum):
 
 class LotName(StrEnum):
     FORTUNE = "fortune"
+    # ADR-0073: the other Hermetic lots of Paulus Alexandrinus, in this order
+    SPIRIT = "spirit"
+    EROS = "eros"
+    NECESSITY = "necessity"
+    COURAGE = "courage"
+    VICTORY = "victory"
+    NEMESIS = "nemesis"
+
+
+EXTRA_LOTS: tuple[LotName, ...] = tuple(LotName)[1:]
 
 
 class LunarPhaseName(StrEnum):
@@ -159,12 +169,49 @@ def sect_of(sun: float, ascendant: float) -> SectName:
     return SectName.DAY if (sun - descendant) % 360.0 < 180.0 else SectName.NIGHT
 
 
+def lot(ascendant: float, a: float, b: float, sect: SectName, formula: FortuneFormula) -> float:
+    """Asc + a - b by day; Asc + b - a at night when ``formula`` reverses (ADR-0051, ADR-0073)."""
+    if sect is SectName.NIGHT and formula is FortuneFormula.REVERSED:
+        return normalize(ascendant + b - a)
+    return normalize(ascendant + a - b)
+
+
 def fortune(
     ascendant: float, sun: float, moon: float, sect: SectName, formula: FortuneFormula
 ) -> float:
-    if sect is SectName.NIGHT and formula is FortuneFormula.REVERSED:
-        return normalize(ascendant + sun - moon)
-    return normalize(ascendant + moon - sun)
+    return lot(ascendant, moon, sun, sect, formula)
+
+
+def spirit(
+    ascendant: float, sun: float, moon: float, sect: SectName, formula: FortuneFormula
+) -> float:
+    """Lot of Spirit: the reverse of Fortune (ADR-0065, ADR-0073)."""
+    return lot(ascendant, sun, moon, sect, formula)
+
+
+def lot_longitudes(
+    longitudes: Mapping[str, float],
+    ascendant: float,
+    sect: SectName,
+    formula: FortuneFormula,
+    names: Sequence[LotName],
+) -> dict[LotName, float]:
+    """Fortune and the requested lots of Paulus (ADR-0073); ``longitudes`` holds the seven
+    planets by name when ``names`` asks for more than Fortune and Spirit."""
+    sun, moon = longitudes["sun"], longitudes["moon"]
+    f = fortune(ascendant, sun, moon, sect, formula)
+    s = spirit(ascendant, sun, moon, sect, formula)
+    formulas = {
+        LotName.FORTUNE: lambda: f,
+        LotName.SPIRIT: lambda: s,
+        LotName.EROS: lambda: lot(ascendant, longitudes["venus"], s, sect, formula),
+        LotName.NECESSITY: lambda: lot(ascendant, f, longitudes["mercury"], sect, formula),
+        LotName.COURAGE: lambda: lot(ascendant, f, longitudes["mars"], sect, formula),
+        LotName.VICTORY: lambda: lot(ascendant, longitudes["jupiter"], s, sect, formula),
+        LotName.NEMESIS: lambda: lot(ascendant, f, longitudes["saturn"], sect, formula),
+    }
+    wanted = {LotName.FORTUNE, *names}
+    return {name: formulas[name]() for name in LotName if name in wanted}
 
 
 def lunar_phase_name(elongation: float) -> LunarPhaseName:
@@ -178,15 +225,19 @@ def calc_factors(
     cusps: Sequence[float],
     formula: FortuneFormula,
     illumination: float | None,
+    lots: Sequence[LotName] = (),
 ) -> Factors:
-    """Sect, Part of Fortune, Vertex and lunar phase; ``longitudes`` holds "sun" and "moon"."""
+    """Sect, Part of Fortune and the requested ``lots`` (ADR-0073), Vertex and lunar phase;
+    ``longitudes`` holds the planets by name."""
     sun, moon = longitudes["sun"], longitudes["moon"]
     sect = sect_of(sun, ascendant)
-    lot = fortune(ascendant, sun, moon, sect, formula)
+    found = lot_longitudes(longitudes, ascendant, sect, formula, lots)
     elongation = normalize(moon - sun)
     return Factors(
         sect=Sect(sect),
-        lots=(Lot(LotName.FORTUNE, zodiac_position(lot), house_of(lot, cusps)),),
+        lots=tuple(
+            Lot(name, zodiac_position(lon), house_of(lon, cusps)) for name, lon in found.items()
+        ),
         vertex=PointInHouse(zodiac_position(vertex), house_of(vertex, cusps)),
         lunar_phase=LunarPhase(lunar_phase_name(elongation), elongation, illumination),
     )

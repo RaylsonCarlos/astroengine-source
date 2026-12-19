@@ -8,10 +8,13 @@ from astroengine.domain import (
     DeclinationType,
     Dignity,
     FixedStar,
+    LotName,
     LunarPhaseName,
+    PatternType,
     SectName,
     Sign,
 )
+from astroengine.domain.lunations import LunationPhase
 
 POINT_NAMES: dict[ChartPoint, str] = {
     ChartPoint.SUN: "Sol",
@@ -104,6 +107,16 @@ ASPECT_NAMES: dict[AspectType, str] = {
     AspectType.QUINTILE: "quintil",
     AspectType.BIQUINTILE: "biquintil",
 }
+PATTERN_NAMES: dict[PatternType, str] = {
+    PatternType.GRAND_TRINE: "Grande trígono",
+    PatternType.T_SQUARE: "T-quadrada",
+    PatternType.GRAND_CROSS: "Grande cruz",
+    PatternType.YOD: "Yod",
+    PatternType.KITE: "Pipa",
+    PatternType.MYSTIC_RECTANGLE: "Retângulo místico",
+    PatternType.GRAND_SEXTILE: "Grande sextil",
+    PatternType.STELLIUM: "Stellium",
+}
 DIGNITY_NAMES: dict[Dignity, str] = {
     Dignity.DOMICILE: "domicílio",
     Dignity.EXALTATION: "exaltação",
@@ -152,6 +165,36 @@ def aspect(first: ChartPoint, kind: AspectType, second: ChartPoint) -> str:
     return f"{POINT_NAMES[first]} em {ASPECT_NAMES[kind]} {_with_article(second, preposition)}"
 
 
+def aspect_pattern(
+    kind: PatternType,
+    points: tuple[ChartPoint, ...],
+    apex: ChartPoint | None = None,
+    sign: Sign | None = None,
+    house: int | None = None,
+) -> str:
+    """'T-quadrada com ápice em Marte: Sol, Lua e Marte'; 'Stellium em Leão: ...' (ADR-0068)."""
+    names = [POINT_NAMES[p] for p in points]
+    listed = f"{', '.join(names[:-1])} e {names[-1]}"
+    if sign is not None:
+        where = f" em {SIGN_NAMES[sign]}"
+    elif house is not None:
+        where = f" na casa {house}"
+    elif apex is not None:
+        where = f" com ápice em {POINT_NAMES[apex]}"
+    else:
+        where = ""
+    return f"{PATTERN_NAMES[kind]}{where}: {listed}"
+
+
+def natal_void_of_course(sign: Sign) -> str:
+    return f"Nascimento com a Lua fora de curso em {SIGN_NAMES[sign]}"
+
+
+def void_of_course(sign: Sign, next_sign: Sign) -> str:
+    """'Lua fora de curso em Áries, até entrar em Touro' (ADR-0069)."""
+    return f"Lua fora de curso em {SIGN_NAMES[sign]}, até entrar em {SIGN_NAMES[next_sign]}"
+
+
 def house_ruler(ruler: ChartPoint, house: int, ruler_house: int) -> str:
     return f"{POINT_NAMES[ruler]}, regente da casa {house}, na casa {ruler_house}"
 
@@ -166,6 +209,52 @@ def sect(chart: SectName) -> str:
 
 def lunar_phase(name: LunarPhaseName) -> str:
     return f"Nascimento na fase de {LUNAR_PHASE_NAMES[name]}"
+
+
+LOT_NAMES: dict[LotName, str] = {
+    LotName.FORTUNE: FORTUNE,
+    LotName.SPIRIT: "Parte do Espírito",
+    LotName.EROS: "Parte de Eros",
+    LotName.NECESSITY: "Parte da Necessidade",
+    LotName.COURAGE: "Parte da Coragem",
+    LotName.VICTORY: "Parte da Vitória",
+    LotName.NEMESIS: "Parte de Nêmesis",
+}
+
+
+_RECEPTION_NAMES = {
+    "domicile": "por domicílio",
+    "exaltation": "por exaltação",
+    "mixed": "por domicílio e exaltação",
+}
+
+
+def mutual_reception(first: ChartPoint, second: ChartPoint, kind: str) -> str:
+    """'Sol e Vênus em recepção mútua por exaltação' (ADR-0074)."""
+    return (
+        f"{POINT_NAMES[first]} e {POINT_NAMES[second]} em recepção mútua {_RECEPTION_NAMES[kind]}"
+    )
+
+
+def antiscion(first: ChartPoint, second: ChartPoint, kind: str) -> str:
+    """'Marte no contra-antiscion de Netuno' (ADR-0074)."""
+    name = "antiscion" if kind == "antiscion" else "contra-antiscion"
+    return f"{POINT_NAMES[first]} no {name} {_with_article(second, 'de')}"
+
+
+def hyleg(point: str) -> str:
+    """'Sol como hyleg'; 'Parte da Fortuna como hyleg' (ADR-0075)."""
+    name = FORTUNE if point == "fortune" else POINT_NAMES[ChartPoint(point)]
+    return f"{name} como hyleg"
+
+
+def alcocoden(point: ChartPoint) -> str:
+    return f"{POINT_NAMES[point]} como alcocoden"
+
+
+def paulus_lot(lot: LotName, sign: Sign, house: int) -> str:
+    """A lot of Paulus other than Fortune (ADR-0073): its sign goes in the title."""
+    return f"{LOT_NAMES[lot]} em {SIGN_NAMES[sign]} na casa {house}"
 
 
 def lot_in_sign(lot: str, sign: Sign) -> str:
@@ -193,6 +282,28 @@ def declination_aspect(first: ChartPoint, kind: DeclinationType, second: ChartPo
 
 def fixed_star(point: ChartPoint, star: FixedStar) -> str:
     return f"{POINT_NAMES[point]} em conjunção com {STAR_NAMES[star]}"
+
+
+def _by(point: ChartPoint) -> str:
+    """'pelo Sol', 'pela Lua', 'por Marte'."""
+    article = _ARTICLES.get(point)
+    by = {"o": "pelo", "a": "pela"}.get(article or "", "por")
+    return f"{by} {POINT_NAMES[point]}"
+
+
+def planetary_day(ruler: ChartPoint) -> str:
+    """'Dia de Marte' (ADR-0077)."""
+    return f"Dia {_with_article(ruler, 'de')}"
+
+
+def planetary_hour(number: int, ruler: ChartPoint) -> str:
+    """'Hora 5: hora de Vênus' (ADR-0077)."""
+    return f"Hora {number}: hora {_with_article(ruler, 'de')}"
+
+
+def profection_month(number: int, house: int, sign: Sign, lord: ChartPoint) -> str:
+    """'Mês 3 da profecção: casa 9, em Câncer, regido pela Lua' (ADR-0076)."""
+    return f"Mês {number} da profecção: casa {house}, em {SIGN_NAMES[sign]}, regido {_by(lord)}"
 
 
 def profection_house(house: int, sign: Sign) -> str:
@@ -313,9 +424,37 @@ def progressed_in_house(point: ChartPoint, house: int) -> str:
     return f"{_progressed(point)} na casa {house}"
 
 
+def peregrine(point: ChartPoint) -> str:
+    ending = "peregrina" if _ARTICLES.get(point) == "a" else "peregrino"
+    return f"{POINT_NAMES[point]} {ending}"
+
+
+def prenatal_syzygy(phase: LunationPhase, sign: Sign) -> str:
+    """'Lua nova pré-natal em Áries' (ADR-0078)."""
+    name = "Lua nova" if phase is LunationPhase.NEW else "Lua cheia"
+    return f"{name} pré-natal em {SIGN_NAMES[sign]}"
+
+
+def almuten(point: ChartPoint) -> str:
+    return f"{POINT_NAMES[point]} como almuten do mapa"
+
+
+def progressed_lunar_phase(name: LunarPhaseName) -> str:
+    return f"Lunação progredida na fase de {LUNAR_PHASE_NAMES[name]}"
+
+
 def return_angle_in_sign(angle: ChartPoint, sign: Sign) -> str:
     return f"{POINT_NAMES[angle]} da revolução solar em {SIGN_NAMES[sign]}"
 
 
 def return_in_house(point: ChartPoint, house: int) -> str:
     return f"{POINT_NAMES[point]} na casa {house} da revolução solar"
+
+
+def planet_return_in_house(point: ChartPoint, house: int) -> str:
+    """'Marte na casa 5 da revolução de Marte' (ADR-0070)."""
+    return f"{POINT_NAMES[point]} na casa {house} da revolução {_with_article(point, 'de')}"
+
+
+def half_return_in_house(house: int) -> str:
+    return f"Sol na casa {house} da meia revolução solar"

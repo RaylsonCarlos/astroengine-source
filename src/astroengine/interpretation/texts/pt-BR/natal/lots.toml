@@ -1,0 +1,382 @@
+# Partes de Paulo Alexandrino, além da Fortuna, em cada casa (ADR-0073). Textos originais;
+# rascunho aguardando revisão. Descrevem tendências, nunca previsões; tratamento por "você", sem
+# palavras flexionadas pelo gênero de quem lê.
+
+[spirit]
+h1 = """
+Com a Parte do Espírito na casa 1, aquilo que você escolhe fazer com a própria vontade se confunde
+com a forma de se apresentar. A mente tende a guiar o corpo e a postura: suas intenções ficam
+visíveis, e a iniciativa pessoal é o principal caminho de realização. O desafio é não transformar
+cada projeto em questão de identidade.
+"""
+h2 = """
+Com a Parte do Espírito na casa 2, a vontade e a inteligência tendem a se voltar para os recursos, o
+dinheiro e os talentos práticos. Você pode encontrar propósito em construir segurança com o próprio
+esforço e em dar valor concreto às ideias. O desafio é não medir o sentido do que faz apenas pelo
+quanto rende.
+"""
+h3 = """
+Com a Parte do Espírito na casa 3, a vontade se expressa pela palavra, pelo estudo e pelas trocas do
+cotidiano. Escrever, ensinar, negociar e circular entre pessoas próximas tendem a ser formas
+naturais de agir no mundo. O desafio é dar continuidade às ideias, sem deixar que a curiosidade se
+espalhe por caminhos demais.
+"""
+h4 = """
+Com a Parte do Espírito na casa 4, a vontade tende a se dirigir à casa, à família e às raízes.
+Cuidar de uma base, preservar uma herança ou construir um lar pode dar sentido às escolhas. A força
+está na lealdade ao que é seu; o desafio é não deixar que as obrigações familiares decidam tudo por
+você.
+"""
+h5 = """
+Com a Parte do Espírito na casa 5, a vontade se manifesta pela criação, pelo prazer e pela expressão
+pessoal. Projetos criativos, filhos, jogos e romances tendem a ser campos em que você age com mais
+entusiasmo. O desafio é sustentar o que começa por paixão quando a novidade passa.
+"""
+h6 = """
+Com a Parte do Espírito na casa 6, a vontade tende a se aplicar ao trabalho diário, aos métodos e ao
+cuidado com o corpo. Você pode encontrar propósito em servir, aperfeiçoar técnicas e resolver
+problemas práticos. O desafio é não reduzir a própria ambição às tarefas e reconhecer o valor do que
+faz.
+"""
+h7 = """
+Com a Parte do Espírito na casa 7, a vontade se realiza por meio dos outros: parcerias, acordos,
+clientes e relações próximas. Você tende a agir melhor quando tem alguém com quem dialogar ou
+negociar. O desafio é não esperar que o outro defina o rumo e manter a própria iniciativa dentro das
+relações.
+"""
+h8 = """
+Com a Parte do Espírito na casa 8, a vontade tende a mergulhar em temas profundos: crises, recursos
+compartilhados, pesquisa e transformação. Você pode encontrar propósito em lidar com o que outras
+pessoas evitam. O desafio é não buscar intensidade pela intensidade e usar essa coragem para renovar
+a própria vida.
+"""
+h9 = """
+Com a Parte do Espírito na casa 9, a vontade se orienta por ideias, crenças, estudos e viagens.
+Ensinar, escrever, buscar conhecimento e entender outras culturas tendem a dar sentido às ações. O
+desafio é aplicar no cotidiano o que pensa em grande escala e não se perder entre teorias.
+"""
+h10 = """
+Com a Parte do Espírito na casa 10, uma posição forte na tradição, a vontade se volta para a
+carreira, a ação pública e as realizações visíveis. Você tende a definir-se pelo que faz e a buscar
+uma profissão que reflita suas intenções. O desafio é equilibrar ambição e vida pessoal.
+"""
+h11 = """
+Com a Parte do Espírito na casa 11, a vontade encontra força nas amizades, nos grupos e nos planos
+de futuro. Projetos coletivos e redes de apoio tendem a ampliar o que você consegue realizar. O
+desafio é não diluir as próprias metas nas expectativas do grupo e escolher bem as alianças.
+"""
+h12 = """
+Com a Parte do Espírito na casa 12, a vontade age muitas vezes nos bastidores, longe dos olhos
+alheios. Trabalhos solitários, espirituais ou de cuidado tendem a ganhar sentido. A força está na
+capacidade de agir com discrição; o desafio é não esconder as próprias intenções nem duvidar delas.
+"""
+
+[eros]
+h1 = """
+Com a Parte de Eros na casa 1, o desejo e a atração ficam ligados à própria presença. Você tende a
+querer viver as paixões abertamente e a se envolver com o que mexe com o corpo e os sentidos. O
+desafio é não confundir o desejo alheio com o próprio valor e escolher o que realmente quer.
+"""
+h2 = """
+Com a Parte de Eros na casa 2, o desejo tende a se ligar a bens, conforto e prazeres materiais. O
+gosto por coisas belas e pela segurança pode movimentar escolhas afetivas e financeiras. O desafio é
+não buscar no consumo o que só os vínculos podem oferecer.
+"""
+h3 = """
+Com a Parte de Eros na casa 3, o desejo se expressa pela conversa, pela troca de ideias e pela
+curiosidade. A atração muitas vezes nasce da palavra, e afetos com irmãos, vizinhos e colegas podem
+ser marcantes. O desafio é passar da sedução das ideias ao compromisso com as pessoas.
+"""
+h4 = """
+Com a Parte de Eros na casa 4, o desejo tende a se ligar à casa, à família e à memória afetiva. Você
+pode buscar nos vínculos a sensação de pertencimento que conheceu, ou que faltou, nas origens. O
+desafio é amar no presente, sem repetir automaticamente padrões antigos.
+"""
+h5 = """
+Com a Parte de Eros na casa 5, uma posição afinada com o significado da parte, o desejo encontra
+expressão no romance, no prazer e na criação. Paixões intensas e o gosto pela diversão tendem a
+marcar a vida. O desafio é cuidar do que nasce da paixão para que dure além do encanto inicial.
+"""
+h6 = """
+Com a Parte de Eros na casa 6, o desejo tende a se misturar ao trabalho e às rotinas. Pode haver
+atração por colegas ou um prazer especial em fazer bem feito. O desafio é não transformar o afeto em
+obrigação nem deixar que o dever tome o lugar do desejo.
+"""
+h7 = """
+Com a Parte de Eros na casa 7, o desejo se volta diretamente para o outro e para as parcerias.
+Relacionamentos tendem a ocupar o centro da vida afetiva, com grande busca de reciprocidade. O
+desafio é não depender do par para se sentir em paz e cultivar desejos próprios dentro da relação.
+"""
+h8 = """
+Com a Parte de Eros na casa 8, o desejo tende a ser intenso, profundo e transformador. A intimidade,
+a sexualidade e os laços que mexem com o que há de mais escondido podem marcar a vida. O desafio é
+não confundir paixão com posse e deixar que os vínculos renovem em vez de consumir.
+"""
+h9 = """
+Com a Parte de Eros na casa 9, o desejo se liga a horizontes amplos: viagens, culturas, ideias e
+ideais. Você pode se apaixonar por pessoas de longe ou por visões de mundo. O desafio é não
+idealizar o amor a ponto de não reconhecer o que está diante de você.
+"""
+h10 = """
+Com a Parte de Eros na casa 10, o desejo tende a se ligar à carreira, à reputação e às conquistas
+visíveis. Você pode se apaixonar pelo próprio trabalho ou encontrar afetos no ambiente profissional.
+O desafio é separar o que deseja de fato do que deseja para ser admirado.
+"""
+h11 = """
+Com a Parte de Eros na casa 11, o desejo encontra lugar nas amizades, nos grupos e nos sonhos de
+futuro. Amores podem nascer de amizades, e afetos coletivos tendem a ser importantes. O desafio é
+equilibrar liberdade e intimidade, sem manter tudo no terreno das possibilidades.
+"""
+h12 = """
+Com a Parte de Eros na casa 12, o desejo tende a ser discreto, guardado ou vivido em segredo. Amores
+platônicos, afetos silenciosos e uma sensibilidade para o que não se diz podem marcar a vida. O
+desafio é trazer à luz o que deseja e não se sacrificar por vínculos que não retribuem.
+"""
+
+[necessity]
+h1 = """
+Com a Parte da Necessidade na casa 1, os limites e as pressões da vida tendem a se fazer sentir no
+próprio corpo e na forma de se apresentar. Você pode sentir que precisa provar seu lugar. A força
+está em transformar restrições em disciplina pessoal; o desafio é não se definir pelas dificuldades.
+"""
+h2 = """
+Com a Parte da Necessidade na casa 2, as pressões tendem a aparecer no dinheiro, nos bens e na
+segurança material. Há uma tendência a lidar com escassez ou com a sensação de que nunca é
+suficiente. O desafio é construir estabilidade sem que o medo de faltar governe as escolhas.
+"""
+h3 = """
+Com a Parte da Necessidade na casa 3, os limites podem surgir nas conversas, nos estudos e nas
+relações com irmãos e vizinhos. Disputas de palavra ou obrigações do cotidiano tendem a pesar. O
+desafio é aprender a se comunicar com firmeza e escolher quais discussões valem o esforço.
+"""
+h4 = """
+Com a Parte da Necessidade na casa 4, as pressões tendem a vir da casa, da família e das origens.
+Compromissos familiares ou heranças difíceis podem exigir muito de você. A força está na capacidade
+de sustentar uma base; o desafio é não carregar, por obrigação, o que não lhe cabe.
+"""
+h5 = """
+Com a Parte da Necessidade na casa 5, os limites podem aparecer no prazer, na criação e na relação
+com filhos. Às vezes o que deveria ser leve vira cobrança. O desafio é permitir-se a alegria sem
+culpa e lidar com responsabilidades afetivas sem perder a espontaneidade.
+"""
+h6 = """
+Com a Parte da Necessidade na casa 6, as pressões tendem a se concentrar no trabalho diário, nas
+rotinas e na saúde. Tarefas pesadas e exigências constantes podem testar a resistência. O desafio é
+organizar o cotidiano para que a obrigação não esgote o corpo e cuidar de si com regularidade.
+"""
+h7 = """
+Com a Parte da Necessidade na casa 7, os limites tendem a surgir nas relações e nos acordos.
+Parcerias podem trazer disputas, cobranças ou dependências difíceis de romper. O desafio é negociar
+com clareza, reconhecer o que cada um deve ao outro e não permanecer em laços apenas por obrigação.
+"""
+h8 = """
+Com a Parte da Necessidade na casa 8, as pressões tendem a se ligar a dívidas, recursos
+compartilhados e crises. Momentos de perda ou de transformação podem exigir decisões firmes. A força
+está em atravessar o que é inevitável; o desafio é não viver em estado de alerta permanente.
+"""
+h9 = """
+Com a Parte da Necessidade na casa 9, os limites podem surgir nas crenças, nos estudos e nas
+viagens. Convicções rígidas ou obstáculos para ampliar horizontes tendem a pesar. O desafio é
+questionar as regras que recebeu e construir uma visão de mundo que liberte em vez de prender.
+"""
+h10 = """
+Com a Parte da Necessidade na casa 10, as pressões tendem a aparecer na carreira, nas
+responsabilidades públicas e na relação com autoridades. A sensação de dever pode ser forte. O
+desafio é cumprir compromissos sem se anular e escolher metas que façam sentido para você.
+"""
+h11 = """
+Com a Parte da Necessidade na casa 11, os limites podem surgir nas amizades, nos grupos e nos planos
+de futuro. Alianças podem trazer cobranças ou rivalidades. O desafio é escolher com quem caminhar,
+sem manter vínculos por pressão social, e transformar planos em compromissos realistas.
+"""
+h12 = """
+Com a Parte da Necessidade na casa 12, as pressões tendem a ser silenciosas: medos, culpas ou
+obrigações difíceis de nomear. Pode haver a sensação de lutar contra algo que não se vê. O desafio é
+trazer à consciência o que prende e buscar apoio, em vez de enfrentar tudo em segredo.
+"""
+
+[courage]
+h1 = """
+Com a Parte da Coragem na casa 1, a ousadia se mostra na própria presença. Você tende a enfrentar
+situações de frente e a tomar a iniciativa quando outros hesitam. A força está na bravura; o desafio
+é não confundir coragem com impulsividade nem ver ameaça onde há apenas diferença.
+"""
+h2 = """
+Com a Parte da Coragem na casa 2, a ousadia tende a se aplicar ao dinheiro, ao trabalho e aos
+recursos. Você pode arriscar para conquistar segurança ou defender com firmeza o que é seu. O
+desafio é medir os riscos financeiros e não apostar o essencial por impaciência.
+"""
+h3 = """
+Com a Parte da Coragem na casa 3, a ousadia se expressa na palavra. Você tende a dizer o que pensa,
+defender ideias e enfrentar debates. A força está na franqueza; o desafio é escolher o momento e o
+tom, para que a coragem de falar não se transforme em agressividade.
+"""
+h4 = """
+Com a Parte da Coragem na casa 4, a ousadia tende a aparecer na defesa da casa e da família. Você
+pode assumir riscos para proteger os seus ou para romper com padrões antigos. O desafio é lidar com
+conflitos domésticos sem explosões e usar a coragem para construir.
+"""
+h5 = """
+Com a Parte da Coragem na casa 5, a ousadia se manifesta no prazer, na criação e no amor. Você tende
+a se arriscar em romances, esportes e projetos criativos. A força está no entusiasmo; o desafio é
+não buscar emoção apenas pela adrenalina e cuidar do que cria.
+"""
+h6 = """
+Com a Parte da Coragem na casa 6, a ousadia tende a se aplicar ao trabalho diário e aos desafios
+práticos. Você pode enfrentar tarefas difíceis com determinação. O desafio é não exceder os próprios
+limites físicos e evitar atritos desnecessários no ambiente de trabalho.
+"""
+h7 = """
+Com a Parte da Coragem na casa 7, a ousadia aparece nas relações e nos confrontos. Você tende a
+enfrentar o outro de frente, seja como parceiro ou como adversário. A força está em defender acordos
+justos; o desafio é não transformar parcerias em disputas de força.
+"""
+h8 = """
+Com a Parte da Coragem na casa 8, a ousadia tende a se mostrar nas crises e nos riscos profundos.
+Você pode encarar situações extremas e decisões difíceis sobre recursos compartilhados. O desafio é
+distinguir o risco necessário do perigo evitável e agir com estratégia.
+"""
+h9 = """
+Com a Parte da Coragem na casa 9, a ousadia se volta para viagens, ideias e crenças. Você tende a
+defender convicções e a se aventurar em territórios desconhecidos. A força está na disposição de
+explorar; o desafio é não transformar a fé em cruzada nem impor o que acredita.
+"""
+h10 = """
+Com a Parte da Coragem na casa 10, a ousadia tende a se aplicar à carreira e à vida pública. Você
+pode assumir posições de liderança e enfrentar a competição sem recuar. O desafio é lidar com
+autoridades e rivais com firmeza, mas sem criar inimizades desnecessárias.
+"""
+h11 = """
+Com a Parte da Coragem na casa 11, a ousadia aparece nas amizades, nos grupos e nas causas
+coletivas. Você tende a defender os amigos e a liderar iniciativas em grupo. O desafio é não entrar
+em brigas que não são suas e manter alianças em meio às divergências.
+"""
+h12 = """
+Com a Parte da Coragem na casa 12, a ousadia tende a ser silenciosa: enfrentar medos internos,
+inimigos ocultos ou batalhas que poucos veem. A força está na resistência discreta; o desafio é não
+guardar raiva nem agir por vias escondidas e encontrar formas abertas de se defender.
+"""
+
+[victory]
+h1 = """
+Com a Parte da Vitória na casa 1, a capacidade de vencer tende a se ligar à própria presença e à
+confiança pessoal. Você pode inspirar fé nos outros e alcançar conquistas por iniciativa própria. O
+desafio é não depender do sucesso para se sentir em paz consigo.
+"""
+h2 = """
+Com a Parte da Vitória na casa 2, as conquistas tendem a aparecer nos recursos, no dinheiro e nos
+talentos. Você pode prosperar pela confiança no próprio valor. O desafio é usar a abundância com
+generosidade e não medir as vitórias apenas pelo que acumula.
+"""
+h3 = """
+Com a Parte da Vitória na casa 3, as conquistas tendem a vir pela palavra, pelos estudos e pelas
+trocas. Negociar, escrever e convencer podem ser caminhos de sucesso. O desafio é manter a
+honestidade nas palavras e não vencer debates à custa da confiança das pessoas próximas.
+"""
+h4 = """
+Com a Parte da Vitória na casa 4, as conquistas tendem a se ligar à casa, à família e às raízes.
+Construir um lar sólido ou honrar uma herança pode ser uma grande realização. O desafio é não buscar
+na aprovação familiar a medida de todo sucesso.
+"""
+h5 = """
+Com a Parte da Vitória na casa 5, as conquistas tendem a vir pela criação, pelo prazer e pelos
+filhos. Projetos criativos, esportes e expressões artísticas podem trazer reconhecimento e alegria.
+O desafio é vencer sem perder o prazer de fazer e sem transformar o lazer em competição.
+"""
+h6 = """
+Com a Parte da Vitória na casa 6, as conquistas tendem a vir do trabalho diário, da competência e da
+persistência. Você pode vencer obstáculos práticos e de saúde com método. O desafio é reconhecer o
+valor das pequenas vitórias e não se sobrecarregar em busca de resultados.
+"""
+h7 = """
+Com a Parte da Vitória na casa 7, as conquistas tendem a vir por meio de parcerias e acordos.
+Alianças, associações e relações próximas podem ser decisivas para o sucesso. O desafio é escolher
+parceiros com discernimento e dividir os méritos com justiça.
+"""
+h8 = """
+Com a Parte da Vitória na casa 8, as conquistas tendem a vir de crises superadas e de recursos
+compartilhados. Você pode ganhar força ao atravessar momentos difíceis. O desafio é não buscar
+vitória em disputas de poder e reconhecer quando a melhor conquista é deixar ir.
+"""
+h9 = """
+Com a Parte da Vitória na casa 9, uma posição afinada com a fé que a parte representa, as conquistas
+tendem a vir de estudos, viagens e convicções. Você pode inspirar pessoas por uma visão de mundo. O
+desafio é manter a humildade diante do que ainda não sabe.
+"""
+h10 = """
+Com a Parte da Vitória na casa 10, as conquistas tendem a ser visíveis na carreira e na reputação.
+Você pode alcançar posições de destaque e ser lembrado pelo que realiza. O desafio é sustentar o
+sucesso com ética e não perder de vista o motivo pelo qual começou.
+"""
+h11 = """
+Com a Parte da Vitória na casa 11, as conquistas tendem a vir de amizades, grupos e projetos
+coletivos. Apoios inesperados e redes de contato podem abrir portas. O desafio é retribuir o apoio
+recebido e transformar esperanças em metas concretas.
+"""
+h12 = """
+Com a Parte da Vitória na casa 12, as conquistas tendem a ser discretas, internas ou alcançadas
+longe dos holofotes. Vencer medos, servir sem reconhecimento e superar provas solitárias podem ser
+grandes realizações. O desafio é valorizar essas vitórias silenciosas.
+"""
+
+[nemesis]
+h1 = """
+Com a Parte de Nêmesis na casa 1, aquilo que escapa ao controle tende a se manifestar no corpo e na
+própria imagem. Você pode sentir que precisa lidar com consequências de escolhas antigas ou com
+limites que não escolheu. O desafio é aceitar o que não muda e agir sobre o que muda.
+"""
+h2 = """
+Com a Parte de Nêmesis na casa 2, o que escapa ao controle tende a aparecer nas finanças e nos bens.
+Perdas inesperadas ou a necessidade de reparar desequilíbrios podem marcar a vida material. O
+desafio é cuidar dos recursos com prudência e não se apegar ao que é passageiro.
+"""
+h3 = """
+Com a Parte de Nêmesis na casa 3, o que escapa ao controle tende a surgir nas palavras e nas
+relações próximas. O que foi dito pode voltar, e mal-entendidos podem pesar. O desafio é falar com
+responsabilidade e resolver pendências com irmãos, vizinhos e colegas.
+"""
+h4 = """
+Com a Parte de Nêmesis na casa 4, o que escapa ao controle tende a vir das origens e da família.
+Questões antigas podem pedir reparação, e o passado pode cobrar atenção. O desafio é olhar para a
+história familiar com honestidade, sem carregar culpas que não são suas.
+"""
+h5 = """
+Com a Parte de Nêmesis na casa 5, o que escapa ao controle tende a aparecer nos prazeres, nos
+romances e na relação com filhos. Excessos podem ter consequências. O desafio é desfrutar com medida
+e assumir com maturidade as responsabilidades que nascem do que cria.
+"""
+h6 = """
+Com a Parte de Nêmesis na casa 6, o que escapa ao controle tende a se manifestar na saúde e na
+rotina de trabalho. O corpo pode cobrar descuidos. O desafio é ouvir os sinais com atenção, cuidar
+de hábitos com regularidade e não ignorar o cansaço.
+"""
+h7 = """
+Com a Parte de Nêmesis na casa 7, o que escapa ao controle tende a vir das relações e dos acordos.
+Parcerias podem expor desequilíbrios que pedem reparação. O desafio é agir com justiça com quem está
+ao seu lado e reconhecer quando um laço precisa mudar.
+"""
+h8 = """
+Com a Parte de Nêmesis na casa 8, o que escapa ao controle tende a se ligar a crises, dívidas e
+finais. Situações inevitáveis podem pedir entrega e transformação. A força está em atravessar o que
+não pode ser evitado; o desafio é encontrar sentido nas perdas.
+"""
+h9 = """
+Com a Parte de Nêmesis na casa 9, o que escapa ao controle tende a aparecer nas crenças, nos estudos
+e nas viagens. Convicções podem ser postas à prova pela realidade. O desafio é rever a própria visão
+de mundo com humildade e aprender com o que contradiz suas certezas.
+"""
+h10 = """
+Com a Parte de Nêmesis na casa 10, o que escapa ao controle tende a aparecer na carreira e na
+reputação. Escolhas públicas podem ter consequências visíveis. O desafio é agir com integridade,
+assumir responsabilidades e lidar com reveses profissionais como oportunidades de ajuste.
+"""
+h11 = """
+Com a Parte de Nêmesis na casa 11, o que escapa ao controle tende a vir de amizades, grupos e
+expectativas de futuro. Alianças podem decepcionar ou mudar de rumo. O desafio é escolher bem em
+quem confiar e manter planos flexíveis diante do imprevisto.
+"""
+h12 = """
+Com a Parte de Nêmesis na casa 12, o que escapa ao controle tende a agir nos bastidores: medos
+antigos, padrões inconscientes e situações ocultas. O desafio é trazer à consciência o que trabalha
+em silêncio e buscar cuidado, em vez de enfrentar tudo em segredo.
+"""

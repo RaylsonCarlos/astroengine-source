@@ -1,0 +1,48 @@
+# Dias e horas planetárias: o planeta que rege o tempo (ADR-0077). Textos originais; rascunho
+# aguardando revisão. Servem tanto para o dia quanto para a hora; tendências, nunca previsões.
+
+[planet]
+sun = """
+O tempo regido pelo Sol, num dia ou numa hora planetária, é associado pela tradição à visibilidade,
+à autoridade e à vitalidade. É um período considerado propício para se apresentar, pedir apoio a
+quem decide, liderar e cuidar da própria energia. Também favorece atividades que pedem clareza e
+confiança. O cuidado é não confundir presença com imposição e deixar espaço para os outros
+brilharem.
+"""
+moon = """
+O tempo regido pela Lua, num dia ou numa hora planetária, é associado pela tradição ao cuidado, à
+casa, ao público e aos ritmos do corpo. É um período considerado propício para atender necessidades,
+cuidar da família, cozinhar, descansar e lidar com assuntos do cotidiano. Também favorece o contato
+com muitas pessoas. O cuidado é não decidir só pelo humor do momento.
+"""
+mercury = """
+O tempo regido por Mercúrio, num dia ou numa hora planetária, é associado pela tradição à palavra,
+ao comércio, aos estudos e às trocas. É um período considerado propício para escrever, negociar,
+enviar mensagens, assinar papéis com atenção, aprender e resolver pendências práticas. O cuidado é
+revisar o que diz e o que assina, porque a pressa também é uma marca desse tempo.
+"""
+venus = """
+O tempo regido por Vênus, num dia ou numa hora planetária, é associado pela tradição ao afeto, à
+beleza, à arte e aos acordos. É um período considerado propício para encontros, reconciliações,
+cuidados com a aparência, compras de coisas belas e atividades criativas. Também favorece a
+diplomacia. O cuidado é não exagerar nos prazeres nem evitar uma conversa necessária só para manter
+a paz.
+"""
+mars = """
+O tempo regido por Marte, num dia ou numa hora planetária, é associado pela tradição à ação, à
+coragem, ao esforço físico e às disputas. É um período considerado propício para exercícios, tarefas
+que pedem força, iniciativas ousadas e para defender o que é seu. O cuidado é evitar brigas e
+decisões impulsivas, porque a impaciência também é uma marca desse tempo.
+"""
+jupiter = """
+O tempo regido por Júpiter, num dia ou numa hora planetária, é associado pela tradição ao
+crescimento, à confiança, à justiça e ao ensino. É um período considerado propício para pedir
+favores, buscar orientação, estudar, tratar de assuntos legais e fazer planos de longo prazo. Também
+favorece a generosidade. O cuidado é não prometer além do que pode cumprir.
+"""
+saturn = """
+O tempo regido por Saturno, num dia ou numa hora planetária, é associado pela tradição à estrutura,
+à disciplina, ao tempo e às responsabilidades. É um período considerado propício para trabalho
+concentrado, organização, planejamento, compromissos de longo prazo e encerramentos. Costuma ser
+menos indicado para começar o que pede leveza. O cuidado é não deixar que o rigor vire desânimo.
+"""

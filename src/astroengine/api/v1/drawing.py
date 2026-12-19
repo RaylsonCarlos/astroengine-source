@@ -13,7 +13,7 @@ from typing import Annotated, Any
 from fastapi import APIRouter, Body, Request, Response
 from pydantic import BaseModel, Field
 
-from astroengine import domain, drawing, engine, geo
+from astroengine import drawing, engine, geo
 from astroengine.api.v1 import chart as chart_api
 from astroengine.api.v1 import progressions as progressions_api
 from astroengine.api.v1 import returns as returns_api
@@ -96,7 +96,7 @@ def _respond(
 # --- single wheels -------------------------------------------------------------------------
 
 
-class ChartDrawingRequest(chart_api.ChartRequest, DrawingOptions):
+class ChartDrawingRequest(chart_api.NatalRequest, DrawingOptions):
     pass
 
 
@@ -125,7 +125,7 @@ def chart(
     return _respond(
         response,
         body,
-        chart_api.Settings(
+        chart_api.NatalSettings(
             **options_fields(settings),
             **aspect_settings_fields(settings.aspects),
             **natal_extra_settings_fields(settings),
@@ -135,7 +135,7 @@ def chart(
     )
 
 
-class CompositeDrawingRequest(synastry_api.CompositeRequest, DrawingOptions):
+class CompositeDrawingRequest(synastry_api.CompositeBaseRequest, DrawingOptions):
     pass
 
 
@@ -181,6 +181,14 @@ class ReturnsDrawingRequest(returns_api.ReturnsRequest, DrawingOptions):
     pass
 
 
+def return_title(body: ret.ReturnBody, half: bool) -> str:
+    if half:
+        return drawing.TITLES[f"half_{'solar' if body is ret.ReturnBody.SUN else 'lunar'}_return"]
+    if body.luminary:
+        return drawing.TITLES[f"{'solar' if body is ret.ReturnBody.SUN else 'lunar'}_return"]
+    return drawing.TITLES[f"{body.value}_return"]
+
+
 @router.post(
     "/returns", response_model=DrawingResponse, summary="Return chart wheel", responses=_ERRORS
 )
@@ -189,25 +197,25 @@ def returns(
     response: Response,
     body: Annotated[ReturnsDrawingRequest, Body(openapi_examples=returns_api.EXAMPLES)],
 ) -> DrawingResponse:
-    """The solar (default) or lunar return chart of /v1/returns as a wheel."""
+    """The return chart of /v1/returns (solar by default) as a wheel."""
     config = body.aspect_config()
     settings = body.settings(config)
-    n = natal(request, body.natal, settings)
-    located = n.located if body.location is None else locate(request, body.location)
-    after = geo.resolve_local_time(body.after, located.zone)
-    jd = ret.find_return(n.chart, body.body, engine.julian_day_ut(after.utc), located.point)
-    c = domain.calc_chart_jd(jd, located.point, settings)
-    title = drawing.TITLES[f"{'solar' if body.body is ret.ReturnBody.SUN else 'lunar'}_return"]
+    r = returns_api.calc_return(request, body, settings)
+    c = r.chart
     return _respond(
         response,
         body,
-        returns_api.ReturnSettings(
-            **returns_api.return_settings_fields(settings, config, body.body)
-        ),
+        returns_api.ReturnSettings(**returns_api.return_settings_fields(settings, config, body)),
         drawing.single(
-            title, c.bodies, c.angles, c.houses, c.aspects, body.draw_aspects, factors=c.factors
+            return_title(body.body, body.half),
+            c.bodies,
+            c.angles,
+            c.houses,
+            c.aspects,
+            body.draw_aspects,
+            factors=c.factors,
         ),
-        warnings_out((n.resolved, after), (*n.chart.warnings, *c.warnings)),
+        r.warnings(),
     )
 
 

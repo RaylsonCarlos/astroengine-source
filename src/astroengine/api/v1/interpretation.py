@@ -10,25 +10,40 @@ from pydantic import BaseModel, Field
 from astroengine import domain, interpretation
 from astroengine.api.v1.common import (
     MAX_ORB,
+    AntisciaOptions,
+    AntisciaSettingsOut,
     AspectOptions,
     AspectSettingsOut,
     ChartOptions,
+    DignityOptions,
+    DignitySettingsOut,
+    HylegOptions,
+    HylegSettingsOut,
     Instant,
     LocationInfo,
     NatalExtraOptions,
     NatalExtraSettingsOut,
     OptionsOut,
+    PatternOptions,
+    PatternSettingsOut,
     Subject,
     TimeInfo,
+    VoidOptions,
     WarningOut,
     aspect_settings_fields,
     instant,
     natal,
     natal_extra_settings_fields,
+    natal_void,
     options_fields,
+    pattern_settings_fields,
     warnings_out,
 )
 from astroengine.domain import AspectType
+from astroengine.domain import dignities as dg
+from astroengine.domain import hyleg as hy
+from astroengine.domain import receptions as rc
+from astroengine.domain import void_of_course as vc
 from astroengine.domain.lunations import LunationPhase
 
 __all__ = [
@@ -55,7 +70,17 @@ class NatalAspectOptions(AspectOptions):
     )
 
 
-class InterpretationRequest(NatalExtraOptions, NatalAspectOptions, ChartOptions, Subject):
+class InterpretationRequest(
+    HylegOptions,
+    AntisciaOptions,
+    DignityOptions,
+    VoidOptions,
+    PatternOptions,
+    NatalExtraOptions,
+    NatalAspectOptions,
+    ChartOptions,
+    Subject,
+):
     """The chart request (ADR-0017), the language of the texts and the rulership scheme."""
 
     language: interpretation.Language = Field(
@@ -63,10 +88,19 @@ class InterpretationRequest(NatalExtraOptions, NatalAspectOptions, ChartOptions,
     )
 
 
-class Settings(NatalExtraSettingsOut, AspectSettingsOut, OptionsOut):
+class Settings(
+    HylegSettingsOut,
+    AntisciaSettingsOut,
+    DignitySettingsOut,
+    PatternSettingsOut,
+    NatalExtraSettingsOut,
+    AspectSettingsOut,
+    OptionsOut,
+):
     """Every option that applied, defaults included."""
 
     language: interpretation.Language
+    void_definition: vc.VoidDefinition
 
 
 class SectionOut(BaseModel):
@@ -142,7 +176,9 @@ class SectionOut(BaseModel):
         default=None, description="firdaria_period: the sub-period's lord (ADR-0065)"
     )
     level: int | None = Field(default=None, description="releasing_period: 1 or 2")
-    lot: str | None = Field(default=None, description="releasing_period: spirit or fortune")
+    lot: str | None = Field(
+        default=None, description="releasing_period: spirit or fortune; lot_in_house: the lot"
+    )
     angle_from_fortune: int | None = Field(
         default=None, description="releasing_period: 1, 4, 7 or 10 for a peak"
     )
@@ -158,6 +194,26 @@ class SectionOut(BaseModel):
     direction_motion: str | None = Field(default=None, description="direction: direct or converse")
     arc: float | None = Field(default=None, description="direction: degrees of right ascension")
     age: float | None = Field(default=None, description="direction: years after birth")
+    pattern: domain.PatternType | None = Field(
+        default=None, description="aspect_pattern: the pattern (ADR-0068)"
+    )
+    points: list[domain.ChartPoint] | None = Field(
+        default=None, description="aspect_pattern: its points, in chart order"
+    )
+    apex: domain.ChartPoint | None = Field(
+        default=None, description="aspect_pattern: the apex of a T-square, yod or kite"
+    )
+    last_body: domain.ChartPoint | None = Field(
+        default=None,
+        description="void_of_course: the planet of the Moon's last exact aspect (`aspect`) "
+        "before the period; absent if none (ADR-0069)",
+    )
+    reception: rc.ReceptionKind | None = Field(
+        default=None, description="mutual_reception: domicile, exaltation or mixed (ADR-0074)"
+    )
+    antiscia: rc.AntisciaType | None = Field(
+        default=None, description="antiscion: antiscion or contra_antiscion (ADR-0074)"
+    )
 
     @classmethod
     def of(cls, s: interpretation.Section, zone: str | None = None) -> SectionOut:
@@ -203,6 +259,12 @@ class SectionOut(BaseModel):
             direction_motion=s.direction_motion,
             arc=s.arc,
             age=s.age,
+            pattern=s.pattern,
+            points=None if s.points is None else list(s.points),
+            apex=s.apex,
+            last_body=s.last_body,
+            reception=s.reception,
+            antiscia=s.antiscia,
         )
 
 
@@ -264,7 +326,11 @@ def interpret(
     is out of bounds, the north node, Chiron and Lilith, the requested asteroids, the Part of
     Fortune and the Vertex, fixed stars on points (when requested), the twelve house rulers,
     aspects by increasing orb (minor aspects only when requested), then the requested parallels
-    and contraparallels, read through the pair's conjunction or tense text.
+    and contraparallels, read through the pair's conjunction or tense text, then the aspect
+    patterns (ADR-0068). Peregrine planets follow their dignities, and the almuten of the chart
+    follows the planets (ADR-0072), then the hyleg and the alcocoden (ADR-0075) and the prenatal
+    syzygy (ADR-0078). Mutual
+    receptions and antiscia end the reading (ADR-0074).
 
     New section kinds may be added within /v1: clients should skip kinds they do not know.
 
@@ -272,18 +338,32 @@ def interpret(
     tendencies, not predictions.
     """
     response.headers["Cache-Control"] = "no-store"  # birth data (ADR-0022)
-    settings = body.with_extras(body.chart_settings(body.aspect_config()))
+    settings = body.with_patterns(body.with_extras(body.chart_settings(body.aspect_config())))
     n = natal(request, body, settings)
-    sections = interpretation.interpret(n.chart, interpretation.catalog(body.language))
+    void, void_warnings = natal_void(n.chart, body.void_definition)
+    essential = dg.essential_dignities(n.chart, body.dignity_scheme(), n.located.point)
+    linked = rc.chart_receptions(n.chart, body.antiscia_orb_or_none())
+    giver = hy.find_hyleg(n.chart, essential, body.hyleg_method)
+    sections = interpretation.interpret(
+        n.chart, interpretation.catalog(body.language), void, essential, linked, giver
+    )
     return InterpretationResponse(
         settings=Settings(
             **options_fields(settings),
             **aspect_settings_fields(settings.aspects),
             **natal_extra_settings_fields(settings),
+            **pattern_settings_fields(settings),
             language=body.language,
+            void_definition=body.void_definition,
+            triplicities=body.triplicities,
+            terms=body.terms,
+            syzygy_degree=body.syzygy_degree,
+            antiscia=body.antiscia,
+            antiscia_orb=body.antiscia_orb,
+            hyleg_method=body.hyleg_method,
         ),
         time=TimeInfo.of(n.resolved, n.chart.jd_ut),
         location=LocationInfo.of(n.located),
-        sections=[SectionOut.of(s) for s in sections],
-        warnings=warnings_out((n.resolved,), n.chart.warnings),
+        sections=[SectionOut.of(s, n.located.zone) for s in sections],
+        warnings=warnings_out((n.resolved,), (*n.chart.warnings, *void_warnings)),
     )

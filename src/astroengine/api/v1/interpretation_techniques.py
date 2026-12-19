@@ -16,6 +16,7 @@ from astroengine import domain, engine, geo, interpretation
 from astroengine.api.v1 import directions as directions_api
 from astroengine.api.v1 import lunations as lunations_api
 from astroengine.api.v1 import profections as profections_api
+from astroengine.api.v1 import progressed_moon as progressed_moon_api
 from astroengine.api.v1 import progressions as progressions_api
 from astroengine.api.v1 import returns as returns_api
 from astroengine.api.v1 import synastry as synastry_api
@@ -296,11 +297,13 @@ def synastry(
     )
 
 
-class CompositeInterpretationRequest(_MajorAspectOptions, synastry_api.CompositeRequest, _Language):
+class CompositeInterpretationRequest(
+    _MajorAspectOptions, synastry_api.CompositeBaseRequest, _Language
+):
     pass
 
 
-class CompositeSettings(synastry_api.CompositeSettings):
+class CompositeSettings(synastry_api.CompositeBaseSettings):
     language: interpretation.Language
 
 
@@ -420,11 +423,57 @@ def progressions(
     )
 
 
+class TimelineInterpretationRequest(progressed_moon_api.TimelineRequest, _Language):
+    @model_validator(mode="after")
+    def _secondary_only(self) -> Self:
+        if self.method is not prog.ProgressionMethod.SECONDARY:
+            raise ValueError("only method 'secondary' has interpretation texts")
+        return self
+
+
+class TimelineSettings(progressed_moon_api.TimelineSettings):
+    language: interpretation.Language
+
+
+class TimelineInterpretationResponse(_Interpreted):
+    settings: TimelineSettings
+    natal: SubjectInfo
+
+
+@router.post(
+    "/progressions/timeline",
+    response_model=TimelineInterpretationResponse,
+    response_model_exclude_none=True,
+    summary="Progressed Moon timeline interpretation",
+    responses=_ERRORS,
+)
+def progressed_moon_timeline(
+    request: Request,
+    response: Response,
+    body: Annotated[
+        TimelineInterpretationRequest, Body(openapi_examples=progressed_moon_api.EXAMPLES)
+    ],
+) -> TimelineInterpretationResponse:
+    """Texts for the secondary progressed Moon's events in the period, in time order: sign and
+    natal-house ingresses and progressed lunar phases (ADR-0071). Other methods answer 422."""
+    response.headers["Cache-Control"] = _NO_STORE
+    c = progressed_moon_api.run_timeline(request, body)
+    catalog = interpretation.catalog(body.language)
+    return TimelineInterpretationResponse(
+        settings=TimelineSettings(**c.settings_fields(), language=body.language),
+        natal=SubjectInfo.of(c.natal),
+        sections=_sections(
+            interpretation.interpret_progressed_moon_timeline(c.timeline.events, catalog), c.zone
+        ),
+        warnings=c.warnings_out(),
+    )
+
+
 class ReturnsInterpretationRequest(_MajorAspectOptions, returns_api.ReturnsRequest, _Language):
     @model_validator(mode="after")
-    def _solar_only(self) -> Self:
-        if self.body is not ret.ReturnBody.SUN:
-            raise ValueError("only body 'sun' (solar return) has interpretation texts")
+    def _texts_exist(self) -> Self:
+        if self.body is ret.ReturnBody.MOON:
+            raise ValueError("lunar returns and lunar half returns have no interpretation texts")
         return self
 
 
@@ -443,7 +492,7 @@ class ReturnsInterpretationResponse(_Interpreted):
     response_model=ReturnsInterpretationResponse,
     response_model_exclude_none=True,
     response_model_by_alias=True,
-    summary="Solar return interpretation",
+    summary="Solar, planetary and half solar return interpretation",
     responses=_ERRORS,
 )
 def returns(
@@ -451,33 +500,34 @@ def returns(
     response: Response,
     body: Annotated[ReturnsInterpretationRequest, Body(openapi_examples=returns_api.EXAMPLES)],
 ) -> ReturnsInterpretationResponse:
-    """Texts for the solar return: the return Ascendant's sign, then the return Sun and Moon in
-    the return houses. Lunar returns answer 422."""
+    """Texts for a return. Solar: the return Ascendant's sign, then the return Sun and Moon in
+    the return houses. Solar half return: the Sun in its houses. Mercury to Uranus: the returning
+    planet in the return houses (ADR-0070). Lunar returns answer 422."""
     response.headers["Cache-Control"] = _NO_STORE
     config = body.aspect_config()
     settings = body.settings(config)
-    n = natal(request, body.natal, settings)
-    located = n.located if body.location is None else locate(request, body.location)
-    after = geo.resolve_local_time(body.after, located.zone)
-    jd = ret.find_return(n.chart, body.body, engine.julian_day_ut(after.utc), located.point)
-    chart = domain.calc_chart_jd(jd, located.point, settings)
+    c = returns_api.calc_return(request, body, settings)
+    catalog = interpretation.catalog(body.language)
+    bodies = c.chart.bodies
+    if body.half:
+        found = interpretation.interpret_half_solar_return(bodies, catalog)
+    elif body.body is ret.ReturnBody.SUN:
+        found = interpretation.interpret_solar_return(bodies, c.chart.angles, catalog)
+    else:
+        found = interpretation.interpret_planet_return(body.body.point, bodies, catalog)
     return ReturnsInterpretationResponse(
         settings=ReturnSettings(
-            **returns_api.return_settings_fields(settings, config, body.body),
+            **returns_api.return_settings_fields(settings, config, body),
             language=body.language,
         ),
-        natal=SubjectInfo.of(n),
+        natal=SubjectInfo.of(c.natal),
         **{
             "return": SubjectInfo(
-                time=time_info_at(jd, located.zone), location=LocationInfo.of(located)
+                time=time_info_at(c.jd_ut, c.located.zone), location=LocationInfo.of(c.located)
             )
         },
-        sections=_sections(
-            interpretation.interpret_solar_return(
-                chart.bodies, chart.angles, interpretation.catalog(body.language)
-            )
-        ),
-        warnings=warnings_out((n.resolved, after), (*n.chart.warnings, *chart.warnings)),
+        sections=_sections(found),
+        warnings=c.warnings(),
     )
 
 
@@ -576,6 +626,7 @@ class ProfectionsInterpretationResponse(_Interpreted):
     profected_sign: domain.Sign
     house: int
     lord: domain.ChartPoint
+    month: int = Field(description="The month of the year, 1-12 (ADR-0076)")
 
 
 @router.post(
@@ -592,8 +643,9 @@ def profections(
         ProfectionsInterpretationRequest, Body(openapi_examples=profections_api.EXAMPLES)
     ],
 ) -> ProfectionsInterpretationResponse:
-    """Two texts for the year of life `at` falls in: the activated house (whole signs from the
-    Ascendant), then the lord of the year. Both describe the year as a period, not events."""
+    """Texts for the year of life `at` falls in: the activated house (whole signs from the
+    Ascendant), then the lord of the year; then the house of the month (ADR-0076), with its
+    lord named. They describe periods, not events."""
     response.headers["Cache-Control"] = _NO_STORE
     c = profections_api.calc(request, body)
     p = c.profection
@@ -601,6 +653,7 @@ def profections(
         settings=ProfectionsInterpretationSettings(
             **options_fields(c.natal.chart.settings),
             year_start=body.year_start,
+            month_start=body.month_start,
             language=body.language,
         ),
         natal=SubjectInfo.of(c.natal),
@@ -608,8 +661,10 @@ def profections(
         profected_sign=p.sign,
         house=p.house,
         lord=p.lord,
+        month=c.month.number,
         sections=_sections(
-            interpretation.interpret_profection(p, interpretation.catalog(body.language))
+            interpretation.interpret_profection(p, interpretation.catalog(body.language), c.month),
+            c.located.zone,
         ),
         warnings=warnings_out((c.natal.resolved, c.at), c.natal.chart.warnings),
     )

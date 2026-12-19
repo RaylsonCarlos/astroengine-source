@@ -28,9 +28,16 @@ from astroengine.domain.factors import (
     Dignity,
     Factors,
     FortuneFormula,
+    LotName,
     Rulership,
     calc_factors,
     dignities,
+)
+from astroengine.domain.patterns import (
+    AspectPattern,
+    PatternPoint,
+    PatternSettings,
+    find_patterns,
 )
 from astroengine.domain.zodiac import (
     Sign,
@@ -144,6 +151,8 @@ class ChartSettings:
     asteroids: tuple[ChartPoint, ...] = ()  # ADR-0060: a subset of ASTEROIDS, in that order
     fixed_stars: bool = False
     star_orb: float = DEFAULT_STAR_ORB
+    patterns: PatternSettings = field(default_factory=PatternSettings)  # ADR-0068: off here
+    lots: tuple[LotName, ...] = ()  # ADR-0073: lots besides Fortune; off here, all in the API
 
 
 @dataclass(frozen=True, slots=True)
@@ -209,6 +218,7 @@ class Chart:
     declination_aspects: tuple[DeclinationAspect, ...] = ()  # ADR-0059, when requested
     fixed_stars: tuple[StarResult, ...] = ()  # ADR-0060: stars conjunct some point, if requested
     obliquity: float = 0.0  # true obliquity of the date (ADR-0066); 0 in derived charts
+    aspect_patterns: tuple[AspectPattern, ...] = ()  # ADR-0068
 
 
 def dignified(bodies: tuple[BodyResult, ...], rulership: Rulership) -> tuple[BodyResult, ...]:
@@ -234,6 +244,7 @@ def chart_factors(
         cusps,
         settings.fortune,
         illumination,
+        settings.lots,
     )
 
 
@@ -358,9 +369,19 @@ def calc_chart_jd(jd_ut: float, place: GeoPoint, settings: ChartSettings | None 
         if settings.fixed_stars
         else ((), ())
     )
+    aspects = chart_aspects(aspect_points(chart), settings.aspects)
     return replace(
         chart,
-        aspects=chart_aspects(aspect_points(chart), settings.aspects),
+        aspects=aspects,
+        aspect_patterns=find_patterns(
+            pattern_points(
+                [(b.point, b.position.longitude, b.house) for b in chart.bodies],
+                [(a.point, a.position.longitude) for a in chart.angles],
+                tuple(c.longitude for c in chart.houses.cusps),
+            ),
+            aspects,
+            settings.patterns,
+        ),
         declination_aspects=find_declination_aspects(
             declination_points(chart), settings.declination_aspects, settings.declination_orb
         ),
@@ -501,6 +522,40 @@ def _body(
         declination=declination,
         out_of_bounds=abs(declination) > obliquity,
     )
+
+
+_PLANET_POINTS = frozenset(p for p, _ in _PLANETS)
+
+
+def pattern_points(
+    bodies: Iterable[tuple[ChartPoint, float, int]],
+    angles: Iterable[tuple[ChartPoint, float]],
+    cusps: tuple[float, ...],
+) -> tuple[PatternPoint, ...]:
+    """Points for ``find_patterns`` (ADR-0068), in chart order: bodies (point, longitude, house)
+    then angles; mirror points never take part, asteroids only in stellia (never, being no
+    planets)."""
+    out = [
+        PatternPoint(
+            point.value,
+            zodiac_position(lon).sign,
+            house,
+            planet=point in _PLANET_POINTS,
+            extended=point not in _MIRRORS and point not in ASTEROIDS,
+        )
+        for point, lon, house in bodies
+    ]
+    out += [
+        PatternPoint(
+            point.value,
+            zodiac_position(lon).sign,
+            house_of(lon, cusps),
+            planet=False,
+            extended=point not in _MIRRORS,
+        )
+        for point, lon in angles
+    ]
+    return tuple(out)
 
 
 def aspect_point(point: ChartPoint, longitude: float, speed: float) -> AspectPoint:

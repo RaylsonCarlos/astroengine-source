@@ -1,0 +1,81 @@
+# Hyleg e alcocoden (ADR-0075). Textos originais; rascunho aguardando revisão. Falam de
+# vitalidade e do que sustenta a pessoa, nunca de duração da vida ou de morte; tratamento por
+# "você", sem palavras flexionadas pelo gênero de quem lê.
+
+[hyleg]
+sun = """
+Com o Sol como hyleg, o ponto que a tradição chama de doador da vida é a fonte de luz do dia. Na
+leitura antiga, a vitalidade se apoia no senso de propósito, na vontade e na clareza sobre quem você
+é. Quando há um rumo, a energia tende a se renovar; quando falta direção, ela pode cair. Cuidar do
+que dá sentido aos seus dias é uma forma de cuidar da própria força.
+"""
+moon = """
+Com a Lua como hyleg, o ponto que a tradição chama de doador da vida é o astro dos ritmos e das
+necessidades. Na leitura antiga, a vitalidade se apoia no cuidado, no descanso e na estabilidade
+emocional. O corpo tende a responder às variações do humor e do ambiente. Sono regular, alimentação
+cuidadosa e vínculos que acolhem costumam ser fontes importantes de força para você.
+"""
+ruler = """
+Com um planeta regente como hyleg, nem o Sol nem a Lua estavam num dos lugares que a tradição
+considera capazes de doar a vida, e essa função passa ao planeta com mais autoridade sobre eles. Na
+leitura antiga, a vitalidade se apoia nos temas desse planeta, que funciona como um guardião.
+Cultivar as qualidades dele, de modo consciente, tende a ser uma forma de sustentar a própria
+energia.
+"""
+ascendant = """
+Com o Ascendente como hyleg, o ponto que a tradição chama de doador da vida é o próprio horizonte do
+nascimento. Na leitura antiga, a vitalidade se apoia no corpo, na constituição física e na forma de
+agir no mundo. A energia tende a depender de movimento, de iniciativa e de cuidar do corpo no dia a
+dia. Atenção aos sinais físicos é, para você, uma forma de se manter em equilíbrio.
+"""
+fortune = """
+Com a Parte da Fortuna como hyleg, o ponto que a tradição chama de doador da vida é o que reúne o
+Sol, a Lua e o Ascendente num lugar só. Na leitura antiga, a vitalidade se apoia no bem-estar do
+corpo e nas circunstâncias que tornam a vida mais leve. A energia tende a crescer quando há
+conforto, recursos e um ambiente favorável. O desafio é cuidar dessas condições sem depender só
+delas.
+"""
+
+[alcocoden]
+sun = """
+Com o Sol como alcocoden, o planeta que a tradição põe como regente do doador da vida é o da luz e
+do propósito. Na leitura antiga, ele sustenta a vitalidade quando você vive com sentido e confiança
+no próprio rumo. O ânimo tende a ser um termômetro da sua força. Cuidar da autoestima e escolher
+metas que façam sentido costumam renovar a energia.
+"""
+moon = """
+Com a Lua como alcocoden, o planeta que a tradição põe como regente do doador da vida é o dos ritmos
+e do cuidado. Na leitura antiga, ela sustenta a vitalidade quando há acolhimento, descanso e
+regularidade. O corpo tende a sentir as oscilações emocionais. Rotinas estáveis e ambientes seguros
+costumam ser, para você, fontes de força.
+"""
+mercury = """
+Com Mercúrio como alcocoden, o planeta que a tradição põe como regente do doador da vida é o da
+mente e da comunicação. Na leitura antiga, ele sustenta a vitalidade quando a mente está ativa e as
+trocas fluem. A tensão nervosa tende a ser o ponto sensível. Aprender, conversar e também saber
+desligar costumam ajudar você a manter o equilíbrio.
+"""
+venus = """
+Com Vênus como alcocoden, o planeta que a tradição põe como regente do doador da vida é o da
+harmonia e do prazer. Na leitura antiga, ela sustenta a vitalidade por meio de vínculos afetuosos,
+beleza e moderação. Excessos tendem a cobrar seu preço. Cultivar relações que fazem bem e prazeres
+simples costuma renovar a sua energia.
+"""
+mars = """
+Com Marte como alcocoden, o planeta que a tradição põe como regente do doador da vida é o da força e
+da ação. Na leitura antiga, ele sustenta a vitalidade quando a energia encontra uma saída.
+Movimento, esporte e desafios tendem a fortalecer; raiva acumulada e pressa tendem a desgastar.
+Dosar o esforço e canalizar o impulso costumam ser o seu caminho de equilíbrio.
+"""
+jupiter = """
+Com Júpiter como alcocoden, o planeta que a tradição põe como regente do doador da vida é o da
+confiança e da expansão. Na leitura antiga, ele é um dos mais favoráveis para sustentar a
+vitalidade, por meio do otimismo e da generosidade. O ponto de atenção costuma ser o exagero. Manter
+a medida em hábitos e compromissos ajuda a preservar essa reserva de força.
+"""
+saturn = """
+Com Saturno como alcocoden, o planeta que a tradição põe como regente do doador da vida é o da
+estrutura e da resistência. Na leitura antiga, ele sustenta a vitalidade por meio da disciplina, da
+constância e da paciência. A energia tende a se construir aos poucos e a se fortalecer com rotinas
+firmes. O cuidado é não deixar que o peso das obrigações esgote o corpo.
+"""

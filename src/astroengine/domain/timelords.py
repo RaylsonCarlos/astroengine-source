@@ -14,8 +14,8 @@ from enum import StrEnum
 
 from astroengine.domain.chart import RULERS, Chart, ChartPoint
 from astroengine.domain.errors import RangeTooLargeError
-from astroengine.domain.factors import FortuneFormula, LotName, Rulership, SectName
-from astroengine.domain.zodiac import Sign, normalize, zodiac_position
+from astroengine.domain.factors import LotName, Rulership, SectName, spirit
+from astroengine.domain.zodiac import Sign, zodiac_position
 from astroengine.engine import InvalidDateError
 
 MAX_PERIODS = 10_000  # as MAX_EVENTS of the searches (ADR-0035)
@@ -189,15 +189,6 @@ class ReleasingPeriod:
     end_jd: float
     loosing_of_bond: bool  # this period jumped to the sign opposite its parent's
     angle_from_fortune: int | None  # 1, 4, 7 or 10 when angular to Fortune's sign
-
-
-def spirit(
-    ascendant: float, sun: float, moon: float, sect: SectName, formula: FortuneFormula
-) -> float:
-    """Lot of Spirit: the reverse of Fortune (ADR-0065)."""
-    if sect is SectName.NIGHT and formula is FortuneFormula.REVERSED:
-        return normalize(ascendant + moon - sun)
-    return normalize(ascendant + sun - moon)
 
 
 def lot_longitude(natal: Chart, lot: ReleasingLot) -> float:

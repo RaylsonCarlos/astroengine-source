@@ -44,6 +44,7 @@ from astroengine.domain.chart import (
 )
 from astroengine.domain.errors import DomainError, RangeTooLargeError
 from astroengine.domain.factors import (
+    EXTRA_LOTS,
     Dignity,
     Factors,
     FortuneFormula,
@@ -57,6 +58,13 @@ from astroengine.domain.factors import (
     SectName,
     SectTest,
 )
+from astroengine.domain.patterns import (
+    AspectPattern,
+    PatternPoints,
+    PatternSettings,
+    PatternType,
+    StelliumBasis,
+)
 from astroengine.domain.zodiac import Sign, ZodiacPosition, house_of, zodiac_position
 from astroengine.engine import FixedStar  # star names in chart results (ADR-0060)
 
@@ -64,6 +72,7 @@ __all__ = [
     "ASTEROIDS",
     "BODY_POINTS",
     "DEFAULT_ORBS",
+    "EXTRA_LOTS",
     "MAJOR_ASPECTS",
     "RULERS",
     "AngleResult",
@@ -71,6 +80,7 @@ __all__ = [
     "AspectClass",
     "AspectConfig",
     "AspectMotion",
+    "AspectPattern",
     "AspectPoint",
     "AspectType",
     "BodyResult",
@@ -94,6 +104,9 @@ __all__ = [
     "LunarPhaseName",
     "NodeType",
     "Observer",
+    "PatternPoints",
+    "PatternSettings",
+    "PatternType",
     "PointInHouse",
     "RangeTooLargeError",
     "Rulership",
@@ -103,6 +116,7 @@ __all__ = [
     "Sign",
     "StarContact",
     "StarResult",
+    "StelliumBasis",
     "ZodiacPosition",
     "aspect_points",
     "body_of",

@@ -1,0 +1,42 @@
+# Recepção mútua e antiscia (ADR-0074). Textos originais; rascunho aguardando revisão. Falam do
+# tipo de ligação, não dos planetas, que vão no título; tendências, nunca previsões; tratamento
+# por "você", sem palavras flexionadas pelo gênero de quem lê.
+
+[reception]
+domicile = """
+Dois planetas em recepção mútua por domicílio estão, cada um, no signo que o outro rege, como se
+tivessem trocado de casa. Na tradição, essa troca cria uma aliança: as funções que eles representam
+tendem a colaborar, e um pode socorrer o outro quando algum deles encontra dificuldade. Na sua vida,
+esses temas costumam se apoiar mutuamente. O desafio é reconhecer essa parceria interna e usá-la de
+forma consciente, em vez de deixar que um tema dependa sempre do outro.
+"""
+exaltation = """
+Dois planetas em recepção mútua por exaltação estão, cada um, no signo em que o outro é exaltado. Na
+tradição, é uma recepção de honra: cada planeta acolhe o outro como um hóspede importante. As
+funções que eles representam tendem a se valorizar e a se elevar uma à outra. Na sua vida, esses
+temas podem se fortalecer em conjunto. O desafio é não idealizar essa troca e transformá-la em
+cooperação prática no dia a dia.
+"""
+mixed = """
+Dois planetas em recepção mútua mista estão ligados de modo desigual: um está no signo que o outro
+rege, e o outro está no signo em que o primeiro é exaltado. Na tradição, ainda é uma aliança, em que
+um oferece apoio estrutural e o outro oferece estima. Na sua vida, os temas desses planetas tendem a
+se ajudar, cada um à sua maneira. O desafio é perceber o que cada lado dá e recebe, para que a troca
+seja equilibrada.
+"""
+
+[antiscia]
+antiscion = """
+Um ponto no antiscion de outro está no reflexo dele em relação ao eixo de Câncer e Capricórnio: os
+dois ficam à mesma distância dos solstícios e recebem a mesma duração de luz do dia. Na tradição,
+essa ligação funciona como uma conjunção oculta, que não aparece entre os aspectos comuns. Na sua
+vida, os temas desses dois pontos tendem a se misturar de forma discreta. O desafio é perceber essa
+afinidade silenciosa e aproveitar o que ela une.
+"""
+contra_antiscion = """
+Um ponto no contra-antiscion de outro está no reflexo dele em relação ao eixo de Áries e Libra, o
+eixo dos equinócios. Na tradição, essa ligação funciona como uma oposição oculta, que não aparece
+entre os aspectos comuns. Na sua vida, os temas desses dois pontos tendem a se puxar em direções
+contrárias de forma pouco visível. O desafio é reconhecer essa tensão discreta e buscar um
+equilíbrio entre os dois lados, em vez de escolher sempre um deles.
+"""
