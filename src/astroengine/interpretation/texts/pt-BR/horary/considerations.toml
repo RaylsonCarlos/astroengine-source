@@ -1,0 +1,60 @@
+# Considerações antes do julgamento de uma pergunta horária, segundo Lilly (ADR-0081). Textos
+# originais; descrevem o que o mapa mostra, nunca prometem um resultado.
+
+[consideration]
+asc_early = """
+O Ascendente está nos primeiros graus do signo, e a tradição horária lê isso como uma pergunta
+feita cedo demais. A situação ainda não amadureceu: faltam fatos, decisões de outras pessoas ou
+simplesmente tempo para que o assunto ganhe forma. Lilly recomendava cautela ao julgar um mapa
+assim. Vale observar o que ainda está em aberto e, se fizer sentido, refazer a pergunta quando
+o quadro estiver mais definido.
+"""
+asc_late = """
+O Ascendente está nos últimos graus do signo, o que a tradição horária associa a uma pergunta
+feita tarde demais. O assunto pode já estar decidido, ou quem pergunta já sabe, no fundo, a
+resposta que procura. Também pode indicar que a situação mudou desde que a dúvida surgiu. Lilly
+pedia prudência diante desse sinal: o mapa talvez descreva mais o que já aconteceu do que aquilo
+que ainda está por vir.
+"""
+moon_void = """
+A Lua está fora de curso: não fará mais nenhum aspecto exato antes de mudar de signo. Na
+tradição horária, isso sugere que a situação tende a seguir como está, sem um acontecimento
+novo que a transforme. Lilly dizia que, com a Lua assim, nada costuma resultar do assunto, salvo
+quando ela está em Touro, Câncer, Sagitário ou Peixes. É um convite a rever expectativas e a não
+investir energia demais em mudanças que o momento não sustenta.
+"""
+moon_via_combusta = """
+A Lua atravessa a via combusta, o trecho entre 15° de Libra e 15° de Escorpião que a tradição
+considera turbulento. Em perguntas horárias, esse sinal aponta para circunstâncias instáveis,
+emoções intensas ou informações pouco confiáveis em torno do assunto. Lilly via nisso uma razão
+para julgar com cuidado redobrado. Vale separar fatos de impressões e evitar decisões tomadas no
+calor do momento enquanto o quadro não se acalma.
+"""
+saturn_in_first = """
+Saturno está na primeira casa do mapa horário. A tradição lê isso como um peso sobre quem
+pergunta: preocupação, desânimo ou obstáculos que tornam o assunto mais lento e difícil.
+Lilly advertia que, com Saturno no Ascendente, a questão raramente corre como se espera. O sinal
+não fecha portas, mas pede paciência, realismo e atenção ao que depende de esforço contínuo,
+mais do que de sorte ou rapidez.
+"""
+saturn_in_seventh = """
+Saturno está na sétima casa, que na astrologia horária também representa quem julga o mapa.
+Lilly ensinava que essa posição pode prejudicar o julgamento do astrólogo, por falta de
+informação, pressa ou leitura enviesada. Também pode mostrar resistência ou frieza de outras
+pessoas envolvidas no assunto. É um lembrete para conferir os dados da pergunta e olhar o mapa
+com mais cautela antes de concluir qualquer coisa.
+"""
+asc_ruler_combust = """
+O regente do Ascendente, que representa quem pergunta, está combusto, perto demais do Sol. Na
+tradição, um planeta combusto perde força e visibilidade, como uma luz ofuscada por outra maior.
+Lilly lia isso como alguém com pouca margem de ação, com medo ou sob a influência de uma pessoa
+ou situação mais poderosa. Vale reconhecer o que foge ao próprio controle e buscar clareza antes
+de agir.
+"""
+hour_disagrees = """
+O regente da hora planetária não combina com o regente do Ascendente: não é o mesmo planeta,
+não pertence à mesma triplicidade nem tem a mesma natureza. Para Lilly, essa concordância
+indicava uma pergunta radical, isto é, apta a ser julgada. Sem ela, a tradição sugere que a
+pergunta talvez não tenha sido feita no momento certo ou não expresse a dúvida verdadeira. Vale
+reformular a questão com mais precisão.
+"""

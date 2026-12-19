@@ -458,3 +458,38 @@ def planet_return_in_house(point: ChartPoint, house: int) -> str:
 
 def half_return_in_house(house: int) -> str:
     return f"Sol na casa {house} da meia revolução solar"
+
+
+HORARY_CONSIDERATIONS: dict[str, str] = {  # ADR-0081
+    "asc_early": "Ascendente nos primeiros graus",
+    "asc_late": "Ascendente nos últimos graus",
+    "moon_void": "Lua fora de curso",
+    "moon_via_combusta": "Lua na via combusta",
+    "saturn_in_first": "Saturno na casa 1",
+    "saturn_in_seventh": "Saturno na casa 7",
+    "asc_ruler_combust": "Regente do Ascendente combusto",
+    "hour_disagrees": "Hora planetária sem concordância",
+}
+HORARY_OUTCOMES: dict[str, str] = {  # ADR-0082
+    "perfection": "Perfeição",
+    "translation": "Translação de luz",
+    "collection": "Coleção de luz",
+    "prohibition": "Proibição",
+    "refranation": "Refranação",
+    "none": "Sem perfeição",
+}
+
+
+def horary_consideration(code: str) -> str:
+    """'Lua fora de curso' (ADR-0081)."""
+    return HORARY_CONSIDERATIONS[code]
+
+
+def horary_quesited(house: int, ruler: ChartPoint) -> str:
+    """'Casa 7 do assunto, regida por Vênus' (ADR-0081)."""
+    return f"Casa {house} do assunto, regida {_by(ruler)}"
+
+
+def horary_perfection(outcome: str, first: ChartPoint, second: ChartPoint) -> str:
+    """'Perfeição entre Marte e Vênus' (ADR-0082)."""
+    return f"{HORARY_OUTCOMES[outcome]} entre {POINT_NAMES[first]} e {POINT_NAMES[second]}"

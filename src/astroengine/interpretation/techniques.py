@@ -16,6 +16,7 @@ from astroengine.domain import (
     ZodiacPosition,
 )
 from astroengine.domain import directions as pd
+from astroengine.domain import horary as hz
 from astroengine.domain import lunations as lun
 from astroengine.domain import planetary_hours as ph
 from astroengine.domain import profections as prof
@@ -671,3 +672,46 @@ def interpret_directions(found: Sequence[pd.Direction], catalog: Catalog) -> tup
 
 
 _ANGLE_VALUES = frozenset(a.value for a in ANGLES)
+
+
+def interpret_horary(h: hz.Horary, catalog: Catalog) -> tuple[Section, ...]:
+    """Each consideration present, then the quesited house and the perfection outcome
+    (ADR-0081, ADR-0082)."""
+    out = [
+        Section(
+            SectionKind.HORARY_CONSIDERATION,
+            v.horary_consideration(code.value),
+            catalog.text("horary/considerations", "consideration", code.value),
+            consideration=code.value,
+        )
+        for code, present in h.considerations
+        if present
+    ]
+    quesited = next((s for s in h.significators if s.role is hz.Role.QUESITED), None)
+    if quesited is not None and quesited.house is not None:
+        out.append(
+            Section(
+                SectionKind.HORARY_QUESITED,
+                v.horary_quesited(quesited.house, quesited.planet),
+                catalog.text("horary/houses", "house", f"h{quesited.house}"),
+                house=quesited.house,
+                ruler=quesited.planet,
+            )
+        )
+    p = h.perfection
+    if p is not None:
+        event = next((e for e in p.events if e.kind is p.outcome), None)
+        out.append(
+            Section(
+                SectionKind.HORARY_PERFECTION,
+                v.horary_perfection(p.outcome.value, p.first, p.second),
+                catalog.text("horary/perfection", "outcome", p.outcome.value),
+                first=p.first,
+                second=p.second,
+                aspect=None if event is None else event.aspect,
+                point=None if event is None else event.planet,
+                jd_ut=None if event is None else event.jd_ut,
+                outcome=p.outcome.value,
+            )
+        )
+    return tuple(out)

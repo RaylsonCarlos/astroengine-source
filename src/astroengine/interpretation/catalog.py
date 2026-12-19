@@ -21,6 +21,7 @@ from astroengine.domain import (
     SectName,
     Sign,
 )
+from astroengine.domain.horary import Consideration, Outcome
 
 TEXTS_DIR = Path(__file__).parent / "texts"
 
@@ -141,6 +142,10 @@ SCHEMA: dict[str, dict[str, tuple[str, ...]]] = {
     # ADR-0070: planetary returns (the planet in the return houses) and the solar half return
     "returns/planets": {p.value: H_HOUSES for p in PLANETS[2:8]},
     "returns/half_solar": {"sun": H_HOUSES},
+    # ADR-0081, ADR-0082: horary considerations, the quesited house, the perfection outcome
+    "horary/considerations": {"consideration": tuple(c.value for c in Consideration)},
+    "horary/houses": {"house": H_HOUSES},
+    "horary/perfection": {"outcome": tuple(o.value for o in Outcome)},
 }
 
 

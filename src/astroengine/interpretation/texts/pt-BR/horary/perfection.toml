@@ -1,0 +1,45 @@
+# Como os significadores se encontram, ou deixam de se encontrar, numa pergunta horária
+# (ADR-0082). Textos originais; descrevem tendências do mapa, nunca prometem um resultado.
+
+[outcome]
+perfection = """
+Os significadores de quem pergunta e do assunto se aplicam um ao outro e completam um aspecto
+antes de mudar de signo. Na astrologia horária, essa perfeição é o sinal mais direto de que as
+duas partes tendem a se encontrar e de que o assunto pode se concretizar. O tipo de aspecto
+indica o tom: trígonos e sextis sugerem facilidade, quadraturas e oposições pedem esforço, e a
+conjunção mostra um encontro direto.
+"""
+translation = """
+Os significadores não se encontram por conta própria, mas um planeta mais rápido se separa de um
+e leva a luz até o outro. A tradição chama isso de translação de luz: alguém ou algo faz a ponte
+entre as partes. Na prática, o assunto tende a avançar com a ajuda de um intermediário, como uma
+pessoa, uma mensagem ou uma circunstância. O planeta que transfere a luz descreve esse papel.
+"""
+collection = """
+Os dois significadores se aplicam a um terceiro planeta, mais lento que ambos, que recolhe a luz
+dos dois. A tradição chama isso de coleção de luz: uma figura de autoridade ou uma instância
+maior reúne as partes que não se encontram diretamente. O assunto tende a depender de alguém com
+mais peso, como uma pessoa influente, uma instituição ou um acordo mediado. O planeta que
+recolhe a luz mostra quem ou o que cumpre esse papel.
+"""
+prohibition = """
+Os significadores caminham para um aspecto, mas outro planeta completa antes um aspecto com um
+deles e se interpõe. A tradição chama isso de proibição: algo ou alguém atravessa o caminho e
+impede ou desvia o encontro esperado. O planeta que proíbe descreve a natureza do obstáculo, seja
+uma pessoa, um compromisso anterior ou uma circunstância. Vale identificar essa interferência e
+avaliar se ela pode ser contornada.
+"""
+refranation = """
+Os significadores se aplicam um ao outro, mas um deles fica estacionário e muda de direção antes
+de completar o aspecto. A tradição chama isso de refranação: uma das partes recua, desiste ou
+muda de ideia quando o assunto parecia encaminhado. O planeta que retrograda indica quem tende a
+voltar atrás. É um sinal para não contar com o resultado antes da hora e observar sinais de
+hesitação.
+"""
+none = """
+Os significadores não completam nenhum aspecto entre si antes de mudar de signo, e nenhum outro
+planeta leva ou recolhe a luz entre eles. Na astrologia horária, isso sugere que as condições
+atuais não favorecem o encontro das partes, ao menos do jeito que a pergunta imagina. Vale
+observar a condição de cada significador e o caminho da Lua, que podem mostrar outras saídas ou
+o que precisa mudar.
+"""

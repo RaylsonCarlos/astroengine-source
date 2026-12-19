@@ -214,6 +214,14 @@ class SectionOut(BaseModel):
     antiscia: rc.AntisciaType | None = Field(
         default=None, description="antiscion: antiscion or contra_antiscion (ADR-0074)"
     )
+    consideration: str | None = Field(
+        default=None, description="horary_consideration: its code (ADR-0081)"
+    )
+    outcome: str | None = Field(
+        default=None,
+        description="horary_perfection: perfection, translation, collection, prohibition, "
+        "refranation or none (ADR-0082)",
+    )
 
     @classmethod
     def of(cls, s: interpretation.Section, zone: str | None = None) -> SectionOut:
@@ -265,6 +273,8 @@ class SectionOut(BaseModel):
             last_body=s.last_body,
             reception=s.reception,
             antiscia=s.antiscia,
+            consideration=s.consideration,
+            outcome=s.outcome,
         )
 
 

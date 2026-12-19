@@ -1,0 +1,84 @@
+# O que cada casa representa quando é a casa do assunto perguntado (ADR-0081), segundo a tradição
+# horária. Textos originais; o regente da casa é o significador do assunto.
+
+[house]
+h1 = """
+A pergunta é sobre a própria pessoa que pergunta: saúde, aparência, ânimo, rumo da vida ou uma
+decisão pessoal. Na horária, o regente do Ascendente e a Lua representam quem pergunta, e o
+encontro entre os dois mostra como o assunto tende a se desenrolar. A condição desse regente, seu
+signo, sua casa e seus aspectos, descreve as forças e as fragilidades em jogo no momento da
+pergunta.
+"""
+h2 = """
+A pergunta envolve a segunda casa: dinheiro, bens móveis, renda, recursos próprios e aquilo de
+que a pessoa dispõe para se sustentar. O regente dessa casa representa o dinheiro ou o objeto em
+questão. A relação dele com o regente do Ascendente mostra se os recursos tendem a chegar, a
+ficar ou a se afastar, e em que condições. A dignidade do planeta sugere o valor e a solidez do
+que está em jogo.
+"""
+h3 = """
+A pergunta envolve a terceira casa: irmãos, parentes próximos, vizinhos, mensagens, notícias,
+contratos simples e viagens curtas. O regente dessa casa representa a pessoa ou a comunicação em
+questão. Seu encontro com o significador de quem pergunta indica se a notícia chega, se o
+contato acontece ou se o trajeto se realiza. A condição do planeta mostra a qualidade da
+informação ou do vínculo.
+"""
+h4 = """
+A pergunta envolve a quarta casa: casa, imóveis, terrenos, família de origem, pai na tradição de
+Lilly e o desfecho das coisas. O regente dessa casa representa o imóvel, o lar ou a situação
+familiar em questão. A relação dele com o significador de quem pergunta mostra se a compra, a
+mudança ou o acordo tende a se concretizar. A quarta casa também descreve como o assunto termina.
+"""
+h5 = """
+A pergunta envolve a quinta casa: filhos, gravidez, prazer, romances sem compromisso, jogos,
+apostas e criações pessoais. O regente dessa casa representa a criança, o projeto ou a fonte de
+alegria em questão. Seu encontro com o significador de quem pergunta indica se o desejo tende a
+se realizar. A dignidade do planeta sugere quanto prazer ou quanto risco o assunto envolve.
+"""
+h6 = """
+A pergunta envolve a sexta casa: doenças, rotinas de trabalho, empregados, prestadores de serviço
+e pequenos animais. O regente dessa casa representa a enfermidade, o serviço ou o animal em
+questão. A relação dele com o significador de quem pergunta mostra como esse assunto afeta a
+pessoa e se tende a melhorar. Em perguntas de saúde, a tradição sempre pede o apoio de um
+profissional.
+"""
+h7 = """
+A pergunta envolve a sétima casa: casamento, parcerias, sócios, contratos, adversários declarados
+e qualquer pessoa sem outra casa definida. O regente dessa casa representa o outro. O encontro
+entre ele e o significador de quem pergunta, por aspecto direto ou por intermediários, mostra se
+a união, o acordo ou o confronto tende a acontecer, e com que facilidade ou tensão.
+"""
+h8 = """
+A pergunta envolve a oitava casa: dinheiro de outras pessoas, dívidas, heranças, impostos,
+seguros e crises profundas. O regente dessa casa representa esses recursos alheios ou a situação
+de transformação em questão. A relação dele com o significador de quem pergunta mostra se o
+empréstimo, a herança ou o acerto tende a sair e em que termos. A dignidade do planeta indica
+quanto há de fato em jogo.
+"""
+h9 = """
+A pergunta envolve a nona casa: viagens longas, estudos superiores, religião, justiça, editoras,
+publicações e o exterior. O regente dessa casa representa a viagem, o curso ou o processo em
+questão. Seu encontro com o significador de quem pergunta indica se o plano tende a se realizar
+e com que facilidade. A condição do planeta sugere a qualidade da experiência ou da instituição
+envolvida.
+"""
+h10 = """
+A pergunta envolve a décima casa: carreira, emprego, promoção, reputação, autoridades, chefes,
+governo e mãe na tradição de Lilly. O regente dessa casa representa o cargo, a pessoa com poder
+ou a posição desejada. A relação dele com o significador de quem pergunta mostra se a vaga, o
+reconhecimento ou a decisão tende a vir. A dignidade do planeta indica o peso e a estabilidade
+da posição.
+"""
+h11 = """
+A pergunta envolve a décima primeira casa: amizades, grupos, apoio de pessoas influentes,
+esperanças e desejos. O regente dessa casa representa o amigo, o grupo ou aquilo que se espera
+alcançar. Seu encontro com o significador de quem pergunta indica se o apoio tende a aparecer e
+se a esperança encontra caminho. A condição do planeta sugere quanto esse apoio é confiável.
+"""
+h12 = """
+A pergunta envolve a décima segunda casa: inimigos ocultos, isolamento, hospitais, prisões,
+perdas, autossabotagem e animais grandes. O regente dessa casa representa aquilo que age nos
+bastidores. A relação dele com o significador de quem pergunta mostra como essa influência
+escondida afeta a pessoa e se tende a vir à tona. A dignidade do planeta indica a força do que
+está oculto.
+"""

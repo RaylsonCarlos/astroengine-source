@@ -111,6 +111,9 @@ class SectionKind(StrEnum):
     PLANETARY_HOUR = "planetary_hour"
     # ADR-0078
     PRENATAL_SYZYGY = "prenatal_syzygy"
+    HORARY_CONSIDERATION = "horary_consideration"  # ADR-0081
+    HORARY_QUESITED = "horary_quesited"
+    HORARY_PERFECTION = "horary_perfection"  # ADR-0082
 
 
 class Owner(StrEnum):
@@ -178,6 +181,8 @@ class Section:
     last_body: ChartPoint | None = None
     reception: ReceptionKind | None = None  # ADR-0074
     antiscia: AntisciaType | None = None
+    consideration: str | None = None  # ADR-0081: horary_consideration code
+    outcome: str | None = None  # ADR-0082: horary_perfection outcome
 
 
 ELEMENT_OF: dict[Sign, str] = {s: ELEMENTS[i % 4] for i, s in enumerate(Sign)}

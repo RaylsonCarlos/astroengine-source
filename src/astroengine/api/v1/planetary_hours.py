@@ -99,8 +99,27 @@ def run(request: Request, query: HoursQuery) -> HoursCalc:
     loc = query.location()
     assert loc is not None  # checked by the query model
     located = locate(request, loc)
+    day, warnings = day_of(
+        located,
+        query.date,
+        query.hour_system,
+        disc_center=query.disc is Disc.CENTER,
+        refraction=query.refraction,
+    )
+    return HoursCalc(located, day, warnings)
+
+
+def day_of(
+    located: Located,
+    date: dt.date,
+    system: ph.HourSystem = ph.HourSystem.SEASONAL,
+    *,
+    disc_center: bool = False,
+    refraction: bool = True,
+) -> tuple[ph.PlanetaryDay, list[WarningOut]]:
+    """The planetary day starting on the local ``date`` at ``located`` (ADR-0077)."""
     zone = located.zone
-    midnight = dt.datetime.combine(query.date, dt.time())
+    midnight = dt.datetime.combine(date, dt.time())
 
     def at(delta: dt.timedelta) -> geo.ResolvedTime:
         return geo.resolve_local_time(midnight + delta, zone)
@@ -113,15 +132,27 @@ def run(request: Request, query: HoursQuery) -> HoursCalc:
         engine.julian_day_ut(begin.utc),
         engine.julian_day_ut(finish.utc),
         located.point,
-        query.date.weekday(),
-        query.hour_system,
+        date.weekday(),
+        system,
         (rise, set_, following),
-        disc_center=query.disc is Disc.CENTER,
-        refraction=query.refraction,
+        disc_center=disc_center,
+        refraction=refraction,
     )
     times = (begin, finish, *fallback) if day.polar else (begin, finish)
     others = (NO_SUNRISE_SUNSET,) if day.polar else ()
-    return HoursCalc(located, day, warnings_out(times, others))
+    return day, warnings_out(times, others)
+
+
+def hour_at(located: Located, jd_ut: float) -> tuple[ph.PlanetaryHour, list[WarningOut]]:
+    """The seasonal planetary hour in force at ``jd_ut`` (ADR-0081): the planetary day starts
+    at sunrise, so a moment before it belongs to the previous local date."""
+    local = engine.utc_from_jd_ut(jd_ut).astimezone(geo.zone(located.zone)).date()
+    for date in (local, local - dt.timedelta(days=1), local + dt.timedelta(days=1)):
+        day, warnings = day_of(located, date)
+        hour = next((h for h in day.hours if h.start_jd <= jd_ut < h.end_jd), None)
+        if hour is not None:
+            return hour, warnings
+    raise AssertionError("every moment falls in some planetary day")
 
 
 def _settings(query: HoursQuery) -> HoursSettings:
