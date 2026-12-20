@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends
 from astroengine.api.auth import require_client
 from astroengine.api.v1 import (
     astrocartography,
+    bundle,
     chart,
     directions,
     drawing,
@@ -38,6 +39,7 @@ for module in (
     chart,
     interpretation,
     interpretation_techniques,
+    bundle,
     transits,
     progressions,
     progressed_moon,
